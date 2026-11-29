@@ -61,10 +61,16 @@ export var Method;
     Method["ConfigUnset"] = "config.unset";
     /** Calls `connect`. */
     Method["Connect"] = "connect";
+    /** Calls `connections.applications.activity`. */
+    Method["ConnectionsApplicationsActivity"] = "connections.applications.activity";
     /** Calls `connections.applications.check`. */
     Method["ConnectionsApplicationsCheck"] = "connections.applications.check";
+    /** Calls `connections.applications.logout`. */
+    Method["ConnectionsApplicationsLogout"] = "connections.applications.logout";
     /** Calls `connections.applications.setup`. */
     Method["ConnectionsApplicationsSetup"] = "connections.applications.setup";
+    /** Calls `connections.applications.stop`. */
+    Method["ConnectionsApplicationsStop"] = "connections.applications.stop";
     /** Calls `connections.models.list`. */
     Method["ConnectionsModelsList"] = "connections.models.list";
     /** Calls `connections.tools.install`. */

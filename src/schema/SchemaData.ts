@@ -7060,6 +7060,35 @@ export const schema: Schema = {
             required: ['client', 'maxProtocol', 'minProtocol', 'nonce'],
             type: 'object',
         },
+        ConnectionApplicationActivity: {
+            properties: {
+                signIns: {
+                    items: {
+                        $ref: '#/definitions/ConnectionApplicationSignIn',
+                    },
+                    type: 'array',
+                },
+                tasks: {
+                    items: {
+                        $ref: '#/definitions/ConnectionApplicationTask',
+                    },
+                    type: 'array',
+                },
+            },
+            required: ['signIns', 'tasks'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConnectionApplicationLogoutRequest: {
+            properties: {
+                application: {
+                    $ref: '#/definitions/WorkflowApplication',
+                },
+            },
+            required: ['application'],
+            type: 'object',
+            additionalProperties: false,
+        },
         ConnectionApplicationSetupRequest: {
             description: "Opens the application's own login flow in a terminal on the user's VM.",
             properties: {
@@ -7074,6 +7103,71 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        ConnectionApplicationSignIn: {
+            description: 'A sign-in still owned by the authenticated account.',
+            properties: {
+                application: {
+                    $ref: '#/definitions/WorkflowApplication',
+                },
+                sessionId: {
+                    type: 'string',
+                },
+            },
+            required: ['application', 'sessionId'],
+            type: 'object',
+        },
+        ConnectionApplicationStopRequest: {
+            properties: {
+                application: {
+                    $ref: '#/definitions/WorkflowApplication',
+                },
+                source: {
+                    $ref: '#/definitions/ConnectionApplicationTaskSource',
+                },
+                taskId: {
+                    type: 'string',
+                },
+            },
+            required: ['application', 'source', 'taskId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConnectionApplicationTask: {
+            description:
+                'Subscription activity exposes neither prompts, process IDs nor credentials.',
+            properties: {
+                application: {
+                    $ref: '#/definitions/WorkflowApplication',
+                },
+                id: {
+                    type: 'string',
+                },
+                source: {
+                    $ref: '#/definitions/ConnectionApplicationTaskSource',
+                },
+                stopping: {
+                    type: 'boolean',
+                },
+            },
+            required: ['application', 'id', 'source', 'stopping'],
+            type: 'object',
+        },
+        ConnectionApplicationTaskSource: {
+            enum: ['chat', 'workflow'],
+            type: 'string',
+        },
+        ConnectionApplicationsActivityMethod: {
+            properties: {
+                params: {
+                    $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                },
+                result: {
+                    $ref: '#/definitions/ConnectionApplicationActivity',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
+        },
         ConnectionApplicationsCheckMethod: {
             description: '`connections.applications.check` contract.',
             properties: {
@@ -7082,6 +7176,18 @@ export const schema: Schema = {
                 },
                 result: {
                     $ref: '#/definitions/ConnectionApplicationsPage',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
+        },
+        ConnectionApplicationsLogoutMethod: {
+            properties: {
+                params: {
+                    $ref: '#/definitions/ConnectionApplicationLogoutRequest',
+                },
+                result: {
+                    $ref: '#/definitions/WorkflowApplicationStatus',
                 },
             },
             required: ['params', 'result'],
@@ -7110,6 +7216,18 @@ export const schema: Schema = {
                 },
                 result: {
                     $ref: '#/definitions/WorkflowTerminalSnapshot',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
+        },
+        ConnectionApplicationsStopMethod: {
+            properties: {
+                params: {
+                    $ref: '#/definitions/ConnectionApplicationStopRequest',
+                },
+                result: {
+                    $ref: '#/definitions/ConnectionApplicationActivity',
                 },
             },
             required: ['params', 'result'],
@@ -19441,6 +19559,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'connections.applications.activity': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConnectionApplicationActivity',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'connections.applications.check': {
                     description: '`connections.applications.check` contract.',
                     properties: {
@@ -19454,6 +19584,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'connections.applications.logout': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConnectionApplicationLogoutRequest',
+                        },
+                        result: {
+                            $ref: '#/definitions/WorkflowApplicationStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'connections.applications.setup': {
                     description: '`connections.applications.setup` contract.',
                     properties: {
@@ -19462,6 +19604,18 @@ export const schema: Schema = {
                         },
                         result: {
                             $ref: '#/definitions/WorkflowTerminalSnapshot',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'connections.applications.stop': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConnectionApplicationStopRequest',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConnectionApplicationActivity',
                         },
                     },
                     required: ['params', 'result'],
@@ -22981,8 +23135,11 @@ export const schema: Schema = {
                 'config.set',
                 'config.unset',
                 'connect',
+                'connections.applications.activity',
                 'connections.applications.check',
+                'connections.applications.logout',
                 'connections.applications.setup',
+                'connections.applications.stop',
                 'connections.models.list',
                 'connections.tools.install',
                 'connections.tools.remove',

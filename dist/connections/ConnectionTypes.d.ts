@@ -52,6 +52,35 @@ export interface ConnectionApplicationSetupRequest {
     readonly application: WorkflowApplication;
     readonly sessionId: string;
 }
+/** A sign-in still owned by the authenticated account. */
+export interface ConnectionApplicationSignIn {
+    readonly application: WorkflowApplication;
+    readonly sessionId: string;
+}
+export declare const ConnectionApplicationTaskSource: {
+    readonly Chat: 'chat';
+    readonly Workflow: 'workflow';
+};
+export type ConnectionApplicationTaskSource = (typeof ConnectionApplicationTaskSource)[keyof typeof ConnectionApplicationTaskSource];
+/** Subscription activity exposes neither prompts, process IDs nor credentials. */
+export interface ConnectionApplicationTask {
+    readonly id: string;
+    readonly application: WorkflowApplication;
+    readonly source: ConnectionApplicationTaskSource;
+    readonly stopping: boolean;
+}
+export interface ConnectionApplicationActivity {
+    readonly signIns: readonly ConnectionApplicationSignIn[];
+    readonly tasks: readonly ConnectionApplicationTask[];
+}
+export interface ConnectionApplicationStopRequest {
+    readonly application: WorkflowApplication;
+    readonly taskId: string;
+    readonly source: ConnectionApplicationTaskSource;
+}
+export interface ConnectionApplicationLogoutRequest {
+    readonly application: WorkflowApplication;
+}
 /** Who runs a chat model the user selected. */
 export declare const ChatModelSource: {
     /** The user's own provider API key, called from Nexa with direct billing. */
@@ -164,6 +193,18 @@ export interface ConnectionApplicationsCheckMethod {
 export interface ConnectionApplicationsSetupMethod {
     readonly params: ConnectionApplicationSetupRequest;
     readonly result: WorkflowTerminalSnapshot;
+}
+export interface ConnectionApplicationsActivityMethod {
+    readonly params: Readonly<Record<string, never>>;
+    readonly result: ConnectionApplicationActivity;
+}
+export interface ConnectionApplicationsStopMethod {
+    readonly params: ConnectionApplicationStopRequest;
+    readonly result: ConnectionApplicationActivity;
+}
+export interface ConnectionApplicationsLogoutMethod {
+    readonly params: ConnectionApplicationLogoutRequest;
+    readonly result: WorkflowApplicationStatus;
 }
 /** `connections.tools.status` contract. */
 export interface ConnectionToolsStatusMethod {

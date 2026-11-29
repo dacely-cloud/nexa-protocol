@@ -683,6 +683,22 @@ export function connectResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `connections.applications.activity`. */
+export function connectionsApplicationsActivityParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.activity/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `connections.applications.activity`. */
+export function connectionsApplicationsActivityResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.activity/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `connections.applications.check`. */
 export function connectionsApplicationsCheckParams(value: unknown): boolean {
     return validator.validate(
@@ -699,6 +715,22 @@ export function connectionsApplicationsCheckResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `connections.applications.logout`. */
+export function connectionsApplicationsLogoutParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.logout/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `connections.applications.logout`. */
+export function connectionsApplicationsLogoutResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.logout/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `connections.applications.setup`. */
 export function connectionsApplicationsSetupParams(value: unknown): boolean {
     return validator.validate(
@@ -711,6 +743,22 @@ export function connectionsApplicationsSetupParams(value: unknown): boolean {
 export function connectionsApplicationsSetupResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/connections.applications.setup/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `connections.applications.stop`. */
+export function connectionsApplicationsStopParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.stop/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `connections.applications.stop`. */
+export function connectionsApplicationsStopResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.applications.stop/properties/result',
         value,
     );
 }

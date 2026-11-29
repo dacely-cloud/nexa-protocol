@@ -3509,6 +3509,23 @@ The `connect` frame's params.
 | `minProtocol` | Yes      | `number`                                           | The oldest protocol the client can speak.                              |
 | `nonce`       | Yes      | `string`                                           | The challenge nonce, proving the client read the server's first frame. |
 
+## ConnectionApplicationActivity
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field     | Required | Type                                                                            | Description |
+| --------- | -------- | ------------------------------------------------------------------------------- | ----------- |
+| `signIns` | Yes      | Array of [ConnectionApplicationSignIn](protocol.md#connectionapplicationsignin) |             |
+| `tasks`   | Yes      | Array of [ConnectionApplicationTask](protocol.md#connectionapplicationtask)     |             |
+
+## ConnectionApplicationLogoutRequest
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field         | Required | Type                                                   | Description |
+| ------------- | -------- | ------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication) |             |
+
 ## ConnectionApplicationSetupRequest
 
 Module: `nexa-protocol/connections/ConnectionTypes.js`.
@@ -3520,6 +3537,55 @@ Opens the application's own login flow in a terminal on the user's VM.
 | `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication) |             |
 | `sessionId`   | Yes      | `string`                                               |             |
 
+## ConnectionApplicationSignIn
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+A sign-in still owned by the authenticated account.
+
+| Field         | Required | Type                                                   | Description |
+| ------------- | -------- | ------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication) |             |
+| `sessionId`   | Yes      | `string`                                               |             |
+
+## ConnectionApplicationStopRequest
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field         | Required | Type                                                                           | Description |
+| ------------- | -------- | ------------------------------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication)                         |             |
+| `source`      | Yes      | [ConnectionApplicationTaskSource](protocol.md#connectionapplicationtasksource) |             |
+| `taskId`      | Yes      | `string`                                                                       |             |
+
+## ConnectionApplicationTask
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+Subscription activity exposes neither prompts, process IDs nor credentials.
+
+| Field         | Required | Type                                                                           | Description |
+| ------------- | -------- | ------------------------------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication)                         |             |
+| `id`          | Yes      | `string`                                                                       |             |
+| `source`      | Yes      | [ConnectionApplicationTaskSource](protocol.md#connectionapplicationtasksource) |             |
+| `stopping`    | Yes      | `boolean`                                                                      |             |
+
+## ConnectionApplicationTaskSource
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+Type: `"chat"` / `"workflow"`.
+
+## ConnectionApplicationsActivityMethod
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity) |             |
+
 ## ConnectionApplicationsCheckMethod
 
 Module: `nexa-protocol/connections/ConnectionTypes.js`.
@@ -3530,6 +3596,15 @@ Module: `nexa-protocol/connections/ConnectionTypes.js`.
 | -------- | -------- | -------------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                   |             |
 | `result` | Yes      | [ConnectionApplicationsPage](protocol.md#connectionapplicationspage) |             |
+
+## ConnectionApplicationsLogoutMethod
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field    | Required | Type                                                                                 | Description |
+| -------- | -------- | ------------------------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ConnectionApplicationLogoutRequest](protocol.md#connectionapplicationlogoutrequest) |             |
+| `result` | Yes      | [WorkflowApplicationStatus](protocol.md#workflowapplicationstatus)                   |             |
 
 ## ConnectionApplicationsPage
 
@@ -3551,6 +3626,15 @@ Module: `nexa-protocol/connections/ConnectionTypes.js`.
 | -------- | -------- | ---------------------------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [ConnectionApplicationSetupRequest](protocol.md#connectionapplicationsetuprequest) |             |
 | `result` | Yes      | [WorkflowTerminalSnapshot](protocol.md#workflowterminalsnapshot)                   |             |
+
+## ConnectionApplicationsStopMethod
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+| Field    | Required | Type                                                                             | Description |
+| -------- | -------- | -------------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConnectionApplicationStopRequest](protocol.md#connectionapplicationstoprequest) |             |
+| `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity)       |             |
 
 ## ConnectionModelsListMethod
 
@@ -10514,8 +10598,11 @@ Every gateway method with its params and result; the method name is the key.
 | `config.set`                          | Yes      | Object (fields below) |                                                                                                        |
 | `config.unset`                        | Yes      | Object (fields below) |                                                                                                        |
 | `connect`                             | Yes      | Object (fields below) |                                                                                                        |
+| `connections.applications.activity`   | Yes      | Object (fields below) |                                                                                                        |
 | `connections.applications.check`      | Yes      | Object (fields below) | `connections.applications.check` contract.                                                             |
+| `connections.applications.logout`     | Yes      | Object (fields below) |                                                                                                        |
 | `connections.applications.setup`      | Yes      | Object (fields below) | `connections.applications.setup` contract.                                                             |
+| `connections.applications.stop`       | Yes      | Object (fields below) |                                                                                                        |
 | `connections.models.list`             | Yes      | Object (fields below) | `connections.models.list` contract.                                                                    |
 | `connections.tools.install`           | Yes      | Object (fields below) | `connections.tools.install` contract.                                                                  |
 | `connections.tools.remove`            | Yes      | Object (fields below) | `connections.tools.remove` contract.                                                                   |
@@ -10990,6 +11077,13 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [ConnectParams](protocol.md#connectparams) |             |
 | `result` | Yes      | [HelloOk](protocol.md#hellook)             |             |
 
+**connections.applications.activity**
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity) |             |
+
 **connections.applications.check**
 
 | Field    | Required | Type                                                                 | Description |
@@ -10997,12 +11091,26 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                   |             |
 | `result` | Yes      | [ConnectionApplicationsPage](protocol.md#connectionapplicationspage) |             |
 
+**connections.applications.logout**
+
+| Field    | Required | Type                                                                                 | Description |
+| -------- | -------- | ------------------------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ConnectionApplicationLogoutRequest](protocol.md#connectionapplicationlogoutrequest) |             |
+| `result` | Yes      | [WorkflowApplicationStatus](protocol.md#workflowapplicationstatus)                   |             |
+
 **connections.applications.setup**
 
 | Field    | Required | Type                                                                               | Description |
 | -------- | -------- | ---------------------------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [ConnectionApplicationSetupRequest](protocol.md#connectionapplicationsetuprequest) |             |
 | `result` | Yes      | [WorkflowTerminalSnapshot](protocol.md#workflowterminalsnapshot)                   |             |
+
+**connections.applications.stop**
+
+| Field    | Required | Type                                                                             | Description |
+| -------- | -------- | -------------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConnectionApplicationStopRequest](protocol.md#connectionapplicationstoprequest) |             |
+| `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity)       |             |
 
 **connections.models.list**
 

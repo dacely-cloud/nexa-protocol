@@ -32,6 +32,9 @@ import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
 import type {
     ConnectionApplicationsCheckMethod,
+    ConnectionApplicationsActivityMethod,
+    ConnectionApplicationsStopMethod,
+    ConnectionApplicationsLogoutMethod,
     ConnectionApplicationsSetupMethod,
     ConnectionModelsListMethod,
     ConnectionToolsInstallMethod,
@@ -995,6 +998,9 @@ export interface GatewayMethods {
     readonly 'connections.applications.check': ConnectionApplicationsCheckMethod;
     /** Open an application's own login in a terminal on the user's VM. */
     readonly 'connections.applications.setup': ConnectionApplicationsSetupMethod;
+    readonly 'connections.applications.activity': ConnectionApplicationsActivityMethod;
+    readonly 'connections.applications.stop': ConnectionApplicationsStopMethod;
+    readonly 'connections.applications.logout': ConnectionApplicationsLogoutMethod;
     /** Read install state of the user's licensed tools on their VM. */
     readonly 'connections.tools.status': ConnectionToolsStatusMethod;
     /** Install a licensed tool on the user's VM with the user's own linked license. */

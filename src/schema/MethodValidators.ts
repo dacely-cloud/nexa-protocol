@@ -60,10 +60,16 @@ import {
     configUnsetResult,
     connectParams,
     connectResult,
+    connectionsApplicationsActivityParams,
+    connectionsApplicationsActivityResult,
     connectionsApplicationsCheckParams,
     connectionsApplicationsCheckResult,
+    connectionsApplicationsLogoutParams,
+    connectionsApplicationsLogoutResult,
     connectionsApplicationsSetupParams,
     connectionsApplicationsSetupResult,
+    connectionsApplicationsStopParams,
+    connectionsApplicationsStopResult,
     connectionsModelsListParams,
     connectionsModelsListResult,
     connectionsToolsInstallParams,
@@ -653,13 +659,25 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'config.set': { params: configSetParams, result: configSetResult },
     'config.unset': { params: configUnsetParams, result: configUnsetResult },
     connect: { params: connectParams, result: connectResult },
+    'connections.applications.activity': {
+        params: connectionsApplicationsActivityParams,
+        result: connectionsApplicationsActivityResult,
+    },
     'connections.applications.check': {
         params: connectionsApplicationsCheckParams,
         result: connectionsApplicationsCheckResult,
     },
+    'connections.applications.logout': {
+        params: connectionsApplicationsLogoutParams,
+        result: connectionsApplicationsLogoutResult,
+    },
     'connections.applications.setup': {
         params: connectionsApplicationsSetupParams,
         result: connectionsApplicationsSetupResult,
+    },
+    'connections.applications.stop': {
+        params: connectionsApplicationsStopParams,
+        result: connectionsApplicationsStopResult,
     },
     'connections.models.list': {
         params: connectionsModelsListParams,

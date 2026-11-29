@@ -375,6 +375,14 @@ export function connectParams(value) {
 export function connectResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connect/properties/result', value);
 }
+/** Validates the params of `connections.applications.activity`. */
+export function connectionsApplicationsActivityParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.activity/properties/params', value);
+}
+/** Validates the result of `connections.applications.activity`. */
+export function connectionsApplicationsActivityResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.activity/properties/result', value);
+}
 /** Validates the params of `connections.applications.check`. */
 export function connectionsApplicationsCheckParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.check/properties/params', value);
@@ -383,6 +391,14 @@ export function connectionsApplicationsCheckParams(value) {
 export function connectionsApplicationsCheckResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.check/properties/result', value);
 }
+/** Validates the params of `connections.applications.logout`. */
+export function connectionsApplicationsLogoutParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.logout/properties/params', value);
+}
+/** Validates the result of `connections.applications.logout`. */
+export function connectionsApplicationsLogoutResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.logout/properties/result', value);
+}
 /** Validates the params of `connections.applications.setup`. */
 export function connectionsApplicationsSetupParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.setup/properties/params', value);
@@ -390,6 +406,14 @@ export function connectionsApplicationsSetupParams(value) {
 /** Validates the result of `connections.applications.setup`. */
 export function connectionsApplicationsSetupResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.setup/properties/result', value);
+}
+/** Validates the params of `connections.applications.stop`. */
+export function connectionsApplicationsStopParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.stop/properties/params', value);
+}
+/** Validates the result of `connections.applications.stop`. */
+export function connectionsApplicationsStopResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.stop/properties/result', value);
 }
 /** Validates the params of `connections.models.list`. */
 export function connectionsModelsListParams(value) {

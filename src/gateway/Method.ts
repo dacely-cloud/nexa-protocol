@@ -61,10 +61,16 @@ export enum Method {
     ConfigUnset = 'config.unset',
     /** Calls `connect`. */
     Connect = 'connect',
+    /** Calls `connections.applications.activity`. */
+    ConnectionsApplicationsActivity = 'connections.applications.activity',
     /** Calls `connections.applications.check`. */
     ConnectionsApplicationsCheck = 'connections.applications.check',
+    /** Calls `connections.applications.logout`. */
+    ConnectionsApplicationsLogout = 'connections.applications.logout',
     /** Calls `connections.applications.setup`. */
     ConnectionsApplicationsSetup = 'connections.applications.setup',
+    /** Calls `connections.applications.stop`. */
+    ConnectionsApplicationsStop = 'connections.applications.stop',
     /** Calls `connections.models.list`. */
     ConnectionsModelsList = 'connections.models.list',
     /** Calls `connections.tools.install`. */

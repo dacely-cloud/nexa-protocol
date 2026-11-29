@@ -208,14 +208,26 @@ export declare function configUnsetResult(value: unknown): boolean;
 export declare function connectParams(value: unknown): boolean;
 /** Validates the result of `connect`. */
 export declare function connectResult(value: unknown): boolean;
+/** Validates the params of `connections.applications.activity`. */
+export declare function connectionsApplicationsActivityParams(value: unknown): boolean;
+/** Validates the result of `connections.applications.activity`. */
+export declare function connectionsApplicationsActivityResult(value: unknown): boolean;
 /** Validates the params of `connections.applications.check`. */
 export declare function connectionsApplicationsCheckParams(value: unknown): boolean;
 /** Validates the result of `connections.applications.check`. */
 export declare function connectionsApplicationsCheckResult(value: unknown): boolean;
+/** Validates the params of `connections.applications.logout`. */
+export declare function connectionsApplicationsLogoutParams(value: unknown): boolean;
+/** Validates the result of `connections.applications.logout`. */
+export declare function connectionsApplicationsLogoutResult(value: unknown): boolean;
 /** Validates the params of `connections.applications.setup`. */
 export declare function connectionsApplicationsSetupParams(value: unknown): boolean;
 /** Validates the result of `connections.applications.setup`. */
 export declare function connectionsApplicationsSetupResult(value: unknown): boolean;
+/** Validates the params of `connections.applications.stop`. */
+export declare function connectionsApplicationsStopParams(value: unknown): boolean;
+/** Validates the result of `connections.applications.stop`. */
+export declare function connectionsApplicationsStopResult(value: unknown): boolean;
 /** Validates the params of `connections.models.list`. */
 export declare function connectionsModelsListParams(value: unknown): boolean;
 /** Validates the result of `connections.models.list`. */

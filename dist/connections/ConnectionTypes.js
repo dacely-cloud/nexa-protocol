@@ -19,6 +19,10 @@ export const LicensedToolState = {
     Failed: 'failed',
     Unavailable: 'unavailable',
 };
+export const ConnectionApplicationTaskSource = {
+    Chat: 'chat',
+    Workflow: 'workflow',
+};
 /** Who runs a chat model the user selected. */
 export const ChatModelSource = {
     /** The user's own provider API key, called from Nexa with direct billing. */

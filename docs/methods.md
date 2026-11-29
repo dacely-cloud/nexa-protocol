@@ -1,6 +1,6 @@
 # RPC reference
 
-All 295 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 294 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 298 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 297 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -30,8 +30,11 @@ All 295 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [config.set](#configset)
 - [config.unset](#configunset)
 - [connect](#connect)
+- [connections.applications.activity](#connectionsapplicationsactivity)
 - [connections.applications.check](#connectionsapplicationscheck)
+- [connections.applications.logout](#connectionsapplicationslogout)
 - [connections.applications.setup](#connectionsapplicationssetup)
+- [connections.applications.stop](#connectionsapplicationsstop)
 - [connections.models.list](#connectionsmodelslist)
 - [connections.tools.install](#connectionstoolsinstall)
 - [connections.tools.remove](#connectionstoolsremove)
@@ -948,6 +951,25 @@ Parameters: [ConnectParams](protocol.md#connectparams).
 
 Result: [HelloOk](protocol.md#hellook).
 
+## connections.applications.activity
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ConnectionsApplicationsActivity> = {};
+const result: ResultOf<typeof Method.ConnectionsApplicationsActivity> = await client.call(
+    Method.ConnectionsApplicationsActivity,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity).
+
 ## connections.applications.check
 
 ```ts
@@ -966,6 +988,29 @@ Parameters: [Recordstringnever](protocol.md#recordstringnever).
 Type: Dictionary.
 
 Result: [ConnectionApplicationsPage](protocol.md#connectionapplicationspage).
+
+## connections.applications.logout
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ConnectionsApplicationsLogout> = {
+    application: 'claude-code',
+};
+const result: ResultOf<typeof Method.ConnectionsApplicationsLogout> = await client.call(
+    Method.ConnectionsApplicationsLogout,
+    params,
+);
+```
+
+Parameters: [ConnectionApplicationLogoutRequest](protocol.md#connectionapplicationlogoutrequest).
+
+| Field         | Required | Type                                                   | Description |
+| ------------- | -------- | ------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication) |             |
+
+Result: [WorkflowApplicationStatus](protocol.md#workflowapplicationstatus).
 
 ## connections.applications.setup
 
@@ -991,6 +1036,33 @@ Parameters: [ConnectionApplicationSetupRequest](protocol.md#connectionapplicatio
 | `sessionId`   | Yes      | `string`                                               |             |
 
 Result: [WorkflowTerminalSnapshot](protocol.md#workflowterminalsnapshot).
+
+## connections.applications.stop
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ConnectionsApplicationsStop> = {
+    application: 'claude-code',
+    source: 'chat',
+    taskId: 'YOUR_TASKID',
+};
+const result: ResultOf<typeof Method.ConnectionsApplicationsStop> = await client.call(
+    Method.ConnectionsApplicationsStop,
+    params,
+);
+```
+
+Parameters: [ConnectionApplicationStopRequest](protocol.md#connectionapplicationstoprequest).
+
+| Field         | Required | Type                                                                           | Description |
+| ------------- | -------- | ------------------------------------------------------------------------------ | ----------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication)                         |             |
+| `source`      | Yes      | [ConnectionApplicationTaskSource](protocol.md#connectionapplicationtasksource) |             |
+| `taskId`      | Yes      | `string`                                                                       |             |
+
+Result: [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity).
 
 ## connections.models.list
 

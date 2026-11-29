@@ -1566,6 +1566,15 @@
                 "additionalProperties": false
             }
         },
+        "ConnectionApplicationActivity": {
+            "": { "additionalProperties": false }
+        },
+        "ConnectionApplicationStopRequest": {
+            "": { "additionalProperties": false }
+        },
+        "ConnectionApplicationLogoutRequest": {
+            "": { "additionalProperties": false }
+        },
         "LicensedToolRequest": {
             "": {
                 "additionalProperties": false
