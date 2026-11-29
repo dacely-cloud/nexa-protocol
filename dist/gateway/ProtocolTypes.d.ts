@@ -97,6 +97,7 @@ import type { Scope } from './GatewayScopeTypes.js';
 import type { SessionHistoryPage, SessionHistoryParams } from './HistoryTypes.js';
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
+import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
 import type { ApprovalRequestedData, AskParams, AskResult } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
@@ -1189,6 +1190,31 @@ export interface GatewayMethods {
     readonly 'sessions.download': {
         readonly params: SessionFileParams;
         readonly result: OkResult;
+    };
+    /** Reads the authenticated owner's share settings for an archived artifact. */
+    readonly 'artifacts.share.get': {
+        readonly params: ArtifactShareTarget;
+        readonly result: ArtifactShareStatus;
+    };
+    /** Lists the active artifact links of the authenticated owner. */
+    readonly 'artifacts.share.list': {
+        readonly params: Record<string, never>;
+        readonly result: ArtifactShareListResult;
+    };
+    /** Publishes or revokes a public link for the authenticated owner's archived artifact. */
+    readonly 'artifacts.share.set': {
+        readonly params: ArtifactShareSetParams;
+        readonly result: ArtifactShareStatus;
+    };
+    /** Replaces the authenticated owner's existing link and invalidates its previous token. */
+    readonly 'artifacts.share.rotate': {
+        readonly params: ArtifactShareTarget;
+        readonly result: ArtifactShareStatus;
+    };
+    /** Publishes exactly the selected, bounded source bytes from an owned session. */
+    readonly 'artifacts.share.publishSnapshot': {
+        readonly params: ArtifactSnapshotParams;
+        readonly result: ArtifactSnapshotPublication;
     };
     readonly 'media.acknowledge': {
         readonly params: MediaAcknowledgeParams;

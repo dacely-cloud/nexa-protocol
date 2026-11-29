@@ -34,6 +34,16 @@ export declare enum Method {
     ApprovalsList = "approvals.list",
     /** Calls `approvals.resolve`. */
     ApprovalsResolve = "approvals.resolve",
+    /** Calls `artifacts.share.get`. */
+    ArtifactsShareGet = "artifacts.share.get",
+    /** Calls `artifacts.share.list`. */
+    ArtifactsShareList = "artifacts.share.list",
+    /** Calls `artifacts.share.publishSnapshot`. */
+    ArtifactsSharePublishSnapshot = "artifacts.share.publishSnapshot",
+    /** Calls `artifacts.share.rotate`. */
+    ArtifactsShareRotate = "artifacts.share.rotate",
+    /** Calls `artifacts.share.set`. */
+    ArtifactsShareSet = "artifacts.share.set",
     /** Calls `channels.deadLetters.list`. */
     ChannelsDeadLettersList = "channels.deadLetters.list",
     /** Calls `channels.list`. */

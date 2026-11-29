@@ -78,6 +78,11 @@ export class Documents {
                 text +=
                     'Use `await NexaClient.connect({ url, apiKey })` from nexa-transport; the SDK handles challenge, protocol ' +
                     'negotiation, and authentication. Do not call `Method.Connect` yourself.\n\n';
+            } else if (name === 'artifacts.share.publishSnapshot') {
+                text +=
+                    'Use `await client.publishArtifactSnapshot({ sessionId, filename, mimeType }, bytes)` with ' +
+                    'a `Uint8Array` of the selected content. The SDK sends the bytes in a negotiated binary frame. ' +
+                    'The `data` field below is the SDK’s internal empty sentinel for parameter validation.\n\n';
             } else {
                 const key = name
                     .split(/[.-]/u)

@@ -7,6 +7,7 @@ import { ConnectorInstructionsChecks } from './ConnectorInstructionsChecks.js';
 import { SchemaValidator } from './Schema.js';
 import { schema } from './SchemaData.js';
 import type { AgileChanged } from '../agile/interface/AgileView.js';
+import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type {
     WorkspacePreferenceGetParams,
@@ -60,6 +61,11 @@ export function approvalRequested(value: unknown): value is ApprovalRequestedDat
 /** Validates a approvalResolved payload and narrows it to its declared type. */
 export function approvalResolved(value: unknown): value is ApprovalResolvedData {
     return validator.validate('#/definitions/ApprovalResolvedData', value);
+}
+
+/** Validates a artifactShareDescriptor payload and narrows it to its declared type. */
+export function artifactShareDescriptor(value: unknown): value is ArtifactShareDescriptor {
+    return validator.validate('#/definitions/ArtifactShareDescriptor', value);
 }
 
 /** Validates a challenge payload and narrows it to its declared type. */
@@ -481,6 +487,86 @@ export function approvalsResolveParams(value: unknown): boolean {
 export function approvalsResolveResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/approvals.resolve/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `artifacts.share.get`. */
+export function artifactsShareGetParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.get/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `artifacts.share.get`. */
+export function artifactsShareGetResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.get/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `artifacts.share.list`. */
+export function artifactsShareListParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.list/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `artifacts.share.list`. */
+export function artifactsShareListResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.list/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `artifacts.share.publishSnapshot`. */
+export function artifactsSharePublishSnapshotParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.publishSnapshot/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `artifacts.share.publishSnapshot`. */
+export function artifactsSharePublishSnapshotResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.publishSnapshot/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `artifacts.share.rotate`. */
+export function artifactsShareRotateParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.rotate/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `artifacts.share.rotate`. */
+export function artifactsShareRotateResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.rotate/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `artifacts.share.set`. */
+export function artifactsShareSetParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.set/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `artifacts.share.set`. */
+export function artifactsShareSetResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/artifacts.share.set/properties/result',
         value,
     );
 }

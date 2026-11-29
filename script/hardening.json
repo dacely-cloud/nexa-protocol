@@ -1,5 +1,35 @@
 {
     "constraints": {
+        "ArtifactOwnedShare": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactShareListResult": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactShareTarget": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactShareSetParams": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactSnapshotParams": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactSnapshotPublication": {
+            "": { "additionalProperties": false }
+        },
+        "PrivateArtifactShare": {
+            "": { "additionalProperties": false }
+        },
+        "LinkArtifactShare": {
+            "": { "additionalProperties": false }
+        },
+        "ArtifactShareDescriptor": {
+            "": { "additionalProperties": false },
+            "properties/filename": { "pattern": "^[^/\\\\\\u0000-\\u001f\\u007f]+$" },
+            "properties/mimeType": { "pattern": "^[^\\u0000-\\u001f\\u007f]+$" },
+            "properties/byteLength": { "type": "integer" }
+        },
         "VmFleetRequest": {
             "": {
                 "additionalProperties": false

@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import { ArtifactSnapshotIdentity } from '../artifacts/ArtifactSnapshotIdentity.js';
+
 import { BinaryAdmissionError } from './BinaryAdmissionError.js';
 import { BinaryRequestMemory } from './BinaryRequestMemory.js';
 import { BinaryJsonValidation } from './BinaryJsonValidation.js';
@@ -77,16 +79,14 @@ export class BinaryEnvelopeDecodePlan {
             }
             if (
                 raw.encoding === BinaryEncoding.Bytes &&
-                (!BinaryJsonValidation.record(this.json) ||
-                    this.json['method'] !== 'data.upload.chunk' ||
+                (raw.length > BinaryEnvelopeDecodePlan.#rawByteLimit(this.json) ||
                     raw.path.length !== 2 ||
                     raw.path[0] !== 'params' ||
                     raw.path[1] !== 'data' ||
                     raw.length < 1 ||
-                    raw.length > 4 * 1024 * 1024 ||
                     parts.length !== 1)
             ) {
-                throw new TypeError('Raw bytes are restricted to bounded disk upload chunks');
+                throw new TypeError('Raw bytes are restricted to bounded upload requests');
             }
             const path: string = JSON.stringify(raw.path);
             if (paths.has(path)) {
@@ -129,6 +129,20 @@ export class BinaryEnvelopeDecodePlan {
             throw new RangeError('Unexpected trailing binary bytes');
         }
         this.carriers = Object.freeze(carriers);
+    }
+
+    static #rawByteLimit(json: BinaryJsonValue): number {
+        if (!BinaryJsonValidation.record(json)) {
+            return 0;
+        }
+        switch (json['method']) {
+            case 'data.upload.chunk':
+                return 4 * 1024 * 1024;
+            case 'artifacts.share.publishSnapshot':
+                return ArtifactSnapshotIdentity.maximumBytes;
+            default:
+                return 0;
+        }
     }
 
     /** Acquires credit before a parse, decoded array, base64 string or associated clone exists. */

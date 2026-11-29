@@ -6,6 +6,10 @@ import type { BinaryJsonValue as JsonValue } from './interface/BinaryJsonValue.j
 import { BinaryUploadHeader } from './BinaryUploadHeader.js';
 import { BinaryEnvelopeDecoder } from './BinaryEnvelopeDecoder.js';
 import type { BinaryDecodeAdmission } from './interface/BinaryDecodeAdmission.js';
+import type { ArtifactSnapshotSource } from '../artifacts/ArtifactShareTypes.js';
+import { ArtifactSnapshotIdentity } from '../artifacts/ArtifactSnapshotIdentity.js';
+import { BinaryEncoding } from './interface/BinaryEncoding.js';
+import { GatewayVersion } from '../gateway/GatewayVersion.js';
 
 /** NXBF envelopes replace inline media and PCM strings with raw, contiguous bytes. */
 export class BinaryEnvelope {
@@ -33,6 +37,55 @@ export class BinaryEnvelope {
             offset,
             bytes.byteLength,
         );
+        return this.#raw(header, bytes);
+    }
+
+    /** Encodes selected snapshot bytes without base64 or an unbounded JSON carrier. */
+    public static encodeArtifactSnapshot(
+        requestId: string,
+        source: ArtifactSnapshotSource,
+        bytes: Uint8Array,
+    ): Uint8Array<ArrayBuffer> {
+        if (
+            requestId.length < 1 ||
+            requestId.length > 128 ||
+            source.sessionId.length < 1 ||
+            source.sessionId.length > 1024 ||
+            source.filename.length < 1 ||
+            source.filename.length > 8192 ||
+            source.mimeType.length < 1 ||
+            source.mimeType.length > 512 ||
+            bytes.byteLength < 1 ||
+            bytes.byteLength > ArtifactSnapshotIdentity.maximumBytes
+        ) {
+            throw new RangeError('Invalid captured artifact bytes or metadata');
+        }
+        const header: Uint8Array<ArrayBuffer> = new TextEncoder().encode(
+            JSON.stringify({
+                json: {
+                    v: GatewayVersion.Current,
+                    id: requestId,
+                    method: 'artifacts.share.publishSnapshot',
+                    params: {
+                        sessionId: source.sessionId,
+                        filename: source.filename,
+                        mimeType: source.mimeType,
+                        data: null,
+                    },
+                },
+                parts: [
+                    {
+                        path: ['params', 'data'],
+                        length: bytes.byteLength,
+                        encoding: BinaryEncoding.Bytes,
+                    },
+                ],
+            }),
+        );
+        return this.#raw(header, bytes);
+    }
+
+    static #raw(header: Uint8Array, bytes: Uint8Array): Uint8Array<ArrayBuffer> {
         const frame: Uint8Array<ArrayBuffer> = new Uint8Array(
             8 + header.byteLength + bytes.byteLength,
         );

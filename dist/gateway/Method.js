@@ -37,6 +37,16 @@ export var Method;
     Method["ApprovalsList"] = "approvals.list";
     /** Calls `approvals.resolve`. */
     Method["ApprovalsResolve"] = "approvals.resolve";
+    /** Calls `artifacts.share.get`. */
+    Method["ArtifactsShareGet"] = "artifacts.share.get";
+    /** Calls `artifacts.share.list`. */
+    Method["ArtifactsShareList"] = "artifacts.share.list";
+    /** Calls `artifacts.share.publishSnapshot`. */
+    Method["ArtifactsSharePublishSnapshot"] = "artifacts.share.publishSnapshot";
+    /** Calls `artifacts.share.rotate`. */
+    Method["ArtifactsShareRotate"] = "artifacts.share.rotate";
+    /** Calls `artifacts.share.set`. */
+    Method["ArtifactsShareSet"] = "artifacts.share.set";
     /** Calls `channels.deadLetters.list`. */
     Method["ChannelsDeadLettersList"] = "channels.deadLetters.list";
     /** Calls `channels.list`. */

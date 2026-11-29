@@ -15,6 +15,10 @@ export function approvalRequested(value) {
 export function approvalResolved(value) {
     return validator.validate('#/definitions/ApprovalResolvedData', value);
 }
+/** Validates a artifactShareDescriptor payload and narrows it to its declared type. */
+export function artifactShareDescriptor(value) {
+    return validator.validate('#/definitions/ArtifactShareDescriptor', value);
+}
 /** Validates a challenge payload and narrows it to its declared type. */
 export function challenge(value) {
     return validator.validate('#/definitions/ConnectChallengeData', value);
@@ -274,6 +278,46 @@ export function approvalsResolveParams(value) {
 /** Validates the result of `approvals.resolve`. */
 export function approvalsResolveResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/approvals.resolve/properties/result', value);
+}
+/** Validates the params of `artifacts.share.get`. */
+export function artifactsShareGetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.get/properties/params', value);
+}
+/** Validates the result of `artifacts.share.get`. */
+export function artifactsShareGetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.get/properties/result', value);
+}
+/** Validates the params of `artifacts.share.list`. */
+export function artifactsShareListParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.list/properties/params', value);
+}
+/** Validates the result of `artifacts.share.list`. */
+export function artifactsShareListResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.list/properties/result', value);
+}
+/** Validates the params of `artifacts.share.publishSnapshot`. */
+export function artifactsSharePublishSnapshotParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.publishSnapshot/properties/params', value);
+}
+/** Validates the result of `artifacts.share.publishSnapshot`. */
+export function artifactsSharePublishSnapshotResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.publishSnapshot/properties/result', value);
+}
+/** Validates the params of `artifacts.share.rotate`. */
+export function artifactsShareRotateParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.rotate/properties/params', value);
+}
+/** Validates the result of `artifacts.share.rotate`. */
+export function artifactsShareRotateResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.rotate/properties/result', value);
+}
+/** Validates the params of `artifacts.share.set`. */
+export function artifactsShareSetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.set/properties/params', value);
+}
+/** Validates the result of `artifacts.share.set`. */
+export function artifactsShareSetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/artifacts.share.set/properties/result', value);
 }
 /** Validates the params of `channels.deadLetters.list`. */
 export function channelsDeadLettersListParams(value) {

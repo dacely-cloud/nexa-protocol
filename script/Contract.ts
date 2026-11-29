@@ -39,12 +39,14 @@ import type { ReverseFunctionsPage, ReverseInspectResult } from '../src/reverse/
 import type { ReverseNetworkDetailPage } from '../src/reverse/NetworkDetailTypes.js';
 import type { ReverseNetworkDirectoryPage } from '../src/reverse/NetworkDirectoryTypes.js';
 import type { ReverseRunSnapshot } from '../src/reverse/ProgressTypes.js';
+import type { ArtifactShareDescriptor } from '../src/artifacts/ArtifactShareTypes.js';
 
 /**
  * Every wire contract the generated schema validates: the gateway methods, the events and the
  * paged reverse-engineering responses. Each field becomes one named validator.
  */
 export interface Contract {
+    readonly artifactShareDescriptor: ArtifactShareDescriptor;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
     readonly workspacePreferenceSet: WorkspacePreferenceSetParams;

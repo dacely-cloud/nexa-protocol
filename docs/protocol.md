@@ -808,6 +808,116 @@ The payload of a {@link GATEWAY_EVENTS.ApprovalResolved} event.
 | `by`         | Yes      | `null,string`                              |                                                                                            |
 | `outcome`    | Yes      | `"answered"` / `"cancelled"` / `"expired"` | `expired` distinguishes "nobody answered" from "somebody said no", which read differently. |
 
+## ArtifactOwnedShare
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+An active artifact link and its private target, returned only to its authenticated owner.
+
+| Field        | Required | Type                                                           | Description                                                |
+| ------------ | -------- | -------------------------------------------------------------- | ---------------------------------------------------------- |
+| `descriptor` | Yes      | [ArtifactShareDescriptor](protocol.md#artifactsharedescriptor) |                                                            |
+| `target`     | Yes      | [ArtifactShareTarget](protocol.md#artifactsharetarget)         |                                                            |
+| `token`      | Yes      | `string`                                                       | Opaque 256-bit bearer token encoded as unpadded base64url. |
+
+## ArtifactShareDescriptor
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+File metadata exposed to a visitor who presents a valid link token.
+
+| Field        | Required | Type      | Description                                                                  |
+| ------------ | -------- | --------- | ---------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `integer` | Exact number of bytes in the original attachment.                            |
+| `filename`   | Yes      | `string`  | Original basename, without a source directory or control characters.         |
+| `mimeType`   | Yes      | `string`  |                                                                              |
+| `website`    | No       | `true`    | The server verified that the original archive contains a website entry page. |
+
+## ArtifactShareListResult
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+All active artifact links owned by the authenticated account.
+
+| Field    | Required | Type                                                          | Description |
+| -------- | -------- | ------------------------------------------------------------- | ----------- |
+| `shares` | Yes      | Array of [ArtifactOwnedShare](protocol.md#artifactownedshare) |             |
+
+## ArtifactShareSetParams
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Publishes the owned original or revokes the current link.
+
+| Field          | Required | Type                                                           | Description |
+| -------------- | -------- | -------------------------------------------------------------- | ----------- |
+| `attachmentId` | Yes      | `string`                                                       |             |
+| `sessionId`    | Yes      | `string`                                                       |             |
+| `visibility`   | Yes      | [ArtifactShareVisibility](protocol.md#artifactsharevisibility) |             |
+
+## ArtifactShareStatus
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Current sharing state returned only to the authenticated owner.
+
+Variant 1: [PrivateArtifactShare](protocol.md#privateartifactshare)
+
+| Field        | Required | Type        | Description |
+| ------------ | -------- | ----------- | ----------- |
+| `token`      | Yes      | `null`      |             |
+| `visibility` | Yes      | `"private"` |             |
+
+Variant 2: [LinkArtifactShare](protocol.md#linkartifactshare)
+
+| Field        | Required | Type     | Description                                                |
+| ------------ | -------- | -------- | ---------------------------------------------------------- |
+| `token`      | Yes      | `string` | Opaque 256-bit bearer token encoded as unpadded base64url. |
+| `visibility` | Yes      | `"link"` |                                                            |
+
+## ArtifactShareTarget
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Identifies a saved original or captured revision within the requesting account's session.
+
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `attachmentId` | Yes      | `string` |             |
+| `sessionId`    | Yes      | `string` |             |
+
+## ArtifactShareVisibility
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Private files have no share link. Anyone with a link token can access a link-visible file.
+
+Type: `"link"` / `"private"`.
+
+## ArtifactSnapshotParams
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Metadata stub for an explicitly published binary snapshot.
+
+| Field       | Required | Type     | Description                                                                             |
+| ----------- | -------- | -------- | --------------------------------------------------------------------------------------- |
+| `data`      | Yes      | `string` | The SDK validates an empty stub, then replaces it with the negotiated raw byte carrier. |
+| `filename`  | Yes      | `string` |                                                                                         |
+| `mimeType`  | Yes      | `string` |                                                                                         |
+| `sessionId` | Yes      | `string` |                                                                                         |
+
+## ArtifactSnapshotPublication
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+The authenticated owner's share and stable content revision locator.
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `share`  | Yes      | [LinkArtifactShare](protocol.md#linkartifactshare)     |             |
+| `target` | Yes      | [ArtifactShareTarget](protocol.md#artifactsharetarget) |             |
+
 ## AskParams
 
 Module: `nexa-protocol/gateway/ProtocolEventTypes.js`.
@@ -10378,6 +10488,11 @@ Every gateway method with its params and result; the method name is the key.
 | `agents.list`                         | Yes      | Object (fields below) |                                                                                                        |
 | `approvals.list`                      | Yes      | Object (fields below) |                                                                                                        |
 | `approvals.resolve`                   | Yes      | Object (fields below) |                                                                                                        |
+| `artifacts.share.get`                 | Yes      | Object (fields below) | Reads the authenticated owner's share settings for an archived artifact.                               |
+| `artifacts.share.list`                | Yes      | Object (fields below) | Lists the active artifact links of the authenticated owner.                                            |
+| `artifacts.share.publishSnapshot`     | Yes      | Object (fields below) | Publishes exactly the selected, bounded source bytes from an owned session.                            |
+| `artifacts.share.rotate`              | Yes      | Object (fields below) | Replaces the authenticated owner's existing link and invalidates its previous token.                   |
+| `artifacts.share.set`                 | Yes      | Object (fields below) | Publishes or revokes a public link for the authenticated owner's archived artifact.                    |
 | `channels.deadLetters.list`           | Yes      | Object (fields below) |                                                                                                        |
 | `channels.list`                       | Yes      | Object (fields below) |                                                                                                        |
 | `channels.status`                     | Yes      | Object (fields below) |                                                                                                        |
@@ -10770,6 +10885,41 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------------- | ----------- |
 | `params` | Yes      | [ApprovalResolveParams](protocol.md#approvalresolveparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                           |             |
+
+**artifacts.share.get**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ArtifactShareTarget](protocol.md#artifactsharetarget) |             |
+| `result` | Yes      | [ArtifactShareStatus](protocol.md#artifactsharestatus) |             |
+
+**artifacts.share.list**
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)             |             |
+| `result` | Yes      | [ArtifactShareListResult](protocol.md#artifactsharelistresult) |             |
+
+**artifacts.share.publishSnapshot**
+
+| Field    | Required | Type                                                                   | Description |
+| -------- | -------- | ---------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ArtifactSnapshotParams](protocol.md#artifactsnapshotparams)           |             |
+| `result` | Yes      | [ArtifactSnapshotPublication](protocol.md#artifactsnapshotpublication) |             |
+
+**artifacts.share.rotate**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ArtifactShareTarget](protocol.md#artifactsharetarget) |             |
+| `result` | Yes      | [ArtifactShareStatus](protocol.md#artifactsharestatus) |             |
+
+**artifacts.share.set**
+
+| Field    | Required | Type                                                         | Description |
+| -------- | -------- | ------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ArtifactShareSetParams](protocol.md#artifactsharesetparams) |             |
+| `result` | Yes      | [ArtifactShareStatus](protocol.md#artifactsharestatus)       |             |
 
 **channels.deadLetters.list**
 
@@ -13409,6 +13559,13 @@ Every licensed tool the deployment can install.
 | ------- | -------- | ------------------------------------------------------------- | ----------- |
 | `tools` | Yes      | Array of [LicensedToolStatus](protocol.md#licensedtoolstatus) |             |
 
+## LinkArtifactShare
+
+| Field        | Required | Type     | Description                                                |
+| ------------ | -------- | -------- | ---------------------------------------------------------- |
+| `token`      | Yes      | `string` | Opaque 256-bit bearer token encoded as unpadded base64url. |
+| `visibility` | Yes      | `"link"` |                                                            |
+
 ## ListSchema
 
 Module: `nexa-protocol/workflows/SchemaTypes.js`.
@@ -15667,6 +15824,13 @@ Original decimal USD rates; absence retains the calculation's existing fallback 
 | `outputPerMillion`      | No       | `string`                                             |             |
 | `perCall`               | No       | `string`                                             |             |
 | `perThousandUnits`      | No       | `string`                                             |             |
+
+## PrivateArtifactShare
+
+| Field        | Required | Type        | Description |
+| ------------ | -------- | ----------- | ----------- |
+| `token`      | Yes      | `null`      |             |
+| `visibility` | Yes      | `"private"` |             |
 
 ## ProcessInput
 

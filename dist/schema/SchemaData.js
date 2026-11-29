@@ -1783,6 +1783,173 @@ export const schema = {
             required: ['approvalId', 'approved', 'by', 'outcome'],
             type: 'object',
         },
+        ArtifactOwnedShare: {
+            description: 'An active artifact link and its private target, returned only to its authenticated owner.',
+            properties: {
+                descriptor: {
+                    $ref: '#/definitions/ArtifactShareDescriptor',
+                },
+                target: {
+                    $ref: '#/definitions/ArtifactShareTarget',
+                },
+                token: {
+                    description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
+                    maxLength: 43,
+                    minLength: 43,
+                    pattern: '^[A-Za-z0-9_-]{43}$',
+                    type: 'string',
+                },
+            },
+            required: ['descriptor', 'target', 'token'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactShareDescriptor: {
+            description: 'File metadata exposed to a visitor who presents a valid link token.',
+            properties: {
+                byteLength: {
+                    description: 'Exact number of bytes in the original attachment.',
+                    maximum: 314572800,
+                    minimum: 0,
+                    type: 'integer',
+                },
+                filename: {
+                    description: 'Original basename, without a source directory or control characters.',
+                    maxLength: 8192,
+                    minLength: 1,
+                    type: 'string',
+                    pattern: '^[^/\\\\\\u0000-\\u001f\\u007f]+$',
+                },
+                mimeType: {
+                    maxLength: 512,
+                    minLength: 1,
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+                website: {
+                    const: true,
+                    description: 'The server verified that the original archive contains a website entry page.',
+                    type: 'boolean',
+                },
+            },
+            required: ['byteLength', 'filename', 'mimeType'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactShareListResult: {
+            description: 'All active artifact links owned by the authenticated account.',
+            properties: {
+                shares: {
+                    items: {
+                        $ref: '#/definitions/ArtifactOwnedShare',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+            },
+            required: ['shares'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactShareSetParams: {
+            description: 'Publishes the owned original or revokes the current link.',
+            properties: {
+                attachmentId: {
+                    maxLength: 36,
+                    minLength: 36,
+                    pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+                    type: 'string',
+                },
+                sessionId: {
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+                visibility: {
+                    $ref: '#/definitions/ArtifactShareVisibility',
+                },
+            },
+            required: ['attachmentId', 'sessionId', 'visibility'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactShareStatus: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/PrivateArtifactShare',
+                },
+                {
+                    $ref: '#/definitions/LinkArtifactShare',
+                },
+            ],
+            description: 'Current sharing state returned only to the authenticated owner.',
+        },
+        ArtifactShareTarget: {
+            description: "Identifies a saved original or captured revision within the requesting account's session.",
+            properties: {
+                attachmentId: {
+                    maxLength: 36,
+                    minLength: 36,
+                    pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+                    type: 'string',
+                },
+                sessionId: {
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['attachmentId', 'sessionId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactShareVisibility: {
+            description: 'Private files have no share link. Anyone with a link token can access a link-visible file.\nShare visibility selected by the account that owns the original.',
+            enum: ['link', 'private'],
+            type: 'string',
+        },
+        ArtifactSnapshotParams: {
+            description: 'Metadata stub for an explicitly published binary snapshot.',
+            properties: {
+                data: {
+                    description: 'The SDK validates an empty stub, then replaces it with the negotiated raw byte carrier.',
+                    maxLength: 0,
+                    type: 'string',
+                },
+                filename: {
+                    maxLength: 8192,
+                    minLength: 1,
+                    type: 'string',
+                },
+                mimeType: {
+                    maxLength: 512,
+                    minLength: 1,
+                    type: 'string',
+                },
+                sessionId: {
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['data', 'filename', 'mimeType', 'sessionId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ArtifactSnapshotPublication: {
+            description: "The authenticated owner's share and stable content revision locator.",
+            properties: {
+                share: {
+                    $ref: '#/definitions/LinkArtifactShare',
+                },
+                target: {
+                    $ref: '#/definitions/ArtifactShareTarget',
+                },
+            },
+            required: ['share', 'target'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AskParams: {
             description: 'What one turn is asked for.',
             properties: {
@@ -18400,6 +18567,71 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'artifacts.share.get': {
+                    description: "Reads the authenticated owner's share settings for an archived artifact.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ArtifactShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ArtifactShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'artifacts.share.list': {
+                    description: 'Lists the active artifact links of the authenticated owner.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/ArtifactShareListResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'artifacts.share.publishSnapshot': {
+                    description: 'Publishes exactly the selected, bounded source bytes from an owned session.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ArtifactSnapshotParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/ArtifactSnapshotPublication',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'artifacts.share.rotate': {
+                    description: "Replaces the authenticated owner's existing link and invalidates its previous token.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ArtifactShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ArtifactShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'artifacts.share.set': {
+                    description: "Publishes or revokes a public link for the authenticated owner's archived artifact.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ArtifactShareSetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/ArtifactShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'channels.deadLetters.list': {
                     properties: {
                         params: {
@@ -21971,6 +22203,11 @@ export const schema = {
                 'agents.list',
                 'approvals.list',
                 'approvals.resolve',
+                'artifacts.share.get',
+                'artifacts.share.list',
+                'artifacts.share.publishSnapshot',
+                'artifacts.share.rotate',
+                'artifacts.share.set',
                 'channels.deadLetters.list',
                 'channels.list',
                 'channels.status',
@@ -23467,6 +23704,24 @@ export const schema = {
                 },
             },
             required: ['tools'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        LinkArtifactShare: {
+            properties: {
+                token: {
+                    description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
+                    maxLength: 43,
+                    minLength: 43,
+                    pattern: '^[A-Za-z0-9_-]{43}$',
+                    type: 'string',
+                },
+                visibility: {
+                    const: 'link',
+                    type: 'string',
+                },
+            },
+            required: ['token', 'visibility'],
             type: 'object',
             additionalProperties: false,
         },
@@ -27631,6 +27886,20 @@ export const schema = {
             },
             required: ['calculation'],
             type: 'object',
+        },
+        PrivateArtifactShare: {
+            properties: {
+                token: {
+                    type: 'null',
+                },
+                visibility: {
+                    const: 'private',
+                    type: 'string',
+                },
+            },
+            required: ['token', 'visibility'],
+            type: 'object',
+            additionalProperties: false,
         },
         ProcessInput: {
             description: 'Keystrokes are bounded and addressed through the owning session.',
@@ -38843,6 +39112,9 @@ export const schema = {
         approvalResolved: {
             $ref: '#/definitions/ApprovalResolvedData',
         },
+        artifactShareDescriptor: {
+            $ref: '#/definitions/ArtifactShareDescriptor',
+        },
         challenge: {
             $ref: '#/definitions/ConnectChallengeData',
         },
@@ -38947,6 +39219,7 @@ export const schema = {
     required: [
         'approvalRequested',
         'approvalResolved',
+        'artifactShareDescriptor',
         'challenge',
         'changed',
         'environmentRequest',

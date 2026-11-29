@@ -1,6 +1,6 @@
 # RPC reference
 
-All 290 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 289 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 295 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 294 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -18,6 +18,11 @@ All 290 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [agents.list](#agentslist)
 - [approvals.list](#approvalslist)
 - [approvals.resolve](#approvalsresolve)
+- [artifacts.share.get](#artifactsshareget)
+- [artifacts.share.list](#artifactssharelist)
+- [artifacts.share.publishSnapshot](#artifactssharepublishsnapshot)
+- [artifacts.share.rotate](#artifactssharerotate)
+- [artifacts.share.set](#artifactsshareset)
 - [channels.deadLetters.list](#channelsdeadletterslist)
 - [channels.list](#channelslist)
 - [channels.status](#channelsstatus)
@@ -700,6 +705,117 @@ Parameters: [ApprovalResolveParams](protocol.md#approvalresolveparams).
 | `reason`     | No       | `string`  |             |
 
 Result: [OkResult](protocol.md#okresult).
+
+## artifacts.share.get
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ArtifactsShareGet> = {
+    attachmentId: 'YOUR_ATTACHMENTID',
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.ArtifactsShareGet> = await client.call(
+    Method.ArtifactsShareGet,
+    params,
+);
+```
+
+Parameters: [ArtifactShareTarget](protocol.md#artifactsharetarget).
+
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `attachmentId` | Yes      | `string` |             |
+| `sessionId`    | Yes      | `string` |             |
+
+Result: [ArtifactShareStatus](protocol.md#artifactsharestatus).
+
+## artifacts.share.list
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ArtifactsShareList> = {};
+const result: ResultOf<typeof Method.ArtifactsShareList> = await client.call(
+    Method.ArtifactsShareList,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [ArtifactShareListResult](protocol.md#artifactsharelistresult).
+
+## artifacts.share.publishSnapshot
+
+Use `await client.publishArtifactSnapshot({ sessionId, filename, mimeType }, bytes)` with a `Uint8Array` of the selected content. The SDK sends the bytes in a negotiated binary frame. The `data` field below is the SDK’s internal empty sentinel for parameter validation.
+
+Parameters: [ArtifactSnapshotParams](protocol.md#artifactsnapshotparams).
+
+| Field       | Required | Type     | Description                                                                             |
+| ----------- | -------- | -------- | --------------------------------------------------------------------------------------- |
+| `data`      | Yes      | `string` | The SDK validates an empty stub, then replaces it with the negotiated raw byte carrier. |
+| `filename`  | Yes      | `string` |                                                                                         |
+| `mimeType`  | Yes      | `string` |                                                                                         |
+| `sessionId` | Yes      | `string` |                                                                                         |
+
+Result: [ArtifactSnapshotPublication](protocol.md#artifactsnapshotpublication).
+
+## artifacts.share.rotate
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ArtifactsShareRotate> = {
+    attachmentId: 'YOUR_ATTACHMENTID',
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.ArtifactsShareRotate> = await client.call(
+    Method.ArtifactsShareRotate,
+    params,
+);
+```
+
+Parameters: [ArtifactShareTarget](protocol.md#artifactsharetarget).
+
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `attachmentId` | Yes      | `string` |             |
+| `sessionId`    | Yes      | `string` |             |
+
+Result: [ArtifactShareStatus](protocol.md#artifactsharestatus).
+
+## artifacts.share.set
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ArtifactsShareSet> = {
+    attachmentId: 'YOUR_ATTACHMENTID',
+    sessionId: 'YOUR_SESSIONID',
+    visibility: 'link',
+};
+const result: ResultOf<typeof Method.ArtifactsShareSet> = await client.call(
+    Method.ArtifactsShareSet,
+    params,
+);
+```
+
+Parameters: [ArtifactShareSetParams](protocol.md#artifactsharesetparams).
+
+| Field          | Required | Type                                                           | Description |
+| -------------- | -------- | -------------------------------------------------------------- | ----------- |
+| `attachmentId` | Yes      | `string`                                                       |             |
+| `sessionId`    | Yes      | `string`                                                       |             |
+| `visibility`   | Yes      | [ArtifactShareVisibility](protocol.md#artifactsharevisibility) |             |
+
+Result: [ArtifactShareStatus](protocol.md#artifactsharestatus).
 
 ## channels.deadLetters.list
 

@@ -1,4 +1,5 @@
 import type { AgileChanged } from '../agile/interface/AgileView.js';
+import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type { WorkspacePreferenceGetParams, WorkspacePreferenceSetParams, WorkspacePreferenceView } from '../dataplane/WorkspacePreferenceTypes.js';
 import type { AttachedEnvironmentRequestData } from '../environments/AttachedEnvironmentTypes.js';
@@ -27,6 +28,8 @@ export type Validator = (value: unknown) => boolean;
 export declare function approvalRequested(value: unknown): value is ApprovalRequestedData;
 /** Validates a approvalResolved payload and narrows it to its declared type. */
 export declare function approvalResolved(value: unknown): value is ApprovalResolvedData;
+/** Validates a artifactShareDescriptor payload and narrows it to its declared type. */
+export declare function artifactShareDescriptor(value: unknown): value is ArtifactShareDescriptor;
 /** Validates a challenge payload and narrows it to its declared type. */
 export declare function challenge(value: unknown): value is ConnectChallengeData;
 /** Validates a changed payload and narrows it to its declared type. */
@@ -157,6 +160,26 @@ export declare function approvalsListResult(value: unknown): boolean;
 export declare function approvalsResolveParams(value: unknown): boolean;
 /** Validates the result of `approvals.resolve`. */
 export declare function approvalsResolveResult(value: unknown): boolean;
+/** Validates the params of `artifacts.share.get`. */
+export declare function artifactsShareGetParams(value: unknown): boolean;
+/** Validates the result of `artifacts.share.get`. */
+export declare function artifactsShareGetResult(value: unknown): boolean;
+/** Validates the params of `artifacts.share.list`. */
+export declare function artifactsShareListParams(value: unknown): boolean;
+/** Validates the result of `artifacts.share.list`. */
+export declare function artifactsShareListResult(value: unknown): boolean;
+/** Validates the params of `artifacts.share.publishSnapshot`. */
+export declare function artifactsSharePublishSnapshotParams(value: unknown): boolean;
+/** Validates the result of `artifacts.share.publishSnapshot`. */
+export declare function artifactsSharePublishSnapshotResult(value: unknown): boolean;
+/** Validates the params of `artifacts.share.rotate`. */
+export declare function artifactsShareRotateParams(value: unknown): boolean;
+/** Validates the result of `artifacts.share.rotate`. */
+export declare function artifactsShareRotateResult(value: unknown): boolean;
+/** Validates the params of `artifacts.share.set`. */
+export declare function artifactsShareSetParams(value: unknown): boolean;
+/** Validates the result of `artifacts.share.set`. */
+export declare function artifactsShareSetResult(value: unknown): boolean;
 /** Validates the params of `channels.deadLetters.list`. */
 export declare function channelsDeadLettersListParams(value: unknown): boolean;
 /** Validates the result of `channels.deadLetters.list`. */
