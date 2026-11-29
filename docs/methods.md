@@ -3807,12 +3807,13 @@ const result: ResultOf<typeof Method.EnvironmentsAttach> = await client.call(
 
 Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 
-| Field         | Required | Type                                                                   | Description                                                                |
-| ------------- | -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `description` | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model. |
-| `name`        | Yes      | `string`                                                               | User-facing name, such as "CI container".                                  |
-| `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                            |
-| `root`        | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                     |
+| Field          | Required | Type                                                                   | Description                                                                           |
+| -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.            |
+| `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                             |
+| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                       |
+| `root`         | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                                |
+| `verification` | No       | `"process-tree-v1"`                                                    | Private responder capability. Send only when the gateway advertises scoped execution. |
 
 Result: [AttachedEnvironment](protocol.md#attachedenvironment).
 

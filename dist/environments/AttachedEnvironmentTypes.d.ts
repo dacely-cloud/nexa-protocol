@@ -16,6 +16,19 @@ export declare const AttachedEnvironmentPlatform: {
 };
 /** Union of {@link AttachedEnvironmentPlatform} values. */
 export type AttachedEnvironmentPlatform = (typeof AttachedEnvironmentPlatform)[keyof typeof AttachedEnvironmentPlatform];
+/** Supported command ownership contracts an attaching responder can implement. */
+export declare const AttachedEnvironmentVerification: {
+    readonly ProcessTreeV1: 'process-tree-v1';
+};
+/** Union of {@link AttachedEnvironmentVerification} values. */
+export type AttachedEnvironmentVerification = (typeof AttachedEnvironmentVerification)[keyof typeof AttachedEnvironmentVerification];
+/** The responder's cleanup evidence for a scoped command. */
+export declare const AttachedEnvironmentCleanup: {
+    readonly Confirmed: 'confirmed';
+    readonly Unconfirmed: 'unconfirmed';
+};
+/** Union of {@link AttachedEnvironmentCleanup} values. */
+export type AttachedEnvironmentCleanup = (typeof AttachedEnvironmentCleanup)[keyof typeof AttachedEnvironmentCleanup];
 /** Describes an environment to attach. */
 export interface AttachEnvironmentParams {
     /** User-facing name, such as "CI container". */
@@ -25,6 +38,8 @@ export interface AttachEnvironmentParams {
     readonly root: string;
     /** What the environment is for and what it has installed, shown to the model. */
     readonly description?: string;
+    /** Private responder capability. Send only when the gateway advertises scoped execution. */
+    readonly verification?: AttachedEnvironmentVerification;
 }
 /** An attached environment. */
 export interface AttachedEnvironment {
@@ -56,6 +71,8 @@ export interface AttachedEnvironmentExec {
      * @TJS-type integer
      */
     readonly timeoutMs?: number;
+    /** Requires the admitted responder to bound this exact command and join its owned process tree. */
+    readonly verification?: AttachedEnvironmentVerification;
 }
 /** Reads a whole file. */
 export interface AttachedEnvironmentRead {
@@ -110,6 +127,8 @@ export interface AttachedEnvironmentExecResult {
     readonly timedOut: boolean;
     readonly stdout: string;
     readonly stderr: string;
+    /** Supplied only for a scoped command. Confirmed means its entire owned process tree is gone. */
+    readonly cleanup?: AttachedEnvironmentCleanup;
 }
 /** A file's bytes. */
 export interface AttachedEnvironmentReadResult {

@@ -2214,6 +2214,12 @@ export const schema: Schema = {
                     minLength: 1,
                     maxLength: 4096,
                 },
+                verification: {
+                    const: 'process-tree-v1',
+                    description:
+                        'Private responder capability. Send only when the gateway advertises scoped execution.',
+                    type: 'string',
+                },
             },
             required: ['name', 'platform', 'root'],
             type: 'object',
@@ -2246,6 +2252,12 @@ export const schema: Schema = {
             required: ['id', 'name', 'platform', 'root'],
             type: 'object',
             additionalProperties: false,
+        },
+        AttachedEnvironmentCleanup: {
+            description:
+                "The responder's cleanup evidence for a scoped command.\nUnion of {@link AttachedEnvironmentCleanup} values.",
+            enum: ['confirmed', 'unconfirmed'],
+            type: 'string',
         },
         AttachedEnvironmentDoneResult: {
             description: 'A write or remove finished.',
@@ -2334,6 +2346,12 @@ export const schema: Schema = {
                     minimum: 1,
                     type: 'integer',
                 },
+                verification: {
+                    const: 'process-tree-v1',
+                    description:
+                        'Requires the admitted responder to bound this exact command and join its owned process tree.',
+                    type: 'string',
+                },
             },
             required: ['command', 'cwd', 'kind'],
             type: 'object',
@@ -2342,6 +2360,11 @@ export const schema: Schema = {
         AttachedEnvironmentExecResult: {
             description: 'How a command ended, with its bounded output.',
             properties: {
+                cleanup: {
+                    $ref: '#/definitions/AttachedEnvironmentCleanup',
+                    description:
+                        'Supplied only for a scoped command. Confirmed means its entire owned process tree is gone.',
+                },
                 exitCode: {
                     description: 'Null when the command ended on a signal or a timeout.',
                     type: ['null', 'number'],
@@ -18728,6 +18751,12 @@ export const schema: Schema = {
                     const: true,
                     description:
                         'Clients can attach their own environments and serve `environment.request` events.',
+                    type: 'boolean',
+                },
+                attachedScopedExec: {
+                    const: true,
+                    description:
+                        'An attaching client may advertise support for privately scoped execution and cleanup.',
                     type: 'boolean',
                 },
                 attachments: {

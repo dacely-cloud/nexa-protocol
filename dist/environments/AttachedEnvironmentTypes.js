@@ -16,6 +16,15 @@ export const AttachedEnvironmentPlatform = {
     Windows: 'windows',
     Macos: 'macos',
 };
+/** Supported command ownership contracts an attaching responder can implement. */
+export const AttachedEnvironmentVerification = {
+    ProcessTreeV1: 'process-tree-v1',
+};
+/** The responder's cleanup evidence for a scoped command. */
+export const AttachedEnvironmentCleanup = {
+    Confirmed: 'confirmed',
+    Unconfirmed: 'unconfirmed',
+};
 /** Why an operation failed. */
 export const AttachedEnvironmentErrorCode = {
     NotFound: 'not-found',

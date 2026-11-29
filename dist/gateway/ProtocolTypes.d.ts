@@ -165,6 +165,8 @@ export interface GatewayFeatures {
     readonly maestro?: true;
     /** Clients can attach their own environments and serve `environment.request` events. */
     readonly attachedEnvironments?: true;
+    /** An attaching client may advertise support for privately scoped execution and cleanup. */
+    readonly attachedScopedExec?: true;
     /** Per-turn optional AI completion audits retain mandatory local checks. */
     readonly modelReview?: true;
     /** Native image framing supports rotation, reflection, affine placement and repeated image tiles. */

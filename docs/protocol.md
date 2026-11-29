@@ -969,12 +969,13 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Describes an environment to attach.
 
-| Field         | Required | Type                                                                   | Description                                                                |
-| ------------- | -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `description` | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model. |
-| `name`        | Yes      | `string`                                                               | User-facing name, such as "CI container".                                  |
-| `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                            |
-| `root`        | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                     |
+| Field          | Required | Type                                                                   | Description                                                                           |
+| -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.            |
+| `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                             |
+| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                       |
+| `root`         | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                                |
+| `verification` | No       | `"process-tree-v1"`                                                    | Private responder capability. Send only when the gateway advertises scoped execution. |
 
 ## AttachedEnvironment
 
@@ -989,6 +990,14 @@ An attached environment.
 | `name`        | Yes      | `string`                                                               |             |
 | `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |             |
 | `root`        | Yes      | `string`                                                               |             |
+
+## AttachedEnvironmentCleanup
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+The responder's cleanup evidence for a scoped command.
+
+Type: `"confirmed"` / `"unconfirmed"`.
 
 ## AttachedEnvironmentDoneResult
 
@@ -1037,15 +1046,16 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Runs a command. Without `argv` the command goes to the platform shell.
 
-| Field       | Required | Type                                                 | Description |
-| ----------- | -------- | ---------------------------------------------------- | ----------- |
-| `argv`      | No       | Array of `string`                                    |             |
-| `command`   | Yes      | `string`                                             |             |
-| `cwd`       | Yes      | `string`                                             |             |
-| `env`       | No       | [Recordstringstring](protocol.md#recordstringstring) |             |
-| `kind`      | Yes      | `"exec"`                                             |             |
-| `stdin`     | No       | `string`                                             |             |
-| `timeoutMs` | No       | `integer`                                            |             |
+| Field          | Required | Type                                                 | Description                                                                                  |
+| -------------- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `argv`         | No       | Array of `string`                                    |                                                                                              |
+| `command`      | Yes      | `string`                                             |                                                                                              |
+| `cwd`          | Yes      | `string`                                             |                                                                                              |
+| `env`          | No       | [Recordstringstring](protocol.md#recordstringstring) |                                                                                              |
+| `kind`         | Yes      | `"exec"`                                             |                                                                                              |
+| `stdin`        | No       | `string`                                             |                                                                                              |
+| `timeoutMs`    | No       | `integer`                                            |                                                                                              |
+| `verification` | No       | `"process-tree-v1"`                                  | Requires the admitted responder to bound this exact command and join its owned process tree. |
 
 ## AttachedEnvironmentExecResult
 
@@ -1053,14 +1063,15 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 How a command ended, with its bounded output.
 
-| Field      | Required | Type          | Description                                           |
-| ---------- | -------- | ------------- | ----------------------------------------------------- |
-| `exitCode` | Yes      | `null,number` | Null when the command ended on a signal or a timeout. |
-| `kind`     | Yes      | `"exec"`      |                                                       |
-| `signal`   | Yes      | `null,string` |                                                       |
-| `stderr`   | Yes      | `string`      |                                                       |
-| `stdout`   | Yes      | `string`      |                                                       |
-| `timedOut` | Yes      | `boolean`     |                                                       |
+| Field      | Required | Type                                                                 | Description                                                                                |
+| ---------- | -------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `cleanup`  | No       | [AttachedEnvironmentCleanup](protocol.md#attachedenvironmentcleanup) | Supplied only for a scoped command. Confirmed means its entire owned process tree is gone. |
+| `exitCode` | Yes      | `null,number`                                                        | Null when the command ended on a signal or a timeout.                                      |
+| `kind`     | Yes      | `"exec"`                                                             |                                                                                            |
+| `signal`   | Yes      | `null,string`                                                        |                                                                                            |
+| `stderr`   | Yes      | `string`                                                             |                                                                                            |
+| `stdout`   | Yes      | `string`                                                             |                                                                                            |
+| `timedOut` | Yes      | `boolean`                                                            |                                                                                            |
 
 ## AttachedEnvironmentList
 
@@ -1092,15 +1103,16 @@ One operation Nexa asks the attaching client to run.
 
 Variant 1: [AttachedEnvironmentExec](protocol.md#attachedenvironmentexec)
 
-| Field       | Required | Type                                                 | Description |
-| ----------- | -------- | ---------------------------------------------------- | ----------- |
-| `argv`      | No       | Array of `string`                                    |             |
-| `command`   | Yes      | `string`                                             |             |
-| `cwd`       | Yes      | `string`                                             |             |
-| `env`       | No       | [Recordstringstring](protocol.md#recordstringstring) |             |
-| `kind`      | Yes      | `"exec"`                                             |             |
-| `stdin`     | No       | `string`                                             |             |
-| `timeoutMs` | No       | `integer`                                            |             |
+| Field          | Required | Type                                                 | Description                                                                                  |
+| -------------- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `argv`         | No       | Array of `string`                                    |                                                                                              |
+| `command`      | Yes      | `string`                                             |                                                                                              |
+| `cwd`          | Yes      | `string`                                             |                                                                                              |
+| `env`          | No       | [Recordstringstring](protocol.md#recordstringstring) |                                                                                              |
+| `kind`         | Yes      | `"exec"`                                             |                                                                                              |
+| `stdin`        | No       | `string`                                             |                                                                                              |
+| `timeoutMs`    | No       | `integer`                                            |                                                                                              |
+| `verification` | No       | `"process-tree-v1"`                                  | Requires the admitted responder to bound this exact command and join its owned process tree. |
 
 Variant 2: [AttachedEnvironmentRead](protocol.md#attachedenvironmentread)
 
@@ -1234,14 +1246,15 @@ Union of every operation result.
 
 Variant 1: [AttachedEnvironmentExecResult](protocol.md#attachedenvironmentexecresult)
 
-| Field      | Required | Type          | Description                                           |
-| ---------- | -------- | ------------- | ----------------------------------------------------- |
-| `exitCode` | Yes      | `null,number` | Null when the command ended on a signal or a timeout. |
-| `kind`     | Yes      | `"exec"`      |                                                       |
-| `signal`   | Yes      | `null,string` |                                                       |
-| `stderr`   | Yes      | `string`      |                                                       |
-| `stdout`   | Yes      | `string`      |                                                       |
-| `timedOut` | Yes      | `boolean`     |                                                       |
+| Field      | Required | Type                                                                 | Description                                                                                |
+| ---------- | -------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `cleanup`  | No       | [AttachedEnvironmentCleanup](protocol.md#attachedenvironmentcleanup) | Supplied only for a scoped command. Confirmed means its entire owned process tree is gone. |
+| `exitCode` | Yes      | `null,number`                                                        | Null when the command ended on a signal or a timeout.                                      |
+| `kind`     | Yes      | `"exec"`                                                             |                                                                                            |
+| `signal`   | Yes      | `null,string`                                                        |                                                                                            |
+| `stderr`   | Yes      | `string`                                                             |                                                                                            |
+| `stdout`   | Yes      | `string`                                                             |                                                                                            |
+| `timedOut` | Yes      | `boolean`                                                            |                                                                                            |
 
 Variant 2: [AttachedEnvironmentReadResult](protocol.md#attachedenvironmentreadresult)
 
@@ -10403,6 +10416,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | Field                          | Required | Type                                               | Description                                                                                    |
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
+| `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
 | `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |
 | `binaryDataUploads`            | No       | `true`                                             | Disk upload chunks retain raw bytes from the wire through durable storage.                     |
 | `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                            |
