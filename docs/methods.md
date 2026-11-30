@@ -5779,16 +5779,18 @@ const result: ResultOf<typeof Method.SessionsRetry> = await client.call(
 
 Parameters: [ConversationRetryParams](protocol.md#conversationretryparams).
 
-| Field               | Required | Type                                                         | Description |
-| ------------------- | -------- | ------------------------------------------------------------ | ----------- |
-| `id`                | Yes      | `string`                                                     |             |
-| `message`           | Yes      | [ConversationMessageRef](protocol.md#conversationmessageref) |             |
-| `mode`              | Yes      | `"edit"` / `"regenerate"`                                    |             |
-| `modelReview`       | No       | `boolean`                                                    |             |
-| `reasoningEffort`   | No       | [ReasoningEffort](protocol.md#reasoningeffort)               |             |
-| `requestId`         | Yes      | `string`                                                     |             |
-| `targetTimeSeconds` | No       | `number`                                                     |             |
-| `text`              | No       | `string`                                                     |             |
+| Field               | Required | Type                                                         | Description                                                                     |
+| ------------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `id`                | Yes      | `string`                                                     |                                                                                 |
+| `maestro`           | No       | [MaestroTurnOptions](protocol.md#maestroturnoptions)         | Per-turn options when the selected model is Maestro.                            |
+| `message`           | Yes      | [ConversationMessageRef](protocol.md#conversationmessageref) |                                                                                 |
+| `mode`              | Yes      | `"edit"` / `"regenerate"`                                    |                                                                                 |
+| `model`             | No       | [ChatModelSelection](protocol.md#chatmodelselection)         | The current reply model. Requires the gateway's conversationRetryModel feature. |
+| `modelReview`       | No       | `boolean`                                                    |                                                                                 |
+| `reasoningEffort`   | No       | [ReasoningEffort](protocol.md#reasoningeffort)               |                                                                                 |
+| `requestId`         | Yes      | `string`                                                     |                                                                                 |
+| `targetTimeSeconds` | No       | `number`                                                     |                                                                                 |
+| `text`              | No       | `string`                                                     |                                                                                 |
 
 Result: [ConversationRetryResult](protocol.md#conversationretryresult).
 

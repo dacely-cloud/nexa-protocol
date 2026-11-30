@@ -169,6 +169,8 @@ export interface GatewayFeatures {
     readonly attachedScopedExec?: true;
     /** Per-turn optional AI completion audits retain mandatory local checks. */
     readonly modelReview?: true;
+    /** The gateway honors an explicit reply model and Maestro options on saved-message versions. */
+    readonly conversationRetryModel?: true;
     /** Native image framing supports rotation, reflection, affine placement and repeated image tiles. */
     readonly designImageTransforms?: true;
     /** Non-destructive color controls are shared by image layers, fills, strokes and exports. */

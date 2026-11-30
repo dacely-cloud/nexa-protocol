@@ -5456,16 +5456,18 @@ Module: `nexa-protocol/gateway/ConversationTypes.js`.
 
 Edits a human prompt or repeats its response in a separate saved version.
 
-| Field               | Required | Type                                                         | Description |
-| ------------------- | -------- | ------------------------------------------------------------ | ----------- |
-| `id`                | Yes      | `string`                                                     |             |
-| `message`           | Yes      | [ConversationMessageRef](protocol.md#conversationmessageref) |             |
-| `mode`              | Yes      | `"edit"` / `"regenerate"`                                    |             |
-| `modelReview`       | No       | `boolean`                                                    |             |
-| `reasoningEffort`   | No       | [ReasoningEffort](protocol.md#reasoningeffort)               |             |
-| `requestId`         | Yes      | `string`                                                     |             |
-| `targetTimeSeconds` | No       | `number`                                                     |             |
-| `text`              | No       | `string`                                                     |             |
+| Field               | Required | Type                                                         | Description                                                                     |
+| ------------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `id`                | Yes      | `string`                                                     |                                                                                 |
+| `maestro`           | No       | [MaestroTurnOptions](protocol.md#maestroturnoptions)         | Per-turn options when the selected model is Maestro.                            |
+| `message`           | Yes      | [ConversationMessageRef](protocol.md#conversationmessageref) |                                                                                 |
+| `mode`              | Yes      | `"edit"` / `"regenerate"`                                    |                                                                                 |
+| `model`             | No       | [ChatModelSelection](protocol.md#chatmodelselection)         | The current reply model. Requires the gateway's conversationRetryModel feature. |
+| `modelReview`       | No       | `boolean`                                                    |                                                                                 |
+| `reasoningEffort`   | No       | [ReasoningEffort](protocol.md#reasoningeffort)               |                                                                                 |
+| `requestId`         | Yes      | `string`                                                     |                                                                                 |
+| `targetTimeSeconds` | No       | `number`                                                     |                                                                                 |
+| `text`              | No       | `string`                                                     |                                                                                 |
 
 ## ConversationRetryResult
 
@@ -10505,6 +10507,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `binaryDataUploads`            | No       | `true`                                             | Disk upload chunks retain raw bytes from the wire through durable storage.                     |
 | `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                            |
 | `binaryMedia`                  | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                 |
+| `conversationRetryModel`       | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.      |
 | `designComponentRepeat`        | No       | `true`                                             | Component commands can place editable linked grids without copying source artwork.             |
 | `designExtendedGradients`      | No       | `true`                                             | Angular and diamond gradient paints, geometry and compact edits.                               |
 | `designImageAdjustments`       | No       | `true`                                             | Non-destructive color controls are shared by image layers, fills, strokes and exports.         |

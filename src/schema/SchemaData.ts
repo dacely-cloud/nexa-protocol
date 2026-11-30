@@ -10414,12 +10414,21 @@ export const schema: Schema = {
                 id: {
                     type: 'string',
                 },
+                maestro: {
+                    $ref: '#/definitions/MaestroTurnOptions',
+                    description: 'Per-turn options when the selected model is Maestro.',
+                },
                 message: {
                     $ref: '#/definitions/ConversationMessageRef',
                 },
                 mode: {
                     enum: ['edit', 'regenerate'],
                     type: 'string',
+                },
+                model: {
+                    $ref: '#/definitions/ChatModelSelection',
+                    description:
+                        "The current reply model. Requires the gateway's conversationRetryModel feature.",
                 },
                 modelReview: {
                     type: 'boolean',
@@ -18897,6 +18906,12 @@ export const schema: Schema = {
                     const: true,
                     description:
                         'NXMD frames carry outbound file bytes; JSON results contain matching metadata.',
+                    type: 'boolean',
+                },
+                conversationRetryModel: {
+                    const: true,
+                    description:
+                        'The gateway honors an explicit reply model and Maestro options on saved-message versions.',
                     type: 'boolean',
                 },
                 designComponentRepeat: {

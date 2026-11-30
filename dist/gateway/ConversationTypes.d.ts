@@ -1,5 +1,7 @@
 import type { Session } from '../session/SessionTypes.js';
 import type { ReasoningEffort } from '../providers/Types.js';
+import type { ChatModelSelection } from '../connections/ConnectionTypes.js';
+import type { MaestroTurnOptions } from '../maestro/MaestroTypes.js';
 /** A stable input, response stream, or canonical entry in a saved conversation. */
 export interface ConversationMessageRef {
     readonly kind: 'input' | 'input-stream' | 'response' | 'entry';
@@ -19,6 +21,10 @@ export interface ConversationRetryParams extends ConversationPinParams {
     readonly modelReview?: boolean;
     readonly reasoningEffort?: ReasoningEffort;
     readonly targetTimeSeconds?: number;
+    /** The current reply model. Requires the gateway's conversationRetryModel feature. */
+    readonly model?: ChatModelSelection;
+    /** Per-turn options when the selected model is Maestro. */
+    readonly maestro?: MaestroTurnOptions;
 }
 /** A saved version is returned even when its model run was already started by a lost acknowledgement. */
 export interface ConversationRetryResult {
