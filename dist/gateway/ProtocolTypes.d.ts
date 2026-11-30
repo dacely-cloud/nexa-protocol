@@ -167,6 +167,11 @@ export interface GatewayFeatures {
     readonly attachedEnvironments?: true;
     /** An attaching client may advertise support for privately scoped execution and cleanup. */
     readonly attachedScopedExec?: true;
+    /**
+     * Attached environments may declare `replication`, replicas may be attached with `replicaOf`,
+     * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.
+     */
+    readonly attachedReplicas?: true;
     /** Per-turn optional AI completion audits retain mandatory local checks. */
     readonly modelReview?: true;
     /** The gateway honors an explicit reply model and Maestro options on saved-message versions. */

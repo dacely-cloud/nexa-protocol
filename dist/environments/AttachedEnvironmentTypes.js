@@ -9,6 +9,17 @@
  * `environment.request` event with `environments.respond`. The environment lives as long as the
  * connection that attached it, and only that connection's turns can use it. Nexa never widens
  * what the client chooses to execute: every operation is the client's to run or refuse.
+ *
+ * Replicas: when the gateway advertises `features.attachedReplicas`, a client whose host can copy
+ * an environment declares {@link AttachEnvironmentParams.replication}. Nexa may then ask that
+ * environment for a replica (an independent copy in the same state, which the client attaches on
+ * the same connection with {@link AttachEnvironmentParams.replicaOf} before answering), let work
+ * run in each replica, promote one replica's resulting files into the source and discard the
+ * rest. Nexa sends `replicate`, `promote` and `discard` only to an environment that declared
+ * replication, and always to the source environment, never to the replica. A replica is an
+ * ordinary environment of the connection, so a turn that names its source may use it without
+ * naming it. The client discards every replica when its source is detached or the connection
+ * closes.
  */
 /** Operating systems an attached environment can report. */
 export const AttachedEnvironmentPlatform = {
@@ -25,9 +36,38 @@ export const AttachedEnvironmentCleanup = {
     Confirmed: 'confirmed',
     Unconfirmed: 'unconfirmed',
 };
+/**
+ * Replication contracts an attaching host can implement.
+ *
+ * @remarks
+ * `filesystem-v1`: a replica starts with the source's whole filesystem as it was when `replicate`
+ * was answered (every file, directory and link with its mode and owner; installed packages
+ * included), and `promote` carries back every file, directory and link the replica created,
+ * changed or removed since it was created. Which filesystems count is the host's to define and
+ * document (a container host covers the root filesystem and leaves separate mounts such as
+ * `/proc`, `/sys`, `/dev`, `/run`, bind-mounted files and volumes alone). Running processes are
+ * reported separately with {@link AttachedEnvironmentProcesses}.
+ */
+export const AttachedEnvironmentReplication = {
+    FilesystemV1: 'filesystem-v1',
+};
+/** Whether running processes were carried by a replicate or a promote. */
+export const AttachedEnvironmentProcesses = {
+    /** The processes running in the source run in the result too. */
+    Carried: 'carried',
+    /**
+     * Only files were carried. A new replica runs only what its environment starts by itself; after
+     * a promote the target keeps running its own processes, which may still use the old files.
+     */
+    NotCarried: 'not-carried',
+};
 /** Why an operation failed. */
 export const AttachedEnvironmentErrorCode = {
     NotFound: 'not-found',
     Denied: 'denied',
     Failed: 'failed',
+    /** The environment can never perform this operation, such as a replicate its host cannot do. */
+    Unsupported: 'unsupported',
+    /** The environment cannot perform it now, such as a replicate without capacity. */
+    Unavailable: 'unavailable',
 };

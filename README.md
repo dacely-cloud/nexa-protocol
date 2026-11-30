@@ -21,6 +21,8 @@ It holds types, wire codecs and wire validation only. Feature logic and server c
 
 The [RPC reference](docs/methods.md) lists every method with a typed call template, and the
 [protocol types](docs/protocol.md) list every payload field with the module that declares it.
+[Attached environment replicas](docs/attached-environment-replicas.md) describes how a client lends Nexa copies of
+an environment it attached and how a replica's files are promoted back.
 
 ## Use
 

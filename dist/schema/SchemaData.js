@@ -2107,6 +2107,17 @@ export const schema = {
                 platform: {
                     $ref: '#/definitions/AttachedEnvironmentPlatform',
                 },
+                replicaOf: {
+                    description: 'Set when attaching a replica: the id of the environment it was replicated from, attached on\nthis same connection with `replication`. Send only when the gateway advertises\n`attachedReplicas`.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
+                    maxLength: 128,
+                },
+                replication: {
+                    const: 'filesystem-v1',
+                    description: 'The host can answer `replicate`, `promote` and `discard` for this environment under this\ncontract. Send only when the gateway advertises `attachedReplicas`.',
+                    type: 'string',
+                },
                 root: {
                     description: 'Absolute path of the working directory tools start in.',
                     type: 'string',
@@ -2142,6 +2153,17 @@ export const schema = {
                 platform: {
                     $ref: '#/definitions/AttachedEnvironmentPlatform',
                 },
+                replicaOf: {
+                    description: 'For a replica, the id of the environment it was replicated from.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
+                    maxLength: 128,
+                },
+                replication: {
+                    const: 'filesystem-v1',
+                    description: 'The replication contract its host answers; absent when it cannot be replicated.',
+                    type: 'string',
+                },
                 root: {
                     type: 'string',
                     maxLength: 4096,
@@ -2156,8 +2178,26 @@ export const schema = {
             enum: ['confirmed', 'unconfirmed'],
             type: 'string',
         },
+        AttachedEnvironmentDiscard: {
+            description: "Destroys one of this environment's replicas and detaches it.",
+            properties: {
+                kind: {
+                    const: 'discard',
+                    type: 'string',
+                },
+                replicaId: {
+                    description: 'A replica of this environment, as returned by `replicate`.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
+                    maxLength: 128,
+                },
+            },
+            required: ['kind', 'replicaId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AttachedEnvironmentDoneResult: {
-            description: 'A write or remove finished.',
+            description: 'A write, remove or discard finished.',
             properties: {
                 kind: {
                     const: 'done',
@@ -2186,7 +2226,7 @@ export const schema = {
         },
         AttachedEnvironmentErrorCode: {
             description: 'Why an operation failed.\nUnion of {@link AttachedEnvironmentErrorCode} values.',
-            enum: ['denied', 'failed', 'not-found'],
+            enum: ['denied', 'failed', 'not-found', 'unavailable', 'unsupported'],
             type: 'string',
         },
         AttachedEnvironmentErrorResult: {
@@ -2202,6 +2242,11 @@ export const schema = {
                 message: {
                     type: 'string',
                     maxLength: 4000,
+                },
+                partial: {
+                    const: true,
+                    description: 'Only for a failed `promote`: the environment may have been partly changed before the failure\nand could not be restored. Absent means it is unchanged.',
+                    type: 'boolean',
                 },
             },
             required: ['code', 'kind', 'message'],
@@ -2342,6 +2387,15 @@ export const schema = {
                 {
                     $ref: '#/definitions/AttachedEnvironmentRemove',
                 },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentReplicate',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentPromote',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentDiscard',
+                },
             ],
             description: 'One operation Nexa asks the attaching client to run.',
         },
@@ -2362,6 +2416,59 @@ export const schema = {
             description: 'Operating systems an attached environment can report.\nUnion of {@link AttachedEnvironmentPlatform} values.',
             enum: ['linux', 'macos', 'windows'],
             type: 'string',
+        },
+        AttachedEnvironmentProcesses: {
+            description: 'Whether running processes were carried by a replicate or a promote.\nUnion of {@link AttachedEnvironmentProcesses} values.',
+            enum: ['carried', 'not-carried'],
+            type: 'string',
+        },
+        AttachedEnvironmentPromote: {
+            description: "Makes this environment's files equal to one of its replicas'.",
+            properties: {
+                kind: {
+                    const: 'promote',
+                    type: 'string',
+                },
+                replicaId: {
+                    description: 'A replica of this environment, as returned by `replicate`.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
+                    maxLength: 128,
+                },
+            },
+            required: ['kind', 'replicaId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentPromotedResult: {
+            description: 'What a `promote` carried into the environment.',
+            properties: {
+                bytes: {
+                    description: 'Bytes of file content carried, when the host measures it.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                deleted: {
+                    description: 'Paths removed; a removed directory counts once with everything in it.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                kind: {
+                    const: 'promoted',
+                    type: 'string',
+                },
+                processes: {
+                    $ref: '#/definitions/AttachedEnvironmentProcesses',
+                },
+                written: {
+                    description: 'Files, directories and links created or changed.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['deleted', 'kind', 'processes', 'written'],
+            type: 'object',
+            additionalProperties: false,
         },
         AttachedEnvironmentRead: {
             description: 'Reads a whole file.',
@@ -2412,6 +2519,43 @@ export const schema = {
                 },
             },
             required: ['kind', 'path', 'recursive'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentReplicaResult: {
+            description: 'The replica a `replicate` created, already attached on the same connection.',
+            properties: {
+                environment: {
+                    $ref: '#/definitions/AttachedEnvironment',
+                    description: 'The replica as `environments.attach` returned it; its `replicaOf` names the source.',
+                },
+                kind: {
+                    const: 'replica',
+                    type: 'string',
+                },
+                processes: {
+                    $ref: '#/definitions/AttachedEnvironmentProcesses',
+                },
+            },
+            required: ['environment', 'kind', 'processes'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentReplicate: {
+            description: 'Asks for an independent copy of this environment in its current state.',
+            properties: {
+                kind: {
+                    const: 'replicate',
+                    type: 'string',
+                },
+                label: {
+                    description: 'A short name for the client\'s logs, such as "builder-2 codex".',
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]*$',
+                    maxLength: 200,
+                },
+            },
+            required: ['kind'],
             type: 'object',
             additionalProperties: false,
         },
@@ -2479,6 +2623,12 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentStatResult',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentReplicaResult',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentPromotedResult',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentErrorResult',
@@ -18227,6 +18377,11 @@ export const schema = {
                 attachedEnvironments: {
                     const: true,
                     description: 'Clients can attach their own environments and serve `environment.request` events.',
+                    type: 'boolean',
+                },
+                attachedReplicas: {
+                    const: true,
+                    description: 'Attached environments may declare `replication`, replicas may be attached with `replicaOf`,\nand Nexa may send `replicate`, `promote` and `discard` to environments that declared it.',
                     type: 'boolean',
                 },
                 attachedScopedExec: {

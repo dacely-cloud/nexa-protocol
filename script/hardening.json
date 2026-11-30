@@ -2290,6 +2290,10 @@
             },
             "properties/description": {
                 "maxLength": 4000
+            },
+            "properties/replicaOf": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+                "maxLength": 128
             }
         },
         "AttachedEnvironment": {
@@ -2308,6 +2312,10 @@
             },
             "properties/description": {
                 "maxLength": 4000
+            },
+            "properties/replicaOf": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+                "maxLength": 128
             }
         },
         "AttachedEnvironmentParams": {
@@ -2387,6 +2395,33 @@
                 "maxLength": 4096
             }
         },
+        "AttachedEnvironmentReplicate": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/label": {
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$",
+                "maxLength": 200
+            }
+        },
+        "AttachedEnvironmentPromote": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/replicaId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+                "maxLength": 128
+            }
+        },
+        "AttachedEnvironmentDiscard": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/replicaId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+                "maxLength": 128
+            }
+        },
         "AttachedEnvironmentRequestData": {
             "": {
                 "additionalProperties": false
@@ -2444,6 +2479,16 @@
             }
         },
         "AttachedEnvironmentStatResult": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "AttachedEnvironmentReplicaResult": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "AttachedEnvironmentPromotedResult": {
             "": {
                 "additionalProperties": false
             }

@@ -7,6 +7,17 @@
  * `environment.request` event with `environments.respond`. The environment lives as long as the
  * connection that attached it, and only that connection's turns can use it. Nexa never widens
  * what the client chooses to execute: every operation is the client's to run or refuse.
+ *
+ * Replicas: when the gateway advertises `features.attachedReplicas`, a client whose host can copy
+ * an environment declares {@link AttachEnvironmentParams.replication}. Nexa may then ask that
+ * environment for a replica (an independent copy in the same state, which the client attaches on
+ * the same connection with {@link AttachEnvironmentParams.replicaOf} before answering), let work
+ * run in each replica, promote one replica's resulting files into the source and discard the
+ * rest. Nexa sends `replicate`, `promote` and `discard` only to an environment that declared
+ * replication, and always to the source environment, never to the replica. A replica is an
+ * ordinary environment of the connection, so a turn that names its source may use it without
+ * naming it. The client discards every replica when its source is detached or the connection
+ * closes.
  */
 /** Operating systems an attached environment can report. */
 export declare const AttachedEnvironmentPlatform: {
@@ -29,6 +40,35 @@ export declare const AttachedEnvironmentCleanup: {
 };
 /** Union of {@link AttachedEnvironmentCleanup} values. */
 export type AttachedEnvironmentCleanup = (typeof AttachedEnvironmentCleanup)[keyof typeof AttachedEnvironmentCleanup];
+/**
+ * Replication contracts an attaching host can implement.
+ *
+ * @remarks
+ * `filesystem-v1`: a replica starts with the source's whole filesystem as it was when `replicate`
+ * was answered (every file, directory and link with its mode and owner; installed packages
+ * included), and `promote` carries back every file, directory and link the replica created,
+ * changed or removed since it was created. Which filesystems count is the host's to define and
+ * document (a container host covers the root filesystem and leaves separate mounts such as
+ * `/proc`, `/sys`, `/dev`, `/run`, bind-mounted files and volumes alone). Running processes are
+ * reported separately with {@link AttachedEnvironmentProcesses}.
+ */
+export declare const AttachedEnvironmentReplication: {
+    readonly FilesystemV1: 'filesystem-v1';
+};
+/** Union of {@link AttachedEnvironmentReplication} values. */
+export type AttachedEnvironmentReplication = (typeof AttachedEnvironmentReplication)[keyof typeof AttachedEnvironmentReplication];
+/** Whether running processes were carried by a replicate or a promote. */
+export declare const AttachedEnvironmentProcesses: {
+    /** The processes running in the source run in the result too. */
+    readonly Carried: 'carried';
+    /**
+     * Only files were carried. A new replica runs only what its environment starts by itself; after
+     * a promote the target keeps running its own processes, which may still use the old files.
+     */
+    readonly NotCarried: 'not-carried';
+};
+/** Union of {@link AttachedEnvironmentProcesses} values. */
+export type AttachedEnvironmentProcesses = (typeof AttachedEnvironmentProcesses)[keyof typeof AttachedEnvironmentProcesses];
 /** Describes an environment to attach. */
 export interface AttachEnvironmentParams {
     /** User-facing name, such as "CI container". */
@@ -40,6 +80,17 @@ export interface AttachEnvironmentParams {
     readonly description?: string;
     /** Private responder capability. Send only when the gateway advertises scoped execution. */
     readonly verification?: AttachedEnvironmentVerification;
+    /**
+     * The host can answer `replicate`, `promote` and `discard` for this environment under this
+     * contract. Send only when the gateway advertises `attachedReplicas`.
+     */
+    readonly replication?: AttachedEnvironmentReplication;
+    /**
+     * Set when attaching a replica: the id of the environment it was replicated from, attached on
+     * this same connection with `replication`. Send only when the gateway advertises
+     * `attachedReplicas`.
+     */
+    readonly replicaOf?: string;
 }
 /** An attached environment. */
 export interface AttachedEnvironment {
@@ -48,6 +99,10 @@ export interface AttachedEnvironment {
     readonly platform: AttachedEnvironmentPlatform;
     readonly root: string;
     readonly description?: string;
+    /** The replication contract its host answers; absent when it cannot be replicated. */
+    readonly replication?: AttachedEnvironmentReplication;
+    /** For a replica, the id of the environment it was replicated from. */
+    readonly replicaOf?: string;
 }
 /** Names one attached environment. */
 export interface AttachedEnvironmentParams {
@@ -110,8 +165,50 @@ export interface AttachedEnvironmentRemove {
     readonly path: string;
     readonly recursive: boolean;
 }
+/**
+ * Asks for an independent copy of this environment in its current state.
+ *
+ * @remarks
+ * The client creates the copy, attaches it on the same connection with `replicaOf` set to this
+ * environment's id, and answers with {@link AttachedEnvironmentReplicaResult}. Several replicate
+ * requests may run at once. `unsupported` means this environment can never be replicated and
+ * `unavailable` that it cannot be now (for example, no capacity); neither is worth retrying
+ * immediately.
+ */
+export interface AttachedEnvironmentReplicate {
+    readonly kind: 'replicate';
+    /** A short name for the client's logs, such as "builder-2 codex". */
+    readonly label?: string;
+}
+/**
+ * Makes this environment's files equal to one of its replicas'.
+ *
+ * @remarks
+ * Every file, directory and link the replica created, changed or removed since it was created is
+ * created, changed or removed here, with its mode and owner. When this environment was not changed
+ * after the replica was made, its filesystem afterwards equals the replica's; paths only this
+ * environment changed meanwhile keep their state. The replica stays attached and unchanged until
+ * it is discarded. A promote that fails leaves this environment unchanged, except when its error
+ * result sets `partial`.
+ */
+export interface AttachedEnvironmentPromote {
+    readonly kind: 'promote';
+    /** A replica of this environment, as returned by `replicate`. */
+    readonly replicaId: string;
+}
+/**
+ * Destroys one of this environment's replicas and detaches it.
+ *
+ * @remarks
+ * Idempotent: a replica that is unknown or already gone is answered with `done` as well.
+ */
+export interface AttachedEnvironmentDiscard {
+    readonly kind: 'discard';
+    /** A replica of this environment, as returned by `replicate`. */
+    readonly replicaId: string;
+}
 /** One operation Nexa asks the attaching client to run. */
-export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove;
+export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
 /** The payload of an `environment.request` event. */
 export interface AttachedEnvironmentRequestData {
     readonly environmentId: string;
@@ -136,7 +233,7 @@ export interface AttachedEnvironmentReadResult {
     /** File bytes, base64. */
     readonly data: string;
 }
-/** A write or remove finished. */
+/** A write, remove or discard finished. */
 export interface AttachedEnvironmentDoneResult {
     readonly kind: 'done';
 }
@@ -168,11 +265,45 @@ export interface AttachedEnvironmentStatResult {
      */
     readonly mode: number;
 }
+/** The replica a `replicate` created, already attached on the same connection. */
+export interface AttachedEnvironmentReplicaResult {
+    readonly kind: 'replica';
+    /** The replica as `environments.attach` returned it; its `replicaOf` names the source. */
+    readonly environment: AttachedEnvironment;
+    readonly processes: AttachedEnvironmentProcesses;
+}
+/** What a `promote` carried into the environment. */
+export interface AttachedEnvironmentPromotedResult {
+    readonly kind: 'promoted';
+    readonly processes: AttachedEnvironmentProcesses;
+    /**
+     * Files, directories and links created or changed.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly written: number;
+    /**
+     * Paths removed; a removed directory counts once with everything in it.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly deleted: number;
+    /**
+     * Bytes of file content carried, when the host measures it.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly bytes?: number;
+}
 /** Why an operation failed. */
 export declare const AttachedEnvironmentErrorCode: {
     readonly NotFound: 'not-found';
     readonly Denied: 'denied';
     readonly Failed: 'failed';
+    /** The environment can never perform this operation, such as a replicate its host cannot do. */
+    readonly Unsupported: 'unsupported';
+    /** The environment cannot perform it now, such as a replicate without capacity. */
+    readonly Unavailable: 'unavailable';
 };
 /** Union of {@link AttachedEnvironmentErrorCode} values. */
 export type AttachedEnvironmentErrorCode = (typeof AttachedEnvironmentErrorCode)[keyof typeof AttachedEnvironmentErrorCode];
@@ -181,9 +312,14 @@ export interface AttachedEnvironmentErrorResult {
     readonly kind: 'error';
     readonly code: AttachedEnvironmentErrorCode;
     readonly message: string;
+    /**
+     * Only for a failed `promote`: the environment may have been partly changed before the failure
+     * and could not be restored. Absent means it is unchanged.
+     */
+    readonly partial?: true;
 }
 /** Union of every operation result. */
-export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentErrorResult;
+export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
 /** Answers one `environment.request`. */
 export interface AttachedEnvironmentRespondParams {
     readonly requestId: string;

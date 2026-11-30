@@ -969,13 +969,15 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Describes an environment to attach.
 
-| Field          | Required | Type                                                                   | Description                                                                           |
-| -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.            |
-| `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                             |
-| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                       |
-| `root`         | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                                |
-| `verification` | No       | `"process-tree-v1"`                                                    | Private responder capability. Send only when the gateway advertises scoped execution. |
+| Field          | Required | Type                                                                   | Description                                                                                 |
+| -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
+| `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
+| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
+| `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |
+| `replication`  | No       | `"filesystem-v1"`                                                      | The host can answer `replicate`, `promote` and `discard` for this environment under this    |
+| `root`         | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                                      |
+| `verification` | No       | `"process-tree-v1"`                                                    | Private responder capability. Send only when the gateway advertises scoped execution.       |
 
 ## AttachedEnvironment
 
@@ -983,13 +985,15 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 An attached environment.
 
-| Field         | Required | Type                                                                   | Description |
-| ------------- | -------- | ---------------------------------------------------------------------- | ----------- |
-| `description` | No       | `string`                                                               |             |
-| `id`          | Yes      | `string`                                                               |             |
-| `name`        | Yes      | `string`                                                               |             |
-| `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |             |
-| `root`        | Yes      | `string`                                                               |             |
+| Field         | Required | Type                                                                   | Description                                                                     |
+| ------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `description` | No       | `string`                                                               |                                                                                 |
+| `id`          | Yes      | `string`                                                               |                                                                                 |
+| `name`        | Yes      | `string`                                                               |                                                                                 |
+| `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                 |
+| `replicaOf`   | No       | `string`                                                               | For a replica, the id of the environment it was replicated from.                |
+| `replication` | No       | `"filesystem-v1"`                                                      | The replication contract its host answers; absent when it cannot be replicated. |
+| `root`        | Yes      | `string`                                                               |                                                                                 |
 
 ## AttachedEnvironmentCleanup
 
@@ -999,11 +1003,22 @@ The responder's cleanup evidence for a scoped command.
 
 Type: `"confirmed"` / `"unconfirmed"`.
 
+## AttachedEnvironmentDiscard
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Destroys one of this environment's replicas and detaches it.
+
+| Field       | Required | Type        | Description                                                |
+| ----------- | -------- | ----------- | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"discard"` |                                                            |
+| `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
+
 ## AttachedEnvironmentDoneResult
 
 Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
-A write or remove finished.
+A write, remove or discard finished.
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
@@ -1026,7 +1041,7 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Why an operation failed.
 
-Type: `"denied"` / `"failed"` / `"not-found"`.
+Type: `"denied"` / `"failed"` / `"not-found"` / `"unavailable"` / `"unsupported"`.
 
 ## AttachedEnvironmentErrorResult
 
@@ -1034,11 +1049,12 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 The operation failed.
 
-| Field     | Required | Type                                                                     | Description |
-| --------- | -------- | ------------------------------------------------------------------------ | ----------- |
-| `code`    | Yes      | [AttachedEnvironmentErrorCode](protocol.md#attachedenvironmenterrorcode) |             |
-| `kind`    | Yes      | `"error"`                                                                |             |
-| `message` | Yes      | `string`                                                                 |             |
+| Field     | Required | Type                                                                     | Description                                                                                  |
+| --------- | -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `code`    | Yes      | [AttachedEnvironmentErrorCode](protocol.md#attachedenvironmenterrorcode) |                                                                                              |
+| `kind`    | Yes      | `"error"`                                                                |                                                                                              |
+| `message` | Yes      | `string`                                                                 |                                                                                              |
+| `partial` | No       | `true`                                                                   | Only for a failed `promote`: the environment may have been partly changed before the failure |
 
 ## AttachedEnvironmentExec
 
@@ -1153,6 +1169,27 @@ Variant 6: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 | `path`      | Yes      | `string`   |             |
 | `recursive` | Yes      | `boolean`  |             |
 
+Variant 7: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
+
+| Field   | Required | Type          | Description                                                    |
+| ------- | -------- | ------------- | -------------------------------------------------------------- |
+| `kind`  | Yes      | `"replicate"` |                                                                |
+| `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
+
+Variant 8: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
+
+| Field       | Required | Type        | Description                                                |
+| ----------- | -------- | ----------- | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"promote"` |                                                            |
+| `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
+
+Variant 9: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
+
+| Field       | Required | Type        | Description                                                |
+| ----------- | -------- | ----------- | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"discard"` |                                                            |
+| `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
+
 ## AttachedEnvironmentParams
 
 Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
@@ -1170,6 +1207,39 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 Operating systems an attached environment can report.
 
 Type: `"linux"` / `"macos"` / `"windows"`.
+
+## AttachedEnvironmentProcesses
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Whether running processes were carried by a replicate or a promote.
+
+Type: `"carried"` / `"not-carried"`.
+
+## AttachedEnvironmentPromote
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Makes this environment's files equal to one of its replicas'.
+
+| Field       | Required | Type        | Description                                                |
+| ----------- | -------- | ----------- | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"promote"` |                                                            |
+| `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
+
+## AttachedEnvironmentPromotedResult
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+What a `promote` carried into the environment.
+
+| Field       | Required | Type                                                                     | Description                                                           |
+| ----------- | -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `bytes`     | No       | `integer`                                                                | Bytes of file content carried, when the host measures it.             |
+| `deleted`   | Yes      | `integer`                                                                | Paths removed; a removed directory counts once with everything in it. |
+| `kind`      | Yes      | `"promoted"`                                                             |                                                                       |
+| `processes` | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                       |
+| `written`   | Yes      | `integer`                                                                | Files, directories and links created or changed.                      |
 
 ## AttachedEnvironmentRead
 
@@ -1204,6 +1274,29 @@ Removes a path.
 | `kind`      | Yes      | `"remove"` |             |
 | `path`      | Yes      | `string`   |             |
 | `recursive` | Yes      | `boolean`  |             |
+
+## AttachedEnvironmentReplicaResult
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+The replica a `replicate` created, already attached on the same connection.
+
+| Field         | Required | Type                                                                     | Description                                                                         |
+| ------------- | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `environment` | Yes      | [AttachedEnvironment](protocol.md#attachedenvironment)                   | The replica as `environments.attach` returned it; its `replicaOf` names the source. |
+| `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
+| `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
+
+## AttachedEnvironmentReplicate
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Asks for an independent copy of this environment in its current state.
+
+| Field   | Required | Type          | Description                                                    |
+| ------- | -------- | ------------- | -------------------------------------------------------------- |
+| `kind`  | Yes      | `"replicate"` |                                                                |
+| `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
 
 ## AttachedEnvironmentRequestData
 
@@ -1286,13 +1379,32 @@ Variant 5: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatre
 | `size`       | Yes      | `integer`                                          |                     |
 | `type`       | Yes      | `"directory"` / `"file"` / `"other"` / `"symlink"` |                     |
 
-Variant 6: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
+Variant 6: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentreplicaresult)
 
-| Field     | Required | Type                                                                     | Description |
-| --------- | -------- | ------------------------------------------------------------------------ | ----------- |
-| `code`    | Yes      | [AttachedEnvironmentErrorCode](protocol.md#attachedenvironmenterrorcode) |             |
-| `kind`    | Yes      | `"error"`                                                                |             |
-| `message` | Yes      | `string`                                                                 |             |
+| Field         | Required | Type                                                                     | Description                                                                         |
+| ------------- | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `environment` | Yes      | [AttachedEnvironment](protocol.md#attachedenvironment)                   | The replica as `environments.attach` returned it; its `replicaOf` names the source. |
+| `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
+| `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
+
+Variant 7: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
+
+| Field       | Required | Type                                                                     | Description                                                           |
+| ----------- | -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `bytes`     | No       | `integer`                                                                | Bytes of file content carried, when the host measures it.             |
+| `deleted`   | Yes      | `integer`                                                                | Paths removed; a removed directory counts once with everything in it. |
+| `kind`      | Yes      | `"promoted"`                                                             |                                                                       |
+| `processes` | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                       |
+| `written`   | Yes      | `integer`                                                                | Files, directories and links created or changed.                      |
+
+Variant 8: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
+
+| Field     | Required | Type                                                                     | Description                                                                                  |
+| --------- | -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `code`    | Yes      | [AttachedEnvironmentErrorCode](protocol.md#attachedenvironmenterrorcode) |                                                                                              |
+| `kind`    | Yes      | `"error"`                                                                |                                                                                              |
+| `message` | Yes      | `string`                                                                 |                                                                                              |
+| `partial` | No       | `true`                                                                   | Only for a failed `promote`: the environment may have been partly changed before the failure |
 
 ## AttachedEnvironmentStat
 
@@ -10502,6 +10614,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | Field                          | Required | Type                                               | Description                                                                                    |
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
+| `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
 | `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |
 | `binaryDataUploads`            | No       | `true`                                             | Disk upload chunks retain raw bytes from the wire through durable storage.                     |
