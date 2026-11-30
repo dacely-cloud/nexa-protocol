@@ -996,7 +996,7 @@ import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
 const params: ParamsOf<typeof Method.ConnectionsApplicationsLogout> = {
-    application: 'claude-code',
+    application: 'antigravity',
 };
 const result: ResultOf<typeof Method.ConnectionsApplicationsLogout> = await client.call(
     Method.ConnectionsApplicationsLogout,
@@ -1019,7 +1019,7 @@ import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
 const params: ParamsOf<typeof Method.ConnectionsApplicationsSetup> = {
-    application: 'claude-code',
+    application: 'antigravity',
     sessionId: 'YOUR_SESSIONID',
 };
 const result: ResultOf<typeof Method.ConnectionsApplicationsSetup> = await client.call(
@@ -1044,7 +1044,7 @@ import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
 const params: ParamsOf<typeof Method.ConnectionsApplicationsStop> = {
-    application: 'claude-code',
+    application: 'antigravity',
     source: 'chat',
     taskId: 'YOUR_TASKID',
 };

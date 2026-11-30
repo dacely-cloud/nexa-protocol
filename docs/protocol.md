@@ -19998,7 +19998,7 @@ Type: `"boolean"` / `"choice"` / `"text"`.
 
 Module: `nexa-protocol/workflows/terminal/ApplicationTypes.js`.
 
-Type: `"claude-code"` / `"codex"` / `"grok-build"` / `"mistral-vibe"` / `"nerva-code"`.
+Type: `"antigravity"` / `"claude-code"` / `"codex"` / `"grok-build"` / `"mistral-vibe"` / `"nerva-code"`.
 
 ## WorkflowApplicationStatus
 

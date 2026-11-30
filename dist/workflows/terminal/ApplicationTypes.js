@@ -5,4 +5,5 @@ export const WorkflowApplication = {
     GrokBuild: 'grok-build',
     NervaCode: 'nerva-code',
     MistralVibe: 'mistral-vibe',
+    Antigravity: 'antigravity',
 };

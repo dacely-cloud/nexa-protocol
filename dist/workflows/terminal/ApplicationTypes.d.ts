@@ -4,5 +4,6 @@ export declare const WorkflowApplication: {
     readonly GrokBuild: 'grok-build';
     readonly NervaCode: 'nerva-code';
     readonly MistralVibe: 'mistral-vibe';
+    readonly Antigravity: 'antigravity';
 };
 export type WorkflowApplication = (typeof WorkflowApplication)[keyof typeof WorkflowApplication];

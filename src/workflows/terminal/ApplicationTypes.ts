@@ -6,5 +6,6 @@ export const WorkflowApplication = {
     GrokBuild: 'grok-build',
     NervaCode: 'nerva-code',
     MistralVibe: 'mistral-vibe',
+    Antigravity: 'antigravity',
 } as const;
 export type WorkflowApplication = (typeof WorkflowApplication)[keyof typeof WorkflowApplication];

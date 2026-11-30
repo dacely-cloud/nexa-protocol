@@ -35350,7 +35350,14 @@ export const schema = {
             type: 'string',
         },
         WorkflowApplication: {
-            enum: ['claude-code', 'codex', 'grok-build', 'mistral-vibe', 'nerva-code'],
+            enum: [
+                'antigravity',
+                'claude-code',
+                'codex',
+                'grok-build',
+                'mistral-vibe',
+                'nerva-code',
+            ],
             type: 'string',
         },
         WorkflowApplicationStatus: {
