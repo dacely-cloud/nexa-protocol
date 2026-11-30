@@ -71,6 +71,8 @@ export enum Method {
     ConnectionsApplicationsSetup = 'connections.applications.setup',
     /** Calls `connections.applications.stop`. */
     ConnectionsApplicationsStop = 'connections.applications.stop',
+    /** Calls `connections.health`. */
+    ConnectionsHealth = 'connections.health',
     /** Calls `connections.models.list`. */
     ConnectionsModelsList = 'connections.models.list',
     /** Calls `connections.tools.install`. */

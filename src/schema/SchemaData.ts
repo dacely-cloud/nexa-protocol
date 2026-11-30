@@ -7391,6 +7391,55 @@ export const schema: Schema = {
             required: ['params', 'result'],
             type: 'object',
         },
+        ConnectionHealthMethod: {
+            description: '`connections.health` contract.',
+            properties: {
+                params: {
+                    $ref: '#/definitions/ConnectionHealthRequest',
+                },
+                result: {
+                    $ref: '#/definitions/ConnectionHealthPage',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
+        },
+        ConnectionHealthPage: {
+            description: "The account's connection holds and measured usage.",
+            properties: {
+                holds: {
+                    description: 'Holds in force, earliest end first.',
+                    items: {
+                        $ref: '#/definitions/ConnectionRouteHold',
+                    },
+                    maxItems: 512,
+                    type: 'array',
+                },
+                usage: {
+                    description: 'One entry per connected subscription and saved API key.',
+                    items: {
+                        $ref: '#/definitions/ConnectionUsage',
+                    },
+                    maxItems: 64,
+                    type: 'array',
+                },
+            },
+            required: ['holds', 'usage'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConnectionHealthRequest: {
+            description: "Reads the health of the account's connections.",
+            properties: {
+                refresh: {
+                    description:
+                        'Ask the providers for usage now; a measurement under a minute old is reused.',
+                    type: 'boolean',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
         ConnectionModelsListMethod: {
             description: '`connections.models.list` contract.',
             properties: {
@@ -7403,6 +7452,66 @@ export const schema: Schema = {
             },
             required: ['params', 'result'],
             type: 'object',
+        },
+        ConnectionRouteHold: {
+            description:
+                'One connection, or one model on it, held out of use for the account until a time.',
+            properties: {
+                at: {
+                    description: 'When the hold was recorded, in epoch milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                detail: {
+                    description: "The provider's signal, sanitized and bounded.",
+                    maxLength: 240,
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]*$',
+                },
+                kind: {
+                    $ref: '#/definitions/ConnectionRouteHoldKind',
+                },
+                model: {
+                    description: "The model's name when only that model of the connection is held.",
+                    maxLength: 200,
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+                route: {
+                    description:
+                        'The connection: `plan:<application>` for a subscription, `key:<provider>` for an API key.',
+                    maxLength: 160,
+                    type: 'string',
+                    pattern: '^[a-z]{1,16}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}$',
+                },
+                stated: {
+                    description:
+                        'True when the provider stated `until` itself; false when Nexa chose how long to wait.',
+                    type: 'boolean',
+                },
+                until: {
+                    description:
+                        'When the connection is tried again, in epoch milliseconds; for a spent quota, its reset.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['at', 'detail', 'kind', 'route', 'stated', 'until'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConnectionRouteHoldKind: {
+            description:
+                "Why a connection cannot serve right now, as the account's route-health record holds it.\nUnion of {@link ConnectionRouteHoldKind} values.",
+            enum: [
+                'model-unavailable',
+                'no-credit',
+                'out-of-quota',
+                'rate-limited',
+                'signed-out',
+                'unreachable',
+            ],
+            type: 'string',
         },
         ConnectionToolsInstallMethod: {
             description: '`connections.tools.install` contract.',
@@ -7442,6 +7551,75 @@ export const schema: Schema = {
             },
             required: ['params', 'result'],
             type: 'object',
+        },
+        ConnectionUsage: {
+            description: "What one connection's provider reports about its usage.",
+            properties: {
+                exposed: {
+                    description:
+                        'False when the provider exposes no usage figures for this kind of connection.',
+                    type: 'boolean',
+                },
+                measuredAt: {
+                    description:
+                        'When the windows were measured, in epoch milliseconds; absent before the first measurement.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                note: {
+                    description:
+                        'Why there are no current figures, in plain words, when that is so.',
+                    maxLength: 240,
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]*$',
+                },
+                route: {
+                    description: 'The connection, as in {@link ConnectionRouteHold.route}.',
+                    maxLength: 160,
+                    type: 'string',
+                    pattern: '^[a-z]{1,16}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}$',
+                },
+                windows: {
+                    description:
+                        "The last measurement's windows; empty before the first measurement.",
+                    items: {
+                        $ref: '#/definitions/ConnectionUsageWindow',
+                    },
+                    maxItems: 32,
+                    type: 'array',
+                },
+            },
+            required: ['exposed', 'route', 'windows'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConnectionUsageWindow: {
+            description: 'One usage window of a connection, as its provider measured it.',
+            properties: {
+                label: {
+                    description:
+                        'What the window counts, such as "5-hour limit", "Weekly limit" or a model\'s name.',
+                    maxLength: 120,
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+                resetsAt: {
+                    description:
+                        'When the window resets, in epoch milliseconds; absent when the provider did not say.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                usedPercent: {
+                    description:
+                        'Share of the window used, in percent; above 100 when usage ran past the cap.',
+                    maximum: 1000,
+                    minimum: 0,
+                    type: 'number',
+                },
+            },
+            required: ['label', 'usedPercent'],
+            type: 'object',
+            additionalProperties: false,
         },
         ConnectorAccountFileRequest: {
             anyOf: [
@@ -19800,6 +19978,19 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'connections.health': {
+                    description: '`connections.health` contract.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConnectionHealthRequest',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConnectionHealthPage',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'connections.models.list': {
                     description: '`connections.models.list` contract.',
                     properties: {
@@ -23319,6 +23510,7 @@ export const schema: Schema = {
                 'connections.applications.logout',
                 'connections.applications.setup',
                 'connections.applications.stop',
+                'connections.health',
                 'connections.models.list',
                 'connections.tools.install',
                 'connections.tools.remove',

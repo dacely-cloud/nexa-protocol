@@ -763,6 +763,22 @@ export function connectionsApplicationsStopResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `connections.health`. */
+export function connectionsHealthParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.health/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `connections.health`. */
+export function connectionsHealthResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/connections.health/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `connections.models.list`. */
 export function connectionsModelsListParams(value: unknown): boolean {
     return validator.validate(

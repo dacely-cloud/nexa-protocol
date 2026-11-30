@@ -106,6 +106,135 @@ export interface ConnectionApplicationLogoutRequest {
     readonly application: WorkflowApplication;
 }
 
+/** Why a connection cannot serve right now, as the account's route-health record holds it. */
+export const ConnectionRouteHoldKind = {
+    /** The plan's or key's usage quota is spent; it serves again at its reset. */
+    OutOfQuota: 'out-of-quota',
+    /** The account behind the connection has no credit left. */
+    NoCredit: 'no-credit',
+    /** A short throttle by the provider. */
+    RateLimited: 'rate-limited',
+    /** The provider rejected the sign-in or the key. */
+    SignedOut: 'signed-out',
+    /** The plan or key does not serve one of the models it listed. */
+    ModelUnavailable: 'model-unavailable',
+    /** The provider could not be reached. */
+    Unreachable: 'unreachable',
+} as const;
+
+/** Union of {@link ConnectionRouteHoldKind} values. */
+export type ConnectionRouteHoldKind =
+    (typeof ConnectionRouteHoldKind)[keyof typeof ConnectionRouteHoldKind];
+
+/**
+ * One connection, or one model on it, held out of use for the account until a time.
+ *
+ * @remarks
+ * Recorded from the signal the provider gave on a real request (a usage-limit notice with its
+ * reset, an HTTP 402, 401 or 429, a model the plan does not serve, a provider that could not be
+ * reached) and shared by Chat, Maestro and this page until it ends.
+ */
+export interface ConnectionRouteHold {
+    /**
+     * The connection: `plan:<application>` for a subscription, `key:<provider>` for an API key.
+     * @maxLength 160
+     */
+    readonly route: string;
+    readonly kind: ConnectionRouteHoldKind;
+    /**
+     * The model's name when only that model of the connection is held.
+     * @maxLength 200
+     */
+    readonly model?: string;
+    /**
+     * When the connection is tried again, in epoch milliseconds; for a spent quota, its reset.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly until: number;
+    /** True when the provider stated `until` itself; false when Nexa chose how long to wait. */
+    readonly stated: boolean;
+    /**
+     * The provider's signal, sanitized and bounded.
+     * @maxLength 240
+     */
+    readonly detail: string;
+    /**
+     * When the hold was recorded, in epoch milliseconds.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly at: number;
+}
+
+/** One usage window of a connection, as its provider measured it. */
+export interface ConnectionUsageWindow {
+    /**
+     * What the window counts, such as "5-hour limit", "Weekly limit" or a model's name.
+     * @maxLength 120
+     */
+    readonly label: string;
+    /**
+     * Share of the window used, in percent; above 100 when usage ran past the cap.
+     * @minimum 0
+     * @maximum 1000
+     */
+    readonly usedPercent: number;
+    /**
+     * When the window resets, in epoch milliseconds; absent when the provider did not say.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly resetsAt?: number;
+}
+
+/** What one connection's provider reports about its usage. */
+export interface ConnectionUsage {
+    /**
+     * The connection, as in {@link ConnectionRouteHold.route}.
+     * @maxLength 160
+     */
+    readonly route: string;
+    /** False when the provider exposes no usage figures for this kind of connection. */
+    readonly exposed: boolean;
+    /**
+     * The last measurement's windows; empty before the first measurement.
+     * @maxItems 32
+     */
+    readonly windows: readonly ConnectionUsageWindow[];
+    /**
+     * When the windows were measured, in epoch milliseconds; absent before the first measurement.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly measuredAt?: number;
+    /**
+     * Why there are no current figures, in plain words, when that is so.
+     * @maxLength 240
+     */
+    readonly note?: string;
+}
+
+/** Reads the health of the account's connections. */
+export interface ConnectionHealthRequest {
+    /** Ask the providers for usage now; a measurement under a minute old is reused. */
+    readonly refresh?: boolean;
+}
+
+/** The account's connection holds and measured usage. */
+export interface ConnectionHealthPage {
+    /**
+     * Holds in force, earliest end first.
+     * @maxItems 512
+     */
+    readonly holds: readonly ConnectionRouteHold[];
+    /**
+     * One entry per connected subscription and saved API key.
+     * @maxItems 64
+     */
+    readonly usage: readonly ConnectionUsage[];
+}
+
 /** Who runs a chat model the user selected. */
 export const ChatModelSource = {
     /** The user's own provider API key, called from Nexa with direct billing. */
@@ -245,6 +374,12 @@ export interface ConnectionApplicationsStopMethod {
 export interface ConnectionApplicationsLogoutMethod {
     readonly params: ConnectionApplicationLogoutRequest;
     readonly result: WorkflowApplicationStatus;
+}
+
+/** `connections.health` contract. */
+export interface ConnectionHealthMethod {
+    readonly params: ConnectionHealthRequest;
+    readonly result: ConnectionHealthPage;
 }
 
 /** `connections.tools.status` contract. */

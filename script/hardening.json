@@ -1575,6 +1575,27 @@
         "ConnectionApplicationLogoutRequest": {
             "": { "additionalProperties": false }
         },
+        "ConnectionHealthRequest": {
+            "": { "additionalProperties": false }
+        },
+        "ConnectionHealthPage": {
+            "": { "additionalProperties": false }
+        },
+        "ConnectionRouteHold": {
+            "": { "additionalProperties": false },
+            "properties/route": { "pattern": "^[a-z]{1,16}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+            "properties/model": { "pattern": "^[^\\u0000-\\u001f\\u007f]+$" },
+            "properties/detail": { "pattern": "^[^\\u0000-\\u001f\\u007f]*$" }
+        },
+        "ConnectionUsage": {
+            "": { "additionalProperties": false },
+            "properties/route": { "pattern": "^[a-z]{1,16}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+            "properties/note": { "pattern": "^[^\\u0000-\\u001f\\u007f]*$" }
+        },
+        "ConnectionUsageWindow": {
+            "": { "additionalProperties": false },
+            "properties/label": { "pattern": "^[^\\u0000-\\u001f\\u007f]+$" }
+        },
         "LicensedToolRequest": {
             "": {
                 "additionalProperties": false

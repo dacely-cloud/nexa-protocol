@@ -36,6 +36,7 @@ import type {
     ConnectionApplicationsStopMethod,
     ConnectionApplicationsLogoutMethod,
     ConnectionApplicationsSetupMethod,
+    ConnectionHealthMethod,
     ConnectionModelsListMethod,
     ConnectionToolsInstallMethod,
     ConnectionToolsRemoveMethod,
@@ -1016,6 +1017,8 @@ export interface GatewayMethods {
     readonly 'connections.tools.remove': ConnectionToolsRemoveMethod;
     /** List chat models the user connected with their own key or subscription. */
     readonly 'connections.models.list': ConnectionModelsListMethod;
+    /** Read the account's connection holds (out of quota, signed out, unreachable) and measured usage. */
+    readonly 'connections.health': ConnectionHealthMethod;
 
     /** Read the account's Maestro policy. */
     readonly 'maestro.policy.get': MaestroPolicyGetMethod;

@@ -228,6 +228,10 @@ export declare function connectionsApplicationsSetupResult(value: unknown): bool
 export declare function connectionsApplicationsStopParams(value: unknown): boolean;
 /** Validates the result of `connections.applications.stop`. */
 export declare function connectionsApplicationsStopResult(value: unknown): boolean;
+/** Validates the params of `connections.health`. */
+export declare function connectionsHealthParams(value: unknown): boolean;
+/** Validates the result of `connections.health`. */
+export declare function connectionsHealthResult(value: unknown): boolean;
 /** Validates the params of `connections.models.list`. */
 export declare function connectionsModelsListParams(value: unknown): boolean;
 /** Validates the result of `connections.models.list`. */

@@ -8,7 +8,7 @@ import type { ConversationDataFile, ConversationDataUpload } from '../analytics/
 import type { DataUploadCreateParams, DataUploadSelectParams, DataUploadSelectionResult, DataUploadTarget, DataUploadTargetParams } from '../analytics/DataUploadTargetTypes.js';
 import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
-import type { ConnectionApplicationsCheckMethod, ConnectionApplicationsActivityMethod, ConnectionApplicationsStopMethod, ConnectionApplicationsLogoutMethod, ConnectionApplicationsSetupMethod, ConnectionModelsListMethod, ConnectionToolsInstallMethod, ConnectionToolsRemoveMethod, ConnectionToolsStatusMethod } from '../connections/ConnectionTypes.js';
+import type { ConnectionApplicationsCheckMethod, ConnectionApplicationsActivityMethod, ConnectionApplicationsStopMethod, ConnectionApplicationsLogoutMethod, ConnectionApplicationsSetupMethod, ConnectionHealthMethod, ConnectionModelsListMethod, ConnectionToolsInstallMethod, ConnectionToolsRemoveMethod, ConnectionToolsStatusMethod } from '../connections/ConnectionTypes.js';
 import type { Budget, BudgetEnforcement, BudgetPeriod, CreditScope, CreditSummary } from '../credit/Types.js';
 import type { WalletHistoryPage, WalletSnapshot } from '../credit/WalletReadTypes.js';
 import type { SpendPage, SpendParams } from '../credit/SpendTypes.js';
@@ -670,6 +670,8 @@ export interface GatewayMethods {
     readonly 'connections.tools.remove': ConnectionToolsRemoveMethod;
     /** List chat models the user connected with their own key or subscription. */
     readonly 'connections.models.list': ConnectionModelsListMethod;
+    /** Read the account's connection holds (out of quota, signed out, unreachable) and measured usage. */
+    readonly 'connections.health': ConnectionHealthMethod;
     /** Read the account's Maestro policy. */
     readonly 'maestro.policy.get': MaestroPolicyGetMethod;
     /** Replace the account's Maestro policy when the revision still matches. */

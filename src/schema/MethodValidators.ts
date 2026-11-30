@@ -70,6 +70,8 @@ import {
     connectionsApplicationsSetupResult,
     connectionsApplicationsStopParams,
     connectionsApplicationsStopResult,
+    connectionsHealthParams,
+    connectionsHealthResult,
     connectionsModelsListParams,
     connectionsModelsListResult,
     connectionsToolsInstallParams,
@@ -679,6 +681,7 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
         params: connectionsApplicationsStopParams,
         result: connectionsApplicationsStopResult,
     },
+    'connections.health': { params: connectionsHealthParams, result: connectionsHealthResult },
     'connections.models.list': {
         params: connectionsModelsListParams,
         result: connectionsModelsListResult,

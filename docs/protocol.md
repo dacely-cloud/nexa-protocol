@@ -3748,6 +3748,38 @@ Module: `nexa-protocol/connections/ConnectionTypes.js`.
 | `params` | Yes      | [ConnectionApplicationStopRequest](protocol.md#connectionapplicationstoprequest) |             |
 | `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity)       |             |
 
+## ConnectionHealthMethod
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+`connections.health` contract.
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConnectionHealthRequest](protocol.md#connectionhealthrequest) |             |
+| `result` | Yes      | [ConnectionHealthPage](protocol.md#connectionhealthpage)       |             |
+
+## ConnectionHealthPage
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+The account's connection holds and measured usage.
+
+| Field   | Required | Type                                                            | Description                                             |
+| ------- | -------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| `holds` | Yes      | Array of [ConnectionRouteHold](protocol.md#connectionroutehold) | Holds in force, earliest end first.                     |
+| `usage` | Yes      | Array of [ConnectionUsage](protocol.md#connectionusage)         | One entry per connected subscription and saved API key. |
+
+## ConnectionHealthRequest
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+Reads the health of the account's connections.
+
+| Field     | Required | Type      | Description                                                                  |
+| --------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `refresh` | No       | `boolean` | Ask the providers for usage now; a measurement under a minute old is reused. |
+
 ## ConnectionModelsListMethod
 
 Module: `nexa-protocol/connections/ConnectionTypes.js`.
@@ -3758,6 +3790,30 @@ Module: `nexa-protocol/connections/ConnectionTypes.js`.
 | -------- | -------- | -------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
 | `result` | Yes      | [ChatModelsPage](protocol.md#chatmodelspage)       |             |
+
+## ConnectionRouteHold
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+One connection, or one model on it, held out of use for the account until a time.
+
+| Field    | Required | Type                                                           | Description                                                                               |
+| -------- | -------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `at`     | Yes      | `integer`                                                      | When the hold was recorded, in epoch milliseconds.                                        |
+| `detail` | Yes      | `string`                                                       | The provider's signal, sanitized and bounded.                                             |
+| `kind`   | Yes      | [ConnectionRouteHoldKind](protocol.md#connectionrouteholdkind) |                                                                                           |
+| `model`  | No       | `string`                                                       | The model's name when only that model of the connection is held.                          |
+| `route`  | Yes      | `string`                                                       | The connection: `plan:<application>` for a subscription, `key:<provider>` for an API key. |
+| `stated` | Yes      | `boolean`                                                      | True when the provider stated `until` itself; false when Nexa chose how long to wait.     |
+| `until`  | Yes      | `integer`                                                      | When the connection is tried again, in epoch milliseconds; for a spent quota, its reset.  |
+
+## ConnectionRouteHoldKind
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+Why a connection cannot serve right now, as the account's route-health record holds it.
+
+Type: `"model-unavailable"` / `"no-credit"` / `"out-of-quota"` / `"rate-limited"` / `"signed-out"` / `"unreachable"`.
 
 ## ConnectionToolsInstallMethod
 
@@ -3791,6 +3847,32 @@ Module: `nexa-protocol/connections/ConnectionTypes.js`.
 | -------- | -------- | -------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
 | `result` | Yes      | [LicensedToolsPage](protocol.md#licensedtoolspage) |             |
+
+## ConnectionUsage
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+What one connection's provider reports about its usage.
+
+| Field        | Required | Type                                                                | Description                                                                                 |
+| ------------ | -------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `exposed`    | Yes      | `boolean`                                                           | False when the provider exposes no usage figures for this kind of connection.               |
+| `measuredAt` | No       | `integer`                                                           | When the windows were measured, in epoch milliseconds; absent before the first measurement. |
+| `note`       | No       | `string`                                                            | Why there are no current figures, in plain words, when that is so.                          |
+| `route`      | Yes      | `string`                                                            | The connection, as in {@link ConnectionRouteHold.route}.                                    |
+| `windows`    | Yes      | Array of [ConnectionUsageWindow](protocol.md#connectionusagewindow) | The last measurement's windows; empty before the first measurement.                         |
+
+## ConnectionUsageWindow
+
+Module: `nexa-protocol/connections/ConnectionTypes.js`.
+
+One usage window of a connection, as its provider measured it.
+
+| Field         | Required | Type      | Description                                                                          |
+| ------------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `label`       | Yes      | `string`  | What the window counts, such as "5-hour limit", "Weekly limit" or a model's name.    |
+| `resetsAt`    | No       | `integer` | When the window resets, in epoch milliseconds; absent when the provider did not say. |
+| `usedPercent` | Yes      | `number`  | Share of the window used, in percent; above 100 when usage ran past the cap.         |
 
 ## ConnectorAccountFileRequest
 
@@ -10719,6 +10801,7 @@ Every gateway method with its params and result; the method name is the key.
 | `connections.applications.logout`     | Yes      | Object (fields below) |                                                                                                        |
 | `connections.applications.setup`      | Yes      | Object (fields below) | `connections.applications.setup` contract.                                                             |
 | `connections.applications.stop`       | Yes      | Object (fields below) |                                                                                                        |
+| `connections.health`                  | Yes      | Object (fields below) | `connections.health` contract.                                                                         |
 | `connections.models.list`             | Yes      | Object (fields below) | `connections.models.list` contract.                                                                    |
 | `connections.tools.install`           | Yes      | Object (fields below) | `connections.tools.install` contract.                                                                  |
 | `connections.tools.remove`            | Yes      | Object (fields below) | `connections.tools.remove` contract.                                                                   |
@@ -11227,6 +11310,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [ConnectionApplicationStopRequest](protocol.md#connectionapplicationstoprequest) |             |
 | `result` | Yes      | [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity)       |             |
+
+**connections.health**
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConnectionHealthRequest](protocol.md#connectionhealthrequest) |             |
+| `result` | Yes      | [ConnectionHealthPage](protocol.md#connectionhealthpage)       |             |
 
 **connections.models.list**
 

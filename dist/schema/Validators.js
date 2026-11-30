@@ -415,6 +415,14 @@ export function connectionsApplicationsStopParams(value) {
 export function connectionsApplicationsStopResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.applications.stop/properties/result', value);
 }
+/** Validates the params of `connections.health`. */
+export function connectionsHealthParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.health/properties/params', value);
+}
+/** Validates the result of `connections.health`. */
+export function connectionsHealthResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/connections.health/properties/result', value);
+}
 /** Validates the params of `connections.models.list`. */
 export function connectionsModelsListParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/connections.models.list/properties/params', value);

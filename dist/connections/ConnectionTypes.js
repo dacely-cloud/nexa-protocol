@@ -23,6 +23,21 @@ export const ConnectionApplicationTaskSource = {
     Chat: 'chat',
     Workflow: 'workflow',
 };
+/** Why a connection cannot serve right now, as the account's route-health record holds it. */
+export const ConnectionRouteHoldKind = {
+    /** The plan's or key's usage quota is spent; it serves again at its reset. */
+    OutOfQuota: 'out-of-quota',
+    /** The account behind the connection has no credit left. */
+    NoCredit: 'no-credit',
+    /** A short throttle by the provider. */
+    RateLimited: 'rate-limited',
+    /** The provider rejected the sign-in or the key. */
+    SignedOut: 'signed-out',
+    /** The plan or key does not serve one of the models it listed. */
+    ModelUnavailable: 'model-unavailable',
+    /** The provider could not be reached. */
+    Unreachable: 'unreachable',
+};
 /** Who runs a chat model the user selected. */
 export const ChatModelSource = {
     /** The user's own provider API key, called from Nexa with direct billing. */

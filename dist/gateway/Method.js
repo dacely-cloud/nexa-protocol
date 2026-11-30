@@ -71,6 +71,8 @@ export var Method;
     Method["ConnectionsApplicationsSetup"] = "connections.applications.setup";
     /** Calls `connections.applications.stop`. */
     Method["ConnectionsApplicationsStop"] = "connections.applications.stop";
+    /** Calls `connections.health`. */
+    Method["ConnectionsHealth"] = "connections.health";
     /** Calls `connections.models.list`. */
     Method["ConnectionsModelsList"] = "connections.models.list";
     /** Calls `connections.tools.install`. */

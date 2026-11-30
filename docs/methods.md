@@ -1,6 +1,6 @@
 # RPC reference
 
-All 298 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 297 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 299 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 298 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -35,6 +35,7 @@ All 298 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [connections.applications.logout](#connectionsapplicationslogout)
 - [connections.applications.setup](#connectionsapplicationssetup)
 - [connections.applications.stop](#connectionsapplicationsstop)
+- [connections.health](#connectionshealth)
 - [connections.models.list](#connectionsmodelslist)
 - [connections.tools.install](#connectionstoolsinstall)
 - [connections.tools.remove](#connectionstoolsremove)
@@ -1063,6 +1064,27 @@ Parameters: [ConnectionApplicationStopRequest](protocol.md#connectionapplication
 | `taskId`      | Yes      | `string`                                                                       |             |
 
 Result: [ConnectionApplicationActivity](protocol.md#connectionapplicationactivity).
+
+## connections.health
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.ConnectionsHealth> = {};
+const result: ResultOf<typeof Method.ConnectionsHealth> = await client.call(
+    Method.ConnectionsHealth,
+    params,
+);
+```
+
+Parameters: [ConnectionHealthRequest](protocol.md#connectionhealthrequest).
+
+| Field     | Required | Type      | Description                                                                  |
+| --------- | -------- | --------- | ---------------------------------------------------------------------------- |
+| `refresh` | No       | `boolean` | Ask the providers for usage now; a measurement under a minute old is reused. |
+
+Result: [ConnectionHealthPage](protocol.md#connectionhealthpage).
 
 ## connections.models.list
 
