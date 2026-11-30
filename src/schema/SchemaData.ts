@@ -34328,7 +34328,9 @@ export const schema: Schema = {
                 'Bounded live activity and time spent in this stage; it is not a completion estimate.',
             properties: {
                 detail: {
-                    maxLength: 300,
+                    description:
+                        "The complete stage note, never cut to fit: the longest a producer writes is a quick decision's\nactions plus its 240-character note (under 750 characters). Clients shorten it for display only.",
+                    maxLength: 1000,
                     type: 'string',
                 },
                 elapsedSeconds: {

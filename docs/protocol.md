@@ -18753,12 +18753,12 @@ Module: `nexa-protocol/agent/TurnActivityTypes.js`.
 
 Bounded live activity and time spent in this stage; it is not a completion estimate.
 
-| Field            | Required | Type                                               | Description |
-| ---------------- | -------- | -------------------------------------------------- | ----------- |
-| `detail`         | Yes      | `string`                                           |             |
-| `elapsedSeconds` | Yes      | `number`                                           |             |
-| `phase`          | Yes      | [TurnActivityPhase](protocol.md#turnactivityphase) |             |
-| `type`           | Yes      | `"turn-activity"`                                  |             |
+| Field            | Required | Type                                               | Description                                                                                    |
+| ---------------- | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `detail`         | Yes      | `string`                                           | The complete stage note, never cut to fit: the longest a producer writes is a quick decision's |
+| `elapsedSeconds` | Yes      | `number`                                           |                                                                                                |
+| `phase`          | Yes      | [TurnActivityPhase](protocol.md#turnactivityphase) |                                                                                                |
+| `type`           | Yes      | `"turn-activity"`                                  |                                                                                                |
 
 ## TurnActivityPhase
 

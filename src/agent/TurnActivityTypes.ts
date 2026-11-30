@@ -20,7 +20,12 @@ export type TurnActivityPhase = (typeof TurnActivityPhase)[keyof typeof TurnActi
 export interface TurnActivityEvent {
     readonly type: 'turn-activity';
     readonly phase: TurnActivityPhase;
-    /** @maxLength 300 */
+    /**
+     * The complete stage note, never cut to fit: the longest a producer writes is a quick decision's
+     * actions plus its 240-character note (under 750 characters). Clients shorten it for display only.
+     *
+     * @maxLength 1000
+     */
     readonly detail: string;
     /** @minimum 0
      * @maximum 2147483647
