@@ -430,6 +430,8 @@ export declare enum Method {
     SessionsSubscribe = "sessions.subscribe",
     /** Calls `sessions.transcript`. */
     SessionsTranscript = "sessions.transcript",
+    /** Calls `sessions.turnReceipt`. */
+    SessionsTurnReceipt = "sessions.turnReceipt",
     /** Calls `sessions.unpin`. */
     SessionsUnpin = "sessions.unpin",
     /** Calls `sessions.unsubscribe`. */

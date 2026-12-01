@@ -432,6 +432,8 @@ import {
     sessionsSubscribeResult,
     sessionsTranscriptParams,
     sessionsTranscriptResult,
+    sessionsTurnReceiptParams,
+    sessionsTurnReceiptResult,
     sessionsUnpinParams,
     sessionsUnpinResult,
     sessionsUnsubscribeParams,
@@ -1051,6 +1053,10 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'sessions.sprint': { params: sessionsSprintParams, result: sessionsSprintResult },
     'sessions.subscribe': { params: sessionsSubscribeParams, result: sessionsSubscribeResult },
     'sessions.transcript': { params: sessionsTranscriptParams, result: sessionsTranscriptResult },
+    'sessions.turnReceipt': {
+        params: sessionsTurnReceiptParams,
+        result: sessionsTurnReceiptResult,
+    },
     'sessions.unpin': { params: sessionsUnpinParams, result: sessionsUnpinResult },
     'sessions.unsubscribe': {
         params: sessionsUnsubscribeParams,

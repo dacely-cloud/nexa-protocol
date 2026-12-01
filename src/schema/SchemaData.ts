@@ -22476,6 +22476,27 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.turnReceipt': {
+                    description:
+                        "Exact raw transcript range of the accepted turn's durable terminal record, once committed.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionTurnReceiptParams',
+                        },
+                        result: {
+                            anyOf: [
+                                {
+                                    $ref: '#/definitions/SessionHistoryRange',
+                                },
+                                {
+                                    type: 'null',
+                                },
+                            ],
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.unpin': {
                     properties: {
                         params: {
@@ -23772,6 +23793,7 @@ export const schema: Schema = {
                 'sessions.sprint',
                 'sessions.subscribe',
                 'sessions.transcript',
+                'sessions.turnReceipt',
                 'sessions.unpin',
                 'sessions.unsubscribe',
                 'sessions.versions',
@@ -32981,6 +33003,19 @@ export const schema: Schema = {
             required: ['id'],
             type: 'object',
         },
+        SessionHistoryRange: {
+            description: 'Complete record boundaries for incremental history catch-up.',
+            properties: {
+                cursor: {
+                    type: 'string',
+                },
+                endCursor: {
+                    type: 'string',
+                },
+            },
+            required: ['cursor', 'endCursor'],
+            type: 'object',
+        },
         SessionHistoryRecord: {
             anyOf: [
                 {
@@ -33067,6 +33102,26 @@ export const schema: Schema = {
             },
             required: ['sessionId'],
             type: 'object',
+        },
+        SessionTurnReceiptParams: {
+            description:
+                'Looks up one completed turn using its gateway-accepted input in an owned conversation.',
+            properties: {
+                id: {
+                    type: 'string',
+                },
+                inputId: {
+                    type: 'string',
+                    pattern:
+                        '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+                },
+                streamId: {
+                    type: 'string',
+                },
+            },
+            required: ['id', 'inputId', 'streamId'],
+            type: 'object',
+            additionalProperties: false,
         },
         ShareCreateParams: {
             description: 'Creates a share.',

@@ -94,7 +94,7 @@ import type { BackgroundProcess, BackgroundProcessLog, BackgroundProcessRef, Pro
 import type { ConversationInput, ConversationPin, ConversationPinParams, ConversationPinsPage, ConversationPinsParams, ConversationRenameParams, ConversationRetryParams, ConversationRetryResult, ConversationUnpinParams } from './ConversationTypes.js';
 import type { GatewayLimits } from './GatewayLimits.js';
 import type { Scope } from './GatewayScopeTypes.js';
-import type { SessionHistoryPage, SessionHistoryParams } from './HistoryTypes.js';
+import type { SessionHistoryPage, SessionHistoryParams, SessionHistoryRange, SessionTurnReceiptParams } from './HistoryTypes.js';
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
 import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
@@ -1292,6 +1292,11 @@ export interface GatewayMethods {
     readonly 'sessions.transcript': {
         readonly params: SessionHistoryParams;
         readonly result: SessionHistoryPage;
+    };
+    /** Exact raw transcript range of the accepted turn's durable terminal record, once committed. */
+    readonly 'sessions.turnReceipt': {
+        readonly params: SessionTurnReceiptParams;
+        readonly result: SessionHistoryRange | null;
     };
     readonly 'sessions.delete': {
         readonly params: IdParams;

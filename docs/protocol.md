@@ -11028,6 +11028,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.sprint`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.subscribe`                  | Yes      | Object (fields below) | Session fan-out. Explicit rather than implied by scope: a `read` credential holds every                |
 | `sessions.transcript`                 | Yes      | Object (fields below) | Compact transcript blocks with original journal byte cursors.                                          |
+| `sessions.turnReceipt`                | Yes      | Object (fields below) | Exact raw transcript range of the accepted turn's durable terminal record, once committed.             |
 | `sessions.unpin`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.unsubscribe`                | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.versions`                   | Yes      | Object (fields below) | Every saved version of an owned conversation, the conversation itself included, oldest first.          |
@@ -12661,6 +12662,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------------- | ----------- |
 | `params` | Yes      | [SessionHistoryParams](protocol.md#sessionhistoryparams) |             |
 | `result` | Yes      | [SessionHistoryPage](protocol.md#sessionhistorypage)     |             |
+
+**sessions.turnReceipt**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionTurnReceiptParams](protocol.md#sessionturnreceiptparams) |             |
+| `result` | Yes      | [SessionHistoryRange](protocol.md#sessionhistoryrange) / `null`  |             |
 
 **sessions.unpin**
 
@@ -18060,6 +18068,17 @@ Byte cursors are decimal strings so large journals retain exact offsets.
 | `streamId`        | No       | `string`  |                                                                                          |
 | `workerId`        | No       | `string`  | Reads one worker's events from its owned parent, scoped to a response stream.            |
 
+## SessionHistoryRange
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Complete record boundaries for incremental history catch-up.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `cursor`    | Yes      | `string` |             |
+| `endCursor` | Yes      | `string` |             |
+
 ## SessionHistoryRecord
 
 Module: `nexa-protocol/gateway/HistoryTypes.js`.
@@ -18159,6 +18178,18 @@ Names one session, for the subscription methods.
 | Field       | Required | Type     | Description |
 | ----------- | -------- | -------- | ----------- |
 | `sessionId` | Yes      | `string` |             |
+
+## SessionTurnReceiptParams
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Looks up one completed turn using its gateway-accepted input in an owned conversation.
+
+| Field      | Required | Type     | Description |
+| ---------- | -------- | -------- | ----------- |
+| `id`       | Yes      | `string` |             |
+| `inputId`  | Yes      | `string` |             |
+| `streamId` | Yes      | `string` |             |
 
 ## ShareCreateParams
 

@@ -3687,6 +3687,22 @@ export function sessionsTranscriptResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `sessions.turnReceipt`. */
+export function sessionsTurnReceiptParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.turnReceipt/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.turnReceipt`. */
+export function sessionsTurnReceiptResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.turnReceipt/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `sessions.unpin`. */
 export function sessionsUnpinParams(value: unknown): boolean {
     return validator.validate(

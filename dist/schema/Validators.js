@@ -1869,6 +1869,14 @@ export function sessionsTranscriptParams(value) {
 export function sessionsTranscriptResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.transcript/properties/result', value);
 }
+/** Validates the params of `sessions.turnReceipt`. */
+export function sessionsTurnReceiptParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.turnReceipt/properties/params', value);
+}
+/** Validates the result of `sessions.turnReceipt`. */
+export function sessionsTurnReceiptResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.turnReceipt/properties/result', value);
+}
 /** Validates the params of `sessions.unpin`. */
 export function sessionsUnpinParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.unpin/properties/params', value);

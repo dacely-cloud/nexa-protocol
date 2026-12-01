@@ -952,6 +952,10 @@ export declare function sessionsSubscribeResult(value: unknown): boolean;
 export declare function sessionsTranscriptParams(value: unknown): boolean;
 /** Validates the result of `sessions.transcript`. */
 export declare function sessionsTranscriptResult(value: unknown): boolean;
+/** Validates the params of `sessions.turnReceipt`. */
+export declare function sessionsTurnReceiptParams(value: unknown): boolean;
+/** Validates the result of `sessions.turnReceipt`. */
+export declare function sessionsTurnReceiptResult(value: unknown): boolean;
 /** Validates the params of `sessions.unpin`. */
 export declare function sessionsUnpinParams(value: unknown): boolean;
 /** Validates the result of `sessions.unpin`. */

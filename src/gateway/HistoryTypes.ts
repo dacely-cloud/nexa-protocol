@@ -124,6 +124,13 @@ export interface SessionHistoryRange {
     readonly endCursor: string;
 }
 
+/** Looks up one completed turn using its gateway-accepted input in an owned conversation. */
+export interface SessionTurnReceiptParams {
+    readonly id: string;
+    readonly streamId: string;
+    readonly inputId: string;
+}
+
 /** A small live notification; large records remain in bounded authenticated pages. */
 export interface SessionHistoryData extends SessionHistoryRange {
     readonly sessionId: string;

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 299 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 298 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 299 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -216,6 +216,7 @@ All 299 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [sessions.sprint](#sessionssprint)
 - [sessions.subscribe](#sessionssubscribe)
 - [sessions.transcript](#sessionstranscript)
+- [sessions.turnReceipt](#sessionsturnreceipt)
 - [sessions.unpin](#sessionsunpin)
 - [sessions.unsubscribe](#sessionsunsubscribe)
 - [sessions.versions](#sessionsversions)
@@ -5906,6 +5907,33 @@ Parameters: [SessionHistoryParams](protocol.md#sessionhistoryparams).
 | `workerId`        | No       | `string`  | Reads one worker's events from its owned parent, scoped to a response stream.            |
 
 Result: [SessionHistoryPage](protocol.md#sessionhistorypage).
+
+## sessions.turnReceipt
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsTurnReceipt> = {
+    id: 'YOUR_ID',
+    inputId: 'YOUR_INPUTID',
+    streamId: 'YOUR_STREAMID',
+};
+const result: ResultOf<typeof Method.SessionsTurnReceipt> = await client.call(
+    Method.SessionsTurnReceipt,
+    params,
+);
+```
+
+Parameters: [SessionTurnReceiptParams](protocol.md#sessionturnreceiptparams).
+
+| Field      | Required | Type     | Description |
+| ---------- | -------- | -------- | ----------- |
+| `id`       | Yes      | `string` |             |
+| `inputId`  | Yes      | `string` |             |
+| `streamId` | Yes      | `string` |             |
+
+Result: [SessionHistoryRange](protocol.md#sessionhistoryrange) / `null`.
 
 ## sessions.unpin
 

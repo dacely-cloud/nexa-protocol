@@ -433,6 +433,8 @@ export var Method;
     Method["SessionsSubscribe"] = "sessions.subscribe";
     /** Calls `sessions.transcript`. */
     Method["SessionsTranscript"] = "sessions.transcript";
+    /** Calls `sessions.turnReceipt`. */
+    Method["SessionsTurnReceipt"] = "sessions.turnReceipt";
     /** Calls `sessions.unpin`. */
     Method["SessionsUnpin"] = "sessions.unpin";
     /** Calls `sessions.unsubscribe`. */
