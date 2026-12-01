@@ -18,6 +18,11 @@
  * ordinary environment of the connection, so a turn that names its source may use it without
  * naming it. The client discards every replica when its source is detached or the connection
  * closes.
+ *
+ * Keys: when the gateway advertises `features.attachedEnvironmentKeys`, a client may attach an
+ * environment with {@link AttachEnvironmentParams.key}. Such an environment outlives the connection
+ * that attached it: its turns keep running while the client reconnects, and the client attaches it
+ * again with the same key, gets the same id back, and receives again every request still waiting.
  */
 /** Operating systems an attached environment can report. */
 export declare const AttachedEnvironmentPlatform: {
@@ -91,6 +96,19 @@ export interface AttachEnvironmentParams {
      * `attachedReplicas`.
      */
     readonly replicaOf?: string;
+    /**
+     * A stable key the client chooses for this environment. Attaching again with the same key by
+     * the same principal (after a reconnect, a gateway restart or through another replica) returns
+     * the same id, so the turns that named it continue; operations that were waiting for the
+     * environment are sent again under their original request ids, so a client that already ran
+     * one answers it again without running it twice. A keyed environment outlives its connection
+     * and is detached only by `environments.detach`. Never set on a replica. Send only when the
+     * gateway advertises `attachedEnvironmentKeys`.
+     *
+     * @minLength 1
+     * @maxLength 256
+     */
+    readonly key?: string;
 }
 /** An attached environment. */
 export interface AttachedEnvironment {

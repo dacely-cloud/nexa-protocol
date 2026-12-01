@@ -488,6 +488,12 @@ export interface GatewayFeatures {
      * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.
      */
     readonly attachedReplicas?: true;
+    /**
+     * Attached environments may be attached with a `key`, which keeps their id across reconnects,
+     * gateway restarts and replicas, and keeps them (and the turns that use them) alive while their
+     * client reconnects.
+     */
+    readonly attachedEnvironmentKeys?: true;
     /** Per-turn optional AI completion audits retain mandatory local checks. */
     readonly modelReview?: true;
     /** The gateway honors an explicit reply model and Maestro options on saved-message versions. */

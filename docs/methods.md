@@ -3904,6 +3904,7 @@ Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 | Field          | Required | Type                                                                   | Description                                                                                 |
 | -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
+| `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
 | `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
 | `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |

@@ -972,6 +972,7 @@ Describes an environment to attach.
 | Field          | Required | Type                                                                   | Description                                                                                 |
 | -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
+| `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
 | `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
 | `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |
@@ -10695,6 +10696,7 @@ Methods, events, and additive capabilities supported by this gateway.
 
 | Field                          | Required | Type                                               | Description                                                                                    |
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,    |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
 | `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |

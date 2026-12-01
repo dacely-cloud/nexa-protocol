@@ -2098,6 +2098,12 @@ export const schema = {
                     type: 'string',
                     maxLength: 4000,
                 },
+                key: {
+                    description: 'A stable key the client chooses for this environment. Attaching again with the same key by\nthe same principal (after a reconnect, a gateway restart or through another replica) returns\nthe same id, so the turns that named it continue; operations that were waiting for the\nenvironment are sent again under their original request ids, so a client that already ran\none answers it again without running it twice. A keyed environment outlives its connection\nand is detached only by `environments.detach`. Never set on a replica. Send only when the\ngateway advertises `attachedEnvironmentKeys`.',
+                    maxLength: 256,
+                    minLength: 1,
+                    type: 'string',
+                },
                 name: {
                     description: 'User-facing name, such as "CI container".',
                     type: 'string',
@@ -18539,6 +18545,11 @@ export const schema = {
         GatewayFeatures: {
             description: 'Methods, events, and additive capabilities supported by this gateway.',
             properties: {
+                attachedEnvironmentKeys: {
+                    const: true,
+                    description: 'Attached environments may be attached with a `key`, which keeps their id across reconnects,\ngateway restarts and replicas, and keeps them (and the turns that use them) alive while their\nclient reconnects.',
+                    type: 'boolean',
+                },
                 attachedEnvironments: {
                     const: true,
                     description: 'Clients can attach their own environments and serve `environment.request` events.',
