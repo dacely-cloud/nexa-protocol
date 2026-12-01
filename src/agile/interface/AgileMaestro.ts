@@ -179,8 +179,9 @@ export interface AgileMaestroNode {
     readonly level: AgileMaestroLevel;
     /** The node it refines: null for the epic, the run id for a story, a story or task for a task. */
     readonly parentId: string | null;
+    /** The subtask's title, or the run's title for the epic; never cut. */
     readonly title: string;
-    /** What it produces, in plain words. */
+    /** What it produces, in plain words; never cut. Clients fold long goals for display. */
     readonly goal: string;
     /** Sibling nodes that must finish before it starts. */
     readonly dependsOn: readonly string[];
@@ -271,10 +272,11 @@ export interface AgileMaestroChannelEntry {
 /** One Maestro run of the conversation and its whole task tree. */
 export interface AgileMaestroRun {
     readonly runId: string;
+    /** The run's title as its `run` updates carry it; never cut. */
     readonly title: string;
     readonly goal: MaestroGoal;
     readonly state: MaestroAgentState;
-    /** Why the run stopped or failed, in plain words, when it did. */
+    /** Why the run stopped or failed, in plain words, when it did; never cut. */
     readonly reason?: string;
     /** Decimal epoch milliseconds. */
     readonly startedAt: string;

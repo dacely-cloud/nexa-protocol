@@ -449,7 +449,7 @@ One node of a Maestro run's task tree as an agile item.
 | `dependsOn`    | Yes      | Array of `string`                                                         | Sibling nodes that must finish before it starts.                                                    |
 | `environment`  | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref)                | The environment its work runs on, once placed.                                                      |
 | `finishedAt`   | No       | `string`                                                                  | Decimal epoch milliseconds the node finished.                                                       |
-| `goal`         | Yes      | `string`                                                                  | What it produces, in plain words.                                                                   |
+| `goal`         | Yes      | `string`                                                                  | What it produces, in plain words; never cut. Clients fold long goals for display.                   |
 | `id`           | Yes      | `string`                                                                  | The subtask id, or the run id for the epic.                                                         |
 | `level`        | Yes      | [AgileMaestroLevel](protocol.md#agilemaestrolevel)                        |                                                                                                     |
 | `parentId`     | Yes      | `null,string`                                                             | The node it refines: null for the epic, the run id for a story, a story or task for a task.         |
@@ -458,7 +458,7 @@ One node of a Maestro run's task tree as an agile item.
 | `startedAt`    | No       | `string`                                                                  | Decimal epoch milliseconds the node started.                                                        |
 | `state`        | Yes      | [MaestroSubtaskState](protocol.md#maestrosubtaskstate)                    |                                                                                                     |
 | `status`       | Yes      | [PlanStepStatus](protocol.md#planstepstatus)                              |                                                                                                     |
-| `title`        | Yes      | `string`                                                                  |                                                                                                     |
+| `title`        | Yes      | `string`                                                                  | The subtask's title, or the run's title for the epic; never cut.                                    |
 | `usage`        | No       | [AgileMaestroUsage](protocol.md#agilemaestrousage)                        | What the node's own agents spent; absent until the meter attributed usage to them.                  |
 | `waits`        | No       | Array of [AgileMaestroWait](protocol.md#agilemaestrowait)                 | What the node waits for from other nodes right now, oldest first; absent when it waits for nothing. |
 
@@ -491,11 +491,11 @@ One Maestro run of the conversation and its whole task tree.
 | `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                    |                                                                                               |
 | `nodes`        | Yes      | Array of [AgileMaestroNode](protocol.md#agilemaestronode) | The epic first, then every subtask, parents before their children, siblings in order.         |
 | `omittedNodes` | Yes      | `integer`                                                 | Subtasks left out because the tree outgrew the board's bound; they remain in the run's trace. |
-| `reason`       | No       | `string`                                                  | Why the run stopped or failed, in plain words, when it did.                                   |
+| `reason`       | No       | `string`                                                  | Why the run stopped or failed, in plain words, when it did; never cut.                        |
 | `runId`        | Yes      | `string`                                                  |                                                                                               |
 | `startedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds.                                                                   |
 | `state`        | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)        |                                                                                               |
-| `title`        | Yes      | `string`                                                  |                                                                                               |
+| `title`        | Yes      | `string`                                                  | The run's title as its `run` updates carry it; never cut.                                     |
 | `updatedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds of the newest change shown.                                        |
 
 ## AgileMaestroSteerParams
@@ -14147,18 +14147,18 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A sub-agent changed state. Each sub-agent is a full Maestro.
 
-| Field         | Required | Type                                                       | Description                |
-| ------------- | -------- | ---------------------------------------------------------- | -------------------------- |
-| `activity`    | Yes      | `string`                                                   |                            |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                            |
-| `goal`        | Yes      | `string`                                                   |                            |
-| `kind`        | Yes      | `"agent"`                                                  |                            |
-| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                            |
-| `parentId`    | Yes      | `string`                                                   | The agent that started it. |
-| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                            |
-| `switches`    | Yes      | `integer`                                                  | Model switches so far.     |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                            |
-| `title`       | Yes      | `string`                                                   |                            |
+| Field         | Required | Type                                                       | Description                                                                            |
+| ------------- | -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `activity`    | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.             |
+| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                        |
+| `goal`        | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display. |
+| `kind`        | Yes      | `"agent"`                                                  |                                                                                        |
+| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                        |
+| `parentId`    | Yes      | `string`                                                   | The agent that started it.                                                             |
+| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                        |
+| `switches`    | Yes      | `integer`                                                  | Model switches so far.                                                                 |
+| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                        |
+| `title`       | Yes      | `string`                                                   |                                                                                        |
 
 ## MaestroBenchmark
 
@@ -14194,12 +14194,12 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Waits formed a cycle; the common parent of the agents in it decides how the work goes on.
 
-| Field     | Required | Type              | Description                                                              |
-| --------- | -------- | ----------------- | ------------------------------------------------------------------------ |
-| `action`  | Yes      | `"deadlock"`      |                                                                          |
-| `nodeIds` | Yes      | Array of `string` | The nodes of the cycle, in order.                                        |
-| `note`    | Yes      | `string`          | Who waits for whom and who decides how the work goes on, in plain words. |
-| `waitIds` | Yes      | Array of `string` | The waits of the cycle, in order.                                        |
+| Field     | Required | Type              | Description                                                                                   |
+| --------- | -------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| `action`  | Yes      | `"deadlock"`      |                                                                                               |
+| `nodeIds` | Yes      | Array of `string` | Every node of the cycle, in order; a cycle can hold every node of the run's tree, which is at |
+| `note`    | Yes      | `string`          | How many agents wait for each other and who decides how the work goes on, in plain words; the |
+| `waitIds` | Yes      | Array of `string` | Every wait of the cycle, in order.                                                            |
 
 ## MaestroChannelEntry
 
@@ -14249,12 +14249,12 @@ Variant 4: [MaestroChannelUnblock](protocol.md#maestrochannelunblock)
 
 Variant 5: [MaestroChannelDeadlock](protocol.md#maestrochanneldeadlock)
 
-| Field     | Required | Type              | Description                                                              |
-| --------- | -------- | ----------------- | ------------------------------------------------------------------------ |
-| `action`  | Yes      | `"deadlock"`      |                                                                          |
-| `nodeIds` | Yes      | Array of `string` | The nodes of the cycle, in order.                                        |
-| `note`    | Yes      | `string`          | Who waits for whom and who decides how the work goes on, in plain words. |
-| `waitIds` | Yes      | Array of `string` | The waits of the cycle, in order.                                        |
+| Field     | Required | Type              | Description                                                                                   |
+| --------- | -------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| `action`  | Yes      | `"deadlock"`      |                                                                                               |
+| `nodeIds` | Yes      | Array of `string` | Every node of the cycle, in order; a cycle can hold every node of the run's tree, which is at |
+| `note`    | Yes      | `string`          | How many agents wait for each other and who decides how the work goes on, in plain words; the |
+| `waitIds` | Yes      | Array of `string` | Every wait of the cycle, in order.                                                            |
 
 ## MaestroChannelMessage
 
@@ -14357,11 +14357,11 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 The connection currently serving a provider or model.
 
-| Field  | Required | Type                                                       | Description                                                            |
-| ------ | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `kind` | Yes      | [MaestroConnectionKind](protocol.md#maestroconnectionkind) |                                                                        |
-| `name` | Yes      | `string`                                                   | User-facing name, such as "Your Claude Code plan".                     |
-| `via`  | Yes      | `string`                                                   | The application id for plans, the key's provider for keys, or `nerva`. |
+| Field  | Required | Type                                                       | Description                                                                                    |
+| ------ | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `kind` | Yes      | [MaestroConnectionKind](protocol.md#maestroconnectionkind) |                                                                                                |
+| `name` | Yes      | `string`                                                   | User-facing name, such as "Your Claude Code plan". At most 200 characters: the longest Maestro |
+| `via`  | Yes      | `string`                                                   | The application id for plans, the key's provider for keys, or `nerva`.                         |
 
 ## MaestroConnectionKind
 
@@ -14383,7 +14383,7 @@ The live cost meter of a run: every call of every agent at any depth.
 | `cachedInputTokens` | Yes      | `integer`                                                 |                                                                                                                     |
 | `costMicros`        | Yes      | `string`                                                  | The run's tokens at each model's published API price, including plan-covered usage.                                 |
 | `inputTokens`       | Yes      | `integer`                                                 |                                                                                                                     |
-| `models`            | Yes      | Array of [MaestroModelCost](protocol.md#maestromodelcost) |                                                                                                                     |
+| `models`            | Yes      | Array of [MaestroModelCost](protocol.md#maestromodelcost) | One line per model and payer the run reached, every one of them; none is dropped or merged.                         |
 | `outputTokens`      | Yes      | `integer`                                                 |                                                                                                                     |
 | `payers`            | No       | Array of [MaestroPayerCost](protocol.md#maestropayercost) | What each payer recorded for the run's calls; absent on runs recorded before payers were split.                     |
 
@@ -14512,7 +14512,7 @@ Cost and tokens of one model reached through one payer within a run.
 | `costMicros`        | Yes      | `string`                                                   | What this model's tokens cost at its published API price, whoever paid: a plan's usage is        |
 | `inputTokens`       | Yes      | `integer`                                                  |                                                                                                  |
 | `model`             | Yes      | `string`                                                   |                                                                                                  |
-| `name`              | Yes      | `string`                                                   |                                                                                                  |
+| `name`              | Yes      | `string`                                                   | User-facing model name; for a model OpenRouter served in place of the one asked for, the         |
 | `outputTokens`      | Yes      | `integer`                                                  |                                                                                                  |
 | `priced`            | No       | `boolean`                                                  | False when no published price is known for this model, so `costMicros` is not an estimate.       |
 | `provider`          | Yes      | `string`                                                   | Provider family, such as `nerva`, `anthropic`, `openai`, `google` or `mistral`.                  |
@@ -14653,7 +14653,7 @@ Maestro decided how to arrange the work, or the arrangement changed.
 | `kind`     | Yes      | `"plan"`                                              |                                                                                 |
 | `pattern`  | Yes      | [MaestroPattern](protocol.md#maestropattern)          |                                                                                 |
 | `subtasks` | Yes      | Array of [MaestroSubtask](protocol.md#maestrosubtask) | Every subtask of the current tree; siblings appear in the order they are shown. |
-| `summary`  | Yes      | `string`                                              | The quick decision in plain words.                                              |
+| `summary`  | Yes      | `string`                                              | The quick decision in plain words; complete, never cut.                         |
 
 ## MaestroPlatform
 
@@ -14851,15 +14851,15 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Maestro chose or changed the model doing the work.
 
-| Field      | Required | Type                                                   | Description                                                  |
-| ---------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------ |
-| `cause`    | Yes      | [MaestroRouteCause](protocol.md#maestroroutecause)     |                                                              |
-| `failure`  | No       | [MaestroFailureClass](protocol.md#maestrofailureclass) | Present when the cause is a failure or a refusal.            |
-| `kind`     | Yes      | `"route"`                                              |                                                              |
-| `model`    | Yes      | [MaestroModelUse](protocol.md#maestromodeluse)         |                                                              |
-| `previous` | No       | [MaestroModelUse](protocol.md#maestromodeluse)         | The model it replaced, absent for the first choice.          |
-| `reason`   | Yes      | `string`                                               | Plain-words reason, such as "the plan needs deep reasoning". |
-| `role`     | Yes      | [MaestroRole](protocol.md#maestrorole)                 |                                                              |
+| Field      | Required | Type                                                   | Description                                                                               |
+| ---------- | -------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `cause`    | Yes      | [MaestroRouteCause](protocol.md#maestroroutecause)     |                                                                                           |
+| `failure`  | No       | [MaestroFailureClass](protocol.md#maestrofailureclass) | Present when the cause is a failure or a refusal.                                         |
+| `kind`     | Yes      | `"route"`                                              |                                                                                           |
+| `model`    | Yes      | [MaestroModelUse](protocol.md#maestromodeluse)         |                                                                                           |
+| `previous` | No       | [MaestroModelUse](protocol.md#maestromodeluse)         | The model it replaced, absent for the first choice.                                       |
+| `reason`   | Yes      | `string`                                               | Plain-words reason, such as "the plan needs deep reasoning". Complete, never cut; clients |
+| `role`     | Yes      | [MaestroRole](protocol.md#maestrorole)                 |                                                                                           |
 
 ## MaestroRunParams
 
@@ -14892,7 +14892,7 @@ A finished or running Maestro run.
 | `state`        | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)        |                                                                                                                 |
 | `switches`     | Yes      | `integer`                                                 |                                                                                                                 |
 | `tests`        | Yes      | [MaestroTestTally](protocol.md#maestrotesttally)          |                                                                                                                 |
-| `title`        | Yes      | `string`                                                  |                                                                                                                 |
+| `title`        | Yes      | `string`                                                  | As {@link MaestroRunUpdate.title}.                                                                              |
 
 ## MaestroRunTrace
 
@@ -14912,13 +14912,13 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A run started or finished.
 
-| Field    | Required | Type                                               | Description                                                                                             |
-| -------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `goal`   | Yes      | [MaestroGoal](protocol.md#maestrogoal)             |                                                                                                         |
-| `kind`   | Yes      | `"run"`                                            |                                                                                                         |
-| `reason` | No       | `string`                                           | Why the run stopped or failed, in plain words; absent while running and on runs that finished normally. |
-| `state`  | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                                         |
-| `title`  | Yes      | `string`                                           |                                                                                                         |
+| Field    | Required | Type                                               | Description                                                                                   |
+| -------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `goal`   | Yes      | [MaestroGoal](protocol.md#maestrogoal)             |                                                                                               |
+| `kind`   | Yes      | `"run"`                                            |                                                                                               |
+| `reason` | No       | `string`                                           | Why the run stopped or failed, in plain words; absent while running and on runs that finished |
+| `state`  | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                               |
+| `title`  | Yes      | `string`                                           | The request's first line in full; when that line is longer than this field allows, its first  |
 
 ## MaestroRunsGetMethod
 
@@ -14988,9 +14988,9 @@ One node of a plan's task tree.
 | Field           | Required | Type                                                   | Description                                                                                            |
 | --------------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | `agentId`       | No       | `string`                                               | The sub-agent running it, matching that agent's `agentId` in its events; absent when the lead runs it. |
-| `dependsOn`     | Yes      | Array of `string`                                      | Ids of subtasks in the same plan update that must finish before this one starts.                       |
+| `dependsOn`     | Yes      | Array of `string`                                      | Ids of subtasks in the same plan update that must finish before this one starts, each named            |
 | `environmentId` | No       | `string`                                               | The environment it will run on, when known.                                                            |
-| `goal`          | No       | `string`                                               | What this subtask produces, in plain words.                                                            |
+| `goal`          | No       | `string`                                               | What this subtask produces, in plain words; complete, never cut. Clients fold long goals for display.  |
 | `id`            | Yes      | `string`                                               |                                                                                                        |
 | `model`         | No       | [MaestroModelUse](protocol.md#maestromodeluse)         | The model, reasoning effort and connection chosen to do it; set on subtasks that run as one unit.      |
 | `parentId`      | No       | `string`                                               | The subtask this one refines, by its id in the same plan update; absent when top-level.                |
@@ -15042,25 +15042,25 @@ Union of every Maestro update.
 
 Variant 1: [MaestroRunUpdate](protocol.md#maestrorunupdate)
 
-| Field    | Required | Type                                               | Description                                                                                             |
-| -------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `goal`   | Yes      | [MaestroGoal](protocol.md#maestrogoal)             |                                                                                                         |
-| `kind`   | Yes      | `"run"`                                            |                                                                                                         |
-| `reason` | No       | `string`                                           | Why the run stopped or failed, in plain words; absent while running and on runs that finished normally. |
-| `state`  | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                                         |
-| `title`  | Yes      | `string`                                           |                                                                                                         |
+| Field    | Required | Type                                               | Description                                                                                   |
+| -------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `goal`   | Yes      | [MaestroGoal](protocol.md#maestrogoal)             |                                                                                               |
+| `kind`   | Yes      | `"run"`                                            |                                                                                               |
+| `reason` | No       | `string`                                           | Why the run stopped or failed, in plain words; absent while running and on runs that finished |
+| `state`  | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                               |
+| `title`  | Yes      | `string`                                           | The request's first line in full; when that line is longer than this field allows, its first  |
 
 Variant 2: [MaestroRouteUpdate](protocol.md#maestrorouteupdate)
 
-| Field      | Required | Type                                                   | Description                                                  |
-| ---------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------ |
-| `cause`    | Yes      | [MaestroRouteCause](protocol.md#maestroroutecause)     |                                                              |
-| `failure`  | No       | [MaestroFailureClass](protocol.md#maestrofailureclass) | Present when the cause is a failure or a refusal.            |
-| `kind`     | Yes      | `"route"`                                              |                                                              |
-| `model`    | Yes      | [MaestroModelUse](protocol.md#maestromodeluse)         |                                                              |
-| `previous` | No       | [MaestroModelUse](protocol.md#maestromodeluse)         | The model it replaced, absent for the first choice.          |
-| `reason`   | Yes      | `string`                                               | Plain-words reason, such as "the plan needs deep reasoning". |
-| `role`     | Yes      | [MaestroRole](protocol.md#maestrorole)                 |                                                              |
+| Field      | Required | Type                                                   | Description                                                                               |
+| ---------- | -------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `cause`    | Yes      | [MaestroRouteCause](protocol.md#maestroroutecause)     |                                                                                           |
+| `failure`  | No       | [MaestroFailureClass](protocol.md#maestrofailureclass) | Present when the cause is a failure or a refusal.                                         |
+| `kind`     | Yes      | `"route"`                                              |                                                                                           |
+| `model`    | Yes      | [MaestroModelUse](protocol.md#maestromodeluse)         |                                                                                           |
+| `previous` | No       | [MaestroModelUse](protocol.md#maestromodeluse)         | The model it replaced, absent for the first choice.                                       |
+| `reason`   | Yes      | `string`                                               | Plain-words reason, such as "the plan needs deep reasoning". Complete, never cut; clients |
+| `role`     | Yes      | [MaestroRole](protocol.md#maestrorole)                 |                                                                                           |
 
 Variant 3: [MaestroEnvironmentUpdate](protocol.md#maestroenvironmentupdate)
 
@@ -15078,22 +15078,22 @@ Variant 4: [MaestroPlanUpdate](protocol.md#maestroplanupdate)
 | `kind`     | Yes      | `"plan"`                                              |                                                                                 |
 | `pattern`  | Yes      | [MaestroPattern](protocol.md#maestropattern)          |                                                                                 |
 | `subtasks` | Yes      | Array of [MaestroSubtask](protocol.md#maestrosubtask) | Every subtask of the current tree; siblings appear in the order they are shown. |
-| `summary`  | Yes      | `string`                                              | The quick decision in plain words.                                              |
+| `summary`  | Yes      | `string`                                              | The quick decision in plain words; complete, never cut.                         |
 
 Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
-| Field         | Required | Type                                                       | Description                |
-| ------------- | -------- | ---------------------------------------------------------- | -------------------------- |
-| `activity`    | Yes      | `string`                                                   |                            |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                            |
-| `goal`        | Yes      | `string`                                                   |                            |
-| `kind`        | Yes      | `"agent"`                                                  |                            |
-| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                            |
-| `parentId`    | Yes      | `string`                                                   | The agent that started it. |
-| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                            |
-| `switches`    | Yes      | `integer`                                                  | Model switches so far.     |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                            |
-| `title`       | Yes      | `string`                                                   |                            |
+| Field         | Required | Type                                                       | Description                                                                            |
+| ------------- | -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `activity`    | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.             |
+| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                        |
+| `goal`        | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display. |
+| `kind`        | Yes      | `"agent"`                                                  |                                                                                        |
+| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                        |
+| `parentId`    | Yes      | `string`                                                   | The agent that started it.                                                             |
+| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                        |
+| `switches`    | Yes      | `integer`                                                  | Model switches so far.                                                                 |
+| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                        |
+| `title`       | Yes      | `string`                                                   |                                                                                        |
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
@@ -16750,9 +16750,9 @@ Module: `nexa-protocol/credit/SpendTypes.js`.
 
 What one reply's model calls cost, by who paid; its sub-agents included.
 
-| Field   | Required | Type                                        | Description |
-| ------- | -------- | ------------------------------------------- | ----------- |
-| `lines` | Yes      | Array of [SpendLine](protocol.md#spendline) |             |
+| Field   | Required | Type                                        | Description                                                                         |
+| ------- | -------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `lines` | Yes      | Array of [SpendLine](protocol.md#spendline) | One line per model and payer the reply reached, every one of them; none is dropped. |
 
 ## RequirementState
 

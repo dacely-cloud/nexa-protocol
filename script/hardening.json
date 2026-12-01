@@ -1684,7 +1684,7 @@
                 "maxLength": 128
             },
             "properties/name": {
-                "maxLength": 120
+                "maxLength": 200
             }
         },
         "MaestroModelUse": {
@@ -1927,7 +1927,7 @@
                 "maxLength": 300
             },
             "properties/dependsOn": {
-                "maxItems": 256
+                "maxItems": 4096
             },
             "properties/dependsOn/items": {
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
@@ -1942,7 +1942,7 @@
                 "maxLength": 128
             },
             "properties/goal": {
-                "maxLength": 500
+                "maxLength": 16000
             },
             "properties/agentId": {
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
@@ -1962,7 +1962,7 @@
                 "maxLength": 128
             },
             "properties/name": {
-                "maxLength": 120
+                "maxLength": 300
             },
             "properties/costMicros": {
                 "pattern": "^(0|[1-9][0-9]{0,18})$",
@@ -1982,7 +1982,7 @@
                 "maxLength": 19
             },
             "properties/models": {
-                "maxItems": 512
+                "maxItems": 4096
             },
             "properties/billedMicros": {
                 "pattern": "^(0|[1-9][0-9]{0,18})$",
@@ -1994,10 +1994,10 @@
                 "additionalProperties": false
             },
             "properties/title": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "MaestroRouteUpdate": {
@@ -2005,7 +2005,7 @@
                 "additionalProperties": false
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "MaestroEnvironmentUpdate": {
@@ -2013,7 +2013,7 @@
                 "additionalProperties": false
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "MaestroPlanUpdate": {
@@ -2021,7 +2021,7 @@
                 "additionalProperties": false
             },
             "properties/summary": {
-                "maxLength": 2000
+                "maxLength": 16000
             },
             "properties/subtasks": {
                 "maxItems": 4096
@@ -2039,10 +2039,10 @@
                 "maxLength": 300
             },
             "properties/goal": {
-                "maxLength": 4000
+                "maxLength": 16000
             },
             "properties/activity": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "MaestroCheckUpdate": {
@@ -2057,7 +2057,7 @@
                 "maxLength": 300
             },
             "properties/summary": {
-                "maxLength": 2000
+                "maxLength": 16000
             }
         },
         "MaestroVerdictCheck": {
@@ -2072,7 +2072,7 @@
                 "maxLength": 300
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "MaestroVerdictDetail": {
@@ -2174,14 +2174,14 @@
                 "additionalProperties": false
             },
             "properties/waitIds": {
-                "maxItems": 64
+                "maxItems": 4097
             },
             "properties/waitIds/items": {
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
                 "maxLength": 128
             },
             "properties/nodeIds": {
-                "maxItems": 64
+                "maxItems": 4097
             },
             "properties/nodeIds/items": {
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
@@ -2234,7 +2234,7 @@
                 "maxLength": 512
             },
             "properties/title": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/startedAt": {
                 "pattern": "^(0|[1-9][0-9]{0,18})$",
@@ -2565,7 +2565,7 @@
                 "additionalProperties": false
             },
             "properties/lines": {
-                "maxItems": 256
+                "maxItems": 4096
             }
         },
         "SpendModelTotals": {
@@ -2651,10 +2651,10 @@
                 "maxLength": 128
             },
             "properties/title": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             },
             "properties/startedAt": {
                 "pattern": "^(0|[1-9][0-9]{0,18})$",
@@ -2685,13 +2685,13 @@
                 "maxLength": 128
             },
             "properties/title": {
-                "maxLength": 300
-            },
-            "properties/goal": {
                 "maxLength": 4000
             },
+            "properties/goal": {
+                "maxLength": 16000
+            },
             "properties/dependsOn": {
-                "maxItems": 256
+                "maxItems": 4096
             },
             "properties/dependsOn/items": {
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
@@ -2784,7 +2784,7 @@
                 "maxLength": 128
             },
             "properties/activity": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "AgileMaestroCheck": {
@@ -2799,7 +2799,7 @@
                 "maxLength": 300
             },
             "properties/summary": {
-                "maxLength": 2000
+                "maxLength": 16000
             }
         },
         "AgileMaestroRoute": {
@@ -2811,7 +2811,7 @@
                 "maxLength": 19
             },
             "properties/reason": {
-                "maxLength": 1000
+                "maxLength": 16000
             }
         },
         "AgileMaestroUsage": {

@@ -750,7 +750,7 @@ export const schema = {
                 activity: {
                     description: 'What the agent is doing, in a few words; empty when nothing was reported.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 agentId: {
                     description: "The run id for the lead, else the sub-agent's id, as in its `maestro` events.",
@@ -863,7 +863,7 @@ export const schema = {
                 },
                 summary: {
                     type: 'string',
-                    maxLength: 2000,
+                    maxLength: 16000,
                 },
                 tests: {
                     $ref: '#/definitions/MaestroTestTally',
@@ -976,7 +976,7 @@ export const schema = {
                         maxLength: 128,
                     },
                     type: 'array',
-                    maxItems: 256,
+                    maxItems: 4096,
                 },
                 environment: {
                     $ref: '#/definitions/MaestroEnvironmentRef',
@@ -989,9 +989,9 @@ export const schema = {
                     maxLength: 19,
                 },
                 goal: {
-                    description: 'What it produces, in plain words.',
+                    description: 'What it produces, in plain words; never cut. Clients fold long goals for display.',
                     type: 'string',
-                    maxLength: 4000,
+                    maxLength: 16000,
                 },
                 id: {
                     description: 'The subtask id, or the run id for the epic.',
@@ -1034,8 +1034,9 @@ export const schema = {
                     $ref: '#/definitions/PlanStepStatus',
                 },
                 title: {
+                    description: "The subtask's title, or the run's title for the epic; never cut.",
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
                 usage: {
                     $ref: '#/definitions/AgileMaestroUsage',
@@ -1094,7 +1095,7 @@ export const schema = {
                 },
                 reason: {
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 role: {
                     $ref: '#/definitions/MaestroRole',
@@ -1134,9 +1135,9 @@ export const schema = {
                     type: 'integer',
                 },
                 reason: {
-                    description: 'Why the run stopped or failed, in plain words, when it did.',
+                    description: 'Why the run stopped or failed, in plain words, when it did; never cut.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 runId: {
                     type: 'string',
@@ -1153,8 +1154,9 @@ export const schema = {
                     $ref: '#/definitions/MaestroAgentState',
                 },
                 title: {
+                    description: "The run's title as its `run` updates carry it; never cut.",
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
                 updatedAt: {
                     description: 'Decimal epoch milliseconds of the newest change shown.',
@@ -24683,15 +24685,17 @@ export const schema = {
             description: 'A sub-agent changed state. Each sub-agent is a full Maestro.',
             properties: {
                 activity: {
+                    description: 'What it is doing now or how it ended, in plain words; complete, never cut.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 environment: {
                     $ref: '#/definitions/MaestroEnvironmentRef',
                 },
                 goal: {
+                    description: 'What the agent works toward; complete, never cut. Clients fold long goals for display.',
                     type: 'string',
-                    maxLength: 4000,
+                    maxLength: 16000,
                 },
                 kind: {
                     const: 'agent',
@@ -24767,29 +24771,29 @@ export const schema = {
                     type: 'string',
                 },
                 nodeIds: {
-                    description: 'The nodes of the cycle, in order.',
+                    description: "Every node of the cycle, in order; a cycle can hold every node of the run's tree, which is at\nmost the plan's 4,096 subtasks and the lead.",
                     items: {
                         type: 'string',
                         pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                         maxLength: 128,
                     },
                     type: 'array',
-                    maxItems: 64,
+                    maxItems: 4097,
                 },
                 note: {
-                    description: 'Who waits for whom and who decides how the work goes on, in plain words.',
+                    description: 'How many agents wait for each other and who decides how the work goes on, in plain words; the\nagents themselves are `nodeIds`.',
                     type: 'string',
                     maxLength: 1000,
                 },
                 waitIds: {
-                    description: 'The waits of the cycle, in order.',
+                    description: 'Every wait of the cycle, in order.',
                     items: {
                         type: 'string',
                         pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                         maxLength: 128,
                     },
                     type: 'array',
-                    maxItems: 64,
+                    maxItems: 4097,
                 },
             },
             required: ['action', 'nodeIds', 'note', 'waitIds'],
@@ -25005,7 +25009,7 @@ export const schema = {
                 },
                 summary: {
                     type: 'string',
-                    maxLength: 2000,
+                    maxLength: 16000,
                 },
                 tests: {
                     $ref: '#/definitions/MaestroTestTally',
@@ -25026,9 +25030,9 @@ export const schema = {
                     $ref: '#/definitions/MaestroConnectionKind',
                 },
                 name: {
-                    description: 'User-facing name, such as "Your Claude Code plan".',
+                    description: 'User-facing name, such as "Your Claude Code plan". At most 200 characters: the longest Maestro\nbuilds names a key\'s raw provider id (up to 128 characters) in full.',
                     type: 'string',
-                    maxLength: 120,
+                    maxLength: 200,
                 },
                 via: {
                     description: "The application id for plans, the key's provider for keys, or `nerva`.",
@@ -25070,11 +25074,12 @@ export const schema = {
                     type: 'integer',
                 },
                 models: {
+                    description: 'One line per model and payer the run reached, every one of them; none is dropped or merged.',
                     items: {
                         $ref: '#/definitions/MaestroModelCost',
                     },
                     type: 'array',
-                    maxItems: 512,
+                    maxItems: 4096,
                 },
                 outputTokens: {
                     minimum: 0,
@@ -25175,7 +25180,7 @@ export const schema = {
                 },
                 reason: {
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
             },
             required: ['environment', 'kind', 'primary', 'reason'],
@@ -25307,8 +25312,9 @@ export const schema = {
                     maxLength: 128,
                 },
                 name: {
+                    description: 'User-facing model name; for a model OpenRouter served in place of the one asked for, the\nserved `provider/model` id in full (up to 257 characters).',
                     type: 'string',
-                    maxLength: 120,
+                    maxLength: 300,
                 },
                 outputTokens: {
                     minimum: 0,
@@ -25663,9 +25669,9 @@ export const schema = {
                     maxItems: 4096,
                 },
                 summary: {
-                    description: 'The quick decision in plain words.',
+                    description: 'The quick decision in plain words; complete, never cut.',
                     type: 'string',
-                    maxLength: 2000,
+                    maxLength: 16000,
                 },
             },
             required: ['kind', 'pattern', 'subtasks', 'summary'],
@@ -25961,9 +25967,9 @@ export const schema = {
                     description: 'The model it replaced, absent for the first choice.',
                 },
                 reason: {
-                    description: 'Plain-words reason, such as "the plan needs deep reasoning".',
+                    description: 'Plain-words reason, such as "the plan needs deep reasoning". Complete, never cut; clients\nfold long reasons for display.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 role: {
                     $ref: '#/definitions/MaestroRole',
@@ -26051,8 +26057,9 @@ export const schema = {
                     $ref: '#/definitions/MaestroTestTally',
                 },
                 title: {
+                    description: 'As {@link MaestroRunUpdate.title}.',
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
             },
             required: [
@@ -26105,16 +26112,17 @@ export const schema = {
                     type: 'string',
                 },
                 reason: {
-                    description: 'Why the run stopped or failed, in plain words; absent while running and on runs that finished normally.',
+                    description: 'Why the run stopped or failed, in plain words; absent while running and on runs that finished\nnormally. Complete, never cut; clients fold long reasons for display.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
                 state: {
                     $ref: '#/definitions/MaestroAgentState',
                 },
                 title: {
+                    description: 'The request\'s first line in full; when that line is longer than this field allows, its first\nsentence, or "Maestro task" when no sentence fits. Never cut; clients fold long titles for display.',
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
             },
             required: ['goal', 'kind', 'state', 'title'],
@@ -26235,14 +26243,14 @@ export const schema = {
                     maxLength: 128,
                 },
                 dependsOn: {
-                    description: 'Ids of subtasks in the same plan update that must finish before this one starts.',
+                    description: "Ids of subtasks in the same plan update that must finish before this one starts, each named\nonce, so never more than the plan's other subtasks.",
                     items: {
                         type: 'string',
                         pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                         maxLength: 128,
                     },
                     type: 'array',
-                    maxItems: 256,
+                    maxItems: 4096,
                 },
                 environmentId: {
                     description: 'The environment it will run on, when known.',
@@ -26251,9 +26259,9 @@ export const schema = {
                     maxLength: 128,
                 },
                 goal: {
-                    description: 'What this subtask produces, in plain words.',
+                    description: 'What this subtask produces, in plain words; complete, never cut. Clients fold long goals for display.',
                     type: 'string',
-                    maxLength: 500,
+                    maxLength: 16000,
                 },
                 id: {
                     type: 'string',
@@ -26380,7 +26388,7 @@ export const schema = {
                 reason: {
                     description: 'Why it does not count, in plain words.',
                     type: 'string',
-                    maxLength: 1000,
+                    maxLength: 16000,
                 },
             },
             required: ['checkId', 'name', 'reason'],
@@ -29423,11 +29431,12 @@ export const schema = {
             description: "What one reply's model calls cost, by who paid; its sub-agents included.",
             properties: {
                 lines: {
+                    description: 'One line per model and payer the reply reached, every one of them; none is dropped.',
                     items: {
                         $ref: '#/definitions/SpendLine',
                     },
                     type: 'array',
-                    maxItems: 256,
+                    maxItems: 4096,
                 },
             },
             required: ['lines'],

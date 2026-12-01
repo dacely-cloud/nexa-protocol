@@ -68,6 +68,7 @@ export interface SpendLine extends SpendAmount, SpendTokens {
 }
 /** What one reply's model calls cost, by who paid; its sub-agents included. */
 export interface ReplyCost {
+    /** One line per model and payer the reply reached, every one of them; none is dropped. */
     readonly lines: readonly SpendLine[];
 }
 /** One model's spend on a route over today, this month and all time. */

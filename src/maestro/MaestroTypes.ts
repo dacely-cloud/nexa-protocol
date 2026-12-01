@@ -157,7 +157,10 @@ export interface MaestroConnection {
     readonly kind: MaestroConnectionKind;
     /** The application id for plans, the key's provider for keys, or `nerva`. */
     readonly via: string;
-    /** User-facing name, such as "Your Claude Code plan". */
+    /**
+     * User-facing name, such as "Your Claude Code plan". At most 200 characters: the longest Maestro
+     * builds names a key's raw provider id (up to 128 characters) in full.
+     */
     readonly name: string;
 }
 
@@ -534,7 +537,10 @@ export type MaestroSubtaskState = (typeof MaestroSubtaskState)[keyof typeof Maes
 export interface MaestroSubtask {
     readonly id: string;
     readonly title: string;
-    /** Ids of subtasks in the same plan update that must finish before this one starts. */
+    /**
+     * Ids of subtasks in the same plan update that must finish before this one starts, each named
+     * once, so never more than the plan's other subtasks.
+     */
     readonly dependsOn: readonly string[];
     /** The environment it will run on, when known. */
     readonly environmentId?: string;
@@ -545,7 +551,7 @@ export interface MaestroSubtask {
      * Parents never form a cycle; a receiver shows a subtask whose parent is missing at the top level.
      */
     readonly parentId?: string;
-    /** What this subtask produces, in plain words. */
+    /** What this subtask produces, in plain words; complete, never cut. Clients fold long goals for display. */
     readonly goal?: string;
     /** Where this subtask is in its lifecycle; absent on plans recorded before subtasks had a state. */
     readonly state?: MaestroSubtaskState;
@@ -587,6 +593,10 @@ export interface MaestroPayerCost {
 
 /** Cost and tokens of one model reached through one payer within a run. */
 export interface MaestroModelCost extends MaestroModelRef {
+    /**
+     * User-facing model name; for a model OpenRouter served in place of the one asked for, the
+     * served `provider/model` id in full (up to 257 characters).
+     */
     readonly name: string;
     /**
      * What this model's tokens cost at its published API price, whoever paid: a plan's usage is
@@ -645,6 +655,7 @@ export interface MaestroCost {
      * @TJS-type integer
      */
     readonly cachedInputTokens: number;
+    /** One line per model and payer the run reached, every one of them; none is dropped or merged. */
     readonly models: readonly MaestroModelCost[];
 }
 
@@ -653,8 +664,15 @@ export interface MaestroRunUpdate {
     readonly kind: 'run';
     readonly state: MaestroAgentState;
     readonly goal: MaestroGoal;
+    /**
+     * The request's first line in full; when that line is longer than this field allows, its first
+     * sentence, or "Maestro task" when no sentence fits. Never cut; clients fold long titles for display.
+     */
     readonly title: string;
-    /** Why the run stopped or failed, in plain words; absent while running and on runs that finished normally. */
+    /**
+     * Why the run stopped or failed, in plain words; absent while running and on runs that finished
+     * normally. Complete, never cut; clients fold long reasons for display.
+     */
     readonly reason?: string;
 }
 
@@ -668,7 +686,10 @@ export interface MaestroRouteUpdate {
     /** Present when the cause is a failure or a refusal. */
     readonly failure?: MaestroFailureClass;
     readonly role: MaestroRole;
-    /** Plain-words reason, such as "the plan needs deep reasoning". */
+    /**
+     * Plain-words reason, such as "the plan needs deep reasoning". Complete, never cut; clients
+     * fold long reasons for display.
+     */
     readonly reason: string;
 }
 
@@ -694,7 +715,7 @@ export interface MaestroEnvironmentUpdate {
 export interface MaestroPlanUpdate {
     readonly kind: 'plan';
     readonly pattern: MaestroPattern;
-    /** The quick decision in plain words. */
+    /** The quick decision in plain words; complete, never cut. */
     readonly summary: string;
     /** Every subtask of the current tree; siblings appear in the order they are shown. */
     readonly subtasks: readonly MaestroSubtask[];
@@ -706,6 +727,7 @@ export interface MaestroAgentUpdate {
     /** The agent that started it. */
     readonly parentId: string;
     readonly title: string;
+    /** What the agent works toward; complete, never cut. Clients fold long goals for display. */
     readonly goal: string;
     readonly state: MaestroAgentState;
     readonly environment?: MaestroEnvironmentRef;
@@ -716,6 +738,7 @@ export interface MaestroAgentUpdate {
      * @TJS-type integer
      */
     readonly switches: number;
+    /** What it is doing now or how it ended, in plain words; complete, never cut. */
     readonly activity: string;
     readonly tests?: MaestroTestTally;
 }
@@ -898,11 +921,17 @@ export interface MaestroChannelUnblock {
 /** Waits formed a cycle; the common parent of the agents in it decides how the work goes on. */
 export interface MaestroChannelDeadlock {
     readonly action: 'deadlock';
-    /** The waits of the cycle, in order. */
+    /** Every wait of the cycle, in order. */
     readonly waitIds: readonly string[];
-    /** The nodes of the cycle, in order. */
+    /**
+     * Every node of the cycle, in order; a cycle can hold every node of the run's tree, which is at
+     * most the plan's 4,096 subtasks and the lead.
+     */
     readonly nodeIds: readonly string[];
-    /** Who waits for whom and who decides how the work goes on, in plain words. */
+    /**
+     * How many agents wait for each other and who decides how the work goes on, in plain words; the
+     * agents themselves are `nodeIds`.
+     */
     readonly note: string;
 }
 
@@ -973,6 +1002,7 @@ export interface MaestroRunSummary {
     readonly id: string;
     /** The conversation the run answered, when it came from a chat. */
     readonly sessionId: string | null;
+    /** As {@link MaestroRunUpdate.title}. */
     readonly title: string;
     readonly goal: MaestroGoal;
     readonly state: MaestroAgentState;
