@@ -66,6 +66,12 @@ export const AttachedEnvironmentProcesses = {
      */
     NotCarried: 'not-carried',
 };
+/** The maximum dimensions and bytes of a page image on the owner channel. */
+export const AttachedEnvironmentPdfPageLimit = {
+    Edge: 1600,
+    ImageBytes: 393216,
+    Base64Chars: 524288,
+};
 /** Why an operation failed. */
 export const AttachedEnvironmentErrorCode = {
     NotFound: 'not-found',

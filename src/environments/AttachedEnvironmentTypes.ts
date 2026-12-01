@@ -106,6 +106,8 @@ export interface AttachEnvironmentParams {
     readonly verification?: AttachedEnvironmentVerification;
     /** Owner can extract bounded PDF text from an authorized workspace file in isolation. */
     readonly pdfText?: true;
+    /** Owner can render a bounded physical PDF page from its authorized workspace. */
+    readonly pdfPage?: true;
     /**
      * The host can answer `replicate`, `promote` and `discard` for this environment under this
      * contract. Send only when the gateway advertises `attachedReplicas`.
@@ -192,6 +194,32 @@ export interface AttachedEnvironmentPdfText {
     readonly maxPages: number;
 }
 
+/**
+ * Renders one physical page of an authorized PDF. The source file stays with the owner.
+ */
+export interface AttachedEnvironmentPdfPage {
+    readonly kind: 'pdf-page';
+    /**
+     * Absolute path inside the attachment's readable workspace.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    readonly path: string;
+    /**
+     * @minimum 1
+     * @maximum 100000
+     * @TJS-type integer
+     */
+    readonly page: number;
+}
+
+/** The maximum dimensions and bytes of a page image on the owner channel. */
+export const AttachedEnvironmentPdfPageLimit = {
+    Edge: 1600,
+    ImageBytes: 393216,
+    Base64Chars: 524288,
+} as const;
+
 /** Writes a whole file. */
 export interface AttachedEnvironmentWrite {
     readonly kind: 'write';
@@ -277,6 +305,7 @@ export type AttachedEnvironmentOperation =
     | AttachedEnvironmentExec
     | AttachedEnvironmentRead
     | AttachedEnvironmentPdfText
+    | AttachedEnvironmentPdfPage
     | AttachedEnvironmentWrite
     | AttachedEnvironmentList
     | AttachedEnvironmentStat
@@ -327,6 +356,23 @@ export interface AttachedEnvironmentPdfTextResult {
      */
     readonly pages: number;
     readonly truncated: boolean;
+}
+
+/** The joined owner's PNG image of the requested physical page. */
+export interface AttachedEnvironmentPdfPageResult {
+    readonly kind: 'pdf-page';
+    /**
+     * Canonical base64-encoded PNG bytes.
+     * @minLength 44
+     * @maxLength 524288
+     */
+    readonly image: string;
+    /**
+     * @minimum 1
+     * @maximum 100000
+     * @TJS-type integer
+     */
+    readonly page: number;
 }
 
 /** A write, remove or discard finished. */
@@ -429,6 +475,7 @@ export type AttachedEnvironmentResult =
     | AttachedEnvironmentExecResult
     | AttachedEnvironmentReadResult
     | AttachedEnvironmentPdfTextResult
+    | AttachedEnvironmentPdfPageResult
     | AttachedEnvironmentDoneResult
     | AttachedEnvironmentListResult
     | AttachedEnvironmentStatResult

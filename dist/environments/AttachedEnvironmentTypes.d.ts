@@ -87,6 +87,8 @@ export interface AttachEnvironmentParams {
     readonly verification?: AttachedEnvironmentVerification;
     /** Owner can extract bounded PDF text from an authorized workspace file in isolation. */
     readonly pdfText?: true;
+    /** Owner can render a bounded physical PDF page from its authorized workspace. */
+    readonly pdfPage?: true;
     /**
      * The host can answer `replicate`, `promote` and `discard` for this environment under this
      * contract. Send only when the gateway advertises `attachedReplicas`.
@@ -166,6 +168,30 @@ export interface AttachedEnvironmentPdfText {
      */
     readonly maxPages: number;
 }
+/**
+ * Renders one physical page of an authorized PDF. The source file stays with the owner.
+ */
+export interface AttachedEnvironmentPdfPage {
+    readonly kind: 'pdf-page';
+    /**
+     * Absolute path inside the attachment's readable workspace.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    readonly path: string;
+    /**
+     * @minimum 1
+     * @maximum 100000
+     * @TJS-type integer
+     */
+    readonly page: number;
+}
+/** The maximum dimensions and bytes of a page image on the owner channel. */
+export declare const AttachedEnvironmentPdfPageLimit: {
+    readonly Edge: 1600;
+    readonly ImageBytes: 393216;
+    readonly Base64Chars: 524288;
+};
 /** Writes a whole file. */
 export interface AttachedEnvironmentWrite {
     readonly kind: 'write';
@@ -240,7 +266,7 @@ export interface AttachedEnvironmentDiscard {
     readonly replicaId: string;
 }
 /** One operation Nexa asks the attaching client to run. */
-export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
+export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
 /** The payload of an `environment.request` event. */
 export interface AttachedEnvironmentRequestData {
     readonly environmentId: string;
@@ -280,6 +306,22 @@ export interface AttachedEnvironmentPdfTextResult {
      */
     readonly pages: number;
     readonly truncated: boolean;
+}
+/** The joined owner's PNG image of the requested physical page. */
+export interface AttachedEnvironmentPdfPageResult {
+    readonly kind: 'pdf-page';
+    /**
+     * Canonical base64-encoded PNG bytes.
+     * @minLength 44
+     * @maxLength 524288
+     */
+    readonly image: string;
+    /**
+     * @minimum 1
+     * @maximum 100000
+     * @TJS-type integer
+     */
+    readonly page: number;
 }
 /** A write, remove or discard finished. */
 export interface AttachedEnvironmentDoneResult {
@@ -367,7 +409,7 @@ export interface AttachedEnvironmentErrorResult {
     readonly partial?: true;
 }
 /** Union of every operation result. */
-export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
+export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentPdfPageResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
 /** Answers one `environment.request`. */
 export interface AttachedEnvironmentRespondParams {
     readonly requestId: string;

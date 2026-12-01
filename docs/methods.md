@@ -3907,6 +3907,7 @@ Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
 | `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
+| `pdfPage`      | No       | `true`                                                                 | Owner can render a bounded physical PDF page from its authorized workspace.                 |
 | `pdfText`      | No       | `true`                                                                 | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
 | `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
 | `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |

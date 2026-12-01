@@ -2216,6 +2216,12 @@ export const schema: Schema = {
                     minLength: 1,
                     maxLength: 120,
                 },
+                pdfPage: {
+                    const: true,
+                    description:
+                        'Owner can render a bounded physical PDF page from its authorized workspace.',
+                    type: 'boolean',
+                },
                 pdfText: {
                     const: true,
                     description:
@@ -2506,6 +2512,9 @@ export const schema: Schema = {
                     $ref: '#/definitions/AttachedEnvironmentPdfText',
                 },
                 {
+                    $ref: '#/definitions/AttachedEnvironmentPdfPage',
+                },
+                {
                     $ref: '#/definitions/AttachedEnvironmentWrite',
                 },
                 {
@@ -2541,6 +2550,51 @@ export const schema: Schema = {
             required: ['id'],
             type: 'object',
             additionalProperties: false,
+        },
+        AttachedEnvironmentPdfPage: {
+            description:
+                'Renders one physical page of an authorized PDF. The source file stays with the owner.',
+            properties: {
+                kind: {
+                    const: 'pdf-page',
+                    type: 'string',
+                },
+                page: {
+                    maximum: 100000,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                path: {
+                    description: "Absolute path inside the attachment's readable workspace.",
+                    maxLength: 4096,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'page', 'path'],
+            type: 'object',
+        },
+        AttachedEnvironmentPdfPageResult: {
+            description: "The joined owner's PNG image of the requested physical page.",
+            properties: {
+                image: {
+                    description: 'Canonical base64-encoded PNG bytes.',
+                    maxLength: 524288,
+                    minLength: 44,
+                    type: 'string',
+                },
+                kind: {
+                    const: 'pdf-page',
+                    type: 'string',
+                },
+                page: {
+                    maximum: 100000,
+                    minimum: 1,
+                    type: 'integer',
+                },
+            },
+            required: ['image', 'kind', 'page'],
+            type: 'object',
         },
         AttachedEnvironmentPdfText: {
             description:
@@ -2798,6 +2852,9 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentPdfTextResult',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentPdfPageResult',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentDoneResult',
@@ -19289,6 +19346,12 @@ export const schema: Schema = {
                     const: true,
                     description:
                         'Clients can attach their own environments and serve `environment.request` events.',
+                    type: 'boolean',
+                },
+                attachedPdfPage: {
+                    const: true,
+                    description:
+                        'An authorized attaching client may opt in to its isolated PDF page renderer.',
                     type: 'boolean',
                 },
                 attachedPdfText: {
