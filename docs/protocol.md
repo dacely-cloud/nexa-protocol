@@ -14339,17 +14339,17 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A check ran on the work.
 
-| Field         | Required | Type                                                       | Description                                                |
-| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| `checkId`     | Yes      | `string`                                                   |                                                            |
-| `durationMs`  | No       | `integer`                                                  |                                                            |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                            |
-| `kind`        | Yes      | `"check"`                                                  |                                                            |
-| `name`        | Yes      | `string`                                                   |                                                            |
-| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                            |
-| `summary`     | Yes      | `string`                                                   |                                                            |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                            |
-| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form. |
+| Field         | Required | Type                                                       | Description                                                                              |
+| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `checkId`     | Yes      | `string`                                                   |                                                                                          |
+| `durationMs`  | No       | `integer`                                                  |                                                                                          |
+| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
+| `kind`        | Yes      | `"check"`                                                  |                                                                                          |
+| `name`        | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
+| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
+| `summary`     | Yes      | `string`                                                   |                                                                                          |
+| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
+| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
 
 ## MaestroConnection
 
@@ -15097,17 +15097,17 @@ Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
-| Field         | Required | Type                                                       | Description                                                |
-| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
-| `checkId`     | Yes      | `string`                                                   |                                                            |
-| `durationMs`  | No       | `integer`                                                  |                                                            |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                            |
-| `kind`        | Yes      | `"check"`                                                  |                                                            |
-| `name`        | Yes      | `string`                                                   |                                                            |
-| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                            |
-| `summary`     | Yes      | `string`                                                   |                                                            |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                            |
-| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form. |
+| Field         | Required | Type                                                       | Description                                                                              |
+| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `checkId`     | Yes      | `string`                                                   |                                                                                          |
+| `durationMs`  | No       | `integer`                                                  |                                                                                          |
+| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
+| `kind`        | Yes      | `"check"`                                                  |                                                                                          |
+| `name`        | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
+| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
+| `summary`     | Yes      | `string`                                                   |                                                                                          |
+| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
+| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
 
 Variant 7: [MaestroUsageUpdate](protocol.md#maestrousageupdate)
 
@@ -15145,8 +15145,8 @@ A check Maestro's verdict does not count, with why.
 | Field     | Required | Type     | Description                                                                             |
 | --------- | -------- | -------- | --------------------------------------------------------------------------------------- |
 | `checkId` | Yes      | `string` | The check's id; a check dropped before the work never ran, so no other update names it. |
-| `name`    | Yes      | `string` |                                                                                         |
-| `reason`  | Yes      | `string` | Why it does not count, in plain words.                                                  |
+| `name`    | Yes      | `string` | As {@link MaestroCheckUpdate.name}.                                                     |
+| `reason`  | Yes      | `string` | Why it does not count, in plain words; never cut.                                       |
 
 ## MaestroVerdictDetail
 

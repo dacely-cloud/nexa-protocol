@@ -2054,7 +2054,7 @@
                 "maxLength": 128
             },
             "properties/name": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/summary": {
                 "maxLength": 16000
@@ -2069,7 +2069,7 @@
                 "maxLength": 128
             },
             "properties/name": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/reason": {
                 "maxLength": 16000
@@ -2796,7 +2796,7 @@
                 "maxLength": 128
             },
             "properties/name": {
-                "maxLength": 300
+                "maxLength": 4000
             },
             "properties/summary": {
                 "maxLength": 16000

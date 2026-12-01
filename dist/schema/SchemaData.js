@@ -856,7 +856,7 @@ export const schema = {
                 },
                 name: {
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
                 state: {
                     $ref: '#/definitions/MaestroCheckState',
@@ -25001,8 +25001,9 @@ export const schema = {
                     type: 'string',
                 },
                 name: {
+                    description: "The check's name whole, never cut: a name a model or a command line gave it, up to 4,000\ncharacters. Clients fold long names for display.",
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
                 state: {
                     $ref: '#/definitions/MaestroCheckState',
@@ -26382,11 +26383,12 @@ export const schema = {
                     maxLength: 128,
                 },
                 name: {
+                    description: 'As {@link MaestroCheckUpdate.name}.',
                     type: 'string',
-                    maxLength: 300,
+                    maxLength: 4000,
                 },
                 reason: {
-                    description: 'Why it does not count, in plain words.',
+                    description: 'Why it does not count, in plain words; never cut.',
                     type: 'string',
                     maxLength: 16000,
                 },

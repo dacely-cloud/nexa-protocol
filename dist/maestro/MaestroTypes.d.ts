@@ -686,8 +686,9 @@ export type MaestroCheckState = (typeof MaestroCheckState)[keyof typeof MaestroC
 export interface MaestroVerdictCheck {
     /** The check's id; a check dropped before the work never ran, so no other update names it. */
     readonly checkId: string;
+    /** As {@link MaestroCheckUpdate.name}. */
     readonly name: string;
-    /** Why it does not count, in plain words. */
+    /** Why it does not count, in plain words; never cut. */
     readonly reason: string;
 }
 /**
@@ -718,6 +719,10 @@ export interface MaestroVerdictDetail {
 export interface MaestroCheckUpdate {
     readonly kind: 'check';
     readonly checkId: string;
+    /**
+     * The check's name whole, never cut: a name a model or a command line gave it, up to 4,000
+     * characters. Clients fold long names for display.
+     */
     readonly name: string;
     readonly state: MaestroCheckState;
     readonly environment?: MaestroEnvironmentRef;
