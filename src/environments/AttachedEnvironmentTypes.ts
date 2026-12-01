@@ -104,6 +104,8 @@ export interface AttachEnvironmentParams {
     readonly description?: string;
     /** Private responder capability. Send only when the gateway advertises scoped execution. */
     readonly verification?: AttachedEnvironmentVerification;
+    /** Owner can extract bounded PDF text from an authorized workspace file in isolation. */
+    readonly pdfText?: true;
     /**
      * The host can answer `replicate`, `promote` and `discard` for this environment under this
      * contract. Send only when the gateway advertises `attachedReplicas`.
@@ -175,6 +177,19 @@ export interface AttachedEnvironmentExec {
 export interface AttachedEnvironmentRead {
     readonly kind: 'read';
     readonly path: string;
+}
+
+/** Extracts the text layer of a single authorized PDF. No file bytes leave the owner. */
+export interface AttachedEnvironmentPdfText {
+    readonly kind: 'pdf-text';
+    /** Absolute path inside the attachment's readable workspace. */
+    readonly path: string;
+    /**
+     * @minimum 1
+     * @maximum 64
+     * @TJS-type integer
+     */
+    readonly maxPages: number;
 }
 
 /** Writes a whole file. */
@@ -261,6 +276,7 @@ export interface AttachedEnvironmentDiscard {
 export type AttachedEnvironmentOperation =
     | AttachedEnvironmentExec
     | AttachedEnvironmentRead
+    | AttachedEnvironmentPdfText
     | AttachedEnvironmentWrite
     | AttachedEnvironmentList
     | AttachedEnvironmentStat
@@ -294,6 +310,23 @@ export interface AttachedEnvironmentReadResult {
     readonly kind: 'read';
     /** File bytes, base64. */
     readonly data: string;
+}
+
+/** Bounded physical page text returned after the owner joins the source read and decoder. */
+export interface AttachedEnvironmentPdfTextResult {
+    readonly kind: 'pdf-text';
+    /**
+     * UTF-8 text separated by form feeds in physical page order.
+     * @maxLength 10000
+     */
+    readonly text: string;
+    /**
+     * @minimum 1
+     * @maximum 64
+     * @TJS-type integer
+     */
+    readonly pages: number;
+    readonly truncated: boolean;
 }
 
 /** A write, remove or discard finished. */
@@ -395,6 +428,7 @@ export interface AttachedEnvironmentErrorResult {
 export type AttachedEnvironmentResult =
     | AttachedEnvironmentExecResult
     | AttachedEnvironmentReadResult
+    | AttachedEnvironmentPdfTextResult
     | AttachedEnvironmentDoneResult
     | AttachedEnvironmentListResult
     | AttachedEnvironmentStatResult

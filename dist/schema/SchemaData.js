@@ -2112,6 +2112,11 @@ export const schema = {
                     minLength: 1,
                     maxLength: 120,
                 },
+                pdfText: {
+                    const: true,
+                    description: 'Owner can extract bounded PDF text from an authorized workspace file in isolation.',
+                    type: 'boolean',
+                },
                 platform: {
                     $ref: '#/definitions/AttachedEnvironmentPlatform',
                 },
@@ -2384,6 +2389,9 @@ export const schema = {
                     $ref: '#/definitions/AttachedEnvironmentRead',
                 },
                 {
+                    $ref: '#/definitions/AttachedEnvironmentPdfText',
+                },
+                {
                     $ref: '#/definitions/AttachedEnvironmentWrite',
                 },
                 {
@@ -2419,6 +2427,50 @@ export const schema = {
             required: ['id'],
             type: 'object',
             additionalProperties: false,
+        },
+        AttachedEnvironmentPdfText: {
+            description: 'Extracts the text layer of a single authorized PDF. No file bytes leave the owner.',
+            properties: {
+                kind: {
+                    const: 'pdf-text',
+                    type: 'string',
+                },
+                maxPages: {
+                    maximum: 64,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                path: {
+                    description: "Absolute path inside the attachment's readable workspace.",
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'maxPages', 'path'],
+            type: 'object',
+        },
+        AttachedEnvironmentPdfTextResult: {
+            description: 'Bounded physical page text returned after the owner joins the source read and decoder.',
+            properties: {
+                kind: {
+                    const: 'pdf-text',
+                    type: 'string',
+                },
+                pages: {
+                    maximum: 64,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                text: {
+                    description: 'UTF-8 text separated by form feeds in physical page order.',
+                    maxLength: 10000,
+                    type: 'string',
+                },
+                truncated: {
+                    type: 'boolean',
+                },
+            },
+            required: ['kind', 'pages', 'text', 'truncated'],
+            type: 'object',
         },
         AttachedEnvironmentPlatform: {
             description: 'Operating systems an attached environment can report.\nUnion of {@link AttachedEnvironmentPlatform} values.',
@@ -2622,6 +2674,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentReadResult',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentPdfTextResult',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentDoneResult',
@@ -18555,6 +18610,11 @@ export const schema = {
                 attachedEnvironments: {
                     const: true,
                     description: 'Clients can attach their own environments and serve `environment.request` events.',
+                    type: 'boolean',
+                },
+                attachedPdfText: {
+                    const: true,
+                    description: 'An authorized attaching client may opt in to its own isolated PDF text decoder.',
                     type: 'boolean',
                 },
                 attachedReplicas: {

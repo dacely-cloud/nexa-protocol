@@ -974,6 +974,7 @@ Describes an environment to attach.
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
 | `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
+| `pdfText`      | No       | `true`                                                                 | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
 | `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
 | `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |
 | `replication`  | No       | `"filesystem-v1"`                                                      | The host can answer `replicate`, `promote` and `discard` for this environment under this    |
@@ -1138,7 +1139,15 @@ Variant 2: [AttachedEnvironmentRead](protocol.md#attachedenvironmentread)
 | `kind` | Yes      | `"read"` |             |
 | `path` | Yes      | `string` |             |
 
-Variant 3: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
+Variant 3: [AttachedEnvironmentPdfText](protocol.md#attachedenvironmentpdftext)
+
+| Field      | Required | Type         | Description                                               |
+| ---------- | -------- | ------------ | --------------------------------------------------------- |
+| `kind`     | Yes      | `"pdf-text"` |                                                           |
+| `maxPages` | Yes      | `integer`    |                                                           |
+| `path`     | Yes      | `string`     | Absolute path inside the attachment's readable workspace. |
+
+Variant 4: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
 
 | Field     | Required | Type      | Description                         |
 | --------- | -------- | --------- | ----------------------------------- |
@@ -1148,21 +1157,21 @@ Variant 3: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
 | `parents` | No       | `boolean` | Creates missing parent directories. |
 | `path`    | Yes      | `string`  |                                     |
 
-Variant 4: [AttachedEnvironmentList](protocol.md#attachedenvironmentlist)
+Variant 5: [AttachedEnvironmentList](protocol.md#attachedenvironmentlist)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"list"` |             |
 | `path` | Yes      | `string` |             |
 
-Variant 5: [AttachedEnvironmentStat](protocol.md#attachedenvironmentstat)
+Variant 6: [AttachedEnvironmentStat](protocol.md#attachedenvironmentstat)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"stat"` |             |
 | `path` | Yes      | `string` |             |
 
-Variant 6: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
+Variant 7: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 
 | Field       | Required | Type       | Description |
 | ----------- | -------- | ---------- | ----------- |
@@ -1170,21 +1179,21 @@ Variant 6: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 | `path`      | Yes      | `string`   |             |
 | `recursive` | Yes      | `boolean`  |             |
 
-Variant 7: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
+Variant 8: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
 
 | Field   | Required | Type          | Description                                                    |
 | ------- | -------- | ------------- | -------------------------------------------------------------- |
 | `kind`  | Yes      | `"replicate"` |                                                                |
 | `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
 
-Variant 8: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
+Variant 9: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
 | `kind`      | Yes      | `"promote"` |                                                            |
 | `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
 
-Variant 9: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
+Variant 10: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
@@ -1200,6 +1209,31 @@ Names one attached environment.
 | Field | Required | Type     | Description |
 | ----- | -------- | -------- | ----------- |
 | `id`  | Yes      | `string` |             |
+
+## AttachedEnvironmentPdfText
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Extracts the text layer of a single authorized PDF. No file bytes leave the owner.
+
+| Field      | Required | Type         | Description                                               |
+| ---------- | -------- | ------------ | --------------------------------------------------------- |
+| `kind`     | Yes      | `"pdf-text"` |                                                           |
+| `maxPages` | Yes      | `integer`    |                                                           |
+| `path`     | Yes      | `string`     | Absolute path inside the attachment's readable workspace. |
+
+## AttachedEnvironmentPdfTextResult
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Bounded physical page text returned after the owner joins the source read and decoder.
+
+| Field       | Required | Type         | Description                                                |
+| ----------- | -------- | ------------ | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"pdf-text"` |                                                            |
+| `pages`     | Yes      | `integer`    |                                                            |
+| `text`      | Yes      | `string`     | UTF-8 text separated by form feeds in physical page order. |
+| `truncated` | Yes      | `boolean`    |                                                            |
 
 ## AttachedEnvironmentPlatform
 
@@ -1357,20 +1391,29 @@ Variant 2: [AttachedEnvironmentReadResult](protocol.md#attachedenvironmentreadre
 | `data` | Yes      | `string` | File bytes, base64. |
 | `kind` | Yes      | `"read"` |                     |
 
-Variant 3: [AttachedEnvironmentDoneResult](protocol.md#attachedenvironmentdoneresult)
+Variant 3: [AttachedEnvironmentPdfTextResult](protocol.md#attachedenvironmentpdftextresult)
+
+| Field       | Required | Type         | Description                                                |
+| ----------- | -------- | ------------ | ---------------------------------------------------------- |
+| `kind`      | Yes      | `"pdf-text"` |                                                            |
+| `pages`     | Yes      | `integer`    |                                                            |
+| `text`      | Yes      | `string`     | UTF-8 text separated by form feeds in physical page order. |
+| `truncated` | Yes      | `boolean`    |                                                            |
+
+Variant 4: [AttachedEnvironmentDoneResult](protocol.md#attachedenvironmentdoneresult)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"done"` |             |
 
-Variant 4: [AttachedEnvironmentListResult](protocol.md#attachedenvironmentlistresult)
+Variant 5: [AttachedEnvironmentListResult](protocol.md#attachedenvironmentlistresult)
 
 | Field     | Required | Type                                                                      | Description |
 | --------- | -------- | ------------------------------------------------------------------------- | ----------- |
 | `entries` | Yes      | Array of [AttachedEnvironmentEntry](protocol.md#attachedenvironmententry) |             |
 | `kind`    | Yes      | `"list"`                                                                  |             |
 
-Variant 5: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatresult)
+Variant 6: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatresult)
 
 | Field        | Required | Type                                               | Description         |
 | ------------ | -------- | -------------------------------------------------- | ------------------- |
@@ -1380,7 +1423,7 @@ Variant 5: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatre
 | `size`       | Yes      | `integer`                                          |                     |
 | `type`       | Yes      | `"directory"` / `"file"` / `"other"` / `"symlink"` |                     |
 
-Variant 6: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentreplicaresult)
+Variant 7: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentreplicaresult)
 
 | Field         | Required | Type                                                                     | Description                                                                         |
 | ------------- | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
@@ -1388,7 +1431,7 @@ Variant 6: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentrep
 | `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
 | `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
 
-Variant 7: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
+Variant 8: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
 
 | Field       | Required | Type                                                                     | Description                                                           |
 | ----------- | -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
@@ -1398,7 +1441,7 @@ Variant 7: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpr
 | `processes` | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                       |
 | `written`   | Yes      | `integer`                                                                | Files, directories and links created or changed.                      |
 
-Variant 8: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
+Variant 9: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
 
 | Field     | Required | Type                                                                     | Description                                                                                  |
 | --------- | -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -10698,6 +10741,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,    |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
+| `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                |
 | `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
 | `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |

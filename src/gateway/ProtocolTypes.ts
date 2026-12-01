@@ -483,6 +483,8 @@ export interface GatewayFeatures {
     readonly attachedEnvironments?: true;
     /** An attaching client may advertise support for privately scoped execution and cleanup. */
     readonly attachedScopedExec?: true;
+    /** An authorized attaching client may opt in to its own isolated PDF text decoder. */
+    readonly attachedPdfText?: true;
     /**
      * Attached environments may declare `replication`, replicas may be attached with `replicaOf`,
      * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.
