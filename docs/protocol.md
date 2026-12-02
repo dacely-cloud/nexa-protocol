@@ -14835,14 +14835,15 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 The user's Maestro configuration. One stored policy drives the settings page and the router.
 
-| Field          | Required | Type                                                           | Description                                                       |
-| -------------- | -------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `environments` | Yes      | [MaestroEnvironmentRules](protocol.md#maestroenvironmentrules) |                                                                   |
-| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                         |                                                                   |
-| `limits`       | Yes      | [MaestroLimits](protocol.md#maestrolimits)                     |                                                                   |
-| `models`       | Yes      | [MaestroModelRules](protocol.md#maestromodelrules)             |                                                                   |
-| `roles`        | Yes      | [MaestroRoles](protocol.md#maestroroles)                       |                                                                   |
-| `width`        | Yes      | `null,number`                                                  | Parallel attempts on a stuck part, or null to let Maestro choose. |
+| Field          | Required | Type                                                           | Description                                                                                            |
+| -------------- | -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `environments` | Yes      | [MaestroEnvironmentRules](protocol.md#maestroenvironmentrules) |                                                                                                        |
+| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                         |                                                                                                        |
+| `limits`       | Yes      | [MaestroLimits](protocol.md#maestrolimits)                     |                                                                                                        |
+| `models`       | Yes      | [MaestroModelRules](protocol.md#maestromodelrules)             |                                                                                                        |
+| `roles`        | Yes      | [MaestroRoles](protocol.md#maestroroles)                       |                                                                                                        |
+| `strategy`     | No       | [MaestroStrategy](protocol.md#maestrostrategy)                 | How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`). |
+| `width`        | Yes      | `null,number`                                                  | Parallel attempts on a stuck part, or null to let Maestro choose.                                      |
 
 ## MaestroPolicyGetMethod
 
@@ -14938,11 +14939,12 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 The stored policy with its revision.
 
-| Field       | Required | Type                                       | Description                                                                |
-| ----------- | -------- | ------------------------------------------ | -------------------------------------------------------------------------- |
-| `policy`    | Yes      | [MaestroPolicy](protocol.md#maestropolicy) |                                                                            |
-| `revision`  | Yes      | `integer`                                  | Increases by one on every change; 0 means the defaults were never changed. |
-| `updatedAt` | Yes      | `null,string`                              | When the policy last changed, or null for the defaults.                    |
+| Field             | Required | Type                                           | Description                                                                             |
+| ----------------- | -------- | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `defaultStrategy` | No       | [MaestroStrategy](protocol.md#maestrostrategy) | The strategy a policy without its own uses; absent from gateways older than strategies. |
+| `policy`          | Yes      | [MaestroPolicy](protocol.md#maestropolicy)     |                                                                                         |
+| `revision`        | Yes      | `integer`                                      | Increases by one on every change; 0 means the defaults were never changed.              |
+| `updatedAt`       | Yes      | `null,string`                                  | When the policy last changed, or null for the defaults.                                 |
 
 ## MaestroProviderView
 
@@ -15145,6 +15147,14 @@ An optional spending cap.
 | `monthMicros` | Yes      | `null,string` | USD micros per calendar month, or null for no monthly cap. |
 | `taskMicros`  | Yes      | `null,string` | USD micros per task, or null for no per-task cap.          |
 
+## MaestroStrategy
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+How Maestro runs a task.
+
+Type: `"focused"` / `"orchestrated"`.
+
 ## MaestroSubtask
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -15196,9 +15206,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Per-turn Maestro options.
 
-| Field  | Required | Type                                   | Description                                |
-| ------ | -------- | -------------------------------------- | ------------------------------------------ |
-| `goal` | No       | [MaestroGoal](protocol.md#maestrogoal) | Overrides the policy's goal for this turn. |
+| Field      | Required | Type                                           | Description                                    |
+| ---------- | -------- | ---------------------------------------------- | ---------------------------------------------- |
+| `goal`     | No       | [MaestroGoal](protocol.md#maestrogoal)         | Overrides the policy's goal for this turn.     |
+| `strategy` | No       | [MaestroStrategy](protocol.md#maestrostrategy) | Overrides the policy's strategy for this turn. |
 
 ## MaestroUpdate
 

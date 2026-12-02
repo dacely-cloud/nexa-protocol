@@ -25979,6 +25979,10 @@ export const schema = {
                 roles: {
                     $ref: '#/definitions/MaestroRoles',
                 },
+                strategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description: "How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`).",
+                },
                 width: {
                     description: 'Parallel attempts on a stuck part, or null to let Maestro choose.',
                     maximum: 16,
@@ -26113,6 +26117,10 @@ export const schema = {
         MaestroPolicyView: {
             description: 'The stored policy with its revision.',
             properties: {
+                defaultStrategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description: 'The strategy a policy without its own uses; absent from gateways older than strategies.',
+                },
                 policy: {
                     $ref: '#/definitions/MaestroPolicy',
                 },
@@ -26511,6 +26519,11 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MaestroStrategy: {
+            description: 'How Maestro runs a task.\nUnion of {@link MaestroStrategy} values.',
+            enum: ['focused', 'orchestrated'],
+            type: 'string',
+        },
         MaestroSubtask: {
             description: "One node of a plan's task tree.",
             properties: {
@@ -26601,6 +26614,10 @@ export const schema = {
                 goal: {
                     $ref: '#/definitions/MaestroGoal',
                     description: "Overrides the policy's goal for this turn.",
+                },
+                strategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description: "Overrides the policy's strategy for this turn.",
                 },
             },
             type: 'object',

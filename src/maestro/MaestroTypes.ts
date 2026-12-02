@@ -30,6 +30,30 @@ export const MaestroGoal = {
 /** Union of {@link MaestroGoal} values. */
 export type MaestroGoal = (typeof MaestroGoal)[keyof typeof MaestroGoal];
 
+/**
+ * How Maestro runs a task.
+ *
+ * @remarks
+ * Both strategies keep the user's plans first, fail over when a model fails or refuses, start
+ * sub-agents when the work asks for them, and keep going until the work passes or no frontier model
+ * is left. They differ in how many models share one task.
+ */
+export const MaestroStrategy = {
+    /**
+     * One strong model does the whole task; a model of another family judges the result with the
+     * checks Maestro ran, and other families repair a result it rejects.
+     */
+    Focused: 'focused',
+    /**
+     * Several models share the task: a plan beside the build, checks written by another family,
+     * parallel builders, reviews, and escalation to stronger models until the checks pass.
+     */
+    Orchestrated: 'orchestrated',
+} as const;
+
+/** Union of {@link MaestroStrategy} values. */
+export type MaestroStrategy = (typeof MaestroStrategy)[keyof typeof MaestroStrategy];
+
 /** Where the access to a model comes from, in the order Maestro prefers them. */
 export const MaestroConnectionKind = {
     /** The user's own plan, such as Claude Code or Codex signed in on the user's VM. */
@@ -255,6 +279,8 @@ export interface MaestroLimits {
 /** The user's Maestro configuration. One stored policy drives the settings page and the router. */
 export interface MaestroPolicy {
     readonly goal: MaestroGoal;
+    /** How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`). */
+    readonly strategy?: MaestroStrategy;
     readonly roles: MaestroRoles;
     /**
      * Parallel attempts on a stuck part, or null to let Maestro choose.
@@ -278,6 +304,8 @@ export interface MaestroPolicyView {
     readonly revision: number;
     /** When the policy last changed, or null for the defaults. */
     readonly updatedAt: string | null;
+    /** The strategy a policy without its own uses; absent from gateways older than strategies. */
+    readonly defaultStrategy?: MaestroStrategy;
 }
 
 /** Replaces the policy when the stored revision still matches. */
@@ -1000,6 +1028,8 @@ export interface MaestroEvent {
 export interface MaestroTurnOptions {
     /** Overrides the policy's goal for this turn. */
     readonly goal?: MaestroGoal;
+    /** Overrides the policy's strategy for this turn. */
+    readonly strategy?: MaestroStrategy;
 }
 
 /** A finished or running Maestro run. */

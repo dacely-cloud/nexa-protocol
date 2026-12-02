@@ -26885,6 +26885,11 @@ export const schema: Schema = {
                 roles: {
                     $ref: '#/definitions/MaestroRoles',
                 },
+                strategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description:
+                        "How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`).",
+                },
                 width: {
                     description:
                         'Parallel attempts on a stuck part, or null to let Maestro choose.',
@@ -27020,6 +27025,11 @@ export const schema: Schema = {
         MaestroPolicyView: {
             description: 'The stored policy with its revision.',
             properties: {
+                defaultStrategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description:
+                        'The strategy a policy without its own uses; absent from gateways older than strategies.',
+                },
                 policy: {
                     $ref: '#/definitions/MaestroPolicy',
                 },
@@ -27434,6 +27444,11 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MaestroStrategy: {
+            description: 'How Maestro runs a task.\nUnion of {@link MaestroStrategy} values.',
+            enum: ['focused', 'orchestrated'],
+            type: 'string',
+        },
         MaestroSubtask: {
             description: "One node of a plan's task tree.",
             properties: {
@@ -27532,6 +27547,10 @@ export const schema: Schema = {
                 goal: {
                     $ref: '#/definitions/MaestroGoal',
                     description: "Overrides the policy's goal for this turn.",
+                },
+                strategy: {
+                    $ref: '#/definitions/MaestroStrategy',
+                    description: "Overrides the policy's strategy for this turn.",
                 },
             },
             type: 'object',
