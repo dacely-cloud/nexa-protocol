@@ -89,6 +89,8 @@ export interface AttachEnvironmentParams {
     readonly pdfText?: true;
     /** Owner can render a bounded physical PDF page from its authorized workspace. */
     readonly pdfPage?: true;
+    /** Scoped owner can extract bounded text from an authorized legacy Excel workbook. */
+    readonly excelText?: true;
     /**
      * The host can answer `replicate`, `promote` and `discard` for this environment under this
      * contract. Send only when the gateway advertises `attachedReplicas`.
@@ -192,6 +194,28 @@ export declare const AttachedEnvironmentPdfPageLimit: {
     readonly ImageBytes: 393216;
     readonly Base64Chars: 524288;
 };
+/** Extracts text from an authorized legacy Excel workbook. The workbook stays with its owner. */
+export interface AttachedEnvironmentExcelText {
+    readonly kind: 'excel-text';
+    /**
+     * Absolute path inside the attachment's readable workspace.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    readonly path: string;
+    /**
+     * @minimum 1
+     * @maximum 2000
+     * @TJS-type integer
+     */
+    readonly maxSheets: number;
+}
+/** Workbook bounds for attached owner responses. */
+export declare const AttachedEnvironmentExcelTextLimit: {
+    readonly Sheets: 2000;
+    readonly TextChars: 10000;
+    readonly PathChars: 4096;
+};
 /** Writes a whole file. */
 export interface AttachedEnvironmentWrite {
     readonly kind: 'write';
@@ -266,7 +290,7 @@ export interface AttachedEnvironmentDiscard {
     readonly replicaId: string;
 }
 /** One operation Nexa asks the attaching client to run. */
-export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
+export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentExcelText | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
 /** The payload of an `environment.request` event. */
 export interface AttachedEnvironmentRequestData {
     readonly environmentId: string;
@@ -322,6 +346,26 @@ export interface AttachedEnvironmentPdfPageResult {
      * @TJS-type integer
      */
     readonly page: number;
+}
+/** Bounded worksheet text returned after the owner finishes the authorized decode. */
+export interface AttachedEnvironmentExcelTextResult {
+    readonly kind: 'excel-text';
+    /**
+     * The bounded text representing the decoded sheets.
+     * @maxLength 10000
+     */
+    readonly text: string;
+    /**
+     * Number of sheets represented in the result.
+     * @minimum 1
+     * @maximum 2000
+     * @TJS-type integer
+     */
+    readonly sheets: number;
+    /** Whether the bounds excluded workbook content. */
+    readonly truncated: boolean;
+    /** Whether the text includes stored numeric formula results. */
+    readonly includesNumericCaches: boolean;
 }
 /** A write, remove or discard finished. */
 export interface AttachedEnvironmentDoneResult {
@@ -409,7 +453,7 @@ export interface AttachedEnvironmentErrorResult {
     readonly partial?: true;
 }
 /** Union of every operation result. */
-export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentPdfPageResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
+export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentPdfPageResult | AttachedEnvironmentExcelTextResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
 /** Answers one `environment.request`. */
 export interface AttachedEnvironmentRespondParams {
     readonly requestId: string;

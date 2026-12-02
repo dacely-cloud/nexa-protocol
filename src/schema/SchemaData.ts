@@ -2203,6 +2203,12 @@ export const schema: Schema = {
                     type: 'string',
                     maxLength: 4000,
                 },
+                excelText: {
+                    const: true,
+                    description:
+                        'Scoped owner can extract bounded text from an authorized legacy Excel workbook.',
+                    type: 'boolean',
+                },
                 key: {
                     description:
                         'A stable key the client chooses for this environment. Attaching again with the same key by\nthe same principal (after a reconnect, a gateway restart or through another replica) returns\nthe same id, so the turns that named it continue; operations that were waiting for the\nenvironment are sent again under their original request ids, so a client that already ran\none answers it again without running it twice. A keyed environment outlives its connection\nand is detached only by `environments.detach`. Never set on a replica. Send only when the\ngateway advertises `attachedEnvironmentKeys`.',
@@ -2384,6 +2390,62 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        AttachedEnvironmentExcelText: {
+            description:
+                'Extracts text from an authorized legacy Excel workbook. The workbook stays with its owner.',
+            properties: {
+                kind: {
+                    const: 'excel-text',
+                    type: 'string',
+                },
+                maxSheets: {
+                    maximum: 2000,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                path: {
+                    description: "Absolute path inside the attachment's readable workspace.",
+                    maxLength: 4096,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'maxSheets', 'path'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentExcelTextResult: {
+            description:
+                'Bounded worksheet text returned after the owner finishes the authorized decode.',
+            properties: {
+                includesNumericCaches: {
+                    description: 'Whether the text includes stored numeric formula results.',
+                    type: 'boolean',
+                },
+                kind: {
+                    const: 'excel-text',
+                    type: 'string',
+                },
+                sheets: {
+                    description: 'Number of sheets represented in the result.',
+                    maximum: 2000,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                text: {
+                    description: 'The bounded text representing the decoded sheets.',
+                    maxLength: 10000,
+                    type: 'string',
+                },
+                truncated: {
+                    description: 'Whether the bounds excluded workbook content.',
+                    type: 'boolean',
+                },
+            },
+            required: ['includesNumericCaches', 'kind', 'sheets', 'text', 'truncated'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AttachedEnvironmentExec: {
             description: 'Runs a command. Without `argv` the command goes to the platform shell.',
             properties: {
@@ -2513,6 +2575,9 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentPdfPage',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentExcelText',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentWrite',
@@ -2855,6 +2920,9 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentPdfPageResult',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentExcelTextResult',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentDoneResult',
@@ -19346,6 +19414,12 @@ export const schema: Schema = {
                     const: true,
                     description:
                         'Clients can attach their own environments and serve `environment.request` events.',
+                    type: 'boolean',
+                },
+                attachedExcelText: {
+                    const: true,
+                    description:
+                        'An authorized scoped owner may opt in to its isolated legacy Excel text reader.',
                     type: 'boolean',
                 },
                 attachedPdfPage: {

@@ -3905,6 +3905,7 @@ Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 | Field          | Required | Type                                                                   | Description                                                                                 |
 | -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
+| `excelText`    | No       | `true`                                                                 | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
 | `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
 | `pdfPage`      | No       | `true`                                                                 | Owner can render a bounded physical PDF page from its authorized workspace.                 |

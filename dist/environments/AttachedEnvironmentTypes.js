@@ -72,6 +72,12 @@ export const AttachedEnvironmentPdfPageLimit = {
     ImageBytes: 393216,
     Base64Chars: 524288,
 };
+/** Workbook bounds for attached owner responses. */
+export const AttachedEnvironmentExcelTextLimit = {
+    Sheets: 2000,
+    TextChars: 10_000,
+    PathChars: 4096,
+};
 /** Why an operation failed. */
 export const AttachedEnvironmentErrorCode = {
     NotFound: 'not-found',

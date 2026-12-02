@@ -2387,6 +2387,9 @@
                 "maxLength": 4096
             }
         },
+        "AttachedEnvironmentExcelText": {
+            "": { "additionalProperties": false }
+        },
         "AttachedEnvironmentWrite": {
             "": {
                 "additionalProperties": false
@@ -2483,6 +2486,9 @@
             "properties/data": {
                 "maxLength": 64000000
             }
+        },
+        "AttachedEnvironmentExcelTextResult": {
+            "": { "additionalProperties": false }
         },
         "AttachedEnvironmentDoneResult": {
             "": {

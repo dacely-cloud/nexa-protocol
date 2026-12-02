@@ -972,6 +972,7 @@ Describes an environment to attach.
 | Field          | Required | Type                                                                   | Description                                                                                 |
 | -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
+| `excelText`    | No       | `true`                                                                 | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
 | `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
 | `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
 | `pdfPage`      | No       | `true`                                                                 | Owner can render a bounded physical PDF page from its authorized workspace.                 |
@@ -1058,6 +1059,32 @@ The operation failed.
 | `kind`    | Yes      | `"error"`                                                                |                                                                                              |
 | `message` | Yes      | `string`                                                                 |                                                                                              |
 | `partial` | No       | `true`                                                                   | Only for a failed `promote`: the environment may have been partly changed before the failure |
+
+## AttachedEnvironmentExcelText
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Extracts text from an authorized legacy Excel workbook. The workbook stays with its owner.
+
+| Field       | Required | Type           | Description                                               |
+| ----------- | -------- | -------------- | --------------------------------------------------------- |
+| `kind`      | Yes      | `"excel-text"` |                                                           |
+| `maxSheets` | Yes      | `integer`      |                                                           |
+| `path`      | Yes      | `string`       | Absolute path inside the attachment's readable workspace. |
+
+## AttachedEnvironmentExcelTextResult
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Bounded worksheet text returned after the owner finishes the authorized decode.
+
+| Field                   | Required | Type           | Description                                               |
+| ----------------------- | -------- | -------------- | --------------------------------------------------------- |
+| `includesNumericCaches` | Yes      | `boolean`      | Whether the text includes stored numeric formula results. |
+| `kind`                  | Yes      | `"excel-text"` |                                                           |
+| `sheets`                | Yes      | `integer`      | Number of sheets represented in the result.               |
+| `text`                  | Yes      | `string`       | The bounded text representing the decoded sheets.         |
+| `truncated`             | Yes      | `boolean`      | Whether the bounds excluded workbook content.             |
 
 ## AttachedEnvironmentExec
 
@@ -1156,7 +1183,15 @@ Variant 4: [AttachedEnvironmentPdfPage](protocol.md#attachedenvironmentpdfpage)
 | `page` | Yes      | `integer`    |                                                           |
 | `path` | Yes      | `string`     | Absolute path inside the attachment's readable workspace. |
 
-Variant 5: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
+Variant 5: [AttachedEnvironmentExcelText](protocol.md#attachedenvironmentexceltext)
+
+| Field       | Required | Type           | Description                                               |
+| ----------- | -------- | -------------- | --------------------------------------------------------- |
+| `kind`      | Yes      | `"excel-text"` |                                                           |
+| `maxSheets` | Yes      | `integer`      |                                                           |
+| `path`      | Yes      | `string`       | Absolute path inside the attachment's readable workspace. |
+
+Variant 6: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
 
 | Field     | Required | Type      | Description                         |
 | --------- | -------- | --------- | ----------------------------------- |
@@ -1166,21 +1201,21 @@ Variant 5: [AttachedEnvironmentWrite](protocol.md#attachedenvironmentwrite)
 | `parents` | No       | `boolean` | Creates missing parent directories. |
 | `path`    | Yes      | `string`  |                                     |
 
-Variant 6: [AttachedEnvironmentList](protocol.md#attachedenvironmentlist)
+Variant 7: [AttachedEnvironmentList](protocol.md#attachedenvironmentlist)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"list"` |             |
 | `path` | Yes      | `string` |             |
 
-Variant 7: [AttachedEnvironmentStat](protocol.md#attachedenvironmentstat)
+Variant 8: [AttachedEnvironmentStat](protocol.md#attachedenvironmentstat)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"stat"` |             |
 | `path` | Yes      | `string` |             |
 
-Variant 8: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
+Variant 9: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 
 | Field       | Required | Type       | Description |
 | ----------- | -------- | ---------- | ----------- |
@@ -1188,21 +1223,21 @@ Variant 8: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 | `path`      | Yes      | `string`   |             |
 | `recursive` | Yes      | `boolean`  |             |
 
-Variant 9: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
+Variant 10: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
 
 | Field   | Required | Type          | Description                                                    |
 | ------- | -------- | ------------- | -------------------------------------------------------------- |
 | `kind`  | Yes      | `"replicate"` |                                                                |
 | `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
 
-Variant 10: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
+Variant 11: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
 | `kind`      | Yes      | `"promote"` |                                                            |
 | `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
 
-Variant 11: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
+Variant 12: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
@@ -1441,20 +1476,30 @@ Variant 4: [AttachedEnvironmentPdfPageResult](protocol.md#attachedenvironmentpdf
 | `kind`  | Yes      | `"pdf-page"` |                                     |
 | `page`  | Yes      | `integer`    |                                     |
 
-Variant 5: [AttachedEnvironmentDoneResult](protocol.md#attachedenvironmentdoneresult)
+Variant 5: [AttachedEnvironmentExcelTextResult](protocol.md#attachedenvironmentexceltextresult)
+
+| Field                   | Required | Type           | Description                                               |
+| ----------------------- | -------- | -------------- | --------------------------------------------------------- |
+| `includesNumericCaches` | Yes      | `boolean`      | Whether the text includes stored numeric formula results. |
+| `kind`                  | Yes      | `"excel-text"` |                                                           |
+| `sheets`                | Yes      | `integer`      | Number of sheets represented in the result.               |
+| `text`                  | Yes      | `string`       | The bounded text representing the decoded sheets.         |
+| `truncated`             | Yes      | `boolean`      | Whether the bounds excluded workbook content.             |
+
+Variant 6: [AttachedEnvironmentDoneResult](protocol.md#attachedenvironmentdoneresult)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"done"` |             |
 
-Variant 6: [AttachedEnvironmentListResult](protocol.md#attachedenvironmentlistresult)
+Variant 7: [AttachedEnvironmentListResult](protocol.md#attachedenvironmentlistresult)
 
 | Field     | Required | Type                                                                      | Description |
 | --------- | -------- | ------------------------------------------------------------------------- | ----------- |
 | `entries` | Yes      | Array of [AttachedEnvironmentEntry](protocol.md#attachedenvironmententry) |             |
 | `kind`    | Yes      | `"list"`                                                                  |             |
 
-Variant 7: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatresult)
+Variant 8: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatresult)
 
 | Field        | Required | Type                                               | Description         |
 | ------------ | -------- | -------------------------------------------------- | ------------------- |
@@ -1464,7 +1509,7 @@ Variant 7: [AttachedEnvironmentStatResult](protocol.md#attachedenvironmentstatre
 | `size`       | Yes      | `integer`                                          |                     |
 | `type`       | Yes      | `"directory"` / `"file"` / `"other"` / `"symlink"` |                     |
 
-Variant 8: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentreplicaresult)
+Variant 9: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentreplicaresult)
 
 | Field         | Required | Type                                                                     | Description                                                                         |
 | ------------- | -------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
@@ -1472,7 +1517,7 @@ Variant 8: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentrep
 | `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
 | `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
 
-Variant 9: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
+Variant 10: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
 
 | Field       | Required | Type                                                                     | Description                                                           |
 | ----------- | -------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
@@ -1482,7 +1527,7 @@ Variant 9: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpr
 | `processes` | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                       |
 | `written`   | Yes      | `integer`                                                                | Files, directories and links created or changed.                      |
 
-Variant 10: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
+Variant 11: [AttachedEnvironmentErrorResult](protocol.md#attachedenvironmenterrorresult)
 
 | Field     | Required | Type                                                                     | Description                                                                                  |
 | --------- | -------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
@@ -10782,6 +10827,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,    |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
+| `attachedExcelText`            | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                |
 | `attachedPdfPage`              | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                   |
 | `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                |
 | `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |

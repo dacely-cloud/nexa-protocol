@@ -492,6 +492,8 @@ export interface GatewayFeatures {
     readonly attachedPdfText?: true;
     /** An authorized attaching client may opt in to its isolated PDF page renderer. */
     readonly attachedPdfPage?: true;
+    /** An authorized scoped owner may opt in to its isolated legacy Excel text reader. */
+    readonly attachedExcelText?: true;
     /**
      * Attached environments may declare `replication`, replicas may be attached with `replicaOf`,
      * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.
