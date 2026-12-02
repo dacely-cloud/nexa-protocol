@@ -698,6 +698,11 @@ export interface MaestroAgentUpdate {
     /** What it is doing now or how it ended, in plain words; complete, never cut. */
     readonly activity: string;
     readonly tests?: MaestroTestTally;
+    /**
+     * The hidden conversation that holds this sub-agent's whole transcript, readable by the run's
+     * owner with `sessions.messages`; absent for the lead and for an agent that journals none.
+     */
+    readonly transcriptSessionId?: string;
 }
 /** Lifecycle of one check. */
 export declare const MaestroCheckState: {

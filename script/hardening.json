@@ -2055,6 +2055,10 @@
             },
             "properties/activity": {
                 "maxLength": 16000
+            },
+            "properties/transcriptSessionId": {
+                "minLength": 1,
+                "maxLength": 1024
             }
         },
         "MaestroCheckUpdate": {
@@ -2808,6 +2812,10 @@
             },
             "properties/activity": {
                 "maxLength": 16000
+            },
+            "properties/transcriptSessionId": {
+                "minLength": 1,
+                "maxLength": 1024
             }
         },
         "AgileMaestroCheck": {

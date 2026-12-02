@@ -804,6 +804,13 @@ export const schema: Schema = {
                     minimum: 0,
                     type: 'integer',
                 },
+                transcriptSessionId: {
+                    description:
+                        "The hidden conversation that holds this sub-agent's whole transcript, readable by the run's\nowner with `sessions.messages`; absent for the lead and for an agent that journals none.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 1024,
+                },
             },
             required: ['activity', 'agentId', 'state', 'switches'],
             type: 'object',
@@ -25852,6 +25859,13 @@ export const schema: Schema = {
                 title: {
                     type: 'string',
                     maxLength: 300,
+                },
+                transcriptSessionId: {
+                    description:
+                        "The hidden conversation that holds this sub-agent's whole transcript, readable by the run's\nowner with `sessions.messages`; absent for the lead and for an agent that journals none.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 1024,
                 },
             },
             required: ['activity', 'goal', 'kind', 'parentId', 'state', 'switches', 'title'],

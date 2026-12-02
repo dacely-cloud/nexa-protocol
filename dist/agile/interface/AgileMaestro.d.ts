@@ -60,6 +60,11 @@ export interface AgileMaestroAssignee {
      * @TJS-type integer
      */
     readonly switches: number;
+    /**
+     * The hidden conversation that holds this sub-agent's whole transcript, readable by the run's
+     * owner with `sessions.messages`; absent for the lead and for an agent that journals none.
+     */
+    readonly transcriptSessionId?: string;
 }
 /** One acceptance check of a node and its latest result. */
 export interface AgileMaestroCheck {

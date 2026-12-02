@@ -356,13 +356,14 @@ Module: `nexa-protocol/agile/interface/AgileMaestro.js`.
 
 The Maestro agent working a node, and the model, effort and connection doing it now.
 
-| Field      | Required | Type                                               | Description                                                                         |
-| ---------- | -------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `activity` | Yes      | `string`                                           | What the agent is doing, in a few words; empty when nothing was reported.           |
-| `agentId`  | Yes      | `string`                                           | The run id for the lead, else the sub-agent's id, as in its `maestro` events.       |
-| `model`    | No       | [MaestroModelUse](protocol.md#maestromodeluse)     | The model, reasoning effort and connection doing the work now, when one was chosen. |
-| `state`    | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                     |
-| `switches` | Yes      | `integer`                                          | Model switches so far.                                                              |
+| Field                 | Required | Type                                               | Description                                                                                 |
+| --------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                           | What the agent is doing, in a few words; empty when nothing was reported.                   |
+| `agentId`             | Yes      | `string`                                           | The run id for the lead, else the sub-agent's id, as in its `maestro` events.               |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)     | The model, reasoning effort and connection doing the work now, when one was chosen.         |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                             |
+| `switches`            | Yes      | `integer`                                          | Model switches so far.                                                                      |
+| `transcriptSessionId` | No       | `string`                                           | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
 
 ## AgileMaestroBoard
 
@@ -14313,18 +14314,19 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A sub-agent changed state. Each sub-agent is a full Maestro.
 
-| Field         | Required | Type                                                       | Description                                                                            |
-| ------------- | -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `activity`    | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.             |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                        |
-| `goal`        | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display. |
-| `kind`        | Yes      | `"agent"`                                                  |                                                                                        |
-| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                        |
-| `parentId`    | Yes      | `string`                                                   | The agent that started it.                                                             |
-| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                        |
-| `switches`    | Yes      | `integer`                                                  | Model switches so far.                                                                 |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                        |
-| `title`       | Yes      | `string`                                                   |                                                                                        |
+| Field                 | Required | Type                                                       | Description                                                                                 |
+| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
+| `title`               | Yes      | `string`                                                   |                                                                                             |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
 
 ## MaestroBenchmark
 
@@ -15271,18 +15273,19 @@ Variant 4: [MaestroPlanUpdate](protocol.md#maestroplanupdate)
 
 Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
-| Field         | Required | Type                                                       | Description                                                                            |
-| ------------- | -------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `activity`    | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.             |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                        |
-| `goal`        | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display. |
-| `kind`        | Yes      | `"agent"`                                                  |                                                                                        |
-| `model`       | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                        |
-| `parentId`    | Yes      | `string`                                                   | The agent that started it.                                                             |
-| `state`       | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                        |
-| `switches`    | Yes      | `integer`                                                  | Model switches so far.                                                                 |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                        |
-| `title`       | Yes      | `string`                                                   |                                                                                        |
+| Field                 | Required | Type                                                       | Description                                                                                 |
+| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
+| `title`               | Yes      | `string`                                                   |                                                                                             |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
