@@ -1024,12 +1024,27 @@ export interface MaestroEvent {
     readonly update: MaestroUpdate;
 }
 
+/** Variants of the focused strategy for one turn, for comparing them on a benchmark. */
+export interface MaestroFocusedTurnOptions {
+    /**
+     * Repairs after the judge rejects an attempt, each by another model family; the instance's setting when absent.
+     * @minimum 0
+     * @maximum 4
+     * @TJS-type integer
+     */
+    readonly repairs?: number;
+    /** Whether a background auditor of another family reviews the driver's work while it runs; the instance's setting when absent. */
+    readonly auditor?: boolean;
+}
+
 /** Per-turn Maestro options. */
 export interface MaestroTurnOptions {
     /** Overrides the policy's goal for this turn. */
     readonly goal?: MaestroGoal;
     /** Overrides the policy's strategy for this turn. */
     readonly strategy?: MaestroStrategy;
+    /** Variants of the focused strategy for this turn; ignored by the orchestrated one. */
+    readonly focused?: MaestroFocusedTurnOptions;
 }
 
 /** A finished or running Maestro run. */

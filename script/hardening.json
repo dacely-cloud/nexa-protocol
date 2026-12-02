@@ -2234,6 +2234,11 @@
                 "additionalProperties": false
             }
         },
+        "MaestroFocusedTurnOptions": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "MaestroRunSummary": {
             "": {
                 "additionalProperties": false

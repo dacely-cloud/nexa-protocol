@@ -14630,6 +14630,17 @@ The closed set of failure classes every provider error maps to.
 
 Type: `"budget-exceeded"` / `"check-failed"` / `"context-overflow"` / `"malformed-output"` / `"rate-limit"` / `"refusal"` / `"reroute-declined"` / `"stall"` / `"transport"`.
 
+## MaestroFocusedTurnOptions
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+Variants of the focused strategy for one turn, for comparing them on a benchmark.
+
+| Field     | Required | Type      | Description                                                                                                                 |
+| --------- | -------- | --------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `auditor` | No       | `boolean` | Whether a background auditor of another family reviews the driver's work while it runs; the instance's setting when absent. |
+| `repairs` | No       | `integer` | Repairs after the judge rejects an attempt, each by another model family; the instance's setting when absent.               |
+
 ## MaestroGoal
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -15206,10 +15217,11 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Per-turn Maestro options.
 
-| Field      | Required | Type                                           | Description                                    |
-| ---------- | -------- | ---------------------------------------------- | ---------------------------------------------- |
-| `goal`     | No       | [MaestroGoal](protocol.md#maestrogoal)         | Overrides the policy's goal for this turn.     |
-| `strategy` | No       | [MaestroStrategy](protocol.md#maestrostrategy) | Overrides the policy's strategy for this turn. |
+| Field      | Required | Type                                                               | Description                                                                      |
+| ---------- | -------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `focused`  | No       | [MaestroFocusedTurnOptions](protocol.md#maestrofocusedturnoptions) | Variants of the focused strategy for this turn; ignored by the orchestrated one. |
+| `goal`     | No       | [MaestroGoal](protocol.md#maestrogoal)                             | Overrides the policy's goal for this turn.                                       |
+| `strategy` | No       | [MaestroStrategy](protocol.md#maestrostrategy)                     | Overrides the policy's strategy for this turn.                                   |
 
 ## MaestroUpdate
 

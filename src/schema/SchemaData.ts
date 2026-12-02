@@ -26387,6 +26387,26 @@ export const schema: Schema = {
             ],
             type: 'string',
         },
+        MaestroFocusedTurnOptions: {
+            description:
+                'Variants of the focused strategy for one turn, for comparing them on a benchmark.',
+            properties: {
+                auditor: {
+                    description:
+                        "Whether a background auditor of another family reviews the driver's work while it runs; the instance's setting when absent.",
+                    type: 'boolean',
+                },
+                repairs: {
+                    description:
+                        "Repairs after the judge rejects an attempt, each by another model family; the instance's setting when absent.",
+                    maximum: 4,
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
         MaestroGoal: {
             description:
                 'What Maestro aims for when it picks models, roles and attempts.\nUnion of {@link MaestroGoal} values.',
@@ -27544,6 +27564,11 @@ export const schema: Schema = {
         MaestroTurnOptions: {
             description: 'Per-turn Maestro options.',
             properties: {
+                focused: {
+                    $ref: '#/definitions/MaestroFocusedTurnOptions',
+                    description:
+                        'Variants of the focused strategy for this turn; ignored by the orchestrated one.',
+                },
                 goal: {
                     $ref: '#/definitions/MaestroGoal',
                     description: "Overrides the policy's goal for this turn.",
