@@ -942,6 +942,7 @@ What one turn is asked for.
 | `uploadedSources`      | No       | Array of `string`                                           | Opaque completed uploads; not storage paths or authorization.                                            |
 | `userId`               | No       | `string`                                                    | The principal the turn is billed and authorized as.                                                      |
 | `userRegion`           | No       | [UserRegion](protocol.md#userregion)                        | Coarse regional preferences, never authorization or precise location.                                    |
+| `webPolicy`            | No       | [TurnWebPolicy](protocol.md#turnwebpolicy)                  | Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.           |
 
 ## AskResult
 
@@ -10890,6 +10891,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                     |
 | `transcriptBlocks`             | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                   |
 | `userRegion`                   | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                      |
+| `webPolicy`                    | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including |
 | `workflowDraftsVersion`        | No       | `1`                                                |                                                                                                |
 | `workflowGraphVersion`         | No       | `1`                                                | Exact component catalog and structural validation of pinned drafts.                            |
 | `workflowGroupsVersion`        | No       | `1`                                                | Saved parent-local groups, published aliases and paginated immutable group records.            |
@@ -18534,6 +18536,7 @@ What one turn is asked for, when the client wants its events streamed.
 | `uploadedSources`      | No       | Array of `string`                                           | Opaque completed uploads; not storage paths or authorization.                                            |
 | `userId`               | No       | `string`                                                    | The principal the turn is billed and authorized as.                                                      |
 | `userRegion`           | No       | [UserRegion](protocol.md#userregion)                        | Coarse regional preferences, never authorization or precise location.                                    |
+| `webPolicy`            | No       | [TurnWebPolicy](protocol.md#turnwebpolicy)                  | Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.           |
 
 ## SystemPlatform
 
@@ -18999,6 +19002,17 @@ One streamed turn event, the payload of `turn.event`.
 | `historyId` | No       | `string`                                   | Stable record identity shared by the immediate event and its later durable copy. |
 | `sessionId` | No       | `string`                                   |                                                                                  |
 | `streamId`  | Yes      | `string`                                   |                                                                                  |
+
+## TurnWebPolicy
+
+Module: `nexa-protocol/tools/WebPolicyTypes.js`.
+
+What a turn's web tools may reach, set by the client for one turn.
+
+| Field        | Required | Type                                            | Description                                                                               |
+| ------------ | -------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `deny`       | No       | Array of [WebDenyRule](protocol.md#webdenyrule) | Further sources this turn may not reach.                                                  |
+| `evaluation` | No       | `boolean`                                       | The turn is a benchmark or evaluation run. The gateway also refuses its own list of known |
 
 ## UserRegion
 
@@ -20092,6 +20106,25 @@ Exact USD microcent balances encoded as decimal strings for JSON clients.
 | `weeklyHeld`       | Yes      | `string` |             |
 | `weeklyLimit`      | Yes      | `string` |             |
 | `weeklyUsed`       | Yes      | `string` |             |
+
+## WebDenyRule
+
+Module: `nexa-protocol/tools/WebPolicyTypes.js`.
+
+One source a turn's web tools may not reach.
+
+| Field   | Required | Type                                           | Description |
+| ------- | -------- | ---------------------------------------------- | ----------- |
+| `kind`  | Yes      | [WebDenyRuleKind](protocol.md#webdenyrulekind) |             |
+| `value` | Yes      | `string`                                       |             |
+
+## WebDenyRuleKind
+
+Module: `nexa-protocol/tools/WebPolicyTypes.js`.
+
+How a {@link WebDenyRule} matches.
+
+Type: `"host"` / `"prefix"` / `"term"`.
 
 ## WireError
 

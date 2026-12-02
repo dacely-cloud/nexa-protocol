@@ -426,6 +426,7 @@ Parameters: [AskParams](protocol.md#askparams).
 | `uploadedSources`      | No       | Array of `string`                                           | Opaque completed uploads; not storage paths or authorization.                                            |
 | `userId`               | No       | `string`                                                    | The principal the turn is billed and authorized as.                                                      |
 | `userRegion`           | No       | [UserRegion](protocol.md#userregion)                        | Coarse regional preferences, never authorization or precise location.                                    |
+| `webPolicy`            | No       | [TurnWebPolicy](protocol.md#turnwebpolicy)                  | Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.           |
 
 Result: [AskResult](protocol.md#askresult).
 
@@ -622,6 +623,7 @@ Parameters: [StreamParams](protocol.md#streamparams).
 | `uploadedSources`      | No       | Array of `string`                                           | Opaque completed uploads; not storage paths or authorization.                                            |
 | `userId`               | No       | `string`                                                    | The principal the turn is billed and authorized as.                                                      |
 | `userRegion`           | No       | [UserRegion](protocol.md#userregion)                        | Coarse regional preferences, never authorization or precise location.                                    |
+| `webPolicy`            | No       | [TurnWebPolicy](protocol.md#turnwebpolicy)                  | Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.           |
 
 Result: [StreamAccepted](protocol.md#streamaccepted).
 

@@ -13,6 +13,7 @@ import type { ReplyCost } from '../credit/SpendTypes.js';
 import type { RiskLevel } from '../tools/RiskLevel.js';
 import type { InboundAttachment } from './AttachmentTypes.js';
 import type { JsonValue } from '../json/JsonValue.js';
+import type { TurnWebPolicy } from '../tools/WebPolicyTypes.js';
 
 /** An error, in the shape a client can act on without parsing prose. */
 export interface WireError {
@@ -141,6 +142,8 @@ export interface AskParams {
     readonly maestro?: MaestroTurnOptions;
     /** Environments this connection attached that the turn may work in; the first is the main workspace. */
     readonly attachedEnvironments?: readonly string[];
+    /** Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`. */
+    readonly webPolicy?: TurnWebPolicy;
     /** Continues an existing conversation. */
     readonly conversationId?: string;
     /** The principal the turn is billed and authorized as. */

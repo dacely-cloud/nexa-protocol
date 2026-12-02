@@ -1,5 +1,11 @@
 {
     "constraints": {
+        "TurnWebPolicy": {
+            "": { "additionalProperties": false }
+        },
+        "WebDenyRule": {
+            "": { "additionalProperties": false }
+        },
         "SessionTurnReceiptParams": {
             "": { "additionalProperties": false },
             "properties/inputId": {

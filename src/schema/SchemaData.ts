@@ -2130,6 +2130,11 @@ export const schema: Schema = {
                     description:
                         'Coarse regional preferences, never authorization or precise location.',
                 },
+                webPolicy: {
+                    $ref: '#/definitions/TurnWebPolicy',
+                    description:
+                        "Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.",
+                },
             },
             required: ['message'],
             type: 'object',
@@ -19705,6 +19710,12 @@ export const schema: Schema = {
                         'Supports coarse per-turn regional context for news and local information.',
                     type: 'boolean',
                 },
+                webPolicy: {
+                    const: true,
+                    description:
+                        'Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including\nautomatic reads of search results, redirects, mirrors and search snippets.',
+                    type: 'boolean',
+                },
                 workflowDraftsVersion: {
                     const: 1,
                     type: 'number',
@@ -33804,6 +33815,11 @@ export const schema: Schema = {
                     description:
                         'Coarse regional preferences, never authorization or precise location.',
                 },
+                webPolicy: {
+                    $ref: '#/definitions/TurnWebPolicy',
+                    description:
+                        "Sources the turn's web tools may not reach; send only when the gateway advertises `webPolicy`.",
+                },
             },
             required: ['message'],
             type: 'object',
@@ -34795,6 +34811,26 @@ export const schema: Schema = {
             },
             required: ['event', 'streamId'],
             type: 'object',
+        },
+        TurnWebPolicy: {
+            description: "What a turn's web tools may reach, set by the client for one turn.",
+            properties: {
+                deny: {
+                    description: 'Further sources this turn may not reach.',
+                    items: {
+                        $ref: '#/definitions/WebDenyRule',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+                evaluation: {
+                    description:
+                        'The turn is a benchmark or evaluation run. The gateway also refuses its own list of known\nbenchmark sources: task hubs, benchmark repositories and their forks, leaderboards and pages\nthat carry a benchmark canary.',
+                    type: 'boolean',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         UserRegion: {
             description:
@@ -36848,6 +36884,28 @@ export const schema: Schema = {
                 'weeklyUsed',
             ],
             type: 'object',
+        },
+        WebDenyRule: {
+            description: "One source a turn's web tools may not reach.",
+            properties: {
+                kind: {
+                    $ref: '#/definitions/WebDenyRuleKind',
+                },
+                value: {
+                    maxLength: 512,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'value'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WebDenyRuleKind: {
+            description:
+                'How a {@link WebDenyRule} matches.\nUnion of {@link WebDenyRuleKind} values.',
+            enum: ['host', 'prefix', 'term'],
+            type: 'string',
         },
         WireError: {
             description: 'An error, in the shape a client can act on without parsing prose.',

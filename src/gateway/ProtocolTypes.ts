@@ -509,6 +509,11 @@ export interface GatewayFeatures {
     readonly attachedEnvironmentKeys?: true;
     /** Per-turn optional AI completion audits retain mandatory local checks. */
     readonly modelReview?: true;
+    /**
+     * Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including
+     * automatic reads of search results, redirects, mirrors and search snippets.
+     */
+    readonly webPolicy?: true;
     /** The gateway honors an explicit reply model and Maestro options on saved-message versions. */
     readonly conversationRetryModel?: true;
     /** Native image framing supports rotation, reflection, affine placement and repeated image tiles. */
