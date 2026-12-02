@@ -74,6 +74,23 @@ export declare const AttachedEnvironmentProcesses: {
 };
 /** Union of {@link AttachedEnvironmentProcesses} values. */
 export type AttachedEnvironmentProcesses = (typeof AttachedEnvironmentProcesses)[keyof typeof AttachedEnvironmentProcesses];
+/** What a declared root lets the agent's file tools do. */
+export declare const AttachedEnvironmentRootAccess: {
+    readonly ReadWrite: 'read-write';
+    readonly ReadOnly: 'read-only';
+};
+/** Union of {@link AttachedEnvironmentRootAccess} values. */
+export type AttachedEnvironmentRootAccess = (typeof AttachedEnvironmentRootAccess)[keyof typeof AttachedEnvironmentRootAccess];
+/** A directory the attaching client lets the agent's file tools use. */
+export interface AttachedEnvironmentRoot {
+    /**
+     * Absolute, normalized path on the environment's platform.
+     * @minLength 1
+     * @maxLength 4096
+     */
+    readonly path: string;
+    readonly access: AttachedEnvironmentRootAccess;
+}
 /** Describes an environment to attach. */
 export interface AttachEnvironmentParams {
     /** User-facing name, such as "CI container". */
@@ -81,6 +98,23 @@ export interface AttachEnvironmentParams {
     readonly platform: AttachedEnvironmentPlatform;
     /** Absolute path of the working directory tools start in. */
     readonly root: string;
+    /**
+     * Every directory the agent's file tools may use, when it is more than `root` alone. `root`
+     * must lie inside a read-write entry. Without it the file tools use `root`, read-write. A host
+     * whose environment is a disposable sandbox, such as a task container, declares `/` read-write
+     * so the file tools reach what its shell already reaches; a host lending part of a machine
+     * declares only the directories it lends. Send only when the gateway advertises
+     * `attachedRoots`.
+     * @minItems 1
+     * @maxItems 32
+     */
+    readonly roots?: readonly AttachedEnvironmentRoot[];
+    /**
+     * Absolute, normalized paths inside the roots that the file tools must never use, such as a
+     * grader's files or logs. Send only with `roots`.
+     * @maxItems 64
+     */
+    readonly excluded?: readonly string[];
     /** What the environment is for and what it has installed, shown to the model. */
     readonly description?: string;
     /** Private responder capability. Send only when the gateway advertises scoped execution. */
@@ -122,6 +156,10 @@ export interface AttachedEnvironment {
     readonly name: string;
     readonly platform: AttachedEnvironmentPlatform;
     readonly root: string;
+    /** The directories its file tools may use, as declared; absent when they are `root` alone. */
+    readonly roots?: readonly AttachedEnvironmentRoot[];
+    /** Paths inside the roots its file tools never use, as declared. */
+    readonly excluded?: readonly string[];
     readonly description?: string;
     /** The replication contract its host answers; absent when it cannot be replicated. */
     readonly replication?: AttachedEnvironmentReplication;

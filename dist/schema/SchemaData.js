@@ -2105,6 +2105,14 @@ export const schema = {
                     description: 'Scoped owner can extract bounded text from an authorized legacy Excel workbook.',
                     type: 'boolean',
                 },
+                excluded: {
+                    description: "Absolute, normalized paths inside the roots that the file tools must never use, such as a\ngrader's files or logs. Send only with `roots`.",
+                    items: {
+                        type: 'string',
+                    },
+                    maxItems: 64,
+                    type: 'array',
+                },
                 key: {
                     description: 'A stable key the client chooses for this environment. Attaching again with the same key by\nthe same principal (after a reconnect, a gateway restart or through another replica) returns\nthe same id, so the turns that named it continue; operations that were waiting for the\nenvironment are sent again under their original request ids, so a client that already ran\none answers it again without running it twice. A keyed environment outlives its connection\nand is detached only by `environments.detach`. Never set on a replica. Send only when the\ngateway advertises `attachedEnvironmentKeys`.',
                     maxLength: 256,
@@ -2147,6 +2155,15 @@ export const schema = {
                     minLength: 1,
                     maxLength: 4096,
                 },
+                roots: {
+                    description: "Every directory the agent's file tools may use, when it is more than `root` alone. `root`\nmust lie inside a read-write entry. Without it the file tools use `root`, read-write. A host\nwhose environment is a disposable sandbox, such as a task container, declares `/` read-write\nso the file tools reach what its shell already reaches; a host lending part of a machine\ndeclares only the directories it lends. Send only when the gateway advertises\n`attachedRoots`.",
+                    items: {
+                        $ref: '#/definitions/AttachedEnvironmentRoot',
+                    },
+                    maxItems: 32,
+                    minItems: 1,
+                    type: 'array',
+                },
                 verification: {
                     const: 'process-tree-v1',
                     description: 'Private responder capability. Send only when the gateway advertises scoped execution.',
@@ -2163,6 +2180,13 @@ export const schema = {
                 description: {
                     type: 'string',
                     maxLength: 4000,
+                },
+                excluded: {
+                    description: 'Paths inside the roots its file tools never use, as declared.',
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
                 },
                 id: {
                     type: 'string',
@@ -2190,6 +2214,13 @@ export const schema = {
                 root: {
                     type: 'string',
                     maxLength: 4096,
+                },
+                roots: {
+                    description: 'The directories its file tools may use, as declared; absent when they are `root` alone.',
+                    items: {
+                        $ref: '#/definitions/AttachedEnvironmentRoot',
+                    },
+                    type: 'array',
                 },
             },
             required: ['id', 'name', 'platform', 'root'],
@@ -2818,6 +2849,27 @@ export const schema = {
                 },
             ],
             description: 'Union of every operation result.',
+        },
+        AttachedEnvironmentRoot: {
+            description: "A directory the attaching client lets the agent's file tools use.",
+            properties: {
+                access: {
+                    $ref: '#/definitions/AttachedEnvironmentRootAccess',
+                },
+                path: {
+                    description: "Absolute, normalized path on the environment's platform.",
+                    maxLength: 4096,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['access', 'path'],
+            type: 'object',
+        },
+        AttachedEnvironmentRootAccess: {
+            description: "What a declared root lets the agent's file tools do.\nUnion of {@link AttachedEnvironmentRootAccess} values.",
+            enum: ['read-only', 'read-write'],
+            type: 'string',
         },
         AttachedEnvironmentStat: {
             description: 'Describes one path.',
@@ -18750,6 +18802,11 @@ export const schema = {
                 attachedReplicas: {
                     const: true,
                     description: 'Attached environments may declare `replication`, replicas may be attached with `replicaOf`,\nand Nexa may send `replicate`, `promote` and `discard` to environments that declared it.',
+                    type: 'boolean',
+                },
+                attachedRoots: {
+                    const: true,
+                    description: "Attached environments may declare `roots`, the directories the agent's file tools may use.",
                     type: 'boolean',
                 },
                 attachedScopedExec: {

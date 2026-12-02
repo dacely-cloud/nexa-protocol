@@ -173,6 +173,8 @@ export interface GatewayFeatures {
     readonly attachedPdfPage?: true;
     /** An authorized scoped owner may opt in to its isolated legacy Excel text reader. */
     readonly attachedExcelText?: true;
+    /** Attached environments may declare `roots`, the directories the agent's file tools may use. */
+    readonly attachedRoots?: true;
     /**
      * Attached environments may declare `replication`, replicas may be attached with `replicaOf`,
      * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.

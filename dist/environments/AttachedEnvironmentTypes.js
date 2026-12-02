@@ -66,6 +66,11 @@ export const AttachedEnvironmentProcesses = {
      */
     NotCarried: 'not-carried',
 };
+/** What a declared root lets the agent's file tools do. */
+export const AttachedEnvironmentRootAccess = {
+    ReadWrite: 'read-write',
+    ReadOnly: 'read-only',
+};
 /** The maximum dimensions and bytes of a page image on the owner channel. */
 export const AttachedEnvironmentPdfPageLimit = {
     Edge: 1600,

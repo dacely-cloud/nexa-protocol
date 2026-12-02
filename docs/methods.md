@@ -3902,19 +3902,21 @@ const result: ResultOf<typeof Method.EnvironmentsAttach> = await client.call(
 
 Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 
-| Field          | Required | Type                                                                   | Description                                                                                 |
-| -------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `description`  | No       | `string`                                                               | What the environment is for and what it has installed, shown to the model.                  |
-| `excelText`    | No       | `true`                                                                 | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
-| `key`          | No       | `string`                                                               | A stable key the client chooses for this environment. Attaching again with the same key by  |
-| `name`         | Yes      | `string`                                                               | User-facing name, such as "CI container".                                                   |
-| `pdfPage`      | No       | `true`                                                                 | Owner can render a bounded physical PDF page from its authorized workspace.                 |
-| `pdfText`      | No       | `true`                                                                 | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
-| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform) |                                                                                             |
-| `replicaOf`    | No       | `string`                                                               | Set when attaching a replica: the id of the environment it was replicated from, attached on |
-| `replication`  | No       | `"filesystem-v1"`                                                      | The host can answer `replicate`, `promote` and `discard` for this environment under this    |
-| `root`         | Yes      | `string`                                                               | Absolute path of the working directory tools start in.                                      |
-| `verification` | No       | `"process-tree-v1"`                                                    | Private responder capability. Send only when the gateway advertises scoped execution.       |
+| Field          | Required | Type                                                                    | Description                                                                                 |
+| -------------- | -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `description`  | No       | `string`                                                                | What the environment is for and what it has installed, shown to the model.                  |
+| `excelText`    | No       | `true`                                                                  | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
+| `excluded`     | No       | Array of `string`                                                       | Absolute, normalized paths inside the roots that the file tools must never use, such as a   |
+| `key`          | No       | `string`                                                                | A stable key the client chooses for this environment. Attaching again with the same key by  |
+| `name`         | Yes      | `string`                                                                | User-facing name, such as "CI container".                                                   |
+| `pdfPage`      | No       | `true`                                                                  | Owner can render a bounded physical PDF page from its authorized workspace.                 |
+| `pdfText`      | No       | `true`                                                                  | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
+| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform)  |                                                                                             |
+| `replicaOf`    | No       | `string`                                                                | Set when attaching a replica: the id of the environment it was replicated from, attached on |
+| `replication`  | No       | `"filesystem-v1"`                                                       | The host can answer `replicate`, `promote` and `discard` for this environment under this    |
+| `root`         | Yes      | `string`                                                                | Absolute path of the working directory tools start in.                                      |
+| `roots`        | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | Every directory the agent's file tools may use, when it is more than `root` alone. `root`   |
+| `verification` | No       | `"process-tree-v1"`                                                     | Private responder capability. Send only when the gateway advertises scoped execution.       |
 
 Result: [AttachedEnvironment](protocol.md#attachedenvironment).
 
