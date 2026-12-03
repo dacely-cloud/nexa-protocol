@@ -4819,6 +4819,12 @@ IDs cannot override the authenticated account.
 | -------------- | -------- | -------- | ----------- |
 | `enrollmentId` | Yes      | `string` |             |
 
+## ConnectorHostCapability
+
+Optional host-operation behaviour a connector supports beyond the base contract.
+
+Type: `"process-output-wait"` / `"process-output-wide"`.
+
 ## ConnectorHostInventoryView
 
 Host availability is metadata only; no private working directory, lease or execution credential is included.
@@ -4888,13 +4894,15 @@ Only exact bounded JSON text crosses the transport; the tool runtime validates i
 
 ## ConnectorHostResponse
 
-Successful JSON text contains exact decimal quantities; failed outcomes expose only a finite code.
+Successful JSON text contains exact decimal quantities; failed outcomes carry a finite code and may explain it.
 
-| Field        | Required | Type                                                                                                                                                                                                                                                                                                           | Description |
-| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `errorCode`  | Yes      | `"admission-denied"` / `"already-exists"` / `"canceled"` / `"cross-device"` / `"expired"` / `"interrupted"` / `"invalid-request"` / `"is-directory"` / `"not-directory"` / `"not-found"` / `"operation-failed"` / `"permission-denied"` / `"resource-limit"` / `"snapshot-changed"` / `"unsupported"` / `null` |             |
-| `outcome`    | Yes      | [ConnectorHostOutcome](protocol.md#connectorhostoutcome)                                                                                                                                                                                                                                                       |             |
-| `resultJson` | Yes      | `null,string`                                                                                                                                                                                                                                                                                                  |             |
+| Field        | Required | Type                                                                                                                                                                                                                                                                                                           | Description                                                                                      |
+| ------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `detail`     | No       | `string`                                                                                                                                                                                                                                                                                                       | A stable machine identifier of the native cause, such as `keyboard-target-required` or `ENOENT`. |
+| `errorCode`  | Yes      | `"admission-denied"` / `"already-exists"` / `"canceled"` / `"cross-device"` / `"expired"` / `"interrupted"` / `"invalid-request"` / `"is-directory"` / `"not-directory"` / `"not-found"` / `"operation-failed"` / `"permission-denied"` / `"resource-limit"` / `"snapshot-changed"` / `"unsupported"` / `null` |                                                                                                  |
+| `outcome`    | Yes      | [ConnectorHostOutcome](protocol.md#connectorhostoutcome)                                                                                                                                                                                                                                                       |                                                                                                  |
+| `reason`     | No       | `string`                                                                                                                                                                                                                                                                                                       | Why a failed or indeterminate operation ended as it did, in the connector's own fixed prose.     |
+| `resultJson` | Yes      | `null,string`                                                                                                                                                                                                                                                                                                  |                                                                                                  |
 
 ## ConnectorHostResultMethod
 
@@ -15457,6 +15465,22 @@ Use the account's managed VM as the main workspace.
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"managed"` |             |
 
+## McpServerSummary
+
+One MCP server saved in a connector's `/mcp`.
+
+| Field       | Required | Type                                                 | Description |
+| ----------- | -------- | ---------------------------------------------------- | ----------- |
+| `enabled`   | Yes      | `boolean`                                            |             |
+| `name`      | Yes      | `string`                                             |             |
+| `transport` | Yes      | [McpServerTransport](protocol.md#mcpservertransport) |             |
+
+## McpServerTransport
+
+How a saved MCP server is reached.
+
+Type: `"http"` / `"sse"` / `"stdio"` / `"ws"`.
+
 ## MediaAcknowledgeParams
 
 Module: `nexa-protocol/gateway/ProtocolTypes.js`.
@@ -18669,19 +18693,21 @@ Type: `"linux"` / `"windows"` / `"macos"` / `"other"`.
 
 Account-visible metadata contains no IP address, username, process list, mount paths or credentials.
 
-| Field                  | Required | Type                                                      | Description                                                               |
-| ---------------------- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `architecture`         | Yes      | `string`                                                  |                                                                           |
-| `availableMemoryBytes` | Yes      | `string`                                                  |                                                                           |
-| `cpuModel`             | Yes      | `string`                                                  |                                                                           |
-| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)        |                                                                           |
-| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification) |                                                                           |
-| `logicalCpuCount`      | Yes      | `number`                                                  |                                                                           |
-| `observedAtMs`         | Yes      | `string`                                                  |                                                                           |
-| `osRelease`            | Yes      | `string`                                                  |                                                                           |
-| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)              |                                                                           |
-| `totalMemoryBytes`     | Yes      | `string`                                                  |                                                                           |
-| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                    | Live load from a connector that samples it; absent from older connectors. |
+| Field                  | Required | Type                                                                    | Description                                                                         |
+| ---------------------- | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `architecture`         | Yes      | `string`                                                                |                                                                                     |
+| `availableMemoryBytes` | Yes      | `string`                                                                |                                                                                     |
+| `cpuModel`             | Yes      | `string`                                                                |                                                                                     |
+| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)                      |                                                                                     |
+| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification)               |                                                                                     |
+| `hostCapabilities`     | No       | Array of [ConnectorHostCapability](protocol.md#connectorhostcapability) | Optional host-operation behaviour this connector supports.                          |
+| `logicalCpuCount`      | Yes      | `number`                                                                |                                                                                     |
+| `mcpServers`           | No       | Array of [McpServerSummary](protocol.md#mcpserversummary)               | Servers saved in the connector's `/mcp`, by name, transport and enabled state only. |
+| `observedAtMs`         | Yes      | `string`                                                                |                                                                                     |
+| `osRelease`            | Yes      | `string`                                                                |                                                                                     |
+| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)                            |                                                                                     |
+| `totalMemoryBytes`     | Yes      | `string`                                                                |                                                                                     |
+| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                                  | Live load from a connector that samples it; absent from older connectors.           |
 
 ## SystemUsage
 

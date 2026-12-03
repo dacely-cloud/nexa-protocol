@@ -9101,6 +9101,12 @@ export const schema: Schema = {
             required: ['enrollmentId'],
             type: 'object',
         },
+        ConnectorHostCapability: {
+            description:
+                'Optional host-operation behaviour a connector supports beyond the base contract.\nAllowed values derive from the current runtime mapping.',
+            enum: ['process-output-wait', 'process-output-wide'],
+            type: 'string',
+        },
         ConnectorHostInventoryView: {
             description:
                 'Host availability is metadata only; no private working directory, lease or execution credential is included.',
@@ -9248,8 +9254,13 @@ export const schema: Schema = {
         },
         ConnectorHostResponse: {
             description:
-                'Successful JSON text contains exact decimal quantities; failed outcomes expose only a finite code.',
+                'Successful JSON text contains exact decimal quantities; failed outcomes carry a finite code and may explain it.',
             properties: {
+                detail: {
+                    description:
+                        'A stable machine identifier of the native cause, such as `keyboard-target-required` or `ENOENT`.',
+                    type: 'string',
+                },
                 errorCode: {
                     anyOf: [
                         {
@@ -9279,6 +9290,11 @@ export const schema: Schema = {
                 },
                 outcome: {
                     $ref: '#/definitions/ConnectorHostOutcome',
+                },
+                reason: {
+                    description:
+                        "Why a failed or indeterminate operation ended as it did, in the connector's own fixed prose.",
+                    type: 'string',
                 },
                 resultJson: {
                     type: ['null', 'string'],
@@ -27892,6 +27908,28 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        McpServerSummary: {
+            description: "One MCP server saved in a connector's `/mcp`.",
+            properties: {
+                enabled: {
+                    type: 'boolean',
+                },
+                name: {
+                    type: 'string',
+                },
+                transport: {
+                    $ref: '#/definitions/McpServerTransport',
+                },
+            },
+            required: ['enabled', 'name', 'transport'],
+            type: 'object',
+        },
+        McpServerTransport: {
+            description:
+                'How a saved MCP server is reached.\nAllowed values derive from the current runtime mapping.',
+            enum: ['http', 'sse', 'stdio', 'ws'],
+            type: 'string',
+        },
         MediaAcknowledgeParams: {
             description:
                 'Client attachment handler outcome; receipt does not assert that a human viewed it.',
@@ -34089,8 +34127,23 @@ export const schema: Schema = {
                     },
                     type: 'array',
                 },
+                hostCapabilities: {
+                    description: 'Optional host-operation behaviour this connector supports.',
+                    items: {
+                        $ref: '#/definitions/ConnectorHostCapability',
+                    },
+                    type: 'array',
+                },
                 logicalCpuCount: {
                     type: 'number',
+                },
+                mcpServers: {
+                    description:
+                        "Servers saved in the connector's `/mcp`, by name, transport and enabled state only.",
+                    items: {
+                        $ref: '#/definitions/McpServerSummary',
+                    },
+                    type: 'array',
                 },
                 observedAtMs: {
                     type: 'string',
