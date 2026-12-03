@@ -232,6 +232,19 @@ export const MaestroCheckSignal = {
     /** It was not run on the starting state, or the environment could not run it there. */
     Unscreened: 'unscreened',
 };
+/** Whether a check's result counts toward Maestro's verdict. */
+export const MaestroCheckStanding = {
+    /** Its result counts. */
+    Counts: 'counts',
+    /** It runs and is shown, but its result does not decide the verdict. */
+    Advisory: 'advisory',
+    /** Its requirement is disputed and no settled replacement confirmed it. */
+    Disputed: 'disputed',
+    /** It failed on every attempt and was set aside as wrong after re-examination. */
+    SetAside: 'set-aside',
+    /** It was dropped before the work: broken, too long to read, or testing the method. */
+    Dropped: 'dropped',
+};
 /** What happened on a run's channel, where its agents coordinate while they work at the same time. */
 export const MaestroChannelAction = {
     /** An agent posted an update to the agents around it or wrote to one agent. */

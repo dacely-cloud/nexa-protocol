@@ -2095,6 +2095,12 @@
             },
             "properties/output": {
                 "maxLength": 4000000
+            },
+            "properties/standingReason": {
+                "maxLength": 16000
+            },
+            "properties/attempt": {
+                "maximum": 1000000
             }
         },
         "MaestroBriefUpdate": {

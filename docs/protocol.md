@@ -14523,6 +14523,14 @@ Where a check came from.
 
 Type: `"acceptance"` / `"builder"` / `"contract"` / `"generated"` / `"observation"` / `"repository"` / `"review"`.
 
+## MaestroCheckStanding
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+Whether a check's result counts toward Maestro's verdict.
+
+Type: `"advisory"` / `"counts"` / `"disputed"` / `"dropped"` / `"set-aside"`.
+
 ## MaestroCheckState
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -14537,26 +14545,29 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A check ran on the work.
 
-| Field           | Required | Type                                                       | Description                                                                              |
-| --------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `author`        | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                       |
-| `authorAgentId` | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                       |
-| `catches`       | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                         |
-| `checkId`       | Yes      | `string`                                                   |                                                                                          |
-| `command`       | No       | `string`                                                   | The shell command or script the check runs, whole.                                       |
-| `durationMs`    | No       | `integer`                                                  |                                                                                          |
-| `environment`   | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
-| `exitCode`      | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                  |
-| `kind`          | Yes      | `"check"`                                                  |                                                                                          |
-| `name`          | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
-| `output`        | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.      |
-| `requirement`   | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                       |
-| `signal`        | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.               |
-| `source`        | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                          |
-| `state`         | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
-| `summary`       | Yes      | `string`                                                   |                                                                                          |
-| `tests`         | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
-| `verdict`       | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
+| Field            | Required | Type                                                       | Description                                                                                |
+| ---------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `attempt`        | No       | `integer`                                                  | The verification round of the agent this run belongs to, from 1: a check run again after a |
+| `author`         | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                         |
+| `authorAgentId`  | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                         |
+| `catches`        | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                           |
+| `checkId`        | Yes      | `string`                                                   |                                                                                            |
+| `command`        | No       | `string`                                                   | The shell command or script the check runs, whole.                                         |
+| `durationMs`     | No       | `integer`                                                  |                                                                                            |
+| `environment`    | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                            |
+| `exitCode`       | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                    |
+| `kind`           | Yes      | `"check"`                                                  |                                                                                            |
+| `name`           | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000   |
+| `output`         | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.        |
+| `requirement`    | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                         |
+| `signal`         | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.                 |
+| `source`         | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                            |
+| `standing`       | No       | [MaestroCheckStanding](protocol.md#maestrocheckstanding)   | Whether its result counts; absent until Maestro rules otherwise than counting it.          |
+| `standingReason` | No       | `string`                                                   | Why it does not count, in plain words, whole; with a standing other than `counts`.         |
+| `state`          | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                            |
+| `summary`        | Yes      | `string`                                                   |                                                                                            |
+| `tests`          | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                            |
+| `verdict`        | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                                 |
 
 ## MaestroConnection
 
@@ -15337,26 +15348,29 @@ Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
-| Field           | Required | Type                                                       | Description                                                                              |
-| --------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `author`        | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                       |
-| `authorAgentId` | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                       |
-| `catches`       | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                         |
-| `checkId`       | Yes      | `string`                                                   |                                                                                          |
-| `command`       | No       | `string`                                                   | The shell command or script the check runs, whole.                                       |
-| `durationMs`    | No       | `integer`                                                  |                                                                                          |
-| `environment`   | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
-| `exitCode`      | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                  |
-| `kind`          | Yes      | `"check"`                                                  |                                                                                          |
-| `name`          | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
-| `output`        | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.      |
-| `requirement`   | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                       |
-| `signal`        | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.               |
-| `source`        | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                          |
-| `state`         | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
-| `summary`       | Yes      | `string`                                                   |                                                                                          |
-| `tests`         | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
-| `verdict`       | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
+| Field            | Required | Type                                                       | Description                                                                                |
+| ---------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `attempt`        | No       | `integer`                                                  | The verification round of the agent this run belongs to, from 1: a check run again after a |
+| `author`         | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                         |
+| `authorAgentId`  | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                         |
+| `catches`        | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                           |
+| `checkId`        | Yes      | `string`                                                   |                                                                                            |
+| `command`        | No       | `string`                                                   | The shell command or script the check runs, whole.                                         |
+| `durationMs`     | No       | `integer`                                                  |                                                                                            |
+| `environment`    | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                            |
+| `exitCode`       | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                    |
+| `kind`           | Yes      | `"check"`                                                  |                                                                                            |
+| `name`           | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000   |
+| `output`         | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.        |
+| `requirement`    | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                         |
+| `signal`         | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.                 |
+| `source`         | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                            |
+| `standing`       | No       | [MaestroCheckStanding](protocol.md#maestrocheckstanding)   | Whether its result counts; absent until Maestro rules otherwise than counting it.          |
+| `standingReason` | No       | `string`                                                   | Why it does not count, in plain words, whole; with a standing other than `counts`.         |
+| `state`          | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                            |
+| `summary`        | Yes      | `string`                                                   |                                                                                            |
+| `tests`          | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                            |
+| `verdict`        | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                                 |
 
 Variant 7: [MaestroBriefUpdate](protocol.md#maestrobriefupdate)
 

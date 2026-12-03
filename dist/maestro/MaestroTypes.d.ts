@@ -792,6 +792,21 @@ export declare const MaestroCheckSignal: {
 };
 /** Union of {@link MaestroCheckSignal} values. */
 export type MaestroCheckSignal = (typeof MaestroCheckSignal)[keyof typeof MaestroCheckSignal];
+/** Whether a check's result counts toward Maestro's verdict. */
+export declare const MaestroCheckStanding: {
+    /** Its result counts. */
+    readonly Counts: 'counts';
+    /** It runs and is shown, but its result does not decide the verdict. */
+    readonly Advisory: 'advisory';
+    /** Its requirement is disputed and no settled replacement confirmed it. */
+    readonly Disputed: 'disputed';
+    /** It failed on every attempt and was set aside as wrong after re-examination. */
+    readonly SetAside: 'set-aside';
+    /** It was dropped before the work: broken, too long to read, or testing the method. */
+    readonly Dropped: 'dropped';
+};
+/** Union of {@link MaestroCheckStanding} values. */
+export type MaestroCheckStanding = (typeof MaestroCheckStanding)[keyof typeof MaestroCheckStanding];
 /** A check ran on the work. */
 export interface MaestroCheckUpdate {
     readonly kind: 'check';
@@ -832,6 +847,17 @@ export interface MaestroCheckUpdate {
     readonly exitCode?: number;
     /** What this run printed, as the shell tool returned it, whole; on a settled run only. */
     readonly output?: string;
+    /** Whether its result counts; absent until Maestro rules otherwise than counting it. */
+    readonly standing?: MaestroCheckStanding;
+    /** Why it does not count, in plain words, whole; with a standing other than `counts`. */
+    readonly standingReason?: string;
+    /**
+     * The verification round of the agent this run belongs to, from 1: a check run again after a
+     * repair is a new round.
+     * @minimum 1
+     * @TJS-type integer
+     */
+    readonly attempt?: number;
 }
 /**
  * What a task's brief now holds from its planner, whole: sent on the task's agent each time a

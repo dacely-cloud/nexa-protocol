@@ -25315,6 +25315,11 @@ export const schema = {
             ],
             type: 'string',
         },
+        MaestroCheckStanding: {
+            description: "Whether a check's result counts toward Maestro's verdict.\nUnion of {@link MaestroCheckStanding} values.",
+            enum: ['advisory', 'counts', 'disputed', 'dropped', 'set-aside'],
+            type: 'string',
+        },
         MaestroCheckState: {
             description: 'Lifecycle of one check.\nUnion of {@link MaestroCheckState} values.',
             enum: ['failed', 'passed', 'running', 'skipped'],
@@ -25323,6 +25328,12 @@ export const schema = {
         MaestroCheckUpdate: {
             description: 'A check ran on the work.',
             properties: {
+                attempt: {
+                    description: 'The verification round of the agent this run belongs to, from 1: a check run again after a\nrepair is a new round.',
+                    minimum: 1,
+                    type: 'integer',
+                    maximum: 1000000,
+                },
                 author: {
                     $ref: '#/definitions/MaestroModelUse',
                     description: 'The model that wrote it, for checks a model wrote.',
@@ -25387,6 +25398,15 @@ export const schema = {
                 },
                 source: {
                     $ref: '#/definitions/MaestroCheckSource',
+                },
+                standing: {
+                    $ref: '#/definitions/MaestroCheckStanding',
+                    description: 'Whether its result counts; absent until Maestro rules otherwise than counting it.',
+                },
+                standingReason: {
+                    description: 'Why it does not count, in plain words, whole; with a standing other than `counts`.',
+                    type: 'string',
+                    maxLength: 16000,
                 },
                 state: {
                     $ref: '#/definitions/MaestroCheckState',
