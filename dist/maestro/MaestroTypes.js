@@ -199,6 +199,12 @@ export const MaestroStage = {
 };
 /** Lifecycle of one check. */
 export const MaestroCheckState = {
+    /**
+     * Written and kept, not run yet: it runs once the work is ready to check. A pending update
+     * names the check before any run, so a client can list it; a later update with the same check
+     * id takes its place.
+     */
+    Pending: 'pending',
     Running: 'running',
     Passed: 'passed',
     Failed: 'failed',

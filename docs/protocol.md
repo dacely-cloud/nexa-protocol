@@ -14541,13 +14541,13 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Lifecycle of one check.
 
-Type: `"failed"` / `"passed"` / `"running"` / `"skipped"`.
+Type: `"failed"` / `"passed"` / `"pending"` / `"running"` / `"skipped"`.
 
 ## MaestroCheckUpdate
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
-A check ran on the work.
+A check's state: written and not run yet, running, or settled on the work.
 
 | Field            | Required | Type                                                       | Description                                                                                |
 | ---------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |

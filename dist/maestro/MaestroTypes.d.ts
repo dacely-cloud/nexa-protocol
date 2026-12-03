@@ -720,6 +720,12 @@ export interface MaestroAgentUpdate {
 }
 /** Lifecycle of one check. */
 export declare const MaestroCheckState: {
+    /**
+     * Written and kept, not run yet: it runs once the work is ready to check. A pending update
+     * names the check before any run, so a client can list it; a later update with the same check
+     * id takes its place.
+     */
+    readonly Pending: 'pending';
     readonly Running: 'running';
     readonly Passed: 'passed';
     readonly Failed: 'failed';
@@ -807,7 +813,13 @@ export declare const MaestroCheckStanding: {
 };
 /** Union of {@link MaestroCheckStanding} values. */
 export type MaestroCheckStanding = (typeof MaestroCheckStanding)[keyof typeof MaestroCheckStanding];
-/** A check ran on the work. */
+/**
+ * A check's state: written and not run yet, running, or settled on the work.
+ *
+ * @remarks
+ * Updates about one check carry the same {@link MaestroCheckUpdate.checkId}, so each takes the
+ * place of the one before.
+ */
 export interface MaestroCheckUpdate {
     readonly kind: 'check';
     readonly checkId: string;

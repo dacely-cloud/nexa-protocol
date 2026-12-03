@@ -26215,11 +26215,12 @@ export const schema: Schema = {
         },
         MaestroCheckState: {
             description: 'Lifecycle of one check.\nUnion of {@link MaestroCheckState} values.',
-            enum: ['failed', 'passed', 'running', 'skipped'],
+            enum: ['failed', 'passed', 'pending', 'running', 'skipped'],
             type: 'string',
         },
         MaestroCheckUpdate: {
-            description: 'A check ran on the work.',
+            description:
+                "A check's state: written and not run yet, running, or settled on the work.",
             properties: {
                 attempt: {
                     description:
