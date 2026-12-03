@@ -25845,6 +25845,11 @@ export const schema: Schema = {
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                     maxLength: 128,
                 },
+                stage: {
+                    $ref: '#/definitions/MaestroStage',
+                    description:
+                        "The linked step this sub-agent performs beside its parent's build; absent for builders and\nordinary sub-agents.",
+                },
                 state: {
                     $ref: '#/definitions/MaestroAgentState',
                 },
@@ -25892,6 +25897,37 @@ export const schema: Schema = {
                 },
             },
             required: ['name', 'score', 'source'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MaestroBriefUpdate: {
+            description:
+                "What a task's brief now holds from its planner, whole: sent on the task's agent each time a\nplan or groundwork joins it, never cut. Clients fold long text for display.",
+            properties: {
+                groundwork: {
+                    description: 'The map of the workspace the groundwork agent wrote.',
+                    type: 'string',
+                    maxLength: 4000000,
+                },
+                kind: {
+                    const: 'brief',
+                    type: 'string',
+                },
+                plan: {
+                    description:
+                        'The implementation plan the planner wrote; absent when only groundwork joined.',
+                    type: 'string',
+                    maxLength: 4000000,
+                },
+                plannerAgentId: {
+                    description:
+                        'The sub-agent that wrote it; absent when the task planned inline.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['kind'],
             type: 'object',
             additionalProperties: false,
         },
@@ -26132,6 +26168,25 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MaestroCheckSignal: {
+            description:
+                'What running a check on the untouched starting state showed about it.\nUnion of {@link MaestroCheckSignal} values.',
+            enum: ['dependent', 'guard', 'informative', 'unscreened'],
+            type: 'string',
+        },
+        MaestroCheckSource: {
+            description: 'Where a check came from.\nUnion of {@link MaestroCheckSource} values.',
+            enum: [
+                'acceptance',
+                'builder',
+                'contract',
+                'generated',
+                'observation',
+                'repository',
+                'review',
+            ],
+            type: 'string',
+        },
         MaestroCheckState: {
             description: 'Lifecycle of one check.\nUnion of {@link MaestroCheckState} values.',
             enum: ['failed', 'passed', 'running', 'skipped'],
@@ -26140,10 +26195,32 @@ export const schema: Schema = {
         MaestroCheckUpdate: {
             description: 'A check ran on the work.',
             properties: {
+                author: {
+                    $ref: '#/definitions/MaestroModelUse',
+                    description: 'The model that wrote it, for checks a model wrote.',
+                },
+                authorAgentId: {
+                    description:
+                        "The sub-agent that wrote it, when one did (the checks agent's id).",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                catches: {
+                    description: "What plausible but wrong work it catches, in its writer's words.",
+                    type: 'string',
+                    maxLength: 16000,
+                },
                 checkId: {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                     maxLength: 128,
+                },
+                command: {
+                    description: 'The shell command or script the check runs, whole.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 1000000,
                 },
                 durationMs: {
                     minimum: 0,
@@ -26151,6 +26228,13 @@ export const schema: Schema = {
                 },
                 environment: {
                     $ref: '#/definitions/MaestroEnvironmentRef',
+                },
+                exitCode: {
+                    description:
+                        'The exit code of this run, only when the command ran to a settled exit.',
+                    type: 'integer',
+                    minimum: -2147483648,
+                    maximum: 4294967295,
                 },
                 kind: {
                     const: 'check',
@@ -26161,6 +26245,26 @@ export const schema: Schema = {
                         "The check's name whole, never cut: a name a model or a command line gave it, up to 4,000\ncharacters. Clients fold long names for display.",
                     type: 'string',
                     maxLength: 4000,
+                },
+                output: {
+                    description:
+                        'What this run printed, as the shell tool returned it, whole; on a settled run only.',
+                    type: 'string',
+                    maxLength: 4000000,
+                },
+                requirement: {
+                    description:
+                        "The task's own words the check enforces, as its writer cited them.",
+                    type: 'string',
+                    maxLength: 16000,
+                },
+                signal: {
+                    $ref: '#/definitions/MaestroCheckSignal',
+                    description:
+                        'What running it on the untouched start showed, once it was screened there.',
+                },
+                source: {
+                    $ref: '#/definitions/MaestroCheckSource',
                 },
                 state: {
                     $ref: '#/definitions/MaestroCheckState',
@@ -27478,6 +27582,12 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MaestroStage: {
+            description:
+                "A linked step a sub-agent performs beside a task's build, for clients that show it apart.\nUnion of {@link MaestroStage} values.",
+            enum: ['checks', 'plan'],
+            type: 'string',
+        },
         MaestroStrategy: {
             description: 'How Maestro runs a task.\nUnion of {@link MaestroStrategy} values.',
             enum: ['focused', 'orchestrated'],
@@ -27614,6 +27724,9 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/MaestroCheckUpdate',
+                },
+                {
+                    $ref: '#/definitions/MaestroBriefUpdate',
                 },
                 {
                     $ref: '#/definitions/MaestroUsageUpdate',

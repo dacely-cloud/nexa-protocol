@@ -190,12 +190,47 @@ export const MaestroSubtaskState = {
     /** Will not run: the plan dropped it, another result made it unnecessary, or the run stopped first. */
     Skipped: 'skipped',
 };
+/** A linked step a sub-agent performs beside a task's build, for clients that show it apart. */
+export const MaestroStage = {
+    /** Plans the work, or maps the workspace, while the build starts. */
+    Plan: 'plan',
+    /** Writes the acceptance checks and screens them on the untouched start. */
+    Checks: 'checks',
+};
 /** Lifecycle of one check. */
 export const MaestroCheckState = {
     Running: 'running',
     Passed: 'passed',
     Failed: 'failed',
     Skipped: 'skipped',
+};
+/** Where a check came from. */
+export const MaestroCheckSource = {
+    /** Found in the repository: its build, type check and test commands. */
+    Repository: 'repository',
+    /** Named by the task contract or the host's verification commands. */
+    Contract: 'contract',
+    /** The explicitly requested command was itself the task. */
+    Observation: 'observation',
+    /** Written by the base model from the brief alone, never from an attempt. */
+    Generated: 'generated',
+    /** The command the builder reported as the test of its work, run by Maestro itself. */
+    Builder: 'builder',
+    /** Written by a model of another family than the builder before any attempt. */
+    Acceptance: 'acceptance',
+    /** Written by the strict reviewer to show a defect it found; it saw the attempt. */
+    Review: 'review',
+};
+/** What running a check on the untouched starting state showed about it. */
+export const MaestroCheckSignal = {
+    /** It failed before any attempt, so passing it shows the work was done. */
+    Informative: 'informative',
+    /** It already passed before any attempt: it only guards against breaking what worked. */
+    Guard: 'guard',
+    /** Its declared suite was absent before the author, so a pass is supporting evidence. */
+    Dependent: 'dependent',
+    /** It was not run on the starting state, or the environment could not run it there. */
+    Unscreened: 'unscreened',
 };
 /** What happened on a run's channel, where its agents coordinate while they work at the same time. */
 export const MaestroChannelAction = {

@@ -14322,6 +14322,7 @@ A sub-agent changed state. Each sub-agent is a full Maestro.
 | `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
 | `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
 | `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
 | `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
 | `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
 | `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
@@ -14339,6 +14340,19 @@ A published benchmark result Maestro seeds its registry with.
 | `name`   | Yes      | `string` |                             |
 | `score`  | Yes      | `number` | Percentage of tasks solved. |
 | `source` | Yes      | `string` | Where the number was read.  |
+
+## MaestroBriefUpdate
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+What a task's brief now holds from its planner, whole: sent on the task's agent each time a
+
+| Field            | Required | Type      | Description                                                                    |
+| ---------------- | -------- | --------- | ------------------------------------------------------------------------------ |
+| `groundwork`     | No       | `string`  | The map of the workspace the groundwork agent wrote.                           |
+| `kind`           | Yes      | `"brief"` |                                                                                |
+| `plan`           | No       | `string`  | The implementation plan the planner wrote; absent when only groundwork joined. |
+| `plannerAgentId` | No       | `string`  | The sub-agent that wrote it; absent when the task planned inline.              |
 
 ## MaestroChannelAction
 
@@ -14493,6 +14507,22 @@ An agent began waiting for a named result; it spends nothing until the wait ends
 | `waitId`   | Yes      | `string` |                                                                               |
 | `what`     | Yes      | `string` | What it needs, in the waiting agent's words.                                  |
 
+## MaestroCheckSignal
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+What running a check on the untouched starting state showed about it.
+
+Type: `"dependent"` / `"guard"` / `"informative"` / `"unscreened"`.
+
+## MaestroCheckSource
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+Where a check came from.
+
+Type: `"acceptance"` / `"builder"` / `"contract"` / `"generated"` / `"observation"` / `"repository"` / `"review"`.
+
 ## MaestroCheckState
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -14507,17 +14537,26 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A check ran on the work.
 
-| Field         | Required | Type                                                       | Description                                                                              |
-| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `checkId`     | Yes      | `string`                                                   |                                                                                          |
-| `durationMs`  | No       | `integer`                                                  |                                                                                          |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
-| `kind`        | Yes      | `"check"`                                                  |                                                                                          |
-| `name`        | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
-| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
-| `summary`     | Yes      | `string`                                                   |                                                                                          |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
-| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
+| Field           | Required | Type                                                       | Description                                                                              |
+| --------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `author`        | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                       |
+| `authorAgentId` | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                       |
+| `catches`       | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                         |
+| `checkId`       | Yes      | `string`                                                   |                                                                                          |
+| `command`       | No       | `string`                                                   | The shell command or script the check runs, whole.                                       |
+| `durationMs`    | No       | `integer`                                                  |                                                                                          |
+| `environment`   | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
+| `exitCode`      | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                  |
+| `kind`          | Yes      | `"check"`                                                  |                                                                                          |
+| `name`          | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
+| `output`        | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.      |
+| `requirement`   | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                       |
+| `signal`        | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.               |
+| `source`        | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                          |
+| `state`         | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
+| `summary`       | Yes      | `string`                                                   |                                                                                          |
+| `tests`         | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
+| `verdict`       | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
 
 ## MaestroConnection
 
@@ -15160,6 +15199,14 @@ An optional spending cap.
 | `monthMicros` | Yes      | `null,string` | USD micros per calendar month, or null for no monthly cap. |
 | `taskMicros`  | Yes      | `null,string` | USD micros per task, or null for no per-task cap.          |
 
+## MaestroStage
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+A linked step a sub-agent performs beside a task's build, for clients that show it apart.
+
+Type: `"checks"` / `"plan"`.
+
 ## MaestroStrategy
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -15281,6 +15328,7 @@ Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 | `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
 | `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
 | `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
 | `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
 | `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
 | `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
@@ -15289,26 +15337,44 @@ Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
-| Field         | Required | Type                                                       | Description                                                                              |
-| ------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `checkId`     | Yes      | `string`                                                   |                                                                                          |
-| `durationMs`  | No       | `integer`                                                  |                                                                                          |
-| `environment` | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
-| `kind`        | Yes      | `"check"`                                                  |                                                                                          |
-| `name`        | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
-| `state`       | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
-| `summary`     | Yes      | `string`                                                   |                                                                                          |
-| `tests`       | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
-| `verdict`     | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
+| Field           | Required | Type                                                       | Description                                                                              |
+| --------------- | -------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `author`        | No       | [MaestroModelUse](protocol.md#maestromodeluse)             | The model that wrote it, for checks a model wrote.                                       |
+| `authorAgentId` | No       | `string`                                                   | The sub-agent that wrote it, when one did (the checks agent's id).                       |
+| `catches`       | No       | `string`                                                   | What plausible but wrong work it catches, in its writer's words.                         |
+| `checkId`       | Yes      | `string`                                                   |                                                                                          |
+| `command`       | No       | `string`                                                   | The shell command or script the check runs, whole.                                       |
+| `durationMs`    | No       | `integer`                                                  |                                                                                          |
+| `environment`   | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                          |
+| `exitCode`      | No       | `integer`                                                  | The exit code of this run, only when the command ran to a settled exit.                  |
+| `kind`          | Yes      | `"check"`                                                  |                                                                                          |
+| `name`          | Yes      | `string`                                                   | The check's name whole, never cut: a name a model or a command line gave it, up to 4,000 |
+| `output`        | No       | `string`                                                   | What this run printed, as the shell tool returned it, whole; on a settled run only.      |
+| `requirement`   | No       | `string`                                                   | The task's own words the check enforces, as its writer cited them.                       |
+| `signal`        | No       | [MaestroCheckSignal](protocol.md#maestrochecksignal)       | What running it on the untouched start showed, once it was screened there.               |
+| `source`        | No       | [MaestroCheckSource](protocol.md#maestrochecksource)       |                                                                                          |
+| `state`         | Yes      | [MaestroCheckState](protocol.md#maestrocheckstate)         |                                                                                          |
+| `summary`       | Yes      | `string`                                                   |                                                                                          |
+| `tests`         | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                          |
+| `verdict`       | No       | [MaestroVerdictDetail](protocol.md#maestroverdictdetail)   | On the verdict check only: the verdict in structured form.                               |
 
-Variant 7: [MaestroUsageUpdate](protocol.md#maestrousageupdate)
+Variant 7: [MaestroBriefUpdate](protocol.md#maestrobriefupdate)
+
+| Field            | Required | Type      | Description                                                                    |
+| ---------------- | -------- | --------- | ------------------------------------------------------------------------------ |
+| `groundwork`     | No       | `string`  | The map of the workspace the groundwork agent wrote.                           |
+| `kind`           | Yes      | `"brief"` |                                                                                |
+| `plan`           | No       | `string`  | The implementation plan the planner wrote; absent when only groundwork joined. |
+| `plannerAgentId` | No       | `string`  | The sub-agent that wrote it; absent when the task planned inline.              |
+
+Variant 8: [MaestroUsageUpdate](protocol.md#maestrousageupdate)
 
 | Field  | Required | Type                                   | Description |
 | ------ | -------- | -------------------------------------- | ----------- |
 | `cost` | Yes      | [MaestroCost](protocol.md#maestrocost) |             |
 | `kind` | Yes      | `"usage"`                              |             |
 
-Variant 8: [MaestroChannelUpdate](protocol.md#maestrochannelupdate)
+Variant 9: [MaestroChannelUpdate](protocol.md#maestrochannelupdate)
 
 | Field    | Required | Type                                                   | Description                                                        |
 | -------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------------ |

@@ -749,6 +749,17 @@ export interface MaestroPlanUpdate {
     readonly subtasks: readonly MaestroSubtask[];
 }
 
+/** A linked step a sub-agent performs beside a task's build, for clients that show it apart. */
+export const MaestroStage = {
+    /** Plans the work, or maps the workspace, while the build starts. */
+    Plan: 'plan',
+    /** Writes the acceptance checks and screens them on the untouched start. */
+    Checks: 'checks',
+} as const;
+
+/** Union of {@link MaestroStage} values. */
+export type MaestroStage = (typeof MaestroStage)[keyof typeof MaestroStage];
+
 /** A sub-agent changed state. Each sub-agent is a full Maestro. */
 export interface MaestroAgentUpdate {
     readonly kind: 'agent';
@@ -774,6 +785,11 @@ export interface MaestroAgentUpdate {
      * owner with `sessions.messages`; absent for the lead and for an agent that journals none.
      */
     readonly transcriptSessionId?: string;
+    /**
+     * The linked step this sub-agent performs beside its parent's build; absent for builders and
+     * ordinary sub-agents.
+     */
+    readonly stage?: MaestroStage;
 }
 
 /** Lifecycle of one check. */
@@ -822,6 +838,42 @@ export interface MaestroVerdictDetail {
     readonly restored?: string;
 }
 
+/** Where a check came from. */
+export const MaestroCheckSource = {
+    /** Found in the repository: its build, type check and test commands. */
+    Repository: 'repository',
+    /** Named by the task contract or the host's verification commands. */
+    Contract: 'contract',
+    /** The explicitly requested command was itself the task. */
+    Observation: 'observation',
+    /** Written by the base model from the brief alone, never from an attempt. */
+    Generated: 'generated',
+    /** The command the builder reported as the test of its work, run by Maestro itself. */
+    Builder: 'builder',
+    /** Written by a model of another family than the builder before any attempt. */
+    Acceptance: 'acceptance',
+    /** Written by the strict reviewer to show a defect it found; it saw the attempt. */
+    Review: 'review',
+} as const;
+
+/** Union of {@link MaestroCheckSource} values. */
+export type MaestroCheckSource = (typeof MaestroCheckSource)[keyof typeof MaestroCheckSource];
+
+/** What running a check on the untouched starting state showed about it. */
+export const MaestroCheckSignal = {
+    /** It failed before any attempt, so passing it shows the work was done. */
+    Informative: 'informative',
+    /** It already passed before any attempt: it only guards against breaking what worked. */
+    Guard: 'guard',
+    /** Its declared suite was absent before the author, so a pass is supporting evidence. */
+    Dependent: 'dependent',
+    /** It was not run on the starting state, or the environment could not run it there. */
+    Unscreened: 'unscreened',
+} as const;
+
+/** Union of {@link MaestroCheckSignal} values. */
+export type MaestroCheckSignal = (typeof MaestroCheckSignal)[keyof typeof MaestroCheckSignal];
+
 /** A check ran on the work. */
 export interface MaestroCheckUpdate {
     readonly kind: 'check';
@@ -842,6 +894,40 @@ export interface MaestroCheckUpdate {
     readonly durationMs?: number;
     /** On the verdict check only: the verdict in structured form. */
     readonly verdict?: MaestroVerdictDetail;
+    /** The shell command or script the check runs, whole. */
+    readonly command?: string;
+    readonly source?: MaestroCheckSource;
+    /** What running it on the untouched start showed, once it was screened there. */
+    readonly signal?: MaestroCheckSignal;
+    /** What plausible but wrong work it catches, in its writer's words. */
+    readonly catches?: string;
+    /** The task's own words the check enforces, as its writer cited them. */
+    readonly requirement?: string;
+    /** The model that wrote it, for checks a model wrote. */
+    readonly author?: MaestroModelUse;
+    /** The sub-agent that wrote it, when one did (the checks agent's id). */
+    readonly authorAgentId?: string;
+    /**
+     * The exit code of this run, only when the command ran to a settled exit.
+     * @TJS-type integer
+     */
+    readonly exitCode?: number;
+    /** What this run printed, as the shell tool returned it, whole; on a settled run only. */
+    readonly output?: string;
+}
+
+/**
+ * What a task's brief now holds from its planner, whole: sent on the task's agent each time a
+ * plan or groundwork joins it, never cut. Clients fold long text for display.
+ */
+export interface MaestroBriefUpdate {
+    readonly kind: 'brief';
+    /** The implementation plan the planner wrote; absent when only groundwork joined. */
+    readonly plan?: string;
+    /** The map of the workspace the groundwork agent wrote. */
+    readonly groundwork?: string;
+    /** The sub-agent that wrote it; absent when the task planned inline. */
+    readonly plannerAgentId?: string;
 }
 
 /** The run's live cost meter changed. */
@@ -1010,6 +1096,7 @@ export type MaestroUpdate =
     | MaestroPlanUpdate
     | MaestroAgentUpdate
     | MaestroCheckUpdate
+    | MaestroBriefUpdate
     | MaestroUsageUpdate
     | MaestroChannelUpdate;
 

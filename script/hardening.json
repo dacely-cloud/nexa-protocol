@@ -2074,6 +2074,42 @@
             },
             "properties/summary": {
                 "maxLength": 16000
+            },
+            "properties/command": {
+                "minLength": 1,
+                "maxLength": 1000000
+            },
+            "properties/catches": {
+                "maxLength": 16000
+            },
+            "properties/requirement": {
+                "maxLength": 16000
+            },
+            "properties/authorAgentId": {
+                "minLength": 1,
+                "maxLength": 128
+            },
+            "properties/exitCode": {
+                "minimum": -2147483648,
+                "maximum": 4294967295
+            },
+            "properties/output": {
+                "maxLength": 4000000
+            }
+        },
+        "MaestroBriefUpdate": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/plan": {
+                "maxLength": 4000000
+            },
+            "properties/groundwork": {
+                "maxLength": 4000000
+            },
+            "properties/plannerAgentId": {
+                "minLength": 1,
+                "maxLength": 128
             }
         },
         "MaestroVerdictCheck": {
