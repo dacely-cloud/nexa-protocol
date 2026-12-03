@@ -5606,18 +5606,22 @@ Variant 1: Object (fields below)
 
 Variant 2: Object (fields below)
 
-| Field       | Required | Type         | Description                                                                         |
-| ----------- | -------- | ------------ | ----------------------------------------------------------------------------------- |
-| `signature` | No       | `string`     |                                                                                     |
-| `thinking`  | Yes      | `string`     |                                                                                     |
-| `type`      | Yes      | `"thinking"` | The model's reasoning trace. `signature` is Anthropic's integrity token: it MUST be |
+| Field       | Required | Type                                           | Description                                                                             |
+| ----------- | -------- | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `details`   | No       | [JsonValue](protocol.md#jsonvalue)             | The provider's own reasoning objects for this block, exactly as its API returned them,  |
+| `origin`    | No       | [ReasoningOrigin](protocol.md#reasoningorigin) | The route and model that produced the block. Absent on blocks stored before it existed. |
+| `signature` | No       | `string`                                       |                                                                                         |
+| `thinking`  | Yes      | `string`                                       |                                                                                         |
+| `type`      | Yes      | `"thinking"`                                   | The model's reasoning trace. `signature` is Anthropic's integrity token: it MUST be     |
 
 Variant 3: Object (fields below)
 
-| Field  | Required | Type                  | Description                                                        |
-| ------ | -------- | --------------------- | ------------------------------------------------------------------ |
-| `data` | Yes      | `string`              |                                                                    |
-| `type` | Yes      | `"redacted-thinking"` | Reasoning the provider encrypted. Opaque, and round-tripped as-is. |
+| Field     | Required | Type                                           | Description                                                                             |
+| --------- | -------- | ---------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `data`    | Yes      | `string`                                       |                                                                                         |
+| `details` | No       | [JsonValue](protocol.md#jsonvalue)             | The provider's own reasoning objects for this block, as on a `thinking` block.          |
+| `origin`  | No       | [ReasoningOrigin](protocol.md#reasoningorigin) | The route and model that produced the block. Absent on blocks stored before it existed. |
+| `type`    | Yes      | `"redacted-thinking"`                          | Reasoning the provider encrypted. Opaque, and round-tripped as-is.                      |
 
 Variant 4: Object (fields below)
 
@@ -16501,6 +16505,17 @@ Reasoning configuration for a request.
 | `effort`    | No       | [ReasoningEffort](protocol.md#reasoningeffort) |                                                                              |
 | `include`   | No       | `boolean`                                      | Whether the reasoning trace should be streamed back at all.                  |
 | `maxTokens` | No       | `number`                                       | A hard token budget for the reasoning trace, where the provider accepts one. |
+
+## ReasoningOrigin
+
+Module: `nexa-protocol/providers/Types.js`.
+
+The provider route and model that produced a reasoning block.
+
+| Field      | Required | Type     | Description                                                                                |
+| ---------- | -------- | -------- | ------------------------------------------------------------------------------------------ |
+| `model`    | Yes      | `string` | The model id the request named.                                                            |
+| `provider` | Yes      | `string` | The Nexa provider id that called the model's API, for example `openrouter` or `anthropic`. |
 
 ## RecordBrowserStorageGroupBrowserStorageCoverage
 

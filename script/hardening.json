@@ -2952,6 +2952,19 @@
                 "minLength": 1,
                 "maxLength": 1024
             }
+        },
+        "ReasoningOrigin": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/provider": {
+                "minLength": 1,
+                "maxLength": 128
+            },
+            "properties/model": {
+                "minLength": 1,
+                "maxLength": 512
+            }
         }
     }
 }

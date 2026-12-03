@@ -10,6 +10,24 @@ export type BinarySource =
     | { readonly kind: 'base64'; readonly mediaType: string; readonly data: string }
     | { readonly kind: 'url'; readonly url: string };
 
+/**
+ * The provider route and model that produced a reasoning block.
+ *
+ * @remarks
+ * Reasoning is replayed verbatim only to the route and model that produced it, because providers
+ * bind their reasoning tokens and signatures to their own model. A history that switches models
+ * keeps every block, and each adapter reads this to decide what the next model receives.
+ *
+ * Declared with a string index signature, as `Graphic` is, so that a {@link ContentBlock} stays
+ * assignable to `JsonValue`. The schema still admits exactly these two keys.
+ */
+export interface ReasoningOrigin extends Readonly<Record<string, string>> {
+    /** The Nexa provider id that called the model's API, for example `openrouter` or `anthropic`. */
+    readonly provider: string;
+    /** The model id the request named. */
+    readonly model: string;
+}
+
 /** One block of a message's content. */
 export type ContentBlock =
     | { readonly type: 'text'; readonly text: string }
@@ -19,11 +37,26 @@ export type ContentBlock =
           readonly type: 'thinking';
           readonly thinking: string;
           readonly signature?: string;
+          /**
+           * The provider's own reasoning objects for this block, exactly as its API returned them,
+           * for example OpenRouter's `reasoning_details` items.
+           *
+           * Opaque. Never edited, merged or reordered, and sent back only to the route and model
+           * that {@link ReasoningOrigin} names. Absent when the provider has no native form beyond
+           * the text and signature.
+           */
+          readonly details?: JsonValue;
+          /** The route and model that produced the block. Absent on blocks stored before it existed. */
+          readonly origin?: ReasoningOrigin;
       }
     | {
           /** Reasoning the provider encrypted. Opaque, and round-tripped as-is. */
           readonly type: 'redacted-thinking';
           readonly data: string;
+          /** The provider's own reasoning objects for this block, as on a `thinking` block. */
+          readonly details?: JsonValue;
+          /** The route and model that produced the block. Absent on blocks stored before it existed. */
+          readonly origin?: ReasoningOrigin;
       }
     | { readonly type: 'image'; readonly source: BinarySource; readonly title?: string }
     | {

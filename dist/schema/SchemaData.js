@@ -10232,6 +10232,14 @@ export const schema = {
                 },
                 {
                     properties: {
+                        details: {
+                            $ref: '#/definitions/JsonValue',
+                            description: "The provider's own reasoning objects for this block, exactly as its API returned them,\nfor example OpenRouter's `reasoning_details` items.\n\nOpaque. Never edited, merged or reordered, and sent back only to the route and model\nthat {@link ReasoningOrigin} names. Absent when the provider has no native form beyond\nthe text and signature.",
+                        },
+                        origin: {
+                            $ref: '#/definitions/ReasoningOrigin',
+                            description: 'The route and model that produced the block. Absent on blocks stored before it existed.',
+                        },
                         signature: {
                             type: 'string',
                         },
@@ -10251,6 +10259,14 @@ export const schema = {
                     properties: {
                         data: {
                             type: 'string',
+                        },
+                        details: {
+                            $ref: '#/definitions/JsonValue',
+                            description: "The provider's own reasoning objects for this block, as on a `thinking` block.",
+                        },
+                        origin: {
+                            $ref: '#/definitions/ReasoningOrigin',
+                            description: 'The route and model that produced the block. Absent on blocks stored before it existed.',
                         },
                         type: {
                             const: 'redacted-thinking',
@@ -28983,6 +28999,26 @@ export const schema = {
                 },
             },
             type: 'object',
+        },
+        ReasoningOrigin: {
+            description: 'The provider route and model that produced a reasoning block.',
+            properties: {
+                model: {
+                    description: 'The model id the request named.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                provider: {
+                    description: "The Nexa provider id that called the model's API, for example `openrouter` or `anthropic`.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['model', 'provider'],
+            type: 'object',
+            additionalProperties: false,
         },
         'Record<BrowserStorageGroup,BrowserStorageCoverage>': {
             properties: {
