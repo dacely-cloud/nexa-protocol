@@ -30,7 +30,7 @@
         "url": "git+https://github.com/dacely-cloud/nexa-protocol.git"
     },
     "dependencies": {
-        "nerva-connector-protocol": "https://codeload.github.com/dacely-cloud/nerva-connector-protocol/tar.gz/a8e3288af3fef61f458653cc17f6040e1081c132"
+        "nerva-connector-protocol": "https://codeload.github.com/dacely-cloud/nerva-connector-protocol/tar.gz/a6d671a36da587b17c188732bd3d01a3b5016768"
     },
     "devDependencies": {
         "prettier": "3.10.1",

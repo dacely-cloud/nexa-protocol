@@ -38,7 +38,13 @@ export interface ConnectorEnvironmentParams {
 }
 /** Each admitted operation has its original finite action and complete authority fields. */
 export type ConnectorAccountFileRequest = Exclude<ConnectorFileOperation<string>, ConnectorUploadRequest<string>>;
-/** Retrying never silently substitutes a newer sequence or policy commitment. */
+/**
+ * Retrying never silently substitutes a newer sequence or policy commitment.
+ *
+ * @remarks
+ * The caller's semantic intent only. Nexa prepares it with the explicit authorization and
+ * admission hash the protected controller requires, so the returned job names both.
+ */
 export interface ConnectorSubmitParams extends ConnectorEnvironmentParams {
     readonly previousSequence: string;
     readonly request: ConnectorAccountFileRequest;

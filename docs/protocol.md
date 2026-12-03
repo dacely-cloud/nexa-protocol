@@ -4559,7 +4559,7 @@ A denied request cannot include an accidental content payload.
 
 Stable safe failures omit host paths, native errors and file content.
 
-Type: `"invalid"` / `"denied"` / `"unavailable"` / `"changed"` / `"indeterminate"`.
+Type: `"invalid"` / `"denied"` / `"not-found"` / `"unavailable"` / `"changed"` / `"indeterminate"`.
 
 ## ConnectorFileJobPhase
 

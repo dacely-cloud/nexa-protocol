@@ -28,7 +28,13 @@ export interface ConnectorExecutionStatus extends ConnectorEnvironmentParams {
     readonly lanes: readonly ConnectorExecutionLaneStatus[];
 }
 
-/** Delegation intent is explicit; the API checks actual retained workspace access independently. */
+/**
+ * Delegation intent is explicit; the API checks actual retained workspace access independently.
+ *
+ * @remarks
+ * The caller's semantic intent only. Nexa prepares it with the explicit authorization and
+ * admission hash the protected controller requires, so the returned job names both.
+ */
 export interface ConnectorExecutionSubmitParams extends ConnectorEnvironmentParams {
     readonly lane: ExecutionLane;
     readonly previousSequence: string;

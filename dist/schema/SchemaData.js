@@ -8300,7 +8300,7 @@ export const schema = {
         },
         ConnectorFileFailure: {
             description: 'Stable safe failures omit host paths, native errors and file content.',
-            enum: ['invalid', 'denied', 'unavailable', 'changed', 'indeterminate'],
+            enum: ['invalid', 'denied', 'not-found', 'unavailable', 'changed', 'indeterminate'],
             type: 'string',
         },
         ConnectorFileJobPhase: {
