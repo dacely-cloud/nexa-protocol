@@ -101,6 +101,18 @@ Per-user, per-model spend. Mirrors `AccountsUsageReport` over the wire.
 | `outputTokens` | Yes      | `number` |             |
 | `provider`     | Yes      | `string` |             |
 
+## ActiveQuestionTarget
+
+Module: `nexa-protocol/agent/SteeringTarget.js`.
+
+A question card can be answered after reconnect using the same active gateway run.
+
+| Field        | Required | Type     | Description                                                                      |
+| ------------ | -------- | -------- | -------------------------------------------------------------------------------- |
+| `agentId`    | No       | `string` | Public worker roster ID issued by this run.                                      |
+| `questionId` | Yes      | `string` | Identifies one outstanding question. Replays and expired questions are rejected. |
+| `runId`      | Yes      | `string` |                                                                                  |
+
 ## AgentDefineParams
 
 Module: `nexa-protocol/gateway/ProtocolTypes.js`.
@@ -10862,6 +10874,7 @@ Methods, events, and additive capabilities supported by this gateway.
 
 | Field                          | Required | Type                                               | Description                                                                                    |
 | ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `addressedSteering`            | No       | `true`                                             | Agent-specific steering and correlated live question replies.                                  |
 | `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,    |
 | `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
 | `attachedExcelText`            | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                |
@@ -18434,6 +18447,7 @@ The payload of a {@link GATEWAY_EVENTS.SessionMessage} event.
 | `role`        | Yes      | `"assistant"` / `"user"`                                    |                                                                                  |
 | `sessionId`   | Yes      | `string`                                                    |                                                                                  |
 | `streamId`    | No       | `string`                                                    | The run this message started, so a viewer can join the stream already in flight. |
+| `target`      | No       | [SteeringTarget](protocol.md#steeringtarget)                |                                                                                  |
 | `text`        | Yes      | `string`                                                    |                                                                                  |
 
 ## SessionRef
@@ -18688,6 +18702,7 @@ A correction for the server-minted active run, not a follow-up turn.
 | `images`  | No       | Array of [SteeringImage](protocol.md#steeringimage) |             |
 | `message` | Yes      | `string`                                            |             |
 | `runId`   | Yes      | `string`                                            |             |
+| `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
 
 ## SteeringImage
 
@@ -18708,6 +18723,17 @@ Bytes supplied by the user for a correction to a running turn.
 | `data`      | Yes      | `string`   |             |
 | `kind`      | Yes      | `"base64"` |             |
 | `mediaType` | Yes      | `string`   |             |
+
+## SteeringTarget
+
+Module: `nexa-protocol/agent/SteeringTarget.js`.
+
+Addresses input within the authenticated run. An omitted agent identifies its lead.
+
+| Field        | Required | Type     | Description                                                                      |
+| ------------ | -------- | -------- | -------------------------------------------------------------------------------- |
+| `agentId`    | No       | `string` | Public worker roster ID issued by this run.                                      |
+| `questionId` | No       | `string` | Identifies one outstanding question. Replays and expired questions are rejected. |
 
 ## StreamAccepted
 
@@ -19045,6 +19071,7 @@ A question that may be rendered interactively by a conversation surface.
 | Field     | Required | Type                                                          | Description |
 | --------- | -------- | ------------------------------------------------------------- | ----------- |
 | `choices` | No       | Array of [ToolQuestionChoice](protocol.md#toolquestionchoice) |             |
+| `target`  | No       | [ActiveQuestionTarget](protocol.md#activequestiontarget)      |             |
 | `text`    | Yes      | `string`                                                      |             |
 
 ## ToolQuestionChoice

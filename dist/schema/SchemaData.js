@@ -208,6 +208,31 @@ export const schema = {
             required: ['entries', 'fromMs', 'toMs', 'totalMicrocents', 'users'],
             type: 'object',
         },
+        ActiveQuestionTarget: {
+            description: 'A question card can be answered after reconnect using the same active gateway run.',
+            properties: {
+                agentId: {
+                    description: 'Public worker roster ID issued by this run.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                questionId: {
+                    description: 'Identifies one outstanding question. Replays and expired questions are rejected.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                runId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['questionId', 'runId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AgentDefineParams: {
             description: 'Registers or replaces an agent.',
             properties: {
@@ -18813,6 +18838,11 @@ export const schema = {
         GatewayFeatures: {
             description: 'Methods, events, and additive capabilities supported by this gateway.',
             properties: {
+                addressedSteering: {
+                    const: true,
+                    description: 'Agent-specific steering and correlated live question replies.',
+                    type: 'boolean',
+                },
                 attachedEnvironmentKeys: {
                     const: true,
                     description: 'Attached environments may be attached with a `key`, which keeps their id across reconnects,\ngateway restarts and replicas, and keeps them (and the turns that use them) alive while their\nclient reconnects.',
@@ -32388,6 +32418,9 @@ export const schema = {
                     description: 'The run this message started, so a viewer can join the stream already in flight.',
                     type: 'string',
                 },
+                target: {
+                    $ref: '#/definitions/SteeringTarget',
+                },
                 text: {
                     type: 'string',
                 },
@@ -32861,6 +32894,9 @@ export const schema = {
                 runId: {
                     type: 'string',
                 },
+                target: {
+                    $ref: '#/definitions/SteeringTarget',
+                },
             },
             required: ['message', 'runId'],
             type: 'object',
@@ -32894,6 +32930,25 @@ export const schema = {
             },
             required: ['source', 'type'],
             type: 'object',
+        },
+        SteeringTarget: {
+            description: 'Addresses input within the authenticated run. An omitted agent identifies its lead.',
+            properties: {
+                agentId: {
+                    description: 'Public worker roster ID issued by this run.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                questionId: {
+                    description: 'Identifies one outstanding question. Replays and expired questions are rejected.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         StreamAccepted: {
             description: 'The acknowledgement of a streaming run.',
@@ -33594,6 +33649,9 @@ export const schema = {
                         $ref: '#/definitions/ToolQuestionChoice',
                     },
                     type: 'array',
+                },
+                target: {
+                    $ref: '#/definitions/ActiveQuestionTarget',
                 },
                 text: {
                     type: 'string',

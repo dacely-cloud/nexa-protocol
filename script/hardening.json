@@ -3022,6 +3022,36 @@
                 "minLength": 1,
                 "maxLength": 512
             }
+        },
+        "SteeringTarget": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/agentId": {
+                "minLength": 1,
+                "maxLength": 256
+            },
+            "properties/questionId": {
+                "minLength": 1,
+                "maxLength": 256
+            }
+        },
+        "ActiveQuestionTarget": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/runId": {
+                "minLength": 1,
+                "maxLength": 128
+            },
+            "properties/agentId": {
+                "minLength": 1,
+                "maxLength": 256
+            },
+            "properties/questionId": {
+                "minLength": 1,
+                "maxLength": 256
+            }
         }
     }
 }

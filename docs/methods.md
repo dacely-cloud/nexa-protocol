@@ -586,6 +586,7 @@ Parameters: [SteerParams](protocol.md#steerparams).
 | `images`  | No       | Array of [SteeringImage](protocol.md#steeringimage) |             |
 | `message` | Yes      | `string`                                            |             |
 | `runId`   | Yes      | `string`                                            |             |
+| `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
 
 Result: Object (fields below).
 

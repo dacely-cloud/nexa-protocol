@@ -213,6 +213,33 @@ export const schema: Schema = {
             required: ['entries', 'fromMs', 'toMs', 'totalMicrocents', 'users'],
             type: 'object',
         },
+        ActiveQuestionTarget: {
+            description:
+                'A question card can be answered after reconnect using the same active gateway run.',
+            properties: {
+                agentId: {
+                    description: 'Public worker roster ID issued by this run.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                questionId: {
+                    description:
+                        'Identifies one outstanding question. Replays and expired questions are rejected.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                runId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['questionId', 'runId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AgentDefineParams: {
             description: 'Registers or replaces an agent.',
             properties: {
@@ -19508,6 +19535,11 @@ export const schema: Schema = {
         GatewayFeatures: {
             description: 'Methods, events, and additive capabilities supported by this gateway.',
             properties: {
+                addressedSteering: {
+                    const: true,
+                    description: 'Agent-specific steering and correlated live question replies.',
+                    type: 'boolean',
+                },
                 attachedEnvironmentKeys: {
                     const: true,
                     description:
@@ -33586,6 +33618,9 @@ export const schema: Schema = {
                         'The run this message started, so a viewer can join the stream already in flight.',
                     type: 'string',
                 },
+                target: {
+                    $ref: '#/definitions/SteeringTarget',
+                },
                 text: {
                     type: 'string',
                 },
@@ -34075,6 +34110,9 @@ export const schema: Schema = {
                 runId: {
                     type: 'string',
                 },
+                target: {
+                    $ref: '#/definitions/SteeringTarget',
+                },
             },
             required: ['message', 'runId'],
             type: 'object',
@@ -34108,6 +34146,27 @@ export const schema: Schema = {
             },
             required: ['source', 'type'],
             type: 'object',
+        },
+        SteeringTarget: {
+            description:
+                'Addresses input within the authenticated run. An omitted agent identifies its lead.',
+            properties: {
+                agentId: {
+                    description: 'Public worker roster ID issued by this run.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                questionId: {
+                    description:
+                        'Identifies one outstanding question. Replays and expired questions are rejected.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         StreamAccepted: {
             description: 'The acknowledgement of a streaming run.',
@@ -34849,6 +34908,9 @@ export const schema: Schema = {
                         $ref: '#/definitions/ToolQuestionChoice',
                     },
                     type: 'array',
+                },
+                target: {
+                    $ref: '#/definitions/ActiveQuestionTarget',
                 },
                 text: {
                     type: 'string',

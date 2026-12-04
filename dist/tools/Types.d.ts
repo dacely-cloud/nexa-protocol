@@ -1,3 +1,4 @@
+import type { ActiveQuestionTarget } from '../agent/SteeringTarget.js';
 import type { ErrorCode } from '../core/ErrorTypes.js';
 import type { Graphic } from '../graphics/Graphic.js';
 import type { JsonValue } from '../json/JsonValue.js';
@@ -180,6 +181,7 @@ export interface ToolQuestionChoice {
 }
 /** A question that may be rendered interactively by a conversation surface. */
 export interface ToolQuestion {
+    readonly target?: ActiveQuestionTarget;
     readonly text: string;
     readonly choices?: readonly ToolQuestionChoice[];
 }

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import type { SteeringTarget } from '../agent/SteeringTarget.js';
 import type { AgentDefinition } from '../agent/AgentDefinition.js';
 import type { SteeringImage } from './AttachmentTypes.js';
 import type {
@@ -563,6 +564,8 @@ export interface GatewayFeatures {
     readonly attachments?: true;
     /** Active turns accept inline images alongside steering text. */
     readonly steeringImages?: true;
+    /** Agent-specific steering and correlated live question replies. */
+    readonly addressedSteering?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
     /** Disk upload chunks retain raw bytes from the wire through durable storage. */
@@ -648,6 +651,7 @@ export interface StreamParams extends AskParams {
 
 /** A correction for the server-minted active run, not a follow-up turn. */
 export interface SteerParams {
+    readonly target?: SteeringTarget;
     readonly runId: string;
     readonly message: string;
     readonly images?: readonly SteeringImage[];

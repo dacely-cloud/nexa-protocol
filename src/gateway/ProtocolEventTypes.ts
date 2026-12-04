@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import type { SteeringTarget } from '../agent/SteeringTarget.js';
 import type { MaestroTurnOptions } from '../maestro/MaestroTypes.js';
 import type { UserRegion } from '../agent/RegionalContextTypes.js';
 import type { TurnEvent } from '../agent/Types.js';
@@ -70,6 +71,7 @@ export interface TurnEndData extends LiveHistoryIdentity {
 
 /** The payload of a {@link GATEWAY_EVENTS.SessionMessage} event. */
 export interface SessionMessageData {
+    readonly target?: SteeringTarget;
     /** Attachments sent with this message, preserved for session viewers. */
     readonly attachments?: readonly InboundAttachment[];
     readonly sessionId: string;
