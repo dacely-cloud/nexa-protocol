@@ -3751,6 +3751,22 @@ export function sessionsVersionsResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `sessions.watcherParticipants`. */
+export function sessionsWatcherParticipantsParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.watcherParticipants/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.watcherParticipants`. */
+export function sessionsWatcherParticipantsResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.watcherParticipants/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `shares.create`. */
 export function sharesCreateParams(value: unknown): boolean {
     return validator.validate(

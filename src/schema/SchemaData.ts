@@ -22791,6 +22791,20 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.watcherParticipants': {
+                    description:
+                        'Restores known reviewer and builder identities from bounded, session-verified audit evidence.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionWatcherParticipantsParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/SessionWatcherParticipantsPage',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'shares.create': {
                     properties: {
                         params: {
@@ -24050,6 +24064,7 @@ export const schema: Schema = {
                 'sessions.unpin',
                 'sessions.unsubscribe',
                 'sessions.versions',
+                'sessions.watcherParticipants',
                 'shares.create',
                 'shares.list',
                 'shares.remove',
@@ -33605,6 +33620,131 @@ export const schema: Schema = {
                 },
             },
             required: ['id', 'inputId', 'streamId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        SessionWatcherParticipant: {
+            description: 'Only model information stored by the private watcher decision audit.',
+            properties: {
+                builder: {
+                    type: 'string',
+                },
+                builderModel: {
+                    type: 'string',
+                },
+                builderModelId: {
+                    type: 'string',
+                },
+                builderProvider: {
+                    type: 'string',
+                },
+                id: {
+                    type: 'string',
+                },
+                taskId: {
+                    type: 'string',
+                },
+                watcherModel: {
+                    type: 'string',
+                },
+                watcherModelId: {
+                    type: 'string',
+                },
+                watcherProvider: {
+                    type: 'string',
+                },
+            },
+            required: ['builder', 'id', 'taskId'],
+            type: 'object',
+        },
+        SessionWatcherParticipantsPage: {
+            description: 'Removed audit entries are checked without inventing a model.',
+            properties: {
+                checkedIds: {
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                    maxItems: 64,
+                },
+                endCursor: {
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+                nextCursor: {
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+                participants: {
+                    items: {
+                        $ref: '#/definitions/SessionWatcherParticipant',
+                    },
+                    type: 'array',
+                    maxItems: 64,
+                },
+                sourceEndCursor: {
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+            },
+            required: ['checkedIds', 'endCursor', 'participants', 'sourceEndCursor'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        SessionWatcherParticipantsParams: {
+            description:
+                'Looks up saved identities only for matching records in an owned conversation.',
+            properties: {
+                cursor: {
+                    description:
+                        'Continuation and both immutable boundaries returned by the previous membership scan.',
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+                endCursor: {
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+                id: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 1024,
+                },
+                sourceEndCursor: {
+                    type: 'string',
+                    pattern: '^[0-9]{1,20}$',
+                },
+                ticks: {
+                    items: {
+                        $ref: '#/definitions/SessionWatcherTick',
+                    },
+                    type: 'array',
+                    minItems: 1,
+                    maxItems: 64,
+                },
+            },
+            required: ['id', 'ticks'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        SessionWatcherTick: {
+            description: 'Exact public journal identity of an external watcher review.',
+            properties: {
+                builder: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+                id: {
+                    type: 'string',
+                    pattern: '^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+                },
+                taskId: {
+                    type: 'string',
+                    pattern: '^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$',
+                },
+            },
+            required: ['builder', 'id', 'taskId'],
             type: 'object',
             additionalProperties: false,
         },

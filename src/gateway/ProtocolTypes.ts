@@ -398,6 +398,8 @@ import type {
     SessionHistoryParams,
     SessionHistoryRange,
     SessionTurnReceiptParams,
+    SessionWatcherParticipantsParams,
+    SessionWatcherParticipantsPage,
 } from './HistoryTypes.js';
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
@@ -1623,6 +1625,11 @@ export interface GatewayMethods {
     readonly 'sessions.turnReceipt': {
         readonly params: SessionTurnReceiptParams;
         readonly result: SessionHistoryRange | null;
+    };
+    /** Restores known reviewer and builder identities from bounded, session-verified audit evidence. */
+    readonly 'sessions.watcherParticipants': {
+        readonly params: SessionWatcherParticipantsParams;
+        readonly result: SessionWatcherParticipantsPage;
     };
     readonly 'sessions.delete': { readonly params: IdParams; readonly result: OkResult };
     readonly 'sessions.rename': {

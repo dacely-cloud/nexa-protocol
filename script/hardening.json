@@ -6,6 +6,63 @@
         "WebDenyRule": {
             "": { "additionalProperties": false }
         },
+        "SessionWatcherTick": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/id": {
+                "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+            },
+            "properties/taskId": {
+                "pattern": "^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+            },
+            "properties/builder": {
+                "minLength": 1,
+                "maxLength": 256
+            }
+        },
+        "SessionWatcherParticipantsParams": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/id": {
+                "minLength": 1,
+                "maxLength": 1024
+            },
+            "properties/ticks": {
+                "minItems": 1,
+                "maxItems": 64
+            },
+            "properties/cursor": {
+                "pattern": "^[0-9]{1,20}$"
+            },
+            "properties/endCursor": {
+                "pattern": "^[0-9]{1,20}$"
+            },
+            "properties/sourceEndCursor": {
+                "pattern": "^[0-9]{1,20}$"
+            }
+        },
+        "SessionWatcherParticipantsPage": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/participants": {
+                "maxItems": 64
+            },
+            "properties/checkedIds": {
+                "maxItems": 64
+            },
+            "properties/nextCursor": {
+                "pattern": "^[0-9]{1,20}$"
+            },
+            "properties/endCursor": {
+                "pattern": "^[0-9]{1,20}$"
+            },
+            "properties/sourceEndCursor": {
+                "pattern": "^[0-9]{1,20}$"
+            }
+        },
         "SessionTurnReceiptParams": {
             "": { "additionalProperties": false },
             "properties/inputId": {

@@ -441,6 +441,8 @@ export var Method;
     Method["SessionsUnsubscribe"] = "sessions.unsubscribe";
     /** Calls `sessions.versions`. */
     Method["SessionsVersions"] = "sessions.versions";
+    /** Calls `sessions.watcherParticipants`. */
+    Method["SessionsWatcherParticipants"] = "sessions.watcherParticipants";
     /** Calls `shares.create`. */
     Method["SharesCreate"] = "shares.create";
     /** Calls `shares.list`. */

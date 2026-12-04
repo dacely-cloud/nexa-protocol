@@ -1901,6 +1901,14 @@ export function sessionsVersionsParams(value) {
 export function sessionsVersionsResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.versions/properties/result', value);
 }
+/** Validates the params of `sessions.watcherParticipants`. */
+export function sessionsWatcherParticipantsParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.watcherParticipants/properties/params', value);
+}
+/** Validates the result of `sessions.watcherParticipants`. */
+export function sessionsWatcherParticipantsResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.watcherParticipants/properties/result', value);
+}
 /** Validates the params of `shares.create`. */
 export function sharesCreateParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/shares.create/properties/params', value);

@@ -11159,6 +11159,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.unpin`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.unsubscribe`                | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.versions`                   | Yes      | Object (fields below) | Every saved version of an owned conversation, the conversation itself included, oldest first.          |
+| `sessions.watcherParticipants`        | Yes      | Object (fields below) | Restores known reviewer and builder identities from bounded, session-verified audit evidence.          |
 | `shares.create`                       | Yes      | Object (fields below) |                                                                                                        |
 | `shares.list`                         | Yes      | Object (fields below) |                                                                                                        |
 | `shares.remove`                       | Yes      | Object (fields below) |                                                                                                        |
@@ -12817,6 +12818,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | --------------------------------------- | ----------- |
 | `params` | Yes      | [IdParams](protocol.md#idparams)        |             |
 | `result` | Yes      | Array of [Session](protocol.md#session) |             |
+
+**sessions.watcherParticipants**
+
+| Field    | Required | Type                                                                             | Description |
+| -------- | -------- | -------------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionWatcherParticipantsParams](protocol.md#sessionwatcherparticipantsparams) |             |
+| `result` | Yes      | [SessionWatcherParticipantsPage](protocol.md#sessionwatcherparticipantspage)     |             |
 
 **shares.create**
 
@@ -18449,6 +18457,64 @@ Looks up one completed turn using its gateway-accepted input in an owned convers
 | `id`       | Yes      | `string` |             |
 | `inputId`  | Yes      | `string` |             |
 | `streamId` | Yes      | `string` |             |
+
+## SessionWatcherParticipant
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Only model information stored by the private watcher decision audit.
+
+| Field             | Required | Type     | Description |
+| ----------------- | -------- | -------- | ----------- |
+| `builder`         | Yes      | `string` |             |
+| `builderModel`    | No       | `string` |             |
+| `builderModelId`  | No       | `string` |             |
+| `builderProvider` | No       | `string` |             |
+| `id`              | Yes      | `string` |             |
+| `taskId`          | Yes      | `string` |             |
+| `watcherModel`    | No       | `string` |             |
+| `watcherModelId`  | No       | `string` |             |
+| `watcherProvider` | No       | `string` |             |
+
+## SessionWatcherParticipantsPage
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Removed audit entries are checked without inventing a model.
+
+| Field             | Required | Type                                                                        | Description |
+| ----------------- | -------- | --------------------------------------------------------------------------- | ----------- |
+| `checkedIds`      | Yes      | Array of `string`                                                           |             |
+| `endCursor`       | Yes      | `string`                                                                    |             |
+| `nextCursor`      | No       | `string`                                                                    |             |
+| `participants`    | Yes      | Array of [SessionWatcherParticipant](protocol.md#sessionwatcherparticipant) |             |
+| `sourceEndCursor` | Yes      | `string`                                                                    |             |
+
+## SessionWatcherParticipantsParams
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Looks up saved identities only for matching records in an owned conversation.
+
+| Field             | Required | Type                                                          | Description                                                                          |
+| ----------------- | -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `cursor`          | No       | `string`                                                      | Continuation and both immutable boundaries returned by the previous membership scan. |
+| `endCursor`       | No       | `string`                                                      |                                                                                      |
+| `id`              | Yes      | `string`                                                      |                                                                                      |
+| `sourceEndCursor` | No       | `string`                                                      |                                                                                      |
+| `ticks`           | Yes      | Array of [SessionWatcherTick](protocol.md#sessionwatchertick) |                                                                                      |
+
+## SessionWatcherTick
+
+Module: `nexa-protocol/gateway/HistoryTypes.js`.
+
+Exact public journal identity of an external watcher review.
+
+| Field     | Required | Type     | Description |
+| --------- | -------- | -------- | ----------- |
+| `builder` | Yes      | `string` |             |
+| `id`      | Yes      | `string` |             |
+| `taskId`  | Yes      | `string` |             |
 
 ## ShareCreateParams
 

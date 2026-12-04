@@ -968,6 +968,10 @@ export declare function sessionsUnsubscribeResult(value: unknown): boolean;
 export declare function sessionsVersionsParams(value: unknown): boolean;
 /** Validates the result of `sessions.versions`. */
 export declare function sessionsVersionsResult(value: unknown): boolean;
+/** Validates the params of `sessions.watcherParticipants`. */
+export declare function sessionsWatcherParticipantsParams(value: unknown): boolean;
+/** Validates the result of `sessions.watcherParticipants`. */
+export declare function sessionsWatcherParticipantsResult(value: unknown): boolean;
 /** Validates the params of `shares.create`. */
 export declare function sharesCreateParams(value: unknown): boolean;
 /** Validates the result of `shares.create`. */

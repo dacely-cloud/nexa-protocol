@@ -135,3 +135,39 @@ export interface SessionTurnReceiptParams {
 export interface SessionHistoryData extends SessionHistoryRange {
     readonly sessionId: string;
 }
+
+/** Exact public journal identity of an external watcher review. */
+export interface SessionWatcherTick {
+    readonly id: string;
+    readonly taskId: string;
+    readonly builder: string;
+}
+
+/** Looks up saved identities only for matching records in an owned conversation. */
+export interface SessionWatcherParticipantsParams {
+    readonly id: string;
+    readonly ticks: readonly SessionWatcherTick[];
+    /** Continuation and both immutable boundaries returned by the previous membership scan. */
+    readonly cursor?: string;
+    readonly endCursor?: string;
+    readonly sourceEndCursor?: string;
+}
+
+/** Only model information stored by the private watcher decision audit. */
+export interface SessionWatcherParticipant extends SessionWatcherTick {
+    readonly watcherModel?: string;
+    readonly watcherProvider?: string;
+    readonly watcherModelId?: string;
+    readonly builderModel?: string;
+    readonly builderProvider?: string;
+    readonly builderModelId?: string;
+}
+
+/** Removed audit entries are checked without inventing a model. */
+export interface SessionWatcherParticipantsPage {
+    readonly participants: readonly SessionWatcherParticipant[];
+    readonly checkedIds: readonly string[];
+    readonly nextCursor?: string;
+    readonly endCursor: string;
+    readonly sourceEndCursor: string;
+}

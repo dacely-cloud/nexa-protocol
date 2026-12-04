@@ -438,6 +438,8 @@ export declare enum Method {
     SessionsUnsubscribe = "sessions.unsubscribe",
     /** Calls `sessions.versions`. */
     SessionsVersions = "sessions.versions",
+    /** Calls `sessions.watcherParticipants`. */
+    SessionsWatcherParticipants = "sessions.watcherParticipants",
     /** Calls `shares.create`. */
     SharesCreate = "shares.create",
     /** Calls `shares.list`. */
