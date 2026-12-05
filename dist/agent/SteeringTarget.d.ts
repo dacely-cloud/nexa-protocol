@@ -1,4 +1,4 @@
-/** Addresses input within the authenticated run. An omitted agent identifies its lead. */
+/** Addresses input within the authenticated run. An omitted agent identifies its lead. An empty target explicitly guides the lead when leadGuidance is supported. */
 export interface SteeringTarget {
     /** Public worker roster ID issued by this run. */
     readonly agentId?: string;

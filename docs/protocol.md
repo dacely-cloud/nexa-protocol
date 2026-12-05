@@ -10906,6 +10906,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                  |
 | `events`                       | Yes      | Array of `string`                                  |                                                                                                |
 | `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                     |
+| `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
@@ -18728,7 +18729,7 @@ Bytes supplied by the user for a correction to a running turn.
 
 Module: `nexa-protocol/agent/SteeringTarget.js`.
 
-Addresses input within the authenticated run. An omitted agent identifies its lead.
+Addresses input within the authenticated run. An omitted agent identifies its lead. An empty target explicitly guides the lead when leadGuidance is supported.
 
 | Field        | Required | Type     | Description                                                                      |
 | ------------ | -------- | -------- | -------------------------------------------------------------------------------- |

@@ -18999,6 +18999,11 @@ export const schema = {
                     description: 'Host validation of JSON final answers while native tools remain available.',
                     type: 'boolean',
                 },
+                leadGuidance: {
+                    const: true,
+                    description: 'An empty steering target sends guidance to the lead while its question remains open.',
+                    type: 'boolean',
+                },
                 maestro: {
                     const: true,
                     description: 'Maestro can be selected as a model and its policy, catalog and runs read.',
@@ -32932,7 +32937,7 @@ export const schema = {
             type: 'object',
         },
         SteeringTarget: {
-            description: 'Addresses input within the authenticated run. An omitted agent identifies its lead.',
+            description: 'Addresses input within the authenticated run. An omitted agent identifies its lead. An empty target explicitly guides the lead when leadGuidance is supported.',
             properties: {
                 agentId: {
                     description: 'Public worker roster ID issued by this run.',

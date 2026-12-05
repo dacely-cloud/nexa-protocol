@@ -243,6 +243,8 @@ export interface GatewayFeatures {
     readonly steeringImages?: true;
     /** Agent-specific steering and correlated live question replies. */
     readonly addressedSteering?: true;
+    /** An empty steering target sends guidance to the lead while its question remains open. */
+    readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
     /** Disk upload chunks retain raw bytes from the wire through durable storage. */
