@@ -291,35 +291,6 @@ export interface MaestroPolicyReadParams {
     readonly mutationModel?: true;
     readonly nuanceResearch?: true;
 }
-/** One earlier version of the policy. */
-export interface MaestroPolicyRevision {
-    /**
-     * @minimum 1
-     * @TJS-type integer
-     */
-    readonly revision: number;
-    readonly updatedAt: string;
-    readonly policy: MaestroPolicy;
-}
-/** Earlier versions of the policy, newest first. */
-export interface MaestroPolicyHistoryPage {
-    readonly items: readonly MaestroPolicyRevision[];
-}
-/** Restores an earlier version as a new revision. */
-export interface MaestroPolicyRestoreParams extends MaestroPolicyReadParams {
-    /**
-     * The version to restore.
-     * @minimum 1
-     * @TJS-type integer
-     */
-    readonly restore: number;
-    /**
-     * The revision the caller saw.
-     * @minimum 0
-     * @TJS-type integer
-     */
-    readonly revision: number;
-}
 /** A published benchmark result Maestro seeds its registry with. */
 export interface MaestroBenchmark {
     readonly name: string;
@@ -1070,74 +1041,6 @@ export interface MaestroTurnOptions {
     /** Variants of the focused strategy for this turn; ignored by the orchestrated one. */
     readonly focused?: MaestroFocusedTurnOptions;
 }
-/** A finished or running Maestro run. */
-export interface MaestroRunSummary {
-    readonly id: string;
-    /** The conversation the run answered, when it came from a chat. */
-    readonly sessionId: string | null;
-    /** As {@link MaestroRunUpdate.title}. */
-    readonly title: string;
-    readonly goal: MaestroGoal;
-    readonly state: MaestroAgentState;
-    readonly startedAt: string;
-    readonly finishedAt: string | null;
-    /** The run's tokens at published API prices, including plan-covered usage. */
-    readonly costMicros: string;
-    /** What the run charged the user's Nerva wallet; on runs recorded before `payers` it also counted own-key charges. */
-    readonly billedMicros?: string;
-    /** What each payer recorded for the run's calls; absent on runs recorded before payers were split. */
-    readonly payers?: readonly MaestroPayerCost[];
-    /**
-     * @minimum 0
-     * @TJS-type integer
-     */
-    readonly models: number;
-    /**
-     * @minimum 0
-     * @TJS-type integer
-     */
-    readonly switches: number;
-    /**
-     * Sub-agents the run started at any depth, each retry a new one; 0 when the lead worked alone.
-     * @minimum 0
-     * @TJS-type integer
-     */
-    readonly agents: number;
-    readonly tests: MaestroTestTally;
-}
-/** Recent runs, newest first, with the month's spend. */
-export interface MaestroRunsPage {
-    readonly items: readonly MaestroRunSummary[];
-    /** Pass back to read older runs; null at the end. */
-    readonly nextCursor: string | null;
-    /** This calendar month's Maestro runs at published API prices, including plan-covered usage. */
-    readonly monthMicros: string;
-    /** What this calendar month's Maestro runs charged the user's Nerva wallet. */
-    readonly monthBilledMicros?: string;
-    /** What each payer recorded for this month's runs; the monthly spending cap counts the `wallet` and `key` lines. */
-    readonly monthPayers?: readonly MaestroPayerCost[];
-}
-/** Pages through recent runs. */
-export interface MaestroRunsListParams {
-    /**
-     * @minimum 1
-     * @maximum 100
-     * @TJS-type integer
-     */
-    readonly limit?: number;
-    readonly cursor?: string;
-}
-/** Names one run. */
-export interface MaestroRunParams {
-    readonly id: string;
-}
-/** The full trace of a run, for replay and inspection. */
-export interface MaestroRunTrace {
-    readonly run: MaestroRunSummary;
-    readonly events: readonly MaestroEvent[];
-    /** True when the oldest events were dropped to bound the trace. */
-    readonly truncated: boolean;
-}
 /** `maestro.policy.get` contract. */
 export interface MaestroPolicyGetMethod {
     readonly params: MaestroPolicyReadParams;
@@ -1148,28 +1051,8 @@ export interface MaestroPolicySetMethod {
     readonly params: MaestroPolicySetParams;
     readonly result: MaestroPolicyView;
 }
-/** `maestro.policy.history` contract. */
-export interface MaestroPolicyHistoryMethod {
-    readonly params: MaestroPolicyReadParams;
-    readonly result: MaestroPolicyHistoryPage;
-}
-/** `maestro.policy.restore` contract. */
-export interface MaestroPolicyRestoreMethod {
-    readonly params: MaestroPolicyRestoreParams;
-    readonly result: MaestroPolicyView;
-}
 /** `maestro.models.list` contract. */
 export interface MaestroModelsListMethod {
     readonly params: Readonly<Record<string, never>>;
     readonly result: MaestroModelsPage;
-}
-/** `maestro.runs.list` contract. */
-export interface MaestroRunsListMethod {
-    readonly params: MaestroRunsListParams;
-    readonly result: MaestroRunsPage;
-}
-/** `maestro.runs.get` contract. */
-export interface MaestroRunsGetMethod {
-    readonly params: MaestroRunParams;
-    readonly result: MaestroRunTrace;
 }

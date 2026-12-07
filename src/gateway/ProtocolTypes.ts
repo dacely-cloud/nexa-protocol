@@ -55,11 +55,7 @@ import type { SpendPage, SpendParams } from '../credit/SpendTypes.js';
 import type {
     MaestroModelsListMethod,
     MaestroPolicyGetMethod,
-    MaestroPolicyHistoryMethod,
-    MaestroPolicyRestoreMethod,
     MaestroPolicySetMethod,
-    MaestroRunsGetMethod,
-    MaestroRunsListMethod,
 } from '../maestro/MaestroTypes.js';
 import type {
     EnvironmentsAttachMethod,
@@ -1060,16 +1056,8 @@ export interface GatewayMethods {
     readonly 'maestro.policy.get': MaestroPolicyGetMethod;
     /** Replace the account's Maestro policy when the revision still matches. */
     readonly 'maestro.policy.set': MaestroPolicySetMethod;
-    /** List earlier versions of the account's Maestro policy, newest first. */
-    readonly 'maestro.policy.history': MaestroPolicyHistoryMethod;
-    /** Restore an earlier Maestro policy as a new revision. */
-    readonly 'maestro.policy.restore': MaestroPolicyRestoreMethod;
     /** List every model Maestro knows, the connection serving each and whether the policy allows it. */
     readonly 'maestro.models.list': MaestroModelsListMethod;
-    /** List the account's recent Maestro runs with this month's spend. */
-    readonly 'maestro.runs.list': MaestroRunsListMethod;
-    /** Read the full trace of one Maestro run. */
-    readonly 'maestro.runs.get': MaestroRunsGetMethod;
 
     /** Attach an environment this connection serves, so its turns can work in it. */
     readonly 'environments.attach': EnvironmentsAttachMethod;

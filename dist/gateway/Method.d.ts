@@ -314,16 +314,8 @@ export declare enum Method {
     MaestroModelsList = "maestro.models.list",
     /** Calls `maestro.policy.get`. */
     MaestroPolicyGet = "maestro.policy.get",
-    /** Calls `maestro.policy.history`. */
-    MaestroPolicyHistory = "maestro.policy.history",
-    /** Calls `maestro.policy.restore`. */
-    MaestroPolicyRestore = "maestro.policy.restore",
     /** Calls `maestro.policy.set`. */
     MaestroPolicySet = "maestro.policy.set",
-    /** Calls `maestro.runs.get`. */
-    MaestroRunsGet = "maestro.runs.get",
-    /** Calls `maestro.runs.list`. */
-    MaestroRunsList = "maestro.runs.list",
     /** Calls `media.acknowledge`. */
     MediaAcknowledge = "media.acknowledge",
     /** Calls `processes.input`. */

@@ -2759,38 +2759,6 @@ export function maestroPolicyGetResult(value: unknown): boolean {
     );
 }
 
-/** Validates the params of `maestro.policy.history`. */
-export function maestroPolicyHistoryParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.policy.history/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `maestro.policy.history`. */
-export function maestroPolicyHistoryResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.policy.history/properties/result',
-        value,
-    );
-}
-
-/** Validates the params of `maestro.policy.restore`. */
-export function maestroPolicyRestoreParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.policy.restore/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `maestro.policy.restore`. */
-export function maestroPolicyRestoreResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.policy.restore/properties/result',
-        value,
-    );
-}
-
 /** Validates the params of `maestro.policy.set`. */
 export function maestroPolicySetParams(value: unknown): boolean {
     return validator.validate(
@@ -2803,38 +2771,6 @@ export function maestroPolicySetParams(value: unknown): boolean {
 export function maestroPolicySetResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/maestro.policy.set/properties/result',
-        value,
-    );
-}
-
-/** Validates the params of `maestro.runs.get`. */
-export function maestroRunsGetParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.runs.get/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `maestro.runs.get`. */
-export function maestroRunsGetResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.runs.get/properties/result',
-        value,
-    );
-}
-
-/** Validates the params of `maestro.runs.list`. */
-export function maestroRunsListParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.runs.list/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `maestro.runs.list`. */
-export function maestroRunsListResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/maestro.runs.list/properties/result',
         value,
     );
 }

@@ -810,7 +810,7 @@ export const schema = {
             description: "Maestro's runs in a conversation, projected onto its agile board.",
             properties: {
                 omittedRuns: {
-                    description: 'Older runs left out to bound the board; `maestro.runs.get` still returns their traces.',
+                    description: 'Older runs left out to bound the board.',
                     minimum: 0,
                     type: 'integer',
                 },
@@ -1161,7 +1161,7 @@ export const schema = {
                     maxItems: 4097,
                 },
                 omittedNodes: {
-                    description: "Subtasks left out because the tree outgrew the board's bound; they remain in the run's trace.",
+                    description: "Subtasks left out because the tree outgrew the board's bound.",
                     minimum: 0,
                     type: 'integer',
                 },
@@ -21249,32 +21249,6 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'maestro.policy.history': {
-                    description: '`maestro.policy.history` contract.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/MaestroPolicyReadParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/MaestroPolicyHistoryPage',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'maestro.policy.restore': {
-                    description: '`maestro.policy.restore` contract.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/MaestroPolicyRestoreParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/MaestroPolicyView',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
                 'maestro.policy.set': {
                     description: '`maestro.policy.set` contract.',
                     properties: {
@@ -21283,32 +21257,6 @@ export const schema = {
                         },
                         result: {
                             $ref: '#/definitions/MaestroPolicyView',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'maestro.runs.get': {
-                    description: '`maestro.runs.get` contract.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/MaestroRunParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/MaestroRunTrace',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'maestro.runs.list': {
-                    description: '`maestro.runs.list` contract.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/MaestroRunsListParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/MaestroRunsPage',
                         },
                     },
                     required: ['params', 'result'],
@@ -23248,11 +23196,7 @@ export const schema = {
                 'luau.editor.start',
                 'maestro.models.list',
                 'maestro.policy.get',
-                'maestro.policy.history',
-                'maestro.policy.restore',
                 'maestro.policy.set',
-                'maestro.runs.get',
-                'maestro.runs.list',
                 'media.acknowledge',
                 'processes.input',
                 'processes.list',
@@ -26249,34 +26193,6 @@ export const schema = {
             required: ['params', 'result'],
             type: 'object',
         },
-        MaestroPolicyHistoryMethod: {
-            description: '`maestro.policy.history` contract.',
-            properties: {
-                params: {
-                    $ref: '#/definitions/MaestroPolicyReadParams',
-                },
-                result: {
-                    $ref: '#/definitions/MaestroPolicyHistoryPage',
-                },
-            },
-            required: ['params', 'result'],
-            type: 'object',
-        },
-        MaestroPolicyHistoryPage: {
-            description: 'Earlier versions of the policy, newest first.',
-            properties: {
-                items: {
-                    items: {
-                        $ref: '#/definitions/MaestroPolicyRevision',
-                    },
-                    type: 'array',
-                    maxItems: 200,
-                },
-            },
-            required: ['items'],
-            type: 'object',
-            additionalProperties: false,
-        },
         MaestroPolicyReadParams: {
             description: 'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
@@ -26289,64 +26205,6 @@ export const schema = {
                     type: 'boolean',
                 },
             },
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroPolicyRestoreMethod: {
-            description: '`maestro.policy.restore` contract.',
-            properties: {
-                params: {
-                    $ref: '#/definitions/MaestroPolicyRestoreParams',
-                },
-                result: {
-                    $ref: '#/definitions/MaestroPolicyView',
-                },
-            },
-            required: ['params', 'result'],
-            type: 'object',
-        },
-        MaestroPolicyRestoreParams: {
-            description: 'Restores an earlier version as a new revision.',
-            properties: {
-                mutationModel: {
-                    const: true,
-                    type: 'boolean',
-                },
-                nuanceResearch: {
-                    const: true,
-                    type: 'boolean',
-                },
-                restore: {
-                    description: 'The version to restore.',
-                    minimum: 1,
-                    type: 'integer',
-                },
-                revision: {
-                    description: 'The revision the caller saw.',
-                    minimum: 0,
-                    type: 'integer',
-                },
-            },
-            required: ['restore', 'revision'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroPolicyRevision: {
-            description: 'One earlier version of the policy.',
-            properties: {
-                policy: {
-                    $ref: '#/definitions/MaestroPolicy',
-                },
-                revision: {
-                    minimum: 1,
-                    type: 'integer',
-                },
-                updatedAt: {
-                    type: 'string',
-                    maxLength: 40,
-                },
-            },
-            required: ['policy', 'revision', 'updatedAt'],
             type: 'object',
             additionalProperties: false,
         },
@@ -26534,128 +26392,6 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
-        MaestroRunParams: {
-            description: 'Names one run.',
-            properties: {
-                id: {
-                    type: 'string',
-                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
-                    maxLength: 128,
-                },
-            },
-            required: ['id'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroRunSummary: {
-            description: 'A finished or running Maestro run.',
-            properties: {
-                agents: {
-                    description: 'Sub-agents the run started at any depth, each retry a new one; 0 when the lead worked alone.',
-                    minimum: 0,
-                    type: 'integer',
-                },
-                billedMicros: {
-                    description: "What the run charged the user's Nerva wallet; on runs recorded before `payers` it also counted own-key charges.",
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                costMicros: {
-                    description: "The run's tokens at published API prices, including plan-covered usage.",
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                finishedAt: {
-                    type: ['null', 'string'],
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                goal: {
-                    $ref: '#/definitions/MaestroGoal',
-                },
-                id: {
-                    type: 'string',
-                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
-                    maxLength: 128,
-                },
-                models: {
-                    minimum: 0,
-                    type: 'integer',
-                },
-                payers: {
-                    description: "What each payer recorded for the run's calls; absent on runs recorded before payers were split.",
-                    items: {
-                        $ref: '#/definitions/MaestroPayerCost',
-                    },
-                    type: 'array',
-                },
-                sessionId: {
-                    description: 'The conversation the run answered, when it came from a chat.',
-                    type: ['null', 'string'],
-                    maxLength: 512,
-                },
-                startedAt: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                state: {
-                    $ref: '#/definitions/MaestroAgentState',
-                },
-                switches: {
-                    minimum: 0,
-                    type: 'integer',
-                },
-                tests: {
-                    $ref: '#/definitions/MaestroTestTally',
-                },
-                title: {
-                    description: 'As {@link MaestroRunUpdate.title}.',
-                    type: 'string',
-                    maxLength: 4000,
-                },
-            },
-            required: [
-                'agents',
-                'costMicros',
-                'finishedAt',
-                'goal',
-                'id',
-                'models',
-                'sessionId',
-                'startedAt',
-                'state',
-                'switches',
-                'tests',
-                'title',
-            ],
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroRunTrace: {
-            description: 'The full trace of a run, for replay and inspection.',
-            properties: {
-                events: {
-                    items: {
-                        $ref: '#/definitions/MaestroEvent',
-                    },
-                    type: 'array',
-                    maxItems: 20000,
-                },
-                run: {
-                    $ref: '#/definitions/MaestroRunSummary',
-                },
-                truncated: {
-                    description: 'True when the oldest events were dropped to bound the trace.',
-                    type: 'boolean',
-                },
-            },
-            required: ['events', 'run', 'truncated'],
-            type: 'object',
-            additionalProperties: false,
-        },
         MaestroRunUpdate: {
             description: 'A run started or finished.',
             properties: {
@@ -26681,87 +26417,6 @@ export const schema = {
                 },
             },
             required: ['goal', 'kind', 'state', 'title'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroRunsGetMethod: {
-            description: '`maestro.runs.get` contract.',
-            properties: {
-                params: {
-                    $ref: '#/definitions/MaestroRunParams',
-                },
-                result: {
-                    $ref: '#/definitions/MaestroRunTrace',
-                },
-            },
-            required: ['params', 'result'],
-            type: 'object',
-        },
-        MaestroRunsListMethod: {
-            description: '`maestro.runs.list` contract.',
-            properties: {
-                params: {
-                    $ref: '#/definitions/MaestroRunsListParams',
-                },
-                result: {
-                    $ref: '#/definitions/MaestroRunsPage',
-                },
-            },
-            required: ['params', 'result'],
-            type: 'object',
-        },
-        MaestroRunsListParams: {
-            description: 'Pages through recent runs.',
-            properties: {
-                cursor: {
-                    type: 'string',
-                    maxLength: 256,
-                },
-                limit: {
-                    maximum: 100,
-                    minimum: 1,
-                    type: 'integer',
-                },
-            },
-            type: 'object',
-            additionalProperties: false,
-        },
-        MaestroRunsPage: {
-            description: "Recent runs, newest first, with the month's spend.",
-            properties: {
-                items: {
-                    items: {
-                        $ref: '#/definitions/MaestroRunSummary',
-                    },
-                    type: 'array',
-                    maxItems: 100,
-                },
-                monthBilledMicros: {
-                    description: "What this calendar month's Maestro runs charged the user's Nerva wallet.",
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                monthMicros: {
-                    description: "This calendar month's Maestro runs at published API prices, including plan-covered usage.",
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,18})$',
-                    maxLength: 19,
-                },
-                monthPayers: {
-                    description: "What each payer recorded for this month's runs; the monthly spending cap counts the `wallet` and `key` lines.",
-                    items: {
-                        $ref: '#/definitions/MaestroPayerCost',
-                    },
-                    type: 'array',
-                },
-                nextCursor: {
-                    description: 'Pass back to read older runs; null at the end.',
-                    type: ['null', 'string'],
-                    maxLength: 256,
-                },
-            },
-            required: ['items', 'monthMicros', 'nextCursor'],
             type: 'object',
             additionalProperties: false,
         },

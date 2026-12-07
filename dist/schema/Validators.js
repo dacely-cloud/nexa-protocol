@@ -1405,22 +1405,6 @@ export function maestroPolicyGetParams(value) {
 export function maestroPolicyGetResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.get/properties/result', value);
 }
-/** Validates the params of `maestro.policy.history`. */
-export function maestroPolicyHistoryParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.history/properties/params', value);
-}
-/** Validates the result of `maestro.policy.history`. */
-export function maestroPolicyHistoryResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.history/properties/result', value);
-}
-/** Validates the params of `maestro.policy.restore`. */
-export function maestroPolicyRestoreParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.restore/properties/params', value);
-}
-/** Validates the result of `maestro.policy.restore`. */
-export function maestroPolicyRestoreResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.restore/properties/result', value);
-}
 /** Validates the params of `maestro.policy.set`. */
 export function maestroPolicySetParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.set/properties/params', value);
@@ -1428,22 +1412,6 @@ export function maestroPolicySetParams(value) {
 /** Validates the result of `maestro.policy.set`. */
 export function maestroPolicySetResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/maestro.policy.set/properties/result', value);
-}
-/** Validates the params of `maestro.runs.get`. */
-export function maestroRunsGetParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.runs.get/properties/params', value);
-}
-/** Validates the result of `maestro.runs.get`. */
-export function maestroRunsGetResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.runs.get/properties/result', value);
-}
-/** Validates the params of `maestro.runs.list`. */
-export function maestroRunsListParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.runs.list/properties/params', value);
-}
-/** Validates the result of `maestro.runs.list`. */
-export function maestroRunsListResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/maestro.runs.list/properties/result', value);
 }
 /** Validates the params of `media.acknowledge`. */
 export function mediaAcknowledgeParams(value) {

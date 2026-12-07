@@ -383,10 +383,10 @@ Module: `nexa-protocol/agile/interface/AgileMaestro.js`.
 
 Maestro's runs in a conversation, projected onto its agile board.
 
-| Field         | Required | Type                                                    | Description                                                                            |
-| ------------- | -------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `omittedRuns` | Yes      | `integer`                                               | Older runs left out to bound the board; `maestro.runs.get` still returns their traces. |
-| `runs`        | Yes      | Array of [AgileMaestroRun](protocol.md#agilemaestrorun) | Oldest first.                                                                          |
+| Field         | Required | Type                                                    | Description                             |
+| ------------- | -------- | ------------------------------------------------------- | --------------------------------------- |
+| `omittedRuns` | Yes      | `integer`                                               | Older runs left out to bound the board. |
+| `runs`        | Yes      | Array of [AgileMaestroRun](protocol.md#agilemaestrorun) | Oldest first.                           |
 
 ## AgileMaestroChannelEntry
 
@@ -497,19 +497,19 @@ Module: `nexa-protocol/agile/interface/AgileMaestro.js`.
 
 One Maestro run of the conversation and its whole task tree.
 
-| Field          | Required | Type                                                      | Description                                                                                   |
-| -------------- | -------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `cost`         | No       | [MaestroCost](protocol.md#maestrocost)                    | The run's live cost meter.                                                                    |
-| `finishedAt`   | No       | `string`                                                  | Decimal epoch milliseconds; absent while it runs.                                             |
-| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                    |                                                                                               |
-| `nodes`        | Yes      | Array of [AgileMaestroNode](protocol.md#agilemaestronode) | The epic first, then every subtask, parents before their children, siblings in order.         |
-| `omittedNodes` | Yes      | `integer`                                                 | Subtasks left out because the tree outgrew the board's bound; they remain in the run's trace. |
-| `reason`       | No       | `string`                                                  | Why the run stopped or failed, in plain words, when it did; never cut.                        |
-| `runId`        | Yes      | `string`                                                  |                                                                                               |
-| `startedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds.                                                                   |
-| `state`        | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)        |                                                                                               |
-| `title`        | Yes      | `string`                                                  | The run's title as its `run` updates carry it; never cut.                                     |
-| `updatedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds of the newest change shown.                                        |
+| Field          | Required | Type                                                      | Description                                                                           |
+| -------------- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `cost`         | No       | [MaestroCost](protocol.md#maestrocost)                    | The run's live cost meter.                                                            |
+| `finishedAt`   | No       | `string`                                                  | Decimal epoch milliseconds; absent while it runs.                                     |
+| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                    |                                                                                       |
+| `nodes`        | Yes      | Array of [AgileMaestroNode](protocol.md#agilemaestronode) | The epic first, then every subtask, parents before their children, siblings in order. |
+| `omittedNodes` | Yes      | `integer`                                                 | Subtasks left out because the tree outgrew the board's bound.                         |
+| `reason`       | No       | `string`                                                  | Why the run stopped or failed, in plain words, when it did; never cut.                |
+| `runId`        | Yes      | `string`                                                  |                                                                                       |
+| `startedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds.                                                           |
+| `state`        | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)        |                                                                                       |
+| `title`        | Yes      | `string`                                                  | The run's title as its `run` updates carry it; never cut.                             |
+| `updatedAt`    | Yes      | `string`                                                  | Decimal epoch milliseconds of the newest change shown.                                |
 
 ## AgileMaestroSteerParams
 
@@ -11113,11 +11113,7 @@ Every gateway method with its params and result; the method name is the key.
 | `luau.editor.start`                   | Yes      | Object (fields below) |                                                                                                        |
 | `maestro.models.list`                 | Yes      | Object (fields below) | `maestro.models.list` contract.                                                                        |
 | `maestro.policy.get`                  | Yes      | Object (fields below) | `maestro.policy.get` contract.                                                                         |
-| `maestro.policy.history`              | Yes      | Object (fields below) | `maestro.policy.history` contract.                                                                     |
-| `maestro.policy.restore`              | Yes      | Object (fields below) | `maestro.policy.restore` contract.                                                                     |
 | `maestro.policy.set`                  | Yes      | Object (fields below) | `maestro.policy.set` contract.                                                                         |
-| `maestro.runs.get`                    | Yes      | Object (fields below) | `maestro.runs.get` contract.                                                                           |
-| `maestro.runs.list`                   | Yes      | Object (fields below) | `maestro.runs.list` contract.                                                                          |
 | `media.acknowledge`                   | Yes      | Object (fields below) |                                                                                                        |
 | `processes.input`                     | Yes      | Object (fields below) |                                                                                                        |
 | `processes.list`                      | Yes      | Object (fields below) |                                                                                                        |
@@ -12401,40 +12397,12 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams) |             |
 | `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)             |             |
 
-**maestro.policy.history**
-
-| Field    | Required | Type                                                             | Description |
-| -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams)   |             |
-| `result` | Yes      | [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage) |             |
-
-**maestro.policy.restore**
-
-| Field    | Required | Type                                                                 | Description |
-| -------- | -------- | -------------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroPolicyRestoreParams](protocol.md#maestropolicyrestoreparams) |             |
-| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)                   |             |
-
 **maestro.policy.set**
 
 | Field    | Required | Type                                                         | Description |
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [MaestroPolicySetParams](protocol.md#maestropolicysetparams) |             |
 | `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)           |             |
-
-**maestro.runs.get**
-
-| Field    | Required | Type                                             | Description |
-| -------- | -------- | ------------------------------------------------ | ----------- |
-| `params` | Yes      | [MaestroRunParams](protocol.md#maestrorunparams) |             |
-| `result` | Yes      | [MaestroRunTrace](protocol.md#maestroruntrace)   |             |
-
-**maestro.runs.list**
-
-| Field    | Required | Type                                                       | Description |
-| -------- | -------- | ---------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroRunsListParams](protocol.md#maestrorunslistparams) |             |
-| `result` | Yes      | [MaestroRunsPage](protocol.md#maestrorunspage)             |             |
 
 **media.acknowledge**
 
@@ -14956,27 +14924,6 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 | `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams) |             |
 | `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)             |             |
 
-## MaestroPolicyHistoryMethod
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-`maestro.policy.history` contract.
-
-| Field    | Required | Type                                                             | Description |
-| -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams)   |             |
-| `result` | Yes      | [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage) |             |
-
-## MaestroPolicyHistoryPage
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-Earlier versions of the policy, newest first.
-
-| Field   | Required | Type                                                                | Description |
-| ------- | -------- | ------------------------------------------------------------------- | ----------- |
-| `items` | Yes      | Array of [MaestroPolicyRevision](protocol.md#maestropolicyrevision) |             |
-
 ## MaestroPolicyReadParams
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -14987,42 +14934,6 @@ Opts a settings client in to receiving newer policy fields it understands.
 | ---------------- | -------- | ------ | ----------- |
 | `mutationModel`  | No       | `true` |             |
 | `nuanceResearch` | No       | `true` |             |
-
-## MaestroPolicyRestoreMethod
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-`maestro.policy.restore` contract.
-
-| Field    | Required | Type                                                                 | Description |
-| -------- | -------- | -------------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroPolicyRestoreParams](protocol.md#maestropolicyrestoreparams) |             |
-| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)                   |             |
-
-## MaestroPolicyRestoreParams
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-Restores an earlier version as a new revision.
-
-| Field            | Required | Type      | Description                  |
-| ---------------- | -------- | --------- | ---------------------------- |
-| `mutationModel`  | No       | `true`    |                              |
-| `nuanceResearch` | No       | `true`    |                              |
-| `restore`        | Yes      | `integer` | The version to restore.      |
-| `revision`       | Yes      | `integer` | The revision the caller saw. |
-
-## MaestroPolicyRevision
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-One earlier version of the policy.
-
-| Field       | Required | Type                                       | Description |
-| ----------- | -------- | ------------------------------------------ | ----------- |
-| `policy`    | Yes      | [MaestroPolicy](protocol.md#maestropolicy) |             |
-| `revision`  | Yes      | `integer`                                  |             |
-| `updatedAt` | Yes      | `string`                                   |             |
 
 ## MaestroPolicySetMethod
 
@@ -15143,51 +15054,6 @@ Maestro chose or changed the model doing the work.
 | `reason`   | Yes      | `string`                                               | Plain-words reason, such as "the plan needs deep reasoning". Complete, never cut; clients |
 | `role`     | Yes      | [MaestroRole](protocol.md#maestrorole)                 |                                                                                           |
 
-## MaestroRunParams
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-Names one run.
-
-| Field | Required | Type     | Description |
-| ----- | -------- | -------- | ----------- |
-| `id`  | Yes      | `string` |             |
-
-## MaestroRunSummary
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-A finished or running Maestro run.
-
-| Field          | Required | Type                                                      | Description                                                                                                     |
-| -------------- | -------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `agents`       | Yes      | `integer`                                                 | Sub-agents the run started at any depth, each retry a new one; 0 when the lead worked alone.                    |
-| `billedMicros` | No       | `string`                                                  | What the run charged the user's Nerva wallet; on runs recorded before `payers` it also counted own-key charges. |
-| `costMicros`   | Yes      | `string`                                                  | The run's tokens at published API prices, including plan-covered usage.                                         |
-| `finishedAt`   | Yes      | `null,string`                                             |                                                                                                                 |
-| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                    |                                                                                                                 |
-| `id`           | Yes      | `string`                                                  |                                                                                                                 |
-| `models`       | Yes      | `integer`                                                 |                                                                                                                 |
-| `payers`       | No       | Array of [MaestroPayerCost](protocol.md#maestropayercost) | What each payer recorded for the run's calls; absent on runs recorded before payers were split.                 |
-| `sessionId`    | Yes      | `null,string`                                             | The conversation the run answered, when it came from a chat.                                                    |
-| `startedAt`    | Yes      | `string`                                                  |                                                                                                                 |
-| `state`        | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)        |                                                                                                                 |
-| `switches`     | Yes      | `integer`                                                 |                                                                                                                 |
-| `tests`        | Yes      | [MaestroTestTally](protocol.md#maestrotesttally)          |                                                                                                                 |
-| `title`        | Yes      | `string`                                                  | As {@link MaestroRunUpdate.title}.                                                                              |
-
-## MaestroRunTrace
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-The full trace of a run, for replay and inspection.
-
-| Field       | Required | Type                                               | Description                                                  |
-| ----------- | -------- | -------------------------------------------------- | ------------------------------------------------------------ |
-| `events`    | Yes      | Array of [MaestroEvent](protocol.md#maestroevent)  |                                                              |
-| `run`       | Yes      | [MaestroRunSummary](protocol.md#maestrorunsummary) |                                                              |
-| `truncated` | Yes      | `boolean`                                          | True when the oldest events were dropped to bound the trace. |
-
 ## MaestroRunUpdate
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
@@ -15201,53 +15067,6 @@ A run started or finished.
 | `reason` | No       | `string`                                           | Why the run stopped or failed, in plain words; absent while running and on runs that finished |
 | `state`  | Yes      | [MaestroAgentState](protocol.md#maestroagentstate) |                                                                                               |
 | `title`  | Yes      | `string`                                           | The request's first line in full; when that line is longer than this field allows, its first  |
-
-## MaestroRunsGetMethod
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-`maestro.runs.get` contract.
-
-| Field    | Required | Type                                             | Description |
-| -------- | -------- | ------------------------------------------------ | ----------- |
-| `params` | Yes      | [MaestroRunParams](protocol.md#maestrorunparams) |             |
-| `result` | Yes      | [MaestroRunTrace](protocol.md#maestroruntrace)   |             |
-
-## MaestroRunsListMethod
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-`maestro.runs.list` contract.
-
-| Field    | Required | Type                                                       | Description |
-| -------- | -------- | ---------------------------------------------------------- | ----------- |
-| `params` | Yes      | [MaestroRunsListParams](protocol.md#maestrorunslistparams) |             |
-| `result` | Yes      | [MaestroRunsPage](protocol.md#maestrorunspage)             |             |
-
-## MaestroRunsListParams
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-Pages through recent runs.
-
-| Field    | Required | Type      | Description |
-| -------- | -------- | --------- | ----------- |
-| `cursor` | No       | `string`  |             |
-| `limit`  | No       | `integer` |             |
-
-## MaestroRunsPage
-
-Module: `nexa-protocol/maestro/MaestroTypes.js`.
-
-Recent runs, newest first, with the month's spend.
-
-| Field               | Required | Type                                                        | Description                                                                                                   |
-| ------------------- | -------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `items`             | Yes      | Array of [MaestroRunSummary](protocol.md#maestrorunsummary) |                                                                                                               |
-| `monthBilledMicros` | No       | `string`                                                    | What this calendar month's Maestro runs charged the user's Nerva wallet.                                      |
-| `monthMicros`       | Yes      | `string`                                                    | This calendar month's Maestro runs at published API prices, including plan-covered usage.                     |
-| `monthPayers`       | No       | Array of [MaestroPayerCost](protocol.md#maestropayercost)   | What each payer recorded for this month's runs; the monthly spending cap counts the `wallet` and `key` lines. |
-| `nextCursor`        | Yes      | `null,string`                                               | Pass back to read older runs; null at the end.                                                                |
 
 ## MaestroSpendingCap
 

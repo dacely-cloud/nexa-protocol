@@ -1867,27 +1867,6 @@
                 "additionalProperties": false
             }
         },
-        "MaestroPolicyRevision": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/updatedAt": {
-                "maxLength": 40
-            }
-        },
-        "MaestroPolicyHistoryPage": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/items": {
-                "maxItems": 200
-            }
-        },
-        "MaestroPolicyRestoreParams": {
-            "": {
-                "additionalProperties": false
-            }
-        },
         "MaestroBenchmark": {
             "": {
                 "additionalProperties": false
@@ -2345,81 +2324,6 @@
         "MaestroFocusedTurnOptions": {
             "": {
                 "additionalProperties": false
-            }
-        },
-        "MaestroRunSummary": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/id": {
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
-                "maxLength": 128
-            },
-            "properties/sessionId": {
-                "maxLength": 512
-            },
-            "properties/title": {
-                "maxLength": 4000
-            },
-            "properties/startedAt": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            },
-            "properties/finishedAt": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            },
-            "properties/costMicros": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            },
-            "properties/billedMicros": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            }
-        },
-        "MaestroRunsPage": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/items": {
-                "maxItems": 100
-            },
-            "properties/nextCursor": {
-                "maxLength": 256
-            },
-            "properties/monthMicros": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            },
-            "properties/monthBilledMicros": {
-                "pattern": "^(0|[1-9][0-9]{0,18})$",
-                "maxLength": 19
-            }
-        },
-        "MaestroRunsListParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/cursor": {
-                "maxLength": 256
-            }
-        },
-        "MaestroRunParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/id": {
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
-                "maxLength": 128
-            }
-        },
-        "MaestroRunTrace": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/events": {
-                "maxItems": 20000
             }
         },
         "AttachEnvironmentParams": {

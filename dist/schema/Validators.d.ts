@@ -720,26 +720,10 @@ export declare function maestroModelsListResult(value: unknown): boolean;
 export declare function maestroPolicyGetParams(value: unknown): boolean;
 /** Validates the result of `maestro.policy.get`. */
 export declare function maestroPolicyGetResult(value: unknown): boolean;
-/** Validates the params of `maestro.policy.history`. */
-export declare function maestroPolicyHistoryParams(value: unknown): boolean;
-/** Validates the result of `maestro.policy.history`. */
-export declare function maestroPolicyHistoryResult(value: unknown): boolean;
-/** Validates the params of `maestro.policy.restore`. */
-export declare function maestroPolicyRestoreParams(value: unknown): boolean;
-/** Validates the result of `maestro.policy.restore`. */
-export declare function maestroPolicyRestoreResult(value: unknown): boolean;
 /** Validates the params of `maestro.policy.set`. */
 export declare function maestroPolicySetParams(value: unknown): boolean;
 /** Validates the result of `maestro.policy.set`. */
 export declare function maestroPolicySetResult(value: unknown): boolean;
-/** Validates the params of `maestro.runs.get`. */
-export declare function maestroRunsGetParams(value: unknown): boolean;
-/** Validates the result of `maestro.runs.get`. */
-export declare function maestroRunsGetResult(value: unknown): boolean;
-/** Validates the params of `maestro.runs.list`. */
-export declare function maestroRunsListParams(value: unknown): boolean;
-/** Validates the result of `maestro.runs.list`. */
-export declare function maestroRunsListResult(value: unknown): boolean;
 /** Validates the params of `media.acknowledge`. */
 export declare function mediaAcknowledgeParams(value: unknown): boolean;
 /** Validates the result of `media.acknowledge`. */

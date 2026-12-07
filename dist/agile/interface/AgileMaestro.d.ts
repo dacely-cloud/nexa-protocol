@@ -258,7 +258,7 @@ export interface AgileMaestroRun {
     /** The epic first, then every subtask, parents before their children, siblings in order. */
     readonly nodes: readonly AgileMaestroNode[];
     /**
-     * Subtasks left out because the tree outgrew the board's bound; they remain in the run's trace.
+     * Subtasks left out because the tree outgrew the board's bound.
      * @minimum 0
      * @TJS-type integer
      */
@@ -269,7 +269,7 @@ export interface AgileMaestroBoard {
     /** Oldest first. */
     readonly runs: readonly AgileMaestroRun[];
     /**
-     * Older runs left out to bound the board; `maestro.runs.get` still returns their traces.
+     * Older runs left out to bound the board.
      * @minimum 0
      * @TJS-type integer
      */

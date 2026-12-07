@@ -317,16 +317,8 @@ export var Method;
     Method["MaestroModelsList"] = "maestro.models.list";
     /** Calls `maestro.policy.get`. */
     Method["MaestroPolicyGet"] = "maestro.policy.get";
-    /** Calls `maestro.policy.history`. */
-    Method["MaestroPolicyHistory"] = "maestro.policy.history";
-    /** Calls `maestro.policy.restore`. */
-    Method["MaestroPolicyRestore"] = "maestro.policy.restore";
     /** Calls `maestro.policy.set`. */
     Method["MaestroPolicySet"] = "maestro.policy.set";
-    /** Calls `maestro.runs.get`. */
-    Method["MaestroRunsGet"] = "maestro.runs.get";
-    /** Calls `maestro.runs.list`. */
-    Method["MaestroRunsList"] = "maestro.runs.list";
     /** Calls `media.acknowledge`. */
     Method["MediaAcknowledge"] = "media.acknowledge";
     /** Calls `processes.input`. */

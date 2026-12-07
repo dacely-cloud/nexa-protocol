@@ -1,6 +1,6 @@
 # RPC reference
 
-All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 300 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 297 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 296 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -158,11 +158,7 @@ All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [luau.editor.start](#luaueditorstart)
 - [maestro.models.list](#maestromodelslist)
 - [maestro.policy.get](#maestropolicyget)
-- [maestro.policy.history](#maestropolicyhistory)
-- [maestro.policy.restore](#maestropolicyrestore)
 - [maestro.policy.set](#maestropolicyset)
-- [maestro.runs.get](#maestrorunsget)
-- [maestro.runs.list](#maestrorunslist)
 - [media.acknowledge](#mediaacknowledge)
 - [processes.input](#processesinput)
 - [processes.list](#processeslist)
@@ -4357,55 +4353,6 @@ Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
 
-## maestro.policy.history
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.MaestroPolicyHistory> = {};
-const result: ResultOf<typeof Method.MaestroPolicyHistory> = await client.call(
-    Method.MaestroPolicyHistory,
-    params,
-);
-```
-
-Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
-
-| Field            | Required | Type   | Description |
-| ---------------- | -------- | ------ | ----------- |
-| `mutationModel`  | No       | `true` |             |
-| `nuanceResearch` | No       | `true` |             |
-
-Result: [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage).
-
-## maestro.policy.restore
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.MaestroPolicyRestore> = {
-    restore: 1,
-    revision: 1,
-};
-const result: ResultOf<typeof Method.MaestroPolicyRestore> = await client.call(
-    Method.MaestroPolicyRestore,
-    params,
-);
-```
-
-Parameters: [MaestroPolicyRestoreParams](protocol.md#maestropolicyrestoreparams).
-
-| Field            | Required | Type      | Description                  |
-| ---------------- | -------- | --------- | ---------------------------- |
-| `mutationModel`  | No       | `true`    |                              |
-| `nuanceResearch` | No       | `true`    |                              |
-| `restore`        | Yes      | `integer` | The version to restore.      |
-| `revision`       | Yes      | `integer` | The revision the caller saw. |
-
-Result: [MaestroPolicyView](protocol.md#maestropolicyview).
-
 ## maestro.policy.set
 
 ```ts
@@ -4475,51 +4422,6 @@ Parameters: [MaestroPolicySetParams](protocol.md#maestropolicysetparams).
 | `revision` | Yes      | `integer`                                  | The revision the caller edited. |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
-
-## maestro.runs.get
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.MaestroRunsGet> = {
-    id: 'YOUR_ID',
-};
-const result: ResultOf<typeof Method.MaestroRunsGet> = await client.call(
-    Method.MaestroRunsGet,
-    params,
-);
-```
-
-Parameters: [MaestroRunParams](protocol.md#maestrorunparams).
-
-| Field | Required | Type     | Description |
-| ----- | -------- | -------- | ----------- |
-| `id`  | Yes      | `string` |             |
-
-Result: [MaestroRunTrace](protocol.md#maestroruntrace).
-
-## maestro.runs.list
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.MaestroRunsList> = {};
-const result: ResultOf<typeof Method.MaestroRunsList> = await client.call(
-    Method.MaestroRunsList,
-    params,
-);
-```
-
-Parameters: [MaestroRunsListParams](protocol.md#maestrorunslistparams).
-
-| Field    | Required | Type      | Description |
-| -------- | -------- | --------- | ----------- |
-| `cursor` | No       | `string`  |             |
-| `limit`  | No       | `integer` |             |
-
-Result: [MaestroRunsPage](protocol.md#maestrorunspage).
 
 ## media.acknowledge
 
