@@ -176,6 +176,8 @@ export interface MaestroRoles {
     readonly build: boolean;
     readonly review: boolean;
     readonly fix: boolean;
+    /** Lets Draft Review research public methods and conventions. Enabled when omitted. */
+    readonly nuanceResearch?: boolean;
 }
 /** Which models Maestro may choose from. */
 export interface MaestroModelRules {
@@ -284,9 +286,10 @@ export interface MaestroPolicySetParams {
      */
     readonly revision: number;
 }
-/** Opts a settings client in to receiving its Mutation Testing model preference. */
+/** Opts a settings client in to receiving newer policy fields it understands. */
 export interface MaestroPolicyReadParams {
     readonly mutationModel?: true;
+    readonly nuanceResearch?: true;
 }
 /** One earlier version of the policy. */
 export interface MaestroPolicyRevision {

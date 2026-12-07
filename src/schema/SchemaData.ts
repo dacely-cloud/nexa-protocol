@@ -19741,6 +19741,12 @@ export const schema: Schema = {
                         'Maestro policy methods accept the independent Mutation Testing model preference.',
                     type: 'boolean',
                 },
+                maestroNuanceResearch: {
+                    const: true,
+                    description:
+                        'Maestro policy methods accept the independent Nuance Hunter web research preference.',
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description:
@@ -27215,9 +27221,13 @@ export const schema: Schema = {
         },
         MaestroPolicyReadParams: {
             description:
-                'Opts a settings client in to receiving its Mutation Testing model preference.',
+                'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
                 mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
+                nuanceResearch: {
                     const: true,
                     type: 'boolean',
                 },
@@ -27242,6 +27252,10 @@ export const schema: Schema = {
             description: 'Restores an earlier version as a new revision.',
             properties: {
                 mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
+                nuanceResearch: {
                     const: true,
                     type: 'boolean',
                 },
@@ -27405,6 +27419,11 @@ export const schema: Schema = {
                     type: 'boolean',
                 },
                 fix: {
+                    type: 'boolean',
+                },
+                nuanceResearch: {
+                    description:
+                        'Lets Draft Review research public methods and conventions. Enabled when omitted.',
                     type: 'boolean',
                 },
                 plan: {

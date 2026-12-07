@@ -10909,6 +10909,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
 | `maestroMutationModel`         | No       | `true`                                             | Maestro policy methods accept the independent Mutation Testing model preference.               |
+| `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.           |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
 | `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                          |
@@ -14980,11 +14981,12 @@ Earlier versions of the policy, newest first.
 
 Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
-Opts a settings client in to receiving its Mutation Testing model preference.
+Opts a settings client in to receiving newer policy fields it understands.
 
-| Field           | Required | Type   | Description |
-| --------------- | -------- | ------ | ----------- |
-| `mutationModel` | No       | `true` |             |
+| Field            | Required | Type   | Description |
+| ---------------- | -------- | ------ | ----------- |
+| `mutationModel`  | No       | `true` |             |
+| `nuanceResearch` | No       | `true` |             |
 
 ## MaestroPolicyRestoreMethod
 
@@ -15003,11 +15005,12 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Restores an earlier version as a new revision.
 
-| Field           | Required | Type      | Description                  |
-| --------------- | -------- | --------- | ---------------------------- |
-| `mutationModel` | No       | `true`    |                              |
-| `restore`       | Yes      | `integer` | The version to restore.      |
-| `revision`      | Yes      | `integer` | The revision the caller saw. |
+| Field            | Required | Type      | Description                  |
+| ---------------- | -------- | --------- | ---------------------------- |
+| `mutationModel`  | No       | `true`    |                              |
+| `nuanceResearch` | No       | `true`    |                              |
+| `restore`        | Yes      | `integer` | The version to restore.      |
+| `revision`       | Yes      | `integer` | The revision the caller saw. |
 
 ## MaestroPolicyRevision
 
@@ -15108,12 +15111,13 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Whether each role of the orchestra plays.
 
-| Field    | Required | Type      | Description |
-| -------- | -------- | --------- | ----------- |
-| `build`  | Yes      | `boolean` |             |
-| `fix`    | Yes      | `boolean` |             |
-| `plan`   | Yes      | `boolean` |             |
-| `review` | Yes      | `boolean` |             |
+| Field            | Required | Type      | Description                                                                      |
+| ---------------- | -------- | --------- | -------------------------------------------------------------------------------- |
+| `build`          | Yes      | `boolean` |                                                                                  |
+| `fix`            | Yes      | `boolean` |                                                                                  |
+| `nuanceResearch` | No       | `boolean` | Lets Draft Review research public methods and conventions. Enabled when omitted. |
+| `plan`           | Yes      | `boolean` |                                                                                  |
+| `review`         | Yes      | `boolean` |                                                                                  |
 
 ## MaestroRouteCause
 

@@ -19014,6 +19014,11 @@ export const schema = {
                     description: 'Maestro policy methods accept the independent Mutation Testing model preference.',
                     type: 'boolean',
                 },
+                maestroNuanceResearch: {
+                    const: true,
+                    description: 'Maestro policy methods accept the independent Nuance Hunter web research preference.',
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description: "The scope each method requires.\n\nSent because the alternative is every client shipping its own copy of the server's\nauthorization table, which then drifts: a UI that greys out the wrong button is a support\nticket, and one that offers a button the server refuses is worse.",
@@ -26273,9 +26278,13 @@ export const schema = {
             additionalProperties: false,
         },
         MaestroPolicyReadParams: {
-            description: 'Opts a settings client in to receiving its Mutation Testing model preference.',
+            description: 'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
                 mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
+                nuanceResearch: {
                     const: true,
                     type: 'boolean',
                 },
@@ -26300,6 +26309,10 @@ export const schema = {
             description: 'Restores an earlier version as a new revision.',
             properties: {
                 mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
+                nuanceResearch: {
                     const: true,
                     type: 'boolean',
                 },
@@ -26457,6 +26470,10 @@ export const schema = {
                     type: 'boolean',
                 },
                 fix: {
+                    type: 'boolean',
+                },
+                nuanceResearch: {
+                    description: 'Lets Draft Review research public methods and conventions. Enabled when omitted.',
                     type: 'boolean',
                 },
                 plan: {
