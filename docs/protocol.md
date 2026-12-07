@@ -10908,6 +10908,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                     |
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
+| `maestroMutationModel`         | No       | `true`                                             | Maestro policy methods accept the independent Mutation Testing model preference.               |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
 | `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                          |
@@ -12394,16 +12395,16 @@ Every gateway method with its params and result; the method name is the key.
 
 **maestro.policy.get**
 
-| Field    | Required | Type                                               | Description |
-| -------- | -------- | -------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
-| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview) |             |
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams) |             |
+| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)             |             |
 
 **maestro.policy.history**
 
 | Field    | Required | Type                                                             | Description |
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)               |             |
+| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams)   |             |
 | `result` | Yes      | [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage) |             |
 
 **maestro.policy.restore**
@@ -14823,6 +14824,7 @@ Which models Maestro may choose from.
 | `disabledModels`    | Yes      | Array of [MaestroModelRef](protocol.md#maestromodelref) | Individual models switched off.                                                            |
 | `disabledProviders` | Yes      | Array of `string`                                       | Provider families switched off.                                                            |
 | `leadModel`         | Yes      | [MaestroModelRef](protocol.md#maestromodelref) / `null` | A pinned lead model; null lets Maestro choose per step.                                    |
+| `mutationModel`     | No       | [MaestroModelRef](protocol.md#maestromodelref) / `null` | Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing.       |
 | `tryNewModelsEarly` | No       | `boolean`                                               | Lets newly discovered models that have no published results yet lead important steps, on a |
 
 ## MaestroModelUse
@@ -14948,10 +14950,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 `maestro.policy.get` contract.
 
-| Field    | Required | Type                                               | Description |
-| -------- | -------- | -------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
-| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview) |             |
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams) |             |
+| `result` | Yes      | [MaestroPolicyView](protocol.md#maestropolicyview)             |             |
 
 ## MaestroPolicyHistoryMethod
 
@@ -14961,7 +14963,7 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 | Field    | Required | Type                                                             | Description |
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)               |             |
+| `params` | Yes      | [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams)   |             |
 | `result` | Yes      | [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage) |             |
 
 ## MaestroPolicyHistoryPage
@@ -14973,6 +14975,16 @@ Earlier versions of the policy, newest first.
 | Field   | Required | Type                                                                | Description |
 | ------- | -------- | ------------------------------------------------------------------- | ----------- |
 | `items` | Yes      | Array of [MaestroPolicyRevision](protocol.md#maestropolicyrevision) |             |
+
+## MaestroPolicyReadParams
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+Opts a settings client in to receiving its Mutation Testing model preference.
+
+| Field           | Required | Type   | Description |
+| --------------- | -------- | ------ | ----------- |
+| `mutationModel` | No       | `true` |             |
 
 ## MaestroPolicyRestoreMethod
 
@@ -14991,10 +15003,11 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Restores an earlier version as a new revision.
 
-| Field      | Required | Type      | Description                  |
-| ---------- | -------- | --------- | ---------------------------- |
-| `restore`  | Yes      | `integer` | The version to restore.      |
-| `revision` | Yes      | `integer` | The revision the caller saw. |
+| Field           | Required | Type      | Description                  |
+| --------------- | -------- | --------- | ---------------------------- |
+| `mutationModel` | No       | `true`    |                              |
+| `restore`       | Yes      | `integer` | The version to restore.      |
+| `revision`      | Yes      | `integer` | The revision the caller saw. |
 
 ## MaestroPolicyRevision
 

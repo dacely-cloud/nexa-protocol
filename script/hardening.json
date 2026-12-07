@@ -1862,6 +1862,11 @@
                 "additionalProperties": false
             }
         },
+        "MaestroPolicyReadParams": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "MaestroPolicyRevision": {
             "": {
                 "additionalProperties": false

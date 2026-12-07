@@ -126,6 +126,11 @@ export const MaestroRefusalHandling = {
     /** Ask the user before moving. */
     Ask: 'ask',
 };
+/** Default for accounts without a Mutation Testing override. The registry resolves its carriers. */
+export const MAESTRO_MUTATION_MODEL_DEFAULT = Object.freeze({
+    provider: 'deepseek',
+    model: 'deepseek-v4.1-flash',
+});
 /** What a community report says about a model for one kind of work. */
 export const MaestroReportStance = {
     /** The best or top model for the work. */

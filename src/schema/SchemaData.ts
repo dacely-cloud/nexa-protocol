@@ -19735,6 +19735,12 @@ export const schema: Schema = {
                         'Maestro can be selected as a model and its policy, catalog and runs read.',
                     type: 'boolean',
                 },
+                maestroMutationModel: {
+                    const: true,
+                    description:
+                        'Maestro policy methods accept the independent Mutation Testing model preference.',
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description:
@@ -22025,7 +22031,7 @@ export const schema: Schema = {
                     description: '`maestro.policy.get` contract.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/MaestroPolicyReadParams',
                         },
                         result: {
                             $ref: '#/definitions/MaestroPolicyView',
@@ -22038,7 +22044,7 @@ export const schema: Schema = {
                     description: '`maestro.policy.history` contract.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/MaestroPolicyReadParams',
                         },
                         result: {
                             $ref: '#/definitions/MaestroPolicyHistoryPage',
@@ -26892,6 +26898,18 @@ export const schema: Schema = {
                     ],
                     description: 'A pinned lead model; null lets Maestro choose per step.',
                 },
+                mutationModel: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/MaestroModelRef',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                    description:
+                        'Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing.',
+                },
                 tryNewModelsEarly: {
                     description:
                         'Lets newly discovered models that have no published results yet lead important steps, on a\nconservative prior. Absent or false keeps them to supporting and low-stakes steps until a\nleaderboard publishes results for them; they stay enabled either way.',
@@ -27158,7 +27176,7 @@ export const schema: Schema = {
             description: '`maestro.policy.get` contract.',
             properties: {
                 params: {
-                    $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                    $ref: '#/definitions/MaestroPolicyReadParams',
                 },
                 result: {
                     $ref: '#/definitions/MaestroPolicyView',
@@ -27171,7 +27189,7 @@ export const schema: Schema = {
             description: '`maestro.policy.history` contract.',
             properties: {
                 params: {
-                    $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                    $ref: '#/definitions/MaestroPolicyReadParams',
                 },
                 result: {
                     $ref: '#/definitions/MaestroPolicyHistoryPage',
@@ -27195,6 +27213,18 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MaestroPolicyReadParams: {
+            description:
+                'Opts a settings client in to receiving its Mutation Testing model preference.',
+            properties: {
+                mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
         MaestroPolicyRestoreMethod: {
             description: '`maestro.policy.restore` contract.',
             properties: {
@@ -27211,6 +27241,10 @@ export const schema: Schema = {
         MaestroPolicyRestoreParams: {
             description: 'Restores an earlier version as a new revision.',
             properties: {
+                mutationModel: {
+                    const: true,
+                    type: 'boolean',
+                },
                 restore: {
                     description: 'The version to restore.',
                     minimum: 1,

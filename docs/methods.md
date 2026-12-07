@@ -4348,9 +4348,11 @@ const result: ResultOf<typeof Method.MaestroPolicyGet> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 
-Type: Dictionary.
+| Field           | Required | Type   | Description |
+| --------------- | -------- | ------ | ----------- |
+| `mutationModel` | No       | `true` |             |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
 
@@ -4367,9 +4369,11 @@ const result: ResultOf<typeof Method.MaestroPolicyHistory> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 
-Type: Dictionary.
+| Field           | Required | Type   | Description |
+| --------------- | -------- | ------ | ----------- |
+| `mutationModel` | No       | `true` |             |
 
 Result: [MaestroPolicyHistoryPage](protocol.md#maestropolicyhistorypage).
 
@@ -4391,10 +4395,11 @@ const result: ResultOf<typeof Method.MaestroPolicyRestore> = await client.call(
 
 Parameters: [MaestroPolicyRestoreParams](protocol.md#maestropolicyrestoreparams).
 
-| Field      | Required | Type      | Description                  |
-| ---------- | -------- | --------- | ---------------------------- |
-| `restore`  | Yes      | `integer` | The version to restore.      |
-| `revision` | Yes      | `integer` | The revision the caller saw. |
+| Field           | Required | Type      | Description                  |
+| --------------- | -------- | --------- | ---------------------------- |
+| `mutationModel` | No       | `true`    |                              |
+| `restore`       | Yes      | `integer` | The version to restore.      |
+| `revision`      | Yes      | `integer` | The revision the caller saw. |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
 

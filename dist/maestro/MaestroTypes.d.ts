@@ -150,6 +150,8 @@ export interface MaestroModelRef {
     readonly provider: string;
     readonly model: string;
 }
+/** Default for accounts without a Mutation Testing override. The registry resolves its carriers. */
+export declare const MAESTRO_MUTATION_MODEL_DEFAULT: MaestroModelRef;
 /** The connection currently serving a provider or model. */
 export interface MaestroConnection {
     readonly kind: MaestroConnectionKind;
@@ -185,6 +187,8 @@ export interface MaestroModelRules {
     readonly baseModel: MaestroModelRef | null;
     /** A pinned lead model; null lets Maestro choose per step. */
     readonly leadModel: MaestroModelRef | null;
+    /** Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing. */
+    readonly mutationModel?: MaestroModelRef | null;
     /**
      * Lets newly discovered models that have no published results yet lead important steps, on a
      * conservative prior. Absent or false keeps them to supporting and low-stakes steps until a
@@ -280,6 +284,10 @@ export interface MaestroPolicySetParams {
      */
     readonly revision: number;
 }
+/** Opts a settings client in to receiving its Mutation Testing model preference. */
+export interface MaestroPolicyReadParams {
+    readonly mutationModel?: true;
+}
 /** One earlier version of the policy. */
 export interface MaestroPolicyRevision {
     /**
@@ -295,7 +303,7 @@ export interface MaestroPolicyHistoryPage {
     readonly items: readonly MaestroPolicyRevision[];
 }
 /** Restores an earlier version as a new revision. */
-export interface MaestroPolicyRestoreParams {
+export interface MaestroPolicyRestoreParams extends MaestroPolicyReadParams {
     /**
      * The version to restore.
      * @minimum 1
@@ -1129,7 +1137,7 @@ export interface MaestroRunTrace {
 }
 /** `maestro.policy.get` contract. */
 export interface MaestroPolicyGetMethod {
-    readonly params: Readonly<Record<string, never>>;
+    readonly params: MaestroPolicyReadParams;
     readonly result: MaestroPolicyView;
 }
 /** `maestro.policy.set` contract. */
@@ -1139,7 +1147,7 @@ export interface MaestroPolicySetMethod {
 }
 /** `maestro.policy.history` contract. */
 export interface MaestroPolicyHistoryMethod {
-    readonly params: Readonly<Record<string, never>>;
+    readonly params: MaestroPolicyReadParams;
     readonly result: MaestroPolicyHistoryPage;
 }
 /** `maestro.policy.restore` contract. */

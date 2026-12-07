@@ -164,6 +164,8 @@ export interface GatewayFeatures {
     readonly userRegion?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
+    /** Maestro policy methods accept the independent Mutation Testing model preference. */
+    readonly maestroMutationModel?: true;
     /** Clients can attach their own environments and serve `environment.request` events. */
     readonly attachedEnvironments?: true;
     /** An attaching client may advertise support for privately scoped execution and cleanup. */
