@@ -307,6 +307,8 @@ export const AttachedEnvironmentMcpLimit = {
     ToolChars: 256,
     CursorChars: 4096,
     JsonBytes: 4_194_304,
+    JsonDepth: 48,
+    JsonNodes: 131_072,
 } as const;
 
 /** Fetch a page of tools from one server declared by the attachment owner. */

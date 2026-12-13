@@ -272,6 +272,8 @@ export declare const AttachedEnvironmentMcpLimit: {
     readonly ToolChars: 256;
     readonly CursorChars: 4096;
     readonly JsonBytes: 4194304;
+    readonly JsonDepth: 48;
+    readonly JsonNodes: 131072;
 };
 /** Fetch a page of tools from one server declared by the attachment owner. */
 export interface AttachedEnvironmentMcpList {
