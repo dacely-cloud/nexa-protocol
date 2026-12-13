@@ -2149,10 +2149,22 @@ export const schema = {
                     type: 'array',
                 },
                 key: {
-                    description: 'A stable key the client chooses for this environment. Attaching again with the same key by\nthe same principal (after a reconnect, a gateway restart or through another replica) returns\nthe same id, so the turns that named it continue; operations that were waiting for the\nenvironment are sent again under their original request ids, so a client that already ran\none answers it again without running it twice. A keyed environment outlives its connection\nand is detached only by `environments.detach`. Never set on a replica. Send only when the\ngateway advertises `attachedEnvironmentKeys`.',
+                    description: 'A stable key the client chooses for this environment. Attaching again with the same key by\nthe same principal (after a reconnect, a gateway restart or through another replica) returns\nthe same id, so the turns that named it continue; replayable operations waiting for the\nenvironment are sent again under their original request ids, so a client that already ran\none answers it again without running it twice. A keyed environment outlives its connection\nand is detached only by `environments.detach`. Never set on a replica. Send only when the\ngateway advertises `attachedEnvironmentKeys`.',
                     maxLength: 256,
                     minLength: 1,
                     type: 'string',
+                },
+                mcpServers: {
+                    description: 'Private, distinct MCP server names available through this owner. Send only with\n`attachedMcp`. Connection details stay with the host. Replicas may only offer servers\ntheir source also offered. The host authorizes each operation on its own connection.',
+                    items: {
+                        type: 'string',
+                        minLength: 1,
+                        maxLength: 256,
+                        pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                    },
+                    type: 'array',
+                    minItems: 1,
+                    maxItems: 64,
                 },
                 name: {
                     description: 'User-facing name, such as "CI container".',
@@ -2510,6 +2522,71 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        AttachedEnvironmentMcpCall: {
+            description: "Call one tool in the owner's MCP session.",
+            properties: {
+                arguments: {
+                    $ref: '#/definitions/JsonObject',
+                },
+                kind: {
+                    const: 'mcp-call',
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+                server: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+            },
+            required: ['arguments', 'kind', 'name', 'server'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentMcpList: {
+            description: 'Fetch a page of tools from one server declared by the attachment owner.',
+            properties: {
+                cursor: {
+                    description: 'Opaque nextCursor from the preceding tools/list result.',
+                    type: 'string',
+                    maxLength: 4096,
+                },
+                kind: {
+                    const: 'mcp-list',
+                    type: 'string',
+                },
+                server: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                    pattern: '^[^\\u0000-\\u001f\\u007f]+$',
+                },
+            },
+            required: ['kind', 'server'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        AttachedEnvironmentMcpResult: {
+            description: 'Complete tools/list or tools/call result, including metadata, structured output and\ntool-level errors. Transport and JSON-RPC failures use an ordinary operation error.',
+            properties: {
+                kind: {
+                    const: 'mcp-result',
+                    type: 'string',
+                },
+                result: {
+                    $ref: '#/definitions/JsonObject',
+                },
+            },
+            required: ['kind', 'result'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AttachedEnvironmentOperation: {
             anyOf: [
                 {
@@ -2526,6 +2603,12 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentExcelText',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentMcpList',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentMcpCall',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentWrite',
@@ -2849,6 +2932,9 @@ export const schema = {
         },
         AttachedEnvironmentResult: {
             anyOf: [
+                {
+                    $ref: '#/definitions/AttachedEnvironmentMcpResult',
+                },
                 {
                     $ref: '#/definitions/AttachedEnvironmentExecResult',
                 },
@@ -18856,6 +18942,11 @@ export const schema = {
                 attachedExcelText: {
                     const: true,
                     description: 'An authorized scoped owner may opt in to its isolated legacy Excel text reader.',
+                    type: 'boolean',
+                },
+                attachedMcp: {
+                    const: true,
+                    description: 'An attachment owner may expose named MCP servers for tool discovery and calls.',
                     type: 'boolean',
                 },
                 attachedPdfPage: {

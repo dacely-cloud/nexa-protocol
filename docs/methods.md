@@ -3908,6 +3908,7 @@ Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 | `excelText`    | No       | `true`                                                                  | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
 | `excluded`     | No       | Array of `string`                                                       | Absolute, normalized paths inside the roots that the file tools must never use, such as a   |
 | `key`          | No       | `string`                                                                | A stable key the client chooses for this environment. Attaching again with the same key by  |
+| `mcpServers`   | No       | Array of `string`                                                       | Private, distinct MCP server names available through this owner. Send only with             |
 | `name`         | Yes      | `string`                                                                | User-facing name, such as "CI container".                                                   |
 | `pdfPage`      | No       | `true`                                                                  | Owner can render a bounded physical PDF page from its authorized workspace.                 |
 | `pdfText`      | No       | `true`                                                                  | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
@@ -3971,12 +3972,8 @@ import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js'
 const params: ParamsOf<typeof Method.EnvironmentsRespond> = {
     requestId: 'YOUR_REQUESTID',
     result: {
-        exitCode: null,
-        kind: 'exec',
-        signal: null,
-        stderr: 'YOUR_STDERR',
-        stdout: 'YOUR_STDOUT',
-        timedOut: false,
+        kind: 'mcp-result',
+        result: {},
     },
 };
 const result: ResultOf<typeof Method.EnvironmentsRespond> = await client.call(

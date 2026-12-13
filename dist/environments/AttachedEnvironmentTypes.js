@@ -24,7 +24,8 @@
  * Keys: when the gateway advertises `features.attachedEnvironmentKeys`, a client may attach an
  * environment with {@link AttachEnvironmentParams.key}. Such an environment outlives the connection
  * that attached it: its turns keep running while the client reconnects, and the client attaches it
- * again with the same key, gets the same id back, and receives again every request still waiting.
+ * again with the same key, gets the same id back, and receives again each replayable request still waiting. MCP requests are bound
+ * to one connection and fail on disconnect, even when the environment has a key.
  */
 /** Operating systems an attached environment can report. */
 export const AttachedEnvironmentPlatform = {
@@ -82,6 +83,17 @@ export const AttachedEnvironmentExcelTextLimit = {
     Sheets: 2000,
     TextChars: 10_000,
     PathChars: 4096,
+};
+/**
+ * Bounds on owner-hosted MCP operations. JsonBytes limits the UTF-8 encoding of each
+ * arguments or result object. Oversize payloads fail as a whole, without truncation.
+ */
+export const AttachedEnvironmentMcpLimit = {
+    Servers: 64,
+    ServerChars: 256,
+    ToolChars: 256,
+    CursorChars: 4096,
+    JsonBytes: 4_194_304,
 };
 /** Why an operation failed. */
 export const AttachedEnvironmentErrorCode = {

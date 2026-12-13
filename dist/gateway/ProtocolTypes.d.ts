@@ -178,6 +178,8 @@ export interface GatewayFeatures {
     readonly attachedPdfPage?: true;
     /** An authorized scoped owner may opt in to its isolated legacy Excel text reader. */
     readonly attachedExcelText?: true;
+    /** An attachment owner may expose named MCP servers for tool discovery and calls. */
+    readonly attachedMcp?: true;
     /** Attached environments may declare `roots`, the directories the agent's file tools may use. */
     readonly attachedRoots?: true;
     /**

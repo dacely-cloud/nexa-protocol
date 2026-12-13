@@ -1,3 +1,4 @@
+import type { JsonObject } from '../json/JsonValue.js';
 /**
  * Environments an API client attaches to its own gateway connection.
  *
@@ -22,7 +23,8 @@
  * Keys: when the gateway advertises `features.attachedEnvironmentKeys`, a client may attach an
  * environment with {@link AttachEnvironmentParams.key}. Such an environment outlives the connection
  * that attached it: its turns keep running while the client reconnects, and the client attaches it
- * again with the same key, gets the same id back, and receives again every request still waiting.
+ * again with the same key, gets the same id back, and receives again each replayable request still waiting. MCP requests are bound
+ * to one connection and fail on disconnect, even when the environment has a key.
  */
 /** Operating systems an attached environment can report. */
 export declare const AttachedEnvironmentPlatform: {
@@ -126,6 +128,12 @@ export interface AttachEnvironmentParams {
     /** Scoped owner can extract bounded text from an authorized legacy Excel workbook. */
     readonly excelText?: true;
     /**
+     * Private, distinct MCP server names available through this owner. Send only with
+     * `attachedMcp`. Connection details stay with the host. Replicas may only offer servers
+     * their source also offered. The host authorizes each operation on its own connection.
+     */
+    readonly mcpServers?: readonly string[];
+    /**
      * The host can answer `replicate`, `promote` and `discard` for this environment under this
      * contract. Send only when the gateway advertises `attachedReplicas`.
      */
@@ -139,7 +147,7 @@ export interface AttachEnvironmentParams {
     /**
      * A stable key the client chooses for this environment. Attaching again with the same key by
      * the same principal (after a reconnect, a gateway restart or through another replica) returns
-     * the same id, so the turns that named it continue; operations that were waiting for the
+     * the same id, so the turns that named it continue; replayable operations waiting for the
      * environment are sent again under their original request ids, so a client that already ran
      * one answers it again without running it twice. A keyed environment outlives its connection
      * and is detached only by `environments.detach`. Never set on a replica. Send only when the
@@ -254,6 +262,39 @@ export declare const AttachedEnvironmentExcelTextLimit: {
     readonly TextChars: 10000;
     readonly PathChars: 4096;
 };
+/**
+ * Bounds on owner-hosted MCP operations. JsonBytes limits the UTF-8 encoding of each
+ * arguments or result object. Oversize payloads fail as a whole, without truncation.
+ */
+export declare const AttachedEnvironmentMcpLimit: {
+    readonly Servers: 64;
+    readonly ServerChars: 256;
+    readonly ToolChars: 256;
+    readonly CursorChars: 4096;
+    readonly JsonBytes: 4194304;
+};
+/** Fetch a page of tools from one server declared by the attachment owner. */
+export interface AttachedEnvironmentMcpList {
+    readonly kind: 'mcp-list';
+    readonly server: string;
+    /** Opaque nextCursor from the preceding tools/list result. */
+    readonly cursor?: string;
+}
+/** Call one tool in the owner's MCP session. */
+export interface AttachedEnvironmentMcpCall {
+    readonly kind: 'mcp-call';
+    readonly server: string;
+    readonly name: string;
+    readonly arguments: JsonObject;
+}
+/**
+ * Complete tools/list or tools/call result, including metadata, structured output and
+ * tool-level errors. Transport and JSON-RPC failures use an ordinary operation error.
+ */
+export interface AttachedEnvironmentMcpResult {
+    readonly kind: 'mcp-result';
+    readonly result: JsonObject;
+}
 /** Writes a whole file. */
 export interface AttachedEnvironmentWrite {
     readonly kind: 'write';
@@ -328,7 +369,7 @@ export interface AttachedEnvironmentDiscard {
     readonly replicaId: string;
 }
 /** One operation Nexa asks the attaching client to run. */
-export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentExcelText | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
+export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentExcelText | AttachedEnvironmentMcpList | AttachedEnvironmentMcpCall | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
 /** The payload of an `environment.request` event. */
 export interface AttachedEnvironmentRequestData {
     readonly environmentId: string;
@@ -491,7 +532,7 @@ export interface AttachedEnvironmentErrorResult {
     readonly partial?: true;
 }
 /** Union of every operation result. */
-export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentPdfPageResult | AttachedEnvironmentExcelTextResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
+export type AttachedEnvironmentResult = AttachedEnvironmentExecResult | AttachedEnvironmentReadResult | AttachedEnvironmentPdfTextResult | AttachedEnvironmentPdfPageResult | AttachedEnvironmentExcelTextResult | AttachedEnvironmentMcpResult | AttachedEnvironmentDoneResult | AttachedEnvironmentListResult | AttachedEnvironmentStatResult | AttachedEnvironmentReplicaResult | AttachedEnvironmentPromotedResult | AttachedEnvironmentErrorResult;
 /** Answers one `environment.request`. */
 export interface AttachedEnvironmentRespondParams {
     readonly requestId: string;

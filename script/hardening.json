@@ -2330,6 +2330,15 @@
             "": {
                 "additionalProperties": false
             },
+            "properties/mcpServers": {
+                "minItems": 1,
+                "maxItems": 64
+            },
+            "properties/mcpServers/items": {
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            },
             "properties/name": {
                 "minLength": 1,
                 "maxLength": 120
@@ -2412,6 +2421,39 @@
         },
         "AttachedEnvironmentExcelText": {
             "": { "additionalProperties": false }
+        },
+        "AttachedEnvironmentMcpList": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/server": {
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "properties/cursor": {
+                "maxLength": 4096
+            }
+        },
+        "AttachedEnvironmentMcpCall": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/server": {
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "properties/name": {
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            }
+        },
+        "AttachedEnvironmentMcpResult": {
+            "": {
+                "additionalProperties": false
+            }
         },
         "AttachedEnvironmentWrite": {
             "": {
