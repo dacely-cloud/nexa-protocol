@@ -983,22 +983,23 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Describes an environment to attach.
 
-| Field          | Required | Type                                                                    | Description                                                                                 |
-| -------------- | -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `description`  | No       | `string`                                                                | What the environment is for and what it has installed, shown to the model.                  |
-| `excelText`    | No       | `true`                                                                  | Scoped owner can extract bounded text from an authorized legacy Excel workbook.             |
-| `excluded`     | No       | Array of `string`                                                       | Absolute, normalized paths inside the roots that the file tools must never use, such as a   |
-| `key`          | No       | `string`                                                                | A stable key the client chooses for this environment. Attaching again with the same key by  |
-| `mcpServers`   | No       | Array of `string`                                                       | Private, distinct MCP server names available through this owner. Send only with             |
-| `name`         | Yes      | `string`                                                                | User-facing name, such as "CI container".                                                   |
-| `pdfPage`      | No       | `true`                                                                  | Owner can render a bounded physical PDF page from its authorized workspace.                 |
-| `pdfText`      | No       | `true`                                                                  | Owner can extract bounded PDF text from an authorized workspace file in isolation.          |
-| `platform`     | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform)  |                                                                                             |
-| `replicaOf`    | No       | `string`                                                                | Set when attaching a replica: the id of the environment it was replicated from, attached on |
-| `replication`  | No       | `"filesystem-v1"`                                                       | The host can answer `replicate`, `promote` and `discard` for this environment under this    |
-| `root`         | Yes      | `string`                                                                | Absolute path of the working directory tools start in.                                      |
-| `roots`        | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | Every directory the agent's file tools may use, when it is more than `root` alone. `root`   |
-| `verification` | No       | `"process-tree-v1"`                                                     | Private responder capability. Send only when the gateway advertises scoped execution.       |
+| Field                 | Required | Type                                                                    | Description                                                                                     |
+| --------------------- | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `description`         | No       | `string`                                                                | What the environment is for and what it has installed, shown to the model.                      |
+| `excelText`           | No       | `true`                                                                  | Scoped owner can extract bounded text from an authorized legacy Excel workbook.                 |
+| `excluded`            | No       | Array of `string`                                                       | Absolute, normalized paths inside the roots that the file tools must never use, such as a       |
+| `key`                 | No       | `string`                                                                | A stable key the client chooses for this environment. Attaching again with the same key by      |
+| `mcpServers`          | No       | Array of `string`                                                       | Private, distinct MCP server names available through this owner. Send only with                 |
+| `name`                | Yes      | `string`                                                                | User-facing name, such as "CI container".                                                       |
+| `pdfPage`             | No       | `true`                                                                  | Owner can render a bounded physical PDF page from its authorized workspace.                     |
+| `pdfText`             | No       | `true`                                                                  | Owner can extract bounded PDF text from an authorized workspace file in isolation.              |
+| `platform`            | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform)  |                                                                                                 |
+| `replicaOf`           | No       | `string`                                                                | Set when attaching a replica: the id of the environment it was replicated from, attached on     |
+| `replicaReservations` | No       | `true`                                                                  | May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. |
+| `replication`         | No       | `"filesystem-v1"`                                                       | The host can answer `replicate`, `promote` and `discard` for this environment under this        |
+| `root`                | Yes      | `string`                                                                | Absolute path of the working directory tools start in.                                          |
+| `roots`               | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | Every directory the agent's file tools may use, when it is more than `root` alone. `root`       |
+| `verification`        | No       | `"process-tree-v1"`                                                     | Private responder capability. Send only when the gateway advertises scoped execution.           |
 
 ## AttachedEnvironment
 
@@ -1006,17 +1007,18 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 An attached environment.
 
-| Field         | Required | Type                                                                    | Description                                                                             |
-| ------------- | -------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `description` | No       | `string`                                                                |                                                                                         |
-| `excluded`    | No       | Array of `string`                                                       | Paths inside the roots its file tools never use, as declared.                           |
-| `id`          | Yes      | `string`                                                                |                                                                                         |
-| `name`        | Yes      | `string`                                                                |                                                                                         |
-| `platform`    | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform)  |                                                                                         |
-| `replicaOf`   | No       | `string`                                                                | For a replica, the id of the environment it was replicated from.                        |
-| `replication` | No       | `"filesystem-v1"`                                                       | The replication contract its host answers; absent when it cannot be replicated.         |
-| `root`        | Yes      | `string`                                                                |                                                                                         |
-| `roots`       | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | The directories its file tools may use, as declared; absent when they are `root` alone. |
+| Field                 | Required | Type                                                                    | Description                                                                                     |
+| --------------------- | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `description`         | No       | `string`                                                                |                                                                                                 |
+| `excluded`            | No       | Array of `string`                                                       | Paths inside the roots its file tools never use, as declared.                                   |
+| `id`                  | Yes      | `string`                                                                |                                                                                                 |
+| `name`                | Yes      | `string`                                                                |                                                                                                 |
+| `platform`            | Yes      | [AttachedEnvironmentPlatform](protocol.md#attachedenvironmentplatform)  |                                                                                                 |
+| `replicaOf`           | No       | `string`                                                                | For a replica, the id of the environment it was replicated from.                                |
+| `replicaReservations` | No       | `true`                                                                  | May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. |
+| `replication`         | No       | `"filesystem-v1"`                                                       | The replication contract its host answers; absent when it cannot be replicated.                 |
+| `root`                | Yes      | `string`                                                                |                                                                                                 |
+| `roots`               | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | The directories its file tools may use, as declared; absent when they are `root` alone.         |
 
 ## AttachedEnvironmentCleanup
 
@@ -1160,6 +1162,18 @@ A directory listing.
 | `entries` | Yes      | Array of [AttachedEnvironmentEntry](protocol.md#attachedenvironmententry) |             |
 | `kind`    | Yes      | `"list"`                                                                  |             |
 
+## AttachedEnvironmentMaterialize
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Consume a snapshot once on its original source. Never copy the current source as a fallback.
+
+| Field         | Required | Type            | Description                                                 |
+| ------------- | -------- | --------------- | ----------------------------------------------------------- |
+| `kind`        | Yes      | `"materialize"` |                                                             |
+| `label`       | No       | `string`        | A short name for the client's logs.                         |
+| `reservation` | Yes      | `string`        | Opaque identifier issued by this source on this connection. |
+
 ## AttachedEnvironmentMcpCall
 
 Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
@@ -1297,19 +1311,35 @@ Variant 11: [AttachedEnvironmentRemove](protocol.md#attachedenvironmentremove)
 
 Variant 12: [AttachedEnvironmentReplicate](protocol.md#attachedenvironmentreplicate)
 
-| Field   | Required | Type          | Description                                                    |
-| ------- | -------- | ------------- | -------------------------------------------------------------- |
-| `kind`  | Yes      | `"replicate"` |                                                                |
-| `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
+| Field     | Required | Type          | Description                                                           |
+| --------- | -------- | ------------- | --------------------------------------------------------------------- |
+| `kind`    | Yes      | `"replicate"` |                                                                       |
+| `label`   | No       | `string`      | A short name for the client's logs, such as "builder-2 codex".        |
+| `reserve` | No       | `true`        | Also request an optional sibling snapshot of the same pre-copy state. |
 
-Variant 13: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
+Variant 13: [AttachedEnvironmentMaterialize](protocol.md#attachedenvironmentmaterialize)
+
+| Field         | Required | Type            | Description                                                 |
+| ------------- | -------- | --------------- | ----------------------------------------------------------- |
+| `kind`        | Yes      | `"materialize"` |                                                             |
+| `label`       | No       | `string`        | A short name for the client's logs.                         |
+| `reservation` | Yes      | `string`        | Opaque identifier issued by this source on this connection. |
+
+Variant 14: [AttachedEnvironmentReleaseReservation](protocol.md#attachedenvironmentreleasereservation)
+
+| Field         | Required | Type                   | Description                                                 |
+| ------------- | -------- | ---------------------- | ----------------------------------------------------------- |
+| `kind`        | Yes      | `"releaseReservation"` |                                                             |
+| `reservation` | Yes      | `string`               | Opaque identifier issued by this source on this connection. |
+
+Variant 15: [AttachedEnvironmentPromote](protocol.md#attachedenvironmentpromote)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
 | `kind`      | Yes      | `"promote"` |                                                            |
 | `replicaId` | Yes      | `string`    | A replica of this environment, as returned by `replicate`. |
 
-Variant 14: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
+Variant 16: [AttachedEnvironmentDiscard](protocol.md#attachedenvironmentdiscard)
 
 | Field       | Required | Type        | Description                                                |
 | ----------- | -------- | ----------- | ---------------------------------------------------------- |
@@ -1438,6 +1468,17 @@ A file's bytes.
 | `data` | Yes      | `string` | File bytes, base64. |
 | `kind` | Yes      | `"read"` |                     |
 
+## AttachedEnvironmentReleaseReservation
+
+Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
+
+Release an unused snapshot. Idempotent even when the snapshot was already consumed.
+
+| Field         | Required | Type                   | Description                                                 |
+| ------------- | -------- | ---------------------- | ----------------------------------------------------------- |
+| `kind`        | Yes      | `"releaseReservation"` |                                                             |
+| `reservation` | Yes      | `string`               | Opaque identifier issued by this source on this connection. |
+
 ## AttachedEnvironmentRemove
 
 Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
@@ -1461,6 +1502,7 @@ The replica a `replicate` created, already attached on the same connection.
 | `environment` | Yes      | [AttachedEnvironment](protocol.md#attachedenvironment)                   | The replica as `environments.attach` returned it; its `replicaOf` names the source. |
 | `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
 | `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
+| `reservation` | No       | `string`                                                                 | Optional sibling snapshot, returned only on an explicit reservation request.        |
 
 ## AttachedEnvironmentReplicate
 
@@ -1468,10 +1510,11 @@ Module: `nexa-protocol/environments/AttachedEnvironmentTypes.js`.
 
 Asks for an independent copy of this environment in its current state.
 
-| Field   | Required | Type          | Description                                                    |
-| ------- | -------- | ------------- | -------------------------------------------------------------- |
-| `kind`  | Yes      | `"replicate"` |                                                                |
-| `label` | No       | `string`      | A short name for the client's logs, such as "builder-2 codex". |
+| Field     | Required | Type          | Description                                                           |
+| --------- | -------- | ------------- | --------------------------------------------------------------------- |
+| `kind`    | Yes      | `"replicate"` |                                                                       |
+| `label`   | No       | `string`      | A short name for the client's logs, such as "builder-2 codex".        |
+| `reserve` | No       | `true`        | Also request an optional sibling snapshot of the same pre-copy state. |
 
 ## AttachedEnvironmentRequestData
 
@@ -1595,6 +1638,7 @@ Variant 10: [AttachedEnvironmentReplicaResult](protocol.md#attachedenvironmentre
 | `environment` | Yes      | [AttachedEnvironment](protocol.md#attachedenvironment)                   | The replica as `environments.attach` returned it; its `replicaOf` names the source. |
 | `kind`        | Yes      | `"replica"`                                                              |                                                                                     |
 | `processes`   | Yes      | [AttachedEnvironmentProcesses](protocol.md#attachedenvironmentprocesses) |                                                                                     |
+| `reservation` | No       | `string`                                                                 | Optional sibling snapshot, returned only on an explicit reservation request.        |
 
 Variant 11: [AttachedEnvironmentPromotedResult](protocol.md#attachedenvironmentpromotedresult)
 
@@ -10942,6 +10986,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `attachedMcp`                  | No       | `true`                                             | An attachment owner may expose named MCP servers for tool discovery and calls.                 |
 | `attachedPdfPage`              | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                   |
 | `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                |
+| `attachedReplicaReservations`  | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.        |
 | `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
 | `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.     |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |

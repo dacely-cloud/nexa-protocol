@@ -2499,6 +2499,20 @@
                 "maxLength": 200
             }
         },
+        "AttachedEnvironmentMaterialize": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/label": {
+                "pattern": "^[^\\u0000-\\u001f\\u007f]*$",
+                "maxLength": 200
+            }
+        },
+        "AttachedEnvironmentReleaseReservation": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "AttachedEnvironmentPromote": {
             "": {
                 "additionalProperties": false

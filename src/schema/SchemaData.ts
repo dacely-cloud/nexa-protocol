@@ -2303,6 +2303,12 @@ export const schema: Schema = {
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                     maxLength: 128,
                 },
+                replicaReservations: {
+                    const: true,
+                    description:
+                        'May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations.',
+                    type: 'boolean',
+                },
                 replication: {
                     const: 'filesystem-v1',
                     description:
@@ -2367,6 +2373,12 @@ export const schema: Schema = {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$',
                     maxLength: 128,
+                },
+                replicaReservations: {
+                    const: true,
+                    description:
+                        'May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations.',
+                    type: 'boolean',
                 },
                 replication: {
                     const: 'filesystem-v1',
@@ -2646,6 +2658,31 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        AttachedEnvironmentMaterialize: {
+            description:
+                'Consume a snapshot once on its original source. Never copy the current source as a fallback.',
+            properties: {
+                kind: {
+                    const: 'materialize',
+                    type: 'string',
+                },
+                label: {
+                    description: "A short name for the client's logs.",
+                    type: 'string',
+                    pattern: '^[^\\u0000-\\u001f\\u007f]*$',
+                    maxLength: 200,
+                },
+                reservation: {
+                    description: 'Opaque identifier issued by this source on this connection.',
+                    maxLength: 44,
+                    pattern: '^reservation-[0-9a-f]{32}$',
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'reservation'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AttachedEnvironmentMcpCall: {
             description: "Call one tool in the owner's MCP session.",
             properties: {
@@ -2749,6 +2786,12 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentReplicate',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentMaterialize',
+                },
+                {
+                    $ref: '#/definitions/AttachedEnvironmentReleaseReservation',
                 },
                 {
                     $ref: '#/definitions/AttachedEnvironmentPromote',
@@ -2957,6 +3000,25 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        AttachedEnvironmentReleaseReservation: {
+            description:
+                'Release an unused snapshot. Idempotent even when the snapshot was already consumed.',
+            properties: {
+                kind: {
+                    const: 'releaseReservation',
+                    type: 'string',
+                },
+                reservation: {
+                    description: 'Opaque identifier issued by this source on this connection.',
+                    maxLength: 44,
+                    pattern: '^reservation-[0-9a-f]{32}$',
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'reservation'],
+            type: 'object',
+            additionalProperties: false,
+        },
         AttachedEnvironmentRemove: {
             description: 'Removes a path.',
             properties: {
@@ -2992,6 +3054,13 @@ export const schema: Schema = {
                 processes: {
                     $ref: '#/definitions/AttachedEnvironmentProcesses',
                 },
+                reservation: {
+                    description:
+                        'Optional sibling snapshot, returned only on an explicit reservation request.',
+                    maxLength: 44,
+                    pattern: '^reservation-[0-9a-f]{32}$',
+                    type: 'string',
+                },
             },
             required: ['environment', 'kind', 'processes'],
             type: 'object',
@@ -3009,6 +3078,12 @@ export const schema: Schema = {
                     type: 'string',
                     pattern: '^[^\\u0000-\\u001f\\u007f]*$',
                     maxLength: 200,
+                },
+                reserve: {
+                    const: true,
+                    description:
+                        'Also request an optional sibling snapshot of the same pre-copy state.',
+                    type: 'boolean',
                 },
             },
             required: ['kind'],
@@ -19660,6 +19735,12 @@ export const schema: Schema = {
                     const: true,
                     description:
                         'An authorized attaching client may opt in to its own isolated PDF text decoder.',
+                    type: 'boolean',
+                },
+                attachedReplicaReservations: {
+                    const: true,
+                    description:
+                        'Replicating environments may opt in to single-use sibling snapshots on this connection.',
                     type: 'boolean',
                 },
                 attachedReplicas: {

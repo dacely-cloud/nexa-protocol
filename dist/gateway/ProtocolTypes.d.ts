@@ -187,6 +187,8 @@ export interface GatewayFeatures {
      * and Nexa may send `replicate`, `promote` and `discard` to environments that declared it.
      */
     readonly attachedReplicas?: true;
+    /** Replicating environments may opt in to single-use sibling snapshots on this connection. */
+    readonly attachedReplicaReservations?: true;
     /**
      * Attached environments may be attached with a `key`, which keeps their id across reconnects,
      * gateway restarts and replicas, and keeps them (and the turns that use them) alive while their

@@ -138,6 +138,8 @@ export interface AttachEnvironmentParams {
      * contract. Send only when the gateway advertises `attachedReplicas`.
      */
     readonly replication?: AttachedEnvironmentReplication;
+    /** May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. */
+    readonly replicaReservations?: true;
     /**
      * Set when attaching a replica: the id of the environment it was replicated from, attached on
      * this same connection with `replication`. Send only when the gateway advertises
@@ -171,6 +173,8 @@ export interface AttachedEnvironment {
     readonly description?: string;
     /** The replication contract its host answers; absent when it cannot be replicated. */
     readonly replication?: AttachedEnvironmentReplication;
+    /** May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. */
+    readonly replicaReservations?: true;
     /** For a replica, the id of the environment it was replicated from. */
     readonly replicaOf?: string;
 }
@@ -340,8 +344,32 @@ export interface AttachedEnvironmentRemove {
  */
 export interface AttachedEnvironmentReplicate {
     readonly kind: 'replicate';
+    /** Also request an optional sibling snapshot of the same pre-copy state. */
+    readonly reserve?: true;
     /** A short name for the client's logs, such as "builder-2 codex". */
     readonly label?: string;
+}
+/** Consume a snapshot once on its original source. Never copy the current source as a fallback. */
+export interface AttachedEnvironmentMaterialize {
+    readonly kind: 'materialize';
+    /**
+     * Opaque identifier issued by this source on this connection.
+     * @pattern ^reservation-[0-9a-f]{32}$
+     * @maxLength 44
+     */
+    readonly reservation: string;
+    /** A short name for the client's logs. */
+    readonly label?: string;
+}
+/** Release an unused snapshot. Idempotent even when the snapshot was already consumed. */
+export interface AttachedEnvironmentReleaseReservation {
+    readonly kind: 'releaseReservation';
+    /**
+     * Opaque identifier issued by this source on this connection.
+     * @pattern ^reservation-[0-9a-f]{32}$
+     * @maxLength 44
+     */
+    readonly reservation: string;
 }
 /**
  * Makes this environment's files equal to one of its replicas'.
@@ -371,7 +399,7 @@ export interface AttachedEnvironmentDiscard {
     readonly replicaId: string;
 }
 /** One operation Nexa asks the attaching client to run. */
-export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentExcelText | AttachedEnvironmentMcpList | AttachedEnvironmentMcpCall | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
+export type AttachedEnvironmentOperation = AttachedEnvironmentExec | AttachedEnvironmentRead | AttachedEnvironmentPdfText | AttachedEnvironmentPdfPage | AttachedEnvironmentExcelText | AttachedEnvironmentMcpList | AttachedEnvironmentMcpCall | AttachedEnvironmentWrite | AttachedEnvironmentList | AttachedEnvironmentStat | AttachedEnvironmentRemove | AttachedEnvironmentReplicate | AttachedEnvironmentMaterialize | AttachedEnvironmentReleaseReservation | AttachedEnvironmentPromote | AttachedEnvironmentDiscard;
 /** The payload of an `environment.request` event. */
 export interface AttachedEnvironmentRequestData {
     readonly environmentId: string;
@@ -483,6 +511,12 @@ export interface AttachedEnvironmentStatResult {
 /** The replica a `replicate` created, already attached on the same connection. */
 export interface AttachedEnvironmentReplicaResult {
     readonly kind: 'replica';
+    /**
+     * Optional sibling snapshot, returned only on an explicit reservation request.
+     * @pattern ^reservation-[0-9a-f]{32}$
+     * @maxLength 44
+     */
+    readonly reservation?: string;
     /** The replica as `environments.attach` returned it; its `replicaOf` names the source. */
     readonly environment: AttachedEnvironment;
     readonly processes: AttachedEnvironmentProcesses;

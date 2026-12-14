@@ -18,7 +18,7 @@ the original environment and **discard** the rest. The types live in
 
 ## Operations
 
-All three are `environment.request` operations answered with `environments.respond`, and all three are sent to the
+The three basic operations are `environment.request` operations answered with `environments.respond`, and all three are sent to the
 **source** environment, never to the replica.
 
 | Operation                                                                       | Answer                                                                                                           |
@@ -41,6 +41,25 @@ were copied (`not-carried`: the replica runs only what its environment starts by
 
 When the gateway does not accept the answer (`environments.respond` returns `accepted: false`, because the request
 was cancelled or the turn ended), the client discards the replica it made, so a late answer never leaks one.
+
+### Optional sibling snapshots
+
+A client may declare `replicaReservations: true` on a replicating source only when the gateway advertises
+both `attachedReplicas` and `attachedReplicaReservations`. Both sides must opt in. Without this agreement
+the caller makes ordinary replicas before editing the source.
+
+A `replicate` request with `reserve: true` creates a normal replica. Its answer may also include a
+`reservation` for one independent sibling based on the same filesystem snapshot. If it is absent,
+the caller can still make another ordinary replica before work starts. A reservation belongs to the
+source connection and grants no operations on its own. Keep the identifier out of model context and logs.
+
+- `materialize` with that reservation and an optional label consumes it once and returns an ordinary
+  attached replica with its own permissions and verification binding. Changes made since the snapshot
+  to the source or any replica must be absent. If the snapshot is lost, report an error. Never replace
+  it with the source's current files.
+- `releaseReservation` with that reservation returns `done` and frees the snapshot. Repeated release
+  is harmless. Discarding a sibling leaves the snapshot intact. Release unclaimed snapshots on refusal,
+  cancellation, detach and connection loss. Bound storage before offering the reservation.
 
 ### promote
 
