@@ -27607,7 +27607,7 @@ export const schema: Schema = {
                 maxTimeSeconds: {
                     description:
                         'Hard elapsed-time limit in seconds from the start of the whole Maestro job, including\nall attempts and repairs. This can only shorten an existing deadline. Independent of\nthe soft `targetTimeSeconds` preference. Omit to leave existing limits unchanged.',
-                    maximum: 7200,
+                    maximum: 28800,
                     minimum: 1,
                     type: 'integer',
                 },

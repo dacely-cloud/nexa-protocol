@@ -1039,7 +1039,7 @@ export interface MaestroTurnOptions {
      * all attempts and repairs. This can only shorten an existing deadline. Independent of
      * the soft `targetTimeSeconds` preference. Omit to leave existing limits unchanged.
      * @minimum 1
-     * @maximum 7200
+     * @maximum 28800
      * @TJS-type integer
      */
     readonly maxTimeSeconds?: number;
