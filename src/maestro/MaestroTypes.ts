@@ -1155,6 +1155,15 @@ export interface MaestroFocusedTurnOptions {
 
 /** Per-turn Maestro options. */
 export interface MaestroTurnOptions {
+    /**
+     * Hard elapsed-time limit in seconds from the start of the whole Maestro job, including
+     * all attempts and repairs. This can only shorten an existing deadline. Independent of
+     * the soft `targetTimeSeconds` preference. Omit to leave existing limits unchanged.
+     * @minimum 1
+     * @maximum 7200
+     * @TJS-type integer
+     */
+    readonly maxTimeSeconds?: number;
     /** Overrides the policy's goal for this turn. */
     readonly goal?: MaestroGoal;
     /** Overrides the policy's strategy for this turn. */

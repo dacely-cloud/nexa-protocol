@@ -15209,11 +15209,12 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Per-turn Maestro options.
 
-| Field      | Required | Type                                                               | Description                                                                      |
-| ---------- | -------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| `focused`  | No       | [MaestroFocusedTurnOptions](protocol.md#maestrofocusedturnoptions) | Variants of the focused strategy for this turn; ignored by the orchestrated one. |
-| `goal`     | No       | [MaestroGoal](protocol.md#maestrogoal)                             | Overrides the policy's goal for this turn.                                       |
-| `strategy` | No       | [MaestroStrategy](protocol.md#maestrostrategy)                     | Overrides the policy's strategy for this turn.                                   |
+| Field            | Required | Type                                                               | Description                                                                           |
+| ---------------- | -------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `focused`        | No       | [MaestroFocusedTurnOptions](protocol.md#maestrofocusedturnoptions) | Variants of the focused strategy for this turn; ignored by the orchestrated one.      |
+| `goal`           | No       | [MaestroGoal](protocol.md#maestrogoal)                             | Overrides the policy's goal for this turn.                                            |
+| `maxTimeSeconds` | No       | `integer`                                                          | Hard elapsed-time limit in seconds from the start of the whole Maestro job, including |
+| `strategy`       | No       | [MaestroStrategy](protocol.md#maestrostrategy)                     | Overrides the policy's strategy for this turn.                                        |
 
 ## MaestroUpdate
 

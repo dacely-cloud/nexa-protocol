@@ -26639,6 +26639,12 @@ export const schema = {
                     $ref: '#/definitions/MaestroGoal',
                     description: "Overrides the policy's goal for this turn.",
                 },
+                maxTimeSeconds: {
+                    description: 'Hard elapsed-time limit in seconds from the start of the whole Maestro job, including\nall attempts and repairs. This can only shorten an existing deadline. Independent of\nthe soft `targetTimeSeconds` preference. Omit to leave existing limits unchanged.',
+                    maximum: 7200,
+                    minimum: 1,
+                    type: 'integer',
+                },
                 strategy: {
                     $ref: '#/definitions/MaestroStrategy',
                     description: "Overrides the policy's strategy for this turn.",
