@@ -1645,38 +1645,6 @@ export function robloxCredentialsStatusParams(value) {
 export function robloxCredentialsStatusResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.credentials.status/properties/result', value);
 }
-/** Validates the params of `roblox.live.close`. */
-export function robloxLiveCloseParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.close/properties/params', value);
-}
-/** Validates the result of `roblox.live.close`. */
-export function robloxLiveCloseResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.close/properties/result', value);
-}
-/** Validates the params of `roblox.live.export`. */
-export function robloxLiveExportParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.export/properties/params', value);
-}
-/** Validates the result of `roblox.live.export`. */
-export function robloxLiveExportResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.export/properties/result', value);
-}
-/** Validates the params of `roblox.live.start`. */
-export function robloxLiveStartParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.start/properties/params', value);
-}
-/** Validates the result of `roblox.live.start`. */
-export function robloxLiveStartResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.start/properties/result', value);
-}
-/** Validates the params of `roblox.live.step`. */
-export function robloxLiveStepParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.step/properties/params', value);
-}
-/** Validates the result of `roblox.live.step`. */
-export function robloxLiveStepResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/roblox.live.step/properties/result', value);
-}
 /** Validates the params of `roblox.telemetry.funnel`. */
 export function robloxTelemetryFunnelParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.telemetry.funnel/properties/params', value);

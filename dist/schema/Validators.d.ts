@@ -840,22 +840,6 @@ export declare function robloxCredentialsSetResult(value: unknown): boolean;
 export declare function robloxCredentialsStatusParams(value: unknown): boolean;
 /** Validates the result of `roblox.credentials.status`. */
 export declare function robloxCredentialsStatusResult(value: unknown): boolean;
-/** Validates the params of `roblox.live.close`. */
-export declare function robloxLiveCloseParams(value: unknown): boolean;
-/** Validates the result of `roblox.live.close`. */
-export declare function robloxLiveCloseResult(value: unknown): boolean;
-/** Validates the params of `roblox.live.export`. */
-export declare function robloxLiveExportParams(value: unknown): boolean;
-/** Validates the result of `roblox.live.export`. */
-export declare function robloxLiveExportResult(value: unknown): boolean;
-/** Validates the params of `roblox.live.start`. */
-export declare function robloxLiveStartParams(value: unknown): boolean;
-/** Validates the result of `roblox.live.start`. */
-export declare function robloxLiveStartResult(value: unknown): boolean;
-/** Validates the params of `roblox.live.step`. */
-export declare function robloxLiveStepParams(value: unknown): boolean;
-/** Validates the result of `roblox.live.step`. */
-export declare function robloxLiveStepResult(value: unknown): boolean;
 /** Validates the params of `roblox.telemetry.funnel`. */
 export declare function robloxTelemetryFunnelParams(value: unknown): boolean;
 /** Validates the result of `roblox.telemetry.funnel`. */

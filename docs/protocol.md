@@ -11022,8 +11022,6 @@ Methods, events, and additive capabilities supported by this gateway.
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
 | `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                          |
-| `robloxCoordinateInput`        | No       | `true`                                             | Physical mouse/touch gestures can choose buttons using native GUI coordinates.                 |
-| `robloxTextEditing`            | No       | `true`                                             | Focused TextBoxes accept bounded Unicode edits and logical editing-key gestures.               |
 | `sessionHistory`               | No       | `true`                                             | Durable complete presentation history and binary restoration.                                  |
 | `sessionHistoryUpdates`        | No       | `true`                                             | Session subscriptions notify exact journal ranges for live catch-up.                           |
 | `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                     |
@@ -11252,10 +11250,6 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.credentials.remove`           | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.set`              | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.status`           | Yes      | Object (fields below) |                                                                                                        |
-| `roblox.live.close`                   | Yes      | Object (fields below) |                                                                                                        |
-| `roblox.live.export`                  | Yes      | Object (fields below) |                                                                                                        |
-| `roblox.live.start`                   | Yes      | Object (fields below) |                                                                                                        |
-| `roblox.live.step`                    | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.projects`           | Yes      | Object (fields below) |                                                                                                        |
@@ -12715,34 +12709,6 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)           |             |
 | `result` | Yes      | [RobloxCredentialStatus](protocol.md#robloxcredentialstatus) |             |
-
-**roblox.live.close**
-
-| Field    | Required | Type                                                           | Description |
-| -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [RobloxLiveHandleRequest](protocol.md#robloxlivehandlerequest) |             |
-| `result` | Yes      | [RobloxLiveClosed](protocol.md#robloxliveclosed)               |             |
-
-**roblox.live.export**
-
-| Field    | Required | Type                                                           | Description |
-| -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [RobloxLiveHandleRequest](protocol.md#robloxlivehandlerequest) |             |
-| `result` | Yes      | [RobloxLiveExport](protocol.md#robloxliveexport)               |             |
-
-**roblox.live.start**
-
-| Field    | Required | Type                                                         | Description |
-| -------- | -------- | ------------------------------------------------------------ | ----------- |
-| `params` | Yes      | [RobloxLiveStartRequest](protocol.md#robloxlivestartrequest) |             |
-| `result` | Yes      | [RobloxLiveFrame](protocol.md#robloxliveframe)               |             |
-
-**roblox.live.step**
-
-| Field    | Required | Type                                                       | Description |
-| -------- | -------- | ---------------------------------------------------------- | ----------- |
-| `params` | Yes      | [RobloxLiveStepRequest](protocol.md#robloxlivesteprequest) |             |
-| `result` | Yes      | [RobloxLiveFrame](protocol.md#robloxliveframe)             |             |
 
 **roblox.telemetry.funnel**
 
@@ -17790,29 +17756,6 @@ How dangerous an action is.
 
 Type: `"destructive"` / `"execute"` / `"read"` / `"write"`.
 
-## RobloxCoordinateDevice
-
-Module: `nexa-protocol/roblox/preview/RobloxCoordinateTypes.js`.
-
-Coordinate routing accepts physical mouse or touch gestures.
-
-Type: `"Mouse"` / `"Touch"`.
-
-## RobloxCoordinateGesture
-
-Module: `nexa-protocol/roblox/preview/RobloxCoordinateTypes.js`.
-
-One physical gesture chooses its target from the current native live root.
-
-| Field        | Required | Type                                                         | Description |
-| ------------ | -------- | ------------------------------------------------------------ | ----------- |
-| `clickCount` | No       | `number`                                                     |             |
-| `device`     | No       | [RobloxCoordinateDevice](protocol.md#robloxcoordinatedevice) |             |
-| `id`         | Yes      | `number`                                                     |             |
-| `phase`      | Yes      | [RobloxPointerPhase](protocol.md#robloxpointerphase)         |             |
-| `x`          | Yes      | `number`                                                     |             |
-| `y`          | Yes      | `number`                                                     |             |
-
 ## RobloxCredentialSetParams
 
 Module: `nexa-protocol/gateway/RobloxCredentialTypes.js`.
@@ -17833,253 +17776,6 @@ Presence only: neither saved key material nor claims about Roblox permissions.
 | ----------- | -------- | --------- | ----------- |
 | `connected` | Yes      | `boolean` |             |
 | `validated` | Yes      | `false`   |             |
-
-## RobloxInputDevice
-
-Module: `nexa-protocol/roblox/preview/RobloxSceneTypes.js`.
-
-Type: `"Gamepad"` / `"Mouse"` / `"Touch"`.
-
-## RobloxInputEvent
-
-Module: `nexa-protocol/roblox/preview/RobloxSceneTypes.js`.
-
-Logical input events whose callbacks run in the native VM. Pointer hit testing is separate.
-
-Type: `"Activated"` / `"MouseButton1Click"` / `"MouseButton1Down"` / `"MouseButton1Up"`.
-
-## RobloxKeyboardGesture
-
-Module: `nexa-protocol/roblox/preview/RobloxKeyboardTypes.js`.
-
-A physical key remains held until its matching release or cancellation.
-
-| Field   | Required | Type                                                   | Description |
-| ------- | -------- | ------------------------------------------------------ | ----------- |
-| `key`   | Yes      | `string`                                               |             |
-| `phase` | Yes      | [RobloxKeyboardPhase](protocol.md#robloxkeyboardphase) |             |
-
-## RobloxKeyboardPhase
-
-Module: `nexa-protocol/roblox/preview/RobloxKeyboardTypes.js`.
-
-Keyboard repetition reuses a held input; pointer gestures have no Repeat phase.
-
-Type: `"Cancel"` / `"Press"` / `"Release"` / `"Repeat"`.
-
-## RobloxLiveActivation
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveProcessTypes.js`.
-
-A logical activation on the retained VM's current clock.
-
-| Field        | Required | Type                                                 | Description |
-| ------------ | -------- | ---------------------------------------------------- | ----------- |
-| `clickCount` | No       | `number`                                             |             |
-| `device`     | No       | [RobloxInputDevice](protocol.md#robloxinputdevice)   |             |
-| `event`      | No       | [RobloxInputEvent](protocol.md#robloxinputevent)     |             |
-| `nodeId`     | Yes      | `string`                                             |             |
-| `pointer`    | No       | [RobloxPointerInput](protocol.md#robloxpointerinput) |             |
-| `x`          | No       | `number`                                             |             |
-| `y`          | No       | `number`                                             |             |
-
-## RobloxLiveClosed
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-A completed lifecycle release.
-
-| Field    | Required | Type      | Description |
-| -------- | -------- | --------- | ----------- |
-| `closed` | Yes      | `boolean` |             |
-
-## RobloxLiveExport
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-Current native model bytes are returned only on an explicit export.
-
-| Field      | Required | Type     | Description |
-| ---------- | -------- | -------- | ----------- |
-| `modelXml` | Yes      | `string` |             |
-| `scene`    | Yes      | `string` |             |
-
-## RobloxLiveFrame
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-Bounded JSON state has its own portable native-value codec.
-
-| Field            | Required | Type              | Description                                                                           |
-| ---------------- | -------- | ----------------- | ------------------------------------------------------------------------------------- |
-| `elapsedUs`      | Yes      | `string`          |                                                                                       |
-| `handle`         | Yes      | `string`          |                                                                                       |
-| `keyboard`       | No       | `true`            | The retained executable, rather than gateway source, supports held-key commands.      |
-| `keyboardRepeat` | No       | `true`            | The retained executable supports editing repeats without another Begin.               |
-| `memoryBytes`    | Yes      | `string`          |                                                                                       |
-| `output`         | Yes      | Array of `string` |                                                                                       |
-| `pointerHover`   | No       | `true`            | The retained executable supports uncaptured mouse motion and native GUI hover events. |
-| `pointerMove`    | No       | `true`            | The retained executable supports captured motion and native TextBox drag selection.   |
-| `state`          | Yes      | `string`          |                                                                                       |
-| `wheel`          | No       | `true`            | The retained executable supports native wheel events and bounded canvas travel.       |
-
-## RobloxLiveHandleRequest
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-Every handle action is bound to its conversation and transport consumer.
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `handle` | Yes      | `string` |             |
-| `id`     | Yes      | `string` |             |
-
-## RobloxLiveStartRequest
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-Start identifies an existing conversation attachment, never a server path or account.
-
-| Field          | Required | Type     | Description |
-| -------------- | -------- | -------- | ----------- |
-| `attachmentId` | Yes      | `string` |             |
-| `id`           | Yes      | `string` |             |
-| `previewId`    | Yes      | `string` |             |
-
-## RobloxLiveStepRequest
-
-Module: `nexa-protocol/roblox/preview/RobloxLiveWire.js`.
-
-One serialized native step and optional logical activation.
-
-| Field      | Required | Type                                                           | Description |
-| ---------- | -------- | -------------------------------------------------------------- | ----------- |
-| `edit`     | No       | [RobloxTextEditRequest](protocol.md#robloxtexteditrequest)     |             |
-| `handle`   | Yes      | `string`                                                       |             |
-| `id`       | Yes      | `string`                                                       |             |
-| `input`    | No       | [RobloxLiveActivation](protocol.md#robloxliveactivation)       |             |
-| `keyboard` | No       | [RobloxKeyboardGesture](protocol.md#robloxkeyboardgesture)     |             |
-| `point`    | No       | [RobloxCoordinateGesture](protocol.md#robloxcoordinategesture) |             |
-| `seconds`  | Yes      | `number`                                                       |             |
-| `viewport` | No       | [RobloxNativeGuiViewport](protocol.md#robloxnativeguiviewport) |             |
-| `wheel`    | No       | [RobloxWheelGesture](protocol.md#robloxwheelgesture)           |             |
-
-## RobloxNativeGuiViewport
-
-Module: `nexa-protocol/roblox/preview/RobloxNativeVmTypes.js`.
-
-Host-selected execution context, never supplied by the model.
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `height` | Yes      | `number` |             |
-| `width`  | Yes      | `number` |             |
-
-## RobloxPointerInput
-
-Module: `nexa-protocol/roblox/preview/RobloxSceneTypes.js`.
-
-Browser hit evidence and bounded pointer identity for an actual press/release gesture.
-
-| Field   | Required | Type                                                 | Description |
-| ------- | -------- | ---------------------------------------------------- | ----------- |
-| `id`    | Yes      | `number`                                             |             |
-| `over`  | Yes      | `boolean`                                            |             |
-| `phase` | Yes      | [RobloxPointerPhase](protocol.md#robloxpointerphase) |             |
-
-## RobloxPointerPhase
-
-Module: `nexa-protocol/roblox/preview/RobloxSceneTypes.js`.
-
-Physical gesture phases owned by the preview protocol, separate from Roblox signal names.
-
-Type: `"Cancel"` / `"Move"` / `"Press"` / `"Release"`.
-
-## RobloxTextEditKey
-
-Module: `nexa-protocol/roblox/preview/RobloxTextEditTypes.js`.
-
-Supported logical editing keys; complete physical keyboard routing is separate.
-
-Type: `"Backspace"` / `"Delete"` / `"End"` / `"Escape"` / `"Home"` / `"Left"` / `"Return"` / `"Right"`.
-
-## RobloxTextEditRequest
-
-Module: `nexa-protocol/roblox/preview/RobloxTextEditTypes.js`.
-
-The same edit contract is consumed by tools, native processes and the gateway.
-
-Variant 1: [RobloxTextInsertion](protocol.md#robloxtextinsertion)
-
-| Field  | Required | Type       | Description |
-| ------ | -------- | ---------- | ----------- |
-| `kind` | Yes      | `"Insert"` |             |
-| `text` | Yes      | `string`   |             |
-
-Variant 2: [RobloxTextSelection](protocol.md#robloxtextselection)
-
-| Field            | Required | Type          | Description |
-| ---------------- | -------- | ------------- | ----------- |
-| `cursor`         | Yes      | `number`      |             |
-| `kind`           | Yes      | `"Selection"` |             |
-| `selectionStart` | Yes      | `number`      |             |
-
-Variant 3: [RobloxTextKeyGesture](protocol.md#robloxtextkeygesture)
-
-| Field   | Required | Type                                               | Description |
-| ------- | -------- | -------------------------------------------------- | ----------- |
-| `key`   | Yes      | [RobloxTextEditKey](protocol.md#robloxtexteditkey) |             |
-| `kind`  | Yes      | `"Key"`                                            |             |
-| `shift` | No       | `boolean`                                          |             |
-
-## RobloxTextInsertion
-
-Module: `nexa-protocol/roblox/preview/RobloxTextEditTypes.js`.
-
-Inserted Unicode text replaces the native selection or inserts at its cursor.
-
-| Field  | Required | Type       | Description |
-| ------ | -------- | ---------- | ----------- |
-| `kind` | Yes      | `"Insert"` |             |
-| `text` | Yes      | `string`   |             |
-
-## RobloxTextKeyGesture
-
-Module: `nexa-protocol/roblox/preview/RobloxTextEditTypes.js`.
-
-A complete logical key gesture emits native Begin/End with one real InputObject.
-
-| Field   | Required | Type                                               | Description |
-| ------- | -------- | -------------------------------------------------- | ----------- |
-| `key`   | Yes      | [RobloxTextEditKey](protocol.md#robloxtexteditkey) |             |
-| `kind`  | Yes      | `"Key"`                                            |             |
-| `shift` | No       | `boolean`                                          |             |
-
-## RobloxTextSelection
-
-Module: `nexa-protocol/roblox/preview/RobloxTextEditTypes.js`.
-
-Selection positions are one-based UTF-8 bytes; -1 removes the anchor.
-
-| Field            | Required | Type          | Description |
-| ---------------- | -------- | ------------- | ----------- |
-| `cursor`         | Yes      | `number`      |             |
-| `kind`           | Yes      | `"Selection"` |             |
-| `selectionStart` | Yes      | `number`      |             |
-
-## RobloxWheelGesture
-
-Module: `nexa-protocol/roblox/preview/RobloxWheelTypes.js`.
-
-Native wheel rotation and host-adapted pixel travel are independent values.
-
-| Field      | Required | Type     | Description |
-| ---------- | -------- | -------- | ----------- |
-| `deltaX`   | Yes      | `number` |             |
-| `deltaY`   | Yes      | `number` |             |
-| `rotation` | Yes      | `number` |             |
-| `x`        | Yes      | `number` |             |
-| `y`        | Yes      | `number` |             |
 
 ## SafeguardFallback
 

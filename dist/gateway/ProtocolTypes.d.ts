@@ -58,7 +58,6 @@ import type { ReverseFunctionsPage, ReverseFunctionsQuery, ReverseInspectQuery, 
 import type { ReverseNetworkDetailPage, ReverseNetworkDetailQuery } from '../reverse/NetworkDetailTypes.js';
 import type { ReverseNetworkDirectoryPage, ReverseNetworkDirectoryQuery } from '../reverse/NetworkDirectoryTypes.js';
 import type { LuauEditorAck, LuauEditorCommit, LuauEditorCompletion, LuauEditorDefinition, LuauEditorHandle, LuauEditorHover, LuauEditorQuery, LuauEditorReport, LuauEditorSourcePart } from '../roblox/analysis/LuauEditorWire.js';
-import type { RobloxLiveClosed, RobloxLiveExport, RobloxLiveFrame, RobloxLiveHandleRequest, RobloxLiveStartRequest, RobloxLiveStepRequest } from '../roblox/preview/RobloxLiveWire.js';
 import type { FunnelReport } from '../roblox/telemetry/FunnelTypes.js';
 import type { PerformanceReport } from '../roblox/telemetry/PerformanceTypes.js';
 import type { TelemetryProject } from '../roblox/telemetry/StoreTypes.js';
@@ -224,10 +223,6 @@ export interface GatewayFeatures {
     readonly designTextRangeFills?: true;
     /** Angular and diamond gradient paints, geometry and compact edits. */
     readonly designExtendedGradients?: true;
-    /** Physical mouse/touch gestures can choose buttons using native GUI coordinates. */
-    readonly robloxCoordinateInput?: true;
-    /** Focused TextBoxes accept bounded Unicode edits and logical editing-key gestures. */
-    readonly robloxTextEditing?: true;
     /** Host validation of JSON final answers while native tools remain available. */
     readonly jsonReplies?: true;
     /** Owner-scoped draft storage with bounded reads and revision-safe direct patches. */
@@ -1065,22 +1060,6 @@ export interface GatewayMethods {
     readonly 'luau.editor.close': {
         readonly params: LuauEditorHandle;
         readonly result: LuauEditorAck;
-    };
-    readonly 'roblox.live.start': {
-        readonly params: RobloxLiveStartRequest;
-        readonly result: RobloxLiveFrame;
-    };
-    readonly 'roblox.live.step': {
-        readonly params: RobloxLiveStepRequest;
-        readonly result: RobloxLiveFrame;
-    };
-    readonly 'roblox.live.export': {
-        readonly params: RobloxLiveHandleRequest;
-        readonly result: RobloxLiveExport;
-    };
-    readonly 'roblox.live.close': {
-        readonly params: RobloxLiveHandleRequest;
-        readonly result: RobloxLiveClosed;
     };
     readonly 'roblox.credentials.status': {
         readonly params: Record<string, never>;

@@ -5,7 +5,7 @@ declares its methods with these types, and the public transport (`nexa-transport
 the same types.
 
 - the request, response and event types of every gateway method (sessions, accounts, connectors, environments,
-  design, workflows, Roblox preview input, reverse-engineering pages, red-team efforts, pricing), their wire enums
+  design, workflows, Luau editing, reverse-engineering pages, red-team efforts, pricing), their wire enums
   and their wire limits, organized by domain;
 - the method catalog `Method` (`gateway/Method.js`) and the method map `GatewayMethods` with `MethodName`,
   `ParamsOf<M>` and `ResultOf<M>` (`gateway/ProtocolTypes.js`);

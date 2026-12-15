@@ -377,14 +377,6 @@ export enum Method {
     RobloxCredentialsSet = 'roblox.credentials.set',
     /** Calls `roblox.credentials.status`. */
     RobloxCredentialsStatus = 'roblox.credentials.status',
-    /** Calls `roblox.live.close`. */
-    RobloxLiveClose = 'roblox.live.close',
-    /** Calls `roblox.live.export`. */
-    RobloxLiveExport = 'roblox.live.export',
-    /** Calls `roblox.live.start`. */
-    RobloxLiveStart = 'roblox.live.start',
-    /** Calls `roblox.live.step`. */
-    RobloxLiveStep = 'roblox.live.step',
     /** Calls `roblox.telemetry.funnel`. */
     RobloxTelemetryFunnel = 'roblox.telemetry.funnel',
     /** Calls `roblox.telemetry.performance`. */

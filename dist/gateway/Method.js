@@ -377,14 +377,6 @@ export var Method;
     Method["RobloxCredentialsSet"] = "roblox.credentials.set";
     /** Calls `roblox.credentials.status`. */
     Method["RobloxCredentialsStatus"] = "roblox.credentials.status";
-    /** Calls `roblox.live.close`. */
-    Method["RobloxLiveClose"] = "roblox.live.close";
-    /** Calls `roblox.live.export`. */
-    Method["RobloxLiveExport"] = "roblox.live.export";
-    /** Calls `roblox.live.start`. */
-    Method["RobloxLiveStart"] = "roblox.live.start";
-    /** Calls `roblox.live.step`. */
-    Method["RobloxLiveStep"] = "roblox.live.step";
     /** Calls `roblox.telemetry.funnel`. */
     Method["RobloxTelemetryFunnel"] = "roblox.telemetry.funnel";
     /** Calls `roblox.telemetry.performance`. */
