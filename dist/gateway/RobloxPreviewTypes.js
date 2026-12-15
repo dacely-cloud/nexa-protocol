@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
-/** Asset types accepted by the preview. No executable, place or model downloads. */
+/** Automatic requests can only retrieve passive dependencies. */
 export const RobloxPreviewAssetType = {
     Image: 1,
     Audio: 3,
@@ -11,4 +11,9 @@ export const RobloxPreviewAssetType = {
 export const RobloxPreviewLimits = {
     maximumBytes: 4 * 1024 * 1024,
     maximumBase64: 5_592_408,
+};
+/** A separate, user-selected dependency can also be a model containing scripts. */
+export const RobloxPreviewImportType = {
+    ...RobloxPreviewAssetType,
+    Model: 10,
 };

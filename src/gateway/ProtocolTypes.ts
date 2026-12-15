@@ -408,7 +408,11 @@ import type {
     RedTeamStopMethod,
     RedTeamUpdateMethod,
 } from './RedTeamMethods.js';
-import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult } from './RobloxPreviewTypes.js';
+import type {
+    RobloxPreviewAssetParams,
+    RobloxPreviewAssetResult,
+    RobloxPreviewImportResult,
+} from './RobloxPreviewTypes.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
@@ -1415,6 +1419,10 @@ export interface GatewayMethods {
     readonly 'roblox.preview.asset': {
         readonly params: RobloxPreviewAssetParams;
         readonly result: RobloxPreviewAssetResult;
+    };
+    readonly 'roblox.preview.import': {
+        readonly params: RobloxPreviewAssetParams;
+        readonly result: RobloxPreviewImportResult;
     };
     readonly 'roblox.telemetry.projects': {
         readonly params: Record<string, never>;

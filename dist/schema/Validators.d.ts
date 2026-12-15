@@ -844,6 +844,10 @@ export declare function robloxCredentialsStatusResult(value: unknown): boolean;
 export declare function robloxPreviewAssetParams(value: unknown): boolean;
 /** Validates the result of `roblox.preview.asset`. */
 export declare function robloxPreviewAssetResult(value: unknown): boolean;
+/** Validates the params of `roblox.preview.import`. */
+export declare function robloxPreviewImportParams(value: unknown): boolean;
+/** Validates the result of `roblox.preview.import`. */
+export declare function robloxPreviewImportResult(value: unknown): boolean;
 /** Validates the params of `roblox.telemetry.funnel`. */
 export declare function robloxTelemetryFunnelParams(value: unknown): boolean;
 /** Validates the result of `roblox.telemetry.funnel`. */

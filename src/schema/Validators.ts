@@ -3255,6 +3255,22 @@ export function robloxPreviewAssetResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `roblox.preview.import`. */
+export function robloxPreviewImportParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.import/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `roblox.preview.import`. */
+export function robloxPreviewImportResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.import/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `roblox.telemetry.funnel`. */
 export function robloxTelemetryFunnelParams(value: unknown): boolean {
     return validator.validate(

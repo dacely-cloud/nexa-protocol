@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
-/** Asset types accepted by the preview. No executable, place or model downloads. */
+/** Automatic requests can only retrieve passive dependencies. */
 export const RobloxPreviewAssetType = {
     Image: 1,
     Audio: 3,
@@ -28,5 +28,21 @@ export interface RobloxPreviewAssetParams {
 export interface RobloxPreviewAssetResult {
     readonly assetId: string;
     readonly assetTypeId: RobloxPreviewAssetType;
+    readonly base64: string;
+}
+
+/** A separate, user-selected dependency can also be a model containing scripts. */
+export const RobloxPreviewImportType = {
+    ...RobloxPreviewAssetType,
+    Model: 10,
+} as const;
+
+export type RobloxPreviewImportType =
+    (typeof RobloxPreviewImportType)[keyof typeof RobloxPreviewImportType];
+
+/** Only a deliberate import may add a model to the temporary preview before Play. */
+export interface RobloxPreviewImportResult {
+    readonly assetId: string;
+    readonly assetTypeId: RobloxPreviewImportType;
     readonly base64: string;
 }
