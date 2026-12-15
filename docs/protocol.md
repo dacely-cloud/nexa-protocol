@@ -11251,6 +11251,7 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.credentials.set`              | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.status`           | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.preview.asset`                | Yes      | Object (fields below) |                                                                                                        |
+| `roblox.preview.import`               | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.projects`           | Yes      | Object (fields below) |                                                                                                        |
@@ -12717,6 +12718,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams) |             |
 | `result` | Yes      | [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult) |             |
+
+**roblox.preview.import**
+
+| Field    | Required | Type                                                               | Description |
+| -------- | -------- | ------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams)   |             |
+| `result` | Yes      | [RobloxPreviewImportResult](protocol.md#robloxpreviewimportresult) |             |
 
 **roblox.telemetry.funnel**
 
@@ -17811,9 +17819,29 @@ Original bytes with Roblox metadata. No credential or reusable download URL.
 
 Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 
-Asset types accepted by the preview. No executable, place or model downloads.
+Automatic requests can only retrieve passive dependencies.
 
 Type: `1` / `13` / `24` / `3` / `4`.
+
+## RobloxPreviewImportResult
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+Only a deliberate import may add a model to the temporary preview before Play.
+
+| Field         | Required | Type                                                           | Description |
+| ------------- | -------- | -------------------------------------------------------------- | ----------- |
+| `assetId`     | Yes      | `string`                                                       |             |
+| `assetTypeId` | Yes      | [RobloxPreviewImportType](protocol.md#robloxpreviewimporttype) |             |
+| `base64`      | Yes      | `string`                                                       |             |
+
+## RobloxPreviewImportType
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+A separate, user-selected dependency can also be a model containing scripts.
+
+Type: `1` / `10` / `13` / `24` / `3` / `4`.
 
 ## SafeguardFallback
 

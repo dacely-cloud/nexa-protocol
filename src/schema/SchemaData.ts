@@ -22601,6 +22601,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'roblox.preview.import': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/RobloxPreviewAssetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/RobloxPreviewImportResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'roblox.telemetry.funnel': {
                     properties: {
                         params: {
@@ -24168,6 +24180,7 @@ export const schema: Schema = {
                 'roblox.credentials.set',
                 'roblox.credentials.status',
                 'roblox.preview.asset',
+                'roblox.preview.import',
                 'roblox.telemetry.funnel',
                 'roblox.telemetry.performance',
                 'roblox.telemetry.projects',
@@ -32602,9 +32615,36 @@ export const schema: Schema = {
             additionalProperties: false,
         },
         RobloxPreviewAssetType: {
-            description:
-                'Asset types accepted by the preview. No executable, place or model downloads.',
+            description: 'Automatic requests can only retrieve passive dependencies.',
             enum: [1, 13, 24, 3, 4],
+            type: 'number',
+        },
+        RobloxPreviewImportResult: {
+            description:
+                'Only a deliberate import may add a model to the temporary preview before Play.',
+            properties: {
+                assetId: {
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,18}$',
+                    maxLength: 19,
+                },
+                assetTypeId: {
+                    $ref: '#/definitions/RobloxPreviewImportType',
+                },
+                base64: {
+                    type: 'string',
+                    minLength: 4,
+                    maxLength: 5592408,
+                },
+            },
+            required: ['assetId', 'assetTypeId', 'base64'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        RobloxPreviewImportType: {
+            description:
+                'A separate, user-selected dependency can also be a model containing scripts.',
+            enum: [1, 10, 13, 24, 3, 4],
             type: 'number',
         },
         SafeguardFallback: {

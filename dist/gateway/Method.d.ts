@@ -376,6 +376,8 @@ export declare enum Method {
     RobloxCredentialsStatus = "roblox.credentials.status",
     /** Calls `roblox.preview.asset`. */
     RobloxPreviewAsset = "roblox.preview.asset",
+    /** Calls `roblox.preview.import`. */
+    RobloxPreviewImport = "roblox.preview.import",
     /** Calls `roblox.telemetry.funnel`. */
     RobloxTelemetryFunnel = "roblox.telemetry.funnel",
     /** Calls `roblox.telemetry.performance`. */
