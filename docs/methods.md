@@ -3916,6 +3916,7 @@ Parameters: [AttachEnvironmentParams](protocol.md#attachenvironmentparams).
 | `replicaOf`           | No       | `string`                                                                | Set when attaching a replica: the id of the environment it was replicated from, attached on     |
 | `replicaReservations` | No       | `true`                                                                  | May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. |
 | `replication`         | No       | `"filesystem-v1"`                                                       | The host can answer `replicate`, `promote` and `discard` for this environment under this        |
+| `robloxStudio`        | No       | `true`                                                                  | Linux owner offers Nexa's preinstalled Rustudio at /usr/local/bin/rustudio with                 |
 | `root`                | Yes      | `string`                                                                | Absolute path of the working directory tools start in.                                          |
 | `roots`               | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | Every directory the agent's file tools may use, when it is more than `root` alone. `root`       |
 | `verification`        | No       | `"process-tree-v1"`                                                     | Private responder capability. Send only when the gateway advertises scoped execution.           |
