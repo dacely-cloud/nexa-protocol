@@ -376,6 +376,8 @@ import {
     robloxCredentialsSetResult,
     robloxCredentialsStatusParams,
     robloxCredentialsStatusResult,
+    robloxPreviewAssetParams,
+    robloxPreviewAssetResult,
     robloxTelemetryFunnelParams,
     robloxTelemetryFunnelResult,
     robloxTelemetryPerformanceParams,
@@ -993,6 +995,7 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
         params: robloxCredentialsStatusParams,
         result: robloxCredentialsStatusResult,
     },
+    'roblox.preview.asset': { params: robloxPreviewAssetParams, result: robloxPreviewAssetResult },
     'roblox.telemetry.funnel': {
         params: robloxTelemetryFunnelParams,
         result: robloxTelemetryFunnelResult,

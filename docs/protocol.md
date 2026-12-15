@@ -11250,6 +11250,7 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.credentials.remove`           | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.set`              | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.status`           | Yes      | Object (fields below) |                                                                                                        |
+| `roblox.preview.asset`                | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.projects`           | Yes      | Object (fields below) |                                                                                                        |
@@ -12709,6 +12710,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)           |             |
 | `result` | Yes      | [RobloxCredentialStatus](protocol.md#robloxcredentialstatus) |             |
+
+**roblox.preview.asset**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams) |             |
+| `result` | Yes      | [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult) |             |
 
 **roblox.telemetry.funnel**
 
@@ -17776,6 +17784,36 @@ Presence only: neither saved key material nor claims about Roblox permissions.
 | ----------- | -------- | --------- | ----------- |
 | `connected` | Yes      | `boolean` |             |
 | `validated` | Yes      | `false`   |             |
+
+## RobloxPreviewAssetParams
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+The signed-in principal supplies the Roblox account, independently of the document.
+
+| Field     | Required | Type     | Description                               |
+| --------- | -------- | -------- | ----------------------------------------- |
+| `assetId` | Yes      | `string` | Positive int64 in canonical decimal form. |
+
+## RobloxPreviewAssetResult
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+Original bytes with Roblox metadata. No credential or reusable download URL.
+
+| Field         | Required | Type                                                         | Description |
+| ------------- | -------- | ------------------------------------------------------------ | ----------- |
+| `assetId`     | Yes      | `string`                                                     |             |
+| `assetTypeId` | Yes      | [RobloxPreviewAssetType](protocol.md#robloxpreviewassettype) |             |
+| `base64`      | Yes      | `string`                                                     |             |
+
+## RobloxPreviewAssetType
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+Asset types accepted by the preview. No executable, place or model downloads.
+
+Type: `1` / `13` / `24` / `3` / `4`.
 
 ## SafeguardFallback
 

@@ -3239,6 +3239,22 @@ export function robloxCredentialsStatusResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `roblox.preview.asset`. */
+export function robloxPreviewAssetParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.asset/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `roblox.preview.asset`. */
+export function robloxPreviewAssetResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.asset/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `roblox.telemetry.funnel`. */
 export function robloxTelemetryFunnelParams(value: unknown): boolean {
     return validator.validate(

@@ -22589,6 +22589,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'roblox.preview.asset': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/RobloxPreviewAssetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/RobloxPreviewAssetResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'roblox.telemetry.funnel': {
                     properties: {
                         params: {
@@ -24155,6 +24167,7 @@ export const schema: Schema = {
                 'roblox.credentials.remove',
                 'roblox.credentials.set',
                 'roblox.credentials.status',
+                'roblox.preview.asset',
                 'roblox.telemetry.funnel',
                 'roblox.telemetry.performance',
                 'roblox.telemetry.projects',
@@ -32550,6 +32563,49 @@ export const schema: Schema = {
             },
             required: ['connected', 'validated'],
             type: 'object',
+        },
+        RobloxPreviewAssetParams: {
+            description:
+                'The signed-in principal supplies the Roblox account, independently of the document.',
+            properties: {
+                assetId: {
+                    description: 'Positive int64 in canonical decimal form.',
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,18}$',
+                    maxLength: 19,
+                },
+            },
+            required: ['assetId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        RobloxPreviewAssetResult: {
+            description:
+                'Original bytes with Roblox metadata. No credential or reusable download URL.',
+            properties: {
+                assetId: {
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,18}$',
+                    maxLength: 19,
+                },
+                assetTypeId: {
+                    $ref: '#/definitions/RobloxPreviewAssetType',
+                },
+                base64: {
+                    type: 'string',
+                    minLength: 4,
+                    maxLength: 5592408,
+                },
+            },
+            required: ['assetId', 'assetTypeId', 'base64'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        RobloxPreviewAssetType: {
+            description:
+                'Asset types accepted by the preview. No executable, place or model downloads.',
+            enum: [1, 13, 24, 3, 4],
+            type: 'number',
         },
         SafeguardFallback: {
             description:

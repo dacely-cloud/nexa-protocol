@@ -1645,6 +1645,14 @@ export function robloxCredentialsStatusParams(value) {
 export function robloxCredentialsStatusResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.credentials.status/properties/result', value);
 }
+/** Validates the params of `roblox.preview.asset`. */
+export function robloxPreviewAssetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/roblox.preview.asset/properties/params', value);
+}
+/** Validates the result of `roblox.preview.asset`. */
+export function robloxPreviewAssetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/roblox.preview.asset/properties/result', value);
+}
 /** Validates the params of `roblox.telemetry.funnel`. */
 export function robloxTelemetryFunnelParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.telemetry.funnel/properties/params', value);

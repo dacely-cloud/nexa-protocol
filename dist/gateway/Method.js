@@ -377,6 +377,8 @@ export var Method;
     Method["RobloxCredentialsSet"] = "roblox.credentials.set";
     /** Calls `roblox.credentials.status`. */
     Method["RobloxCredentialsStatus"] = "roblox.credentials.status";
+    /** Calls `roblox.preview.asset`. */
+    Method["RobloxPreviewAsset"] = "roblox.preview.asset";
     /** Calls `roblox.telemetry.funnel`. */
     Method["RobloxTelemetryFunnel"] = "roblox.telemetry.funnel";
     /** Calls `roblox.telemetry.performance`. */

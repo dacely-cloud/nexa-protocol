@@ -1,6 +1,6 @@
 # RPC reference
 
-All 293 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 292 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 294 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 293 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -188,6 +188,7 @@ All 293 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [roblox.credentials.remove](#robloxcredentialsremove)
 - [roblox.credentials.set](#robloxcredentialsset)
 - [roblox.credentials.status](#robloxcredentialsstatus)
+- [roblox.preview.asset](#robloxpreviewasset)
 - [roblox.telemetry.funnel](#robloxtelemetryfunnel)
 - [roblox.telemetry.performance](#robloxtelemetryperformance)
 - [roblox.telemetry.projects](#robloxtelemetryprojects)
@@ -5198,6 +5199,29 @@ Parameters: [Recordstringnever](protocol.md#recordstringnever).
 Type: Dictionary.
 
 Result: [RobloxCredentialStatus](protocol.md#robloxcredentialstatus).
+
+## roblox.preview.asset
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.RobloxPreviewAsset> = {
+    assetId: 'YOUR_ASSETID',
+};
+const result: ResultOf<typeof Method.RobloxPreviewAsset> = await client.call(
+    Method.RobloxPreviewAsset,
+    params,
+);
+```
+
+Parameters: [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams).
+
+| Field     | Required | Type     | Description                               |
+| --------- | -------- | -------- | ----------------------------------------- |
+| `assetId` | Yes      | `string` | Positive int64 in canonical decimal form. |
+
+Result: [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult).
 
 ## roblox.telemetry.funnel
 

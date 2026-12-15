@@ -408,6 +408,7 @@ import type {
     RedTeamStopMethod,
     RedTeamUpdateMethod,
 } from './RedTeamMethods.js';
+import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult } from './RobloxPreviewTypes.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
@@ -1410,6 +1411,10 @@ export interface GatewayMethods {
     readonly 'roblox.credentials.remove': {
         readonly params: Record<string, never>;
         readonly result: RobloxCredentialStatus;
+    };
+    readonly 'roblox.preview.asset': {
+        readonly params: RobloxPreviewAssetParams;
+        readonly result: RobloxPreviewAssetResult;
     };
     readonly 'roblox.telemetry.projects': {
         readonly params: Record<string, never>;
