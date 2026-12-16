@@ -4955,7 +4955,7 @@ IDs cannot override the authenticated account.
 
 Optional host-operation behaviour a connector supports beyond the base contract.
 
-Type: `"process-output-wait"` / `"process-output-wide"`.
+Type: `"process-output-wait"` / `"process-output-wide"` / `"process-stdio-channel"`.
 
 ## ConnectorHostInventoryView
 

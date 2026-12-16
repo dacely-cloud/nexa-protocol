@@ -8993,7 +8993,7 @@ export const schema = {
         },
         ConnectorHostCapability: {
             description: 'Optional host-operation behaviour a connector supports beyond the base contract.\nAllowed values derive from the current runtime mapping.',
-            enum: ['process-output-wait', 'process-output-wide'],
+            enum: ['process-output-wait', 'process-output-wide', 'process-stdio-channel'],
             type: 'string',
         },
         ConnectorHostInventoryView: {
