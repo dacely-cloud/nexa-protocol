@@ -415,6 +415,16 @@ export var Method;
     Method["SessionsRename"] = "sessions.rename";
     /** Calls `sessions.retry`. */
     Method["SessionsRetry"] = "sessions.retry";
+    /** Calls `sessions.share.get`. */
+    Method["SessionsShareGet"] = "sessions.share.get";
+    /** Calls `sessions.share.list`. */
+    Method["SessionsShareList"] = "sessions.share.list";
+    /** Calls `sessions.share.rotate`. */
+    Method["SessionsShareRotate"] = "sessions.share.rotate";
+    /** Calls `sessions.share.set`. */
+    Method["SessionsShareSet"] = "sessions.share.set";
+    /** Calls `sessions.share.update`. */
+    Method["SessionsShareUpdate"] = "sessions.share.update";
     /** Calls `sessions.sprint`. */
     Method["SessionsSprint"] = "sessions.sprint";
     /** Calls `sessions.subscribe`. */

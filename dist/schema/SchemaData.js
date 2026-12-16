@@ -10733,6 +10733,27 @@ export const schema = {
             required: ['key', 'kind'],
             type: 'object',
         },
+        ConversationOwnedShare: {
+            description: 'An active conversation link and its private target, returned only to its authenticated owner.',
+            properties: {
+                descriptor: {
+                    $ref: '#/definitions/ConversationShareDescriptor',
+                },
+                target: {
+                    $ref: '#/definitions/ConversationShareTarget',
+                },
+                token: {
+                    description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
+                    maxLength: 43,
+                    minLength: 43,
+                    pattern: '^[A-Za-z0-9_-]{43}$',
+                    type: 'string',
+                },
+            },
+            required: ['descriptor', 'target', 'token'],
+            type: 'object',
+            additionalProperties: false,
+        },
         ConversationPin: {
             description: 'A private, durable bookmark with an authoritative saved excerpt.',
             properties: {
@@ -10886,6 +10907,98 @@ export const schema = {
             },
             required: ['session', 'started', 'streamId'],
             type: 'object',
+        },
+        ConversationShareDescriptor: {
+            description: 'Conversation metadata exposed to a visitor who presents a valid link token.',
+            properties: {
+                byteLength: {
+                    description: 'Exact number of bytes in the captured transcript.',
+                    maximum: 33554432,
+                    minimum: 1,
+                    type: 'integer',
+                },
+                createdAt: {
+                    description: 'When the conversation started, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                files: {
+                    description: 'Saved conversation files the visitor can open through the link.',
+                    items: {
+                        $ref: '#/definitions/DeliveredAttachment',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+                sharedAt: {
+                    description: 'When the transcript was captured, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                title: {
+                    description: 'Conversation title when the transcript was captured.',
+                    maxLength: 512,
+                    type: ['null', 'string'],
+                },
+            },
+            required: ['byteLength', 'createdAt', 'files', 'sharedAt', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConversationShareListResult: {
+            description: 'All active conversation links owned by the authenticated account.',
+            properties: {
+                shares: {
+                    items: {
+                        $ref: '#/definitions/ConversationOwnedShare',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+            },
+            required: ['shares'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConversationShareSetParams: {
+            description: "Publishes the owner's conversation as it is now, or revokes its link.",
+            properties: {
+                sessionId: {
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+                visibility: {
+                    $ref: '#/definitions/ArtifactShareVisibility',
+                },
+            },
+            required: ['sessionId', 'visibility'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConversationShareStatus: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/PrivateConversationShare',
+                },
+                {
+                    $ref: '#/definitions/LinkConversationShare',
+                },
+            ],
+            description: 'Current sharing state of a conversation, returned only to its authenticated owner.',
+        },
+        ConversationShareTarget: {
+            description: 'Identifies a conversation owned by the requesting account.',
+            properties: {
+                sessionId: {
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+            },
+            required: ['sessionId'],
+            type: 'object',
+            additionalProperties: false,
         },
         ConversationSpend: {
             description: "One conversation's spend by route and model.",
@@ -22029,6 +22142,71 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.share.get': {
+                    description: "Reads the authenticated owner's share settings for a conversation.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'sessions.share.list': {
+                    description: 'Lists the active conversation links of the authenticated owner.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationShareListResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'sessions.share.rotate': {
+                    description: "Replaces the owner's existing conversation link and invalidates its previous token.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'sessions.share.set': {
+                    description: "Publishes the owner's conversation as it is now, or revokes its public link.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareSetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'sessions.share.update': {
+                    description: 'Replaces the published transcript with the conversation as it is now and keeps the link.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationShareStatus',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.sprint': {
                     properties: {
                         params: {
@@ -23386,6 +23564,11 @@ export const schema = {
                 'sessions.planning',
                 'sessions.rename',
                 'sessions.retry',
+                'sessions.share.get',
+                'sessions.share.list',
+                'sessions.share.rotate',
+                'sessions.share.set',
+                'sessions.share.update',
                 'sessions.sprint',
                 'sessions.subscribe',
                 'sessions.transcript',
@@ -24716,6 +24899,30 @@ export const schema = {
                 },
             },
             required: ['token', 'visibility'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        LinkConversationShare: {
+            description: 'The capability and capture time returned to the authenticated owner of a shared conversation.',
+            properties: {
+                sharedAt: {
+                    description: 'When the published transcript was captured, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                token: {
+                    description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
+                    maxLength: 43,
+                    minLength: 43,
+                    pattern: '^[A-Za-z0-9_-]{43}$',
+                    type: 'string',
+                },
+                visibility: {
+                    const: 'link',
+                    type: 'string',
+                },
+            },
+            required: ['sharedAt', 'token', 'visibility'],
             type: 'object',
             additionalProperties: false,
         },
@@ -28832,6 +29039,20 @@ export const schema = {
             type: 'object',
         },
         PrivateArtifactShare: {
+            properties: {
+                token: {
+                    type: 'null',
+                },
+                visibility: {
+                    const: 'private',
+                    type: 'string',
+                },
+            },
+            required: ['token', 'visibility'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        PrivateConversationShare: {
             properties: {
                 token: {
                     type: 'null',
@@ -40056,6 +40277,9 @@ export const schema = {
         changed: {
             $ref: '#/definitions/ChangedData',
         },
+        conversationShareDescriptor: {
+            $ref: '#/definitions/ConversationShareDescriptor',
+        },
         environmentRequest: {
             $ref: '#/definitions/AttachedEnvironmentRequestData',
         },
@@ -40157,6 +40381,7 @@ export const schema = {
         'artifactShareDescriptor',
         'challenge',
         'changed',
+        'conversationShareDescriptor',
         'environmentRequest',
         'error',
         'historyRecord',

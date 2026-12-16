@@ -1,0 +1,106 @@
+// SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
+// SPDX-License-Identifier: LicenseRef-Proprietary
+
+import type { ArtifactShareVisibility } from '../artifacts/ArtifactShareTypes.js';
+import type { DeliveredAttachment } from '../media/DeliveredAttachment.js';
+
+/** Identifies a conversation owned by the requesting account. */
+export interface ConversationShareTarget {
+    /**
+     * @minLength 1
+     * @maxLength 1024
+     */
+    readonly sessionId: string;
+}
+
+/**
+ * Publishes the owner's conversation as it is now, or revokes its link.
+ *
+ * @remarks
+ * A link-visible conversation keeps the transcript captured when it was published. Messages sent
+ * later are not included until the owner updates the link.
+ */
+export interface ConversationShareSetParams extends ConversationShareTarget {
+    readonly visibility: ArtifactShareVisibility;
+}
+
+interface PrivateConversationShare {
+    readonly visibility: typeof ArtifactShareVisibility.Private;
+    readonly token: null;
+}
+
+/** The capability and capture time returned to the authenticated owner of a shared conversation. */
+interface LinkConversationShare {
+    readonly visibility: typeof ArtifactShareVisibility.Link;
+    /**
+     * Opaque 256-bit bearer token encoded as unpadded base64url.
+     * @minLength 43
+     * @maxLength 43
+     * @pattern ^[A-Za-z0-9_-]{43}$
+     */
+    readonly token: string;
+    /**
+     * When the published transcript was captured, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly sharedAt: number;
+}
+
+/** Current sharing state of a conversation, returned only to its authenticated owner. */
+export type ConversationShareStatus = PrivateConversationShare | LinkConversationShare;
+
+/**
+ * Conversation metadata exposed to a visitor who presents a valid link token.
+ *
+ * @remarks
+ * The transcript is newline-delimited `SessionHistoryRecord` JSON in the gateway's compact
+ * display projection without delegated worker events. The visitor reads it and each listed file
+ * through the same token; no account, session credential or conversation identifier is exposed.
+ */
+export interface ConversationShareDescriptor {
+    /**
+     * Conversation title when the transcript was captured.
+     * @maxLength 512
+     */
+    readonly title: string | null;
+    /**
+     * When the conversation started, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly createdAt: number;
+    /**
+     * When the transcript was captured, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly sharedAt: number;
+    /**
+     * Exact number of bytes in the captured transcript.
+     * @minimum 1
+     * @maximum 33554432
+     */
+    readonly byteLength: number;
+    /**
+     * Saved conversation files the visitor can open through the link.
+     * @maxItems 256
+     */
+    readonly files: readonly DeliveredAttachment[];
+}
+
+/** An active conversation link and its private target, returned only to its authenticated owner. */
+export interface ConversationOwnedShare {
+    /**
+     * Opaque 256-bit bearer token encoded as unpadded base64url.
+     * @minLength 43
+     * @maxLength 43
+     * @pattern ^[A-Za-z0-9_-]{43}$
+     */
+    readonly token: string;
+    readonly target: ConversationShareTarget;
+    readonly descriptor: ConversationShareDescriptor;
+}
+
+/** All active conversation links owned by the authenticated account. */
+export interface ConversationShareListResult {
+    /** @maxItems 256 */
+    readonly shares: readonly ConversationOwnedShare[];
+}

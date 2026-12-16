@@ -1,6 +1,6 @@
 # RPC reference
 
-All 295 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 294 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 299 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -207,6 +207,11 @@ All 295 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [sessions.planning](#sessionsplanning)
 - [sessions.rename](#sessionsrename)
 - [sessions.retry](#sessionsretry)
+- [sessions.share.get](#sessionsshareget)
+- [sessions.share.list](#sessionssharelist)
+- [sessions.share.rotate](#sessionssharerotate)
+- [sessions.share.set](#sessionsshareset)
+- [sessions.share.update](#sessionsshareupdate)
 - [sessions.sprint](#sessionssprint)
 - [sessions.subscribe](#sessionssubscribe)
 - [sessions.transcript](#sessionstranscript)
@@ -5671,6 +5676,119 @@ Parameters: [ConversationRetryParams](protocol.md#conversationretryparams).
 | `text`              | No       | `string`                                                     |                                                                                 |
 
 Result: [ConversationRetryResult](protocol.md#conversationretryresult).
+
+## sessions.share.get
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsShareGet> = {
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.SessionsShareGet> = await client.call(
+    Method.SessionsShareGet,
+    params,
+);
+```
+
+Parameters: [ConversationShareTarget](protocol.md#conversationsharetarget).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `sessionId` | Yes      | `string` |             |
+
+Result: [ConversationShareStatus](protocol.md#conversationsharestatus).
+
+## sessions.share.list
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsShareList> = {};
+const result: ResultOf<typeof Method.SessionsShareList> = await client.call(
+    Method.SessionsShareList,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [ConversationShareListResult](protocol.md#conversationsharelistresult).
+
+## sessions.share.rotate
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsShareRotate> = {
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.SessionsShareRotate> = await client.call(
+    Method.SessionsShareRotate,
+    params,
+);
+```
+
+Parameters: [ConversationShareTarget](protocol.md#conversationsharetarget).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `sessionId` | Yes      | `string` |             |
+
+Result: [ConversationShareStatus](protocol.md#conversationsharestatus).
+
+## sessions.share.set
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsShareSet> = {
+    sessionId: 'YOUR_SESSIONID',
+    visibility: 'link',
+};
+const result: ResultOf<typeof Method.SessionsShareSet> = await client.call(
+    Method.SessionsShareSet,
+    params,
+);
+```
+
+Parameters: [ConversationShareSetParams](protocol.md#conversationsharesetparams).
+
+| Field        | Required | Type                                                           | Description |
+| ------------ | -------- | -------------------------------------------------------------- | ----------- |
+| `sessionId`  | Yes      | `string`                                                       |             |
+| `visibility` | Yes      | [ArtifactShareVisibility](protocol.md#artifactsharevisibility) |             |
+
+Result: [ConversationShareStatus](protocol.md#conversationsharestatus).
+
+## sessions.share.update
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsShareUpdate> = {
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.SessionsShareUpdate> = await client.call(
+    Method.SessionsShareUpdate,
+    params,
+);
+```
+
+Parameters: [ConversationShareTarget](protocol.md#conversationsharetarget).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `sessionId` | Yes      | `string` |             |
+
+Result: [ConversationShareStatus](protocol.md#conversationsharestatus).
 
 ## sessions.sprint
 

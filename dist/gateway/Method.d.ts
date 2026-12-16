@@ -412,6 +412,16 @@ export declare enum Method {
     SessionsRename = "sessions.rename",
     /** Calls `sessions.retry`. */
     SessionsRetry = "sessions.retry",
+    /** Calls `sessions.share.get`. */
+    SessionsShareGet = "sessions.share.get",
+    /** Calls `sessions.share.list`. */
+    SessionsShareList = "sessions.share.list",
+    /** Calls `sessions.share.rotate`. */
+    SessionsShareRotate = "sessions.share.rotate",
+    /** Calls `sessions.share.set`. */
+    SessionsShareSet = "sessions.share.set",
+    /** Calls `sessions.share.update`. */
+    SessionsShareUpdate = "sessions.share.update",
     /** Calls `sessions.sprint`. */
     SessionsSprint = "sessions.sprint",
     /** Calls `sessions.subscribe`. */

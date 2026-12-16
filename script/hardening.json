@@ -113,6 +113,31 @@
             "properties/mimeType": { "pattern": "^[^\\u0000-\\u001f\\u007f]+$" },
             "properties/byteLength": { "type": "integer" }
         },
+        "ConversationOwnedShare": {
+            "": { "additionalProperties": false }
+        },
+        "ConversationShareListResult": {
+            "": { "additionalProperties": false }
+        },
+        "ConversationShareTarget": {
+            "": { "additionalProperties": false }
+        },
+        "ConversationShareSetParams": {
+            "": { "additionalProperties": false }
+        },
+        "PrivateConversationShare": {
+            "": { "additionalProperties": false }
+        },
+        "LinkConversationShare": {
+            "": { "additionalProperties": false },
+            "properties/sharedAt": { "type": "integer" }
+        },
+        "ConversationShareDescriptor": {
+            "": { "additionalProperties": false },
+            "properties/createdAt": { "type": "integer" },
+            "properties/sharedAt": { "type": "integer" },
+            "properties/byteLength": { "type": "integer" }
+        },
         "VmFleetRequest": {
             "": {
                 "additionalProperties": false

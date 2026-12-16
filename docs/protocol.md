@@ -5867,6 +5867,18 @@ A stable input, response stream, or canonical entry in a saved conversation.
 | `key`  | Yes      | `string`                                                |             |
 | `kind` | Yes      | `"entry"` / `"input"` / `"input-stream"` / `"response"` |             |
 
+## ConversationOwnedShare
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+An active conversation link and its private target, returned only to its authenticated owner.
+
+| Field        | Required | Type                                                                   | Description                                                |
+| ------------ | -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `descriptor` | Yes      | [ConversationShareDescriptor](protocol.md#conversationsharedescriptor) |                                                            |
+| `target`     | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget)         |                                                            |
+| `token`      | Yes      | `string`                                                               | Opaque 256-bit bearer token encoded as unpadded base64url. |
+
 ## ConversationPin
 
 Module: `nexa-protocol/gateway/ConversationTypes.js`.
@@ -5959,6 +5971,72 @@ A saved version is returned even when its model run was already started by a los
 | `session`  | Yes      | [Session](protocol.md#session) |             |
 | `started`  | Yes      | `boolean`                      |             |
 | `streamId` | Yes      | `string`                       |             |
+
+## ConversationShareDescriptor
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+Conversation metadata exposed to a visitor who presents a valid link token.
+
+| Field        | Required | Type                                                            | Description                                                     |
+| ------------ | -------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
+| `byteLength` | Yes      | `integer`                                                       | Exact number of bytes in the captured transcript.               |
+| `createdAt`  | Yes      | `integer`                                                       | When the conversation started, in Unix milliseconds.            |
+| `files`      | Yes      | Array of [DeliveredAttachment](protocol.md#deliveredattachment) | Saved conversation files the visitor can open through the link. |
+| `sharedAt`   | Yes      | `integer`                                                       | When the transcript was captured, in Unix milliseconds.         |
+| `title`      | Yes      | `null,string`                                                   | Conversation title when the transcript was captured.            |
+
+## ConversationShareListResult
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+All active conversation links owned by the authenticated account.
+
+| Field    | Required | Type                                                                  | Description |
+| -------- | -------- | --------------------------------------------------------------------- | ----------- |
+| `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |             |
+
+## ConversationShareSetParams
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+Publishes the owner's conversation as it is now, or revokes its link.
+
+| Field        | Required | Type                                                           | Description |
+| ------------ | -------- | -------------------------------------------------------------- | ----------- |
+| `sessionId`  | Yes      | `string`                                                       |             |
+| `visibility` | Yes      | [ArtifactShareVisibility](protocol.md#artifactsharevisibility) |             |
+
+## ConversationShareStatus
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+Current sharing state of a conversation, returned only to its authenticated owner.
+
+Variant 1: [PrivateConversationShare](protocol.md#privateconversationshare)
+
+| Field        | Required | Type        | Description |
+| ------------ | -------- | ----------- | ----------- |
+| `token`      | Yes      | `null`      |             |
+| `visibility` | Yes      | `"private"` |             |
+
+Variant 2: [LinkConversationShare](protocol.md#linkconversationshare)
+
+| Field        | Required | Type      | Description                                                       |
+| ------------ | -------- | --------- | ----------------------------------------------------------------- |
+| `sharedAt`   | Yes      | `integer` | When the published transcript was captured, in Unix milliseconds. |
+| `token`      | Yes      | `string`  | Opaque 256-bit bearer token encoded as unpadded base64url.        |
+| `visibility` | Yes      | `"link"`  |                                                                   |
+
+## ConversationShareTarget
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+Identifies a conversation owned by the requesting account.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `sessionId` | Yes      | `string` |             |
 
 ## ConversationSpend
 
@@ -11269,6 +11347,11 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.planning`                   | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.rename`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.retry`                      | Yes      | Object (fields below) |                                                                                                        |
+| `sessions.share.get`                  | Yes      | Object (fields below) | Reads the authenticated owner's share settings for a conversation.                                     |
+| `sessions.share.list`                 | Yes      | Object (fields below) | Lists the active conversation links of the authenticated owner.                                        |
+| `sessions.share.rotate`               | Yes      | Object (fields below) | Replaces the owner's existing conversation link and invalidates its previous token.                    |
+| `sessions.share.set`                  | Yes      | Object (fields below) | Publishes the owner's conversation as it is now, or revokes its public link.                           |
+| `sessions.share.update`               | Yes      | Object (fields below) | Replaces the published transcript with the conversation as it is now and keeps the link.               |
 | `sessions.sprint`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.subscribe`                  | Yes      | Object (fields below) | Session fan-out. Explicit rather than implied by scope: a `read` credential holds every                |
 | `sessions.transcript`                 | Yes      | Object (fields below) | Compact transcript blocks with original journal byte cursors.                                          |
@@ -12845,6 +12928,41 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [ConversationRetryParams](protocol.md#conversationretryparams) |             |
 | `result` | Yes      | [ConversationRetryResult](protocol.md#conversationretryresult) |             |
 
+**sessions.share.get**
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |             |
+| `result` | Yes      | [ConversationShareStatus](protocol.md#conversationsharestatus) |             |
+
+**sessions.share.list**
+
+| Field    | Required | Type                                                                   | Description |
+| -------- | -------- | ---------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                     |             |
+| `result` | Yes      | [ConversationShareListResult](protocol.md#conversationsharelistresult) |             |
+
+**sessions.share.rotate**
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |             |
+| `result` | Yes      | [ConversationShareStatus](protocol.md#conversationsharestatus) |             |
+
+**sessions.share.set**
+
+| Field    | Required | Type                                                                 | Description |
+| -------- | -------- | -------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConversationShareSetParams](protocol.md#conversationsharesetparams) |             |
+| `result` | Yes      | [ConversationShareStatus](protocol.md#conversationsharestatus)       |             |
+
+**sessions.share.update**
+
+| Field    | Required | Type                                                           | Description |
+| -------- | -------- | -------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |             |
+| `result` | Yes      | [ConversationShareStatus](protocol.md#conversationsharestatus) |             |
+
 **sessions.sprint**
 
 | Field    | Required | Type                                                   | Description |
@@ -14157,6 +14275,16 @@ Every licensed tool the deployment can install.
 | ------------ | -------- | -------- | ---------------------------------------------------------- |
 | `token`      | Yes      | `string` | Opaque 256-bit bearer token encoded as unpadded base64url. |
 | `visibility` | Yes      | `"link"` |                                                            |
+
+## LinkConversationShare
+
+The capability and capture time returned to the authenticated owner of a shared conversation.
+
+| Field        | Required | Type      | Description                                                       |
+| ------------ | -------- | --------- | ----------------------------------------------------------------- |
+| `sharedAt`   | Yes      | `integer` | When the published transcript was captured, in Unix milliseconds. |
+| `token`      | Yes      | `string`  | Opaque 256-bit bearer token encoded as unpadded base64url.        |
+| `visibility` | Yes      | `"link"`  |                                                                   |
 
 ## ListSchema
 
@@ -16406,6 +16534,13 @@ Original decimal USD rates; absence retains the calculation's existing fallback 
 | `perThousandUnits`      | No       | `string`                                             |             |
 
 ## PrivateArtifactShare
+
+| Field        | Required | Type        | Description |
+| ------------ | -------- | ----------- | ----------- |
+| `token`      | Yes      | `null`      |             |
+| `visibility` | Yes      | `"private"` |             |
+
+## PrivateConversationShare
 
 | Field        | Required | Type        | Description |
 | ------------ | -------- | ----------- | ----------- |

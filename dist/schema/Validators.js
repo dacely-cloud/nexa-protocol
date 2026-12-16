@@ -27,6 +27,10 @@ export function challenge(value) {
 export function changed(value) {
     return validator.validate('#/definitions/ChangedData', value);
 }
+/** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
+export function conversationShareDescriptor(value) {
+    return validator.validate('#/definitions/ConversationShareDescriptor', value);
+}
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export function environmentRequest(value) {
     return validator.validate('#/definitions/AttachedEnvironmentRequestData', value);
@@ -1796,6 +1800,46 @@ export function sessionsRetryParams(value) {
 /** Validates the result of `sessions.retry`. */
 export function sessionsRetryResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.retry/properties/result', value);
+}
+/** Validates the params of `sessions.share.get`. */
+export function sessionsShareGetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.get/properties/params', value);
+}
+/** Validates the result of `sessions.share.get`. */
+export function sessionsShareGetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.get/properties/result', value);
+}
+/** Validates the params of `sessions.share.list`. */
+export function sessionsShareListParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.list/properties/params', value);
+}
+/** Validates the result of `sessions.share.list`. */
+export function sessionsShareListResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.list/properties/result', value);
+}
+/** Validates the params of `sessions.share.rotate`. */
+export function sessionsShareRotateParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.rotate/properties/params', value);
+}
+/** Validates the result of `sessions.share.rotate`. */
+export function sessionsShareRotateResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.rotate/properties/result', value);
+}
+/** Validates the params of `sessions.share.set`. */
+export function sessionsShareSetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.set/properties/params', value);
+}
+/** Validates the result of `sessions.share.set`. */
+export function sessionsShareSetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.set/properties/result', value);
+}
+/** Validates the params of `sessions.share.update`. */
+export function sessionsShareUpdateParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.update/properties/params', value);
+}
+/** Validates the result of `sessions.share.update`. */
+export function sessionsShareUpdateResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.update/properties/result', value);
 }
 /** Validates the params of `sessions.sprint`. */
 export function sessionsSprintParams(value) {

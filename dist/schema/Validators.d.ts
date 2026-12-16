@@ -21,6 +21,7 @@ import type { ReverseFunctionsPage, ReverseInspectResult } from '../reverse/Navi
 import type { ReverseNetworkDetailPage } from '../reverse/NetworkDetailTypes.js';
 import type { ReverseNetworkDirectoryPage } from '../reverse/NetworkDirectoryTypes.js';
 import type { ReverseRunSnapshot } from '../reverse/ProgressTypes.js';
+import type { ConversationShareDescriptor } from '../session/ConversationShareTypes.js';
 import type { VoiceCallEvent } from '../voice/VoiceCallTypes.js';
 /** Validates untrusted JSON at a protocol boundary. */
 export type Validator = (value: unknown) => boolean;
@@ -34,6 +35,8 @@ export declare function artifactShareDescriptor(value: unknown): value is Artifa
 export declare function challenge(value: unknown): value is ConnectChallengeData;
 /** Validates a changed payload and narrows it to its declared type. */
 export declare function changed(value: unknown): value is ChangedData;
+/** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
+export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export declare function environmentRequest(value: unknown): value is AttachedEnvironmentRequestData;
 /** Validates a error payload and narrows it to its declared type. */
@@ -916,6 +919,26 @@ export declare function sessionsRenameResult(value: unknown): boolean;
 export declare function sessionsRetryParams(value: unknown): boolean;
 /** Validates the result of `sessions.retry`. */
 export declare function sessionsRetryResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.get`. */
+export declare function sessionsShareGetParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.get`. */
+export declare function sessionsShareGetResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.list`. */
+export declare function sessionsShareListParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.list`. */
+export declare function sessionsShareListResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.rotate`. */
+export declare function sessionsShareRotateParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.rotate`. */
+export declare function sessionsShareRotateResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.set`. */
+export declare function sessionsShareSetParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.set`. */
+export declare function sessionsShareSetResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.update`. */
+export declare function sessionsShareUpdateParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.update`. */
+export declare function sessionsShareUpdateResult(value: unknown): boolean;
 /** Validates the params of `sessions.sprint`. */
 export declare function sessionsSprintParams(value: unknown): boolean;
 /** Validates the result of `sessions.sprint`. */

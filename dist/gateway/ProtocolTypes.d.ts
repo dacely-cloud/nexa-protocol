@@ -98,6 +98,7 @@ import type { SessionHistoryPage, SessionHistoryParams, SessionHistoryRange, Ses
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
 import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
+import type { ConversationShareListResult, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
 import type { ApprovalRequestedData, AskParams, AskResult } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
 import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewImportResult } from './RobloxPreviewTypes.js';
@@ -1244,6 +1245,31 @@ export interface GatewayMethods {
     readonly 'artifacts.share.publishSnapshot': {
         readonly params: ArtifactSnapshotParams;
         readonly result: ArtifactSnapshotPublication;
+    };
+    /** Reads the authenticated owner's share settings for a conversation. */
+    readonly 'sessions.share.get': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationShareStatus;
+    };
+    /** Lists the active conversation links of the authenticated owner. */
+    readonly 'sessions.share.list': {
+        readonly params: Record<string, never>;
+        readonly result: ConversationShareListResult;
+    };
+    /** Publishes the owner's conversation as it is now, or revokes its public link. */
+    readonly 'sessions.share.set': {
+        readonly params: ConversationShareSetParams;
+        readonly result: ConversationShareStatus;
+    };
+    /** Replaces the published transcript with the conversation as it is now and keeps the link. */
+    readonly 'sessions.share.update': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationShareStatus;
+    };
+    /** Replaces the owner's existing conversation link and invalidates its previous token. */
+    readonly 'sessions.share.rotate': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationShareStatus;
     };
     readonly 'media.acknowledge': {
         readonly params: MediaAcknowledgeParams;
