@@ -578,6 +578,8 @@ import {
     workspaceFilesCancelResult,
     workspaceFilesChunkParams,
     workspaceFilesChunkResult,
+    workspaceFilesCreateParams,
+    workspaceFilesCreateResult,
     workspaceFilesFinishParams,
     workspaceFilesFinishResult,
     workspaceFilesListParams,
@@ -1257,6 +1259,10 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'workspace.files.chunk': {
         params: workspaceFilesChunkParams,
         result: workspaceFilesChunkResult,
+    },
+    'workspace.files.create': {
+        params: workspaceFilesCreateParams,
+        result: workspaceFilesCreateResult,
     },
     'workspace.files.finish': {
         params: workspaceFilesFinishParams,

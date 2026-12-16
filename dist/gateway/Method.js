@@ -579,6 +579,8 @@ export var Method;
     Method["WorkspaceFilesCancel"] = "workspace.files.cancel";
     /** Calls `workspace.files.chunk`. */
     Method["WorkspaceFilesChunk"] = "workspace.files.chunk";
+    /** Calls `workspace.files.create`. */
+    Method["WorkspaceFilesCreate"] = "workspace.files.create";
     /** Calls `workspace.files.finish`. */
     Method["WorkspaceFilesFinish"] = "workspace.files.finish";
     /** Calls `workspace.files.list`. */

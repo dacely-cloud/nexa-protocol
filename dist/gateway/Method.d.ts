@@ -576,6 +576,8 @@ export declare enum Method {
     WorkspaceFilesCancel = "workspace.files.cancel",
     /** Calls `workspace.files.chunk`. */
     WorkspaceFilesChunk = "workspace.files.chunk",
+    /** Calls `workspace.files.create`. */
+    WorkspaceFilesCreate = "workspace.files.create",
     /** Calls `workspace.files.finish`. */
     WorkspaceFilesFinish = "workspace.files.finish",
     /** Calls `workspace.files.list`. */

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 299 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 300 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -289,6 +289,7 @@ All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [workflows.validate](#workflowsvalidate)
 - [workspace.files.cancel](#workspacefilescancel)
 - [workspace.files.chunk](#workspacefileschunk)
+- [workspace.files.create](#workspacefilescreate)
 - [workspace.files.finish](#workspacefilesfinish)
 - [workspace.files.list](#workspacefileslist)
 - [workspace.files.mkdir](#workspacefilesmkdir)
@@ -7905,6 +7906,35 @@ Parameters: [BrowserFilesChunkParams](protocol.md#browserfileschunkparams).
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 Result: [BrowserFilesPosition](protocol.md#browserfilesposition).
+
+## workspace.files.create
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.WorkspaceFilesCreate> = {
+    assignment: 'YOUR_ASSIGNMENT',
+    data: 'YOUR_DATA',
+    path: 'YOUR_PATH',
+};
+const result: ResultOf<typeof Method.WorkspaceFilesCreate> = await client.call(
+    Method.WorkspaceFilesCreate,
+    params,
+);
+```
+
+Parameters: [BrowserFilesCreateParams](protocol.md#browserfilescreateparams).
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `data`        | Yes      | `string`                                                 | Standard base64 containing one to 131072 bytes.                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `path`        | Yes      | `string`                                                 |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+
+Result: [BrowserFilesDone](protocol.md#browserfilesdone).
 
 ## workspace.files.finish
 

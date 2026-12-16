@@ -4861,6 +4861,22 @@ export function workspaceFilesChunkResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `workspace.files.create`. */
+export function workspaceFilesCreateParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/workspace.files.create/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `workspace.files.create`. */
+export function workspaceFilesCreateResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/workspace.files.create/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `workspace.files.finish`. */
 export function workspaceFilesFinishParams(value: unknown): boolean {
     return validator.validate(

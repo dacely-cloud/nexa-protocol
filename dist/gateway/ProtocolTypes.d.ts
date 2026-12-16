@@ -87,7 +87,7 @@ import type { WorkflowModelsPage, WorkflowModelsRequest } from '../workflows/Wor
 import type { WorkflowReceipt } from '../workflows/WorkflowPrimitives.js';
 import type { WorkflowCatalog, WorkflowCreateRequest, WorkflowDeleteReceipt, WorkflowDeleteRequest, WorkflowListRequest, WorkflowManifestPage, WorkflowReadRequest, WorkflowRecordPage, WorkflowRecordRequest, WorkflowRecordsPage, WorkflowRecordsRequest, WorkflowSaveRequest, WorkflowValidateRequest } from '../workflows/WorkflowRequests.js';
 import type { WorkflowListPage } from '../workflows/WorkflowTypes.js';
-import type { BrowserFilesChunkParams, BrowserFilesDone, BrowserFilesListParams, BrowserFilesPage, BrowserFilesPosition, BrowserFilesRead, BrowserFilesReadParams, BrowserFilesRenameParams, BrowserFilesStartParams, BrowserFilesTarget, BrowserFilesUpload, BrowserFilesUploadParams } from '../workspace/BrowserFilesTypes.js';
+import type { BrowserFilesChunkParams, BrowserFilesDone, BrowserFilesListParams, BrowserFilesPage, BrowserFilesPosition, BrowserFilesRead, BrowserFilesReadParams, BrowserFilesRenameParams, BrowserFilesCreateParams, BrowserFilesStartParams, BrowserFilesTarget, BrowserFilesUpload, BrowserFilesUploadParams } from '../workspace/BrowserFilesTypes.js';
 import type { Workspace, WorkspacePage } from '../workspace/Types.js';
 import type { WorkspaceDescription } from '../workspace/WorkspaceManagerTypes.js';
 import type { BackgroundProcess, BackgroundProcessLog, BackgroundProcessRef, ProcessInput, ProcessLogRef, ProcessResize } from './BackgroundProcessTypes.js';
@@ -1164,6 +1164,11 @@ export interface GatewayMethods {
     readonly 'workspace.files.read': {
         readonly params: BrowserFilesReadParams;
         readonly result: BrowserFilesRead;
+    };
+    /** Publish a small file atomically without replacing an existing entry. */
+    readonly 'workspace.files.create': {
+        readonly params: BrowserFilesCreateParams;
+        readonly result: BrowserFilesDone;
     };
     /** Confined managed workspace browser operation. */
     readonly 'workspace.files.start': {

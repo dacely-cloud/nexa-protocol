@@ -354,6 +354,7 @@ import type {
     BrowserFilesRead,
     BrowserFilesReadParams,
     BrowserFilesRenameParams,
+    BrowserFilesCreateParams,
     BrowserFilesStartParams,
     BrowserFilesTarget,
     BrowserFilesUpload,
@@ -1511,6 +1512,11 @@ export interface GatewayMethods {
     readonly 'workspace.files.read': {
         readonly params: BrowserFilesReadParams;
         readonly result: BrowserFilesRead;
+    };
+    /** Publish a small file atomically without replacing an existing entry. */
+    readonly 'workspace.files.create': {
+        readonly params: BrowserFilesCreateParams;
+        readonly result: BrowserFilesDone;
     };
     /** Confined managed workspace browser operation. */
     readonly 'workspace.files.start': {

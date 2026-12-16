@@ -3773,6 +3773,30 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        BrowserFilesCreateParams: {
+            description: 'Create one new regular file. ZIP extraction and larger files use staged uploads.',
+            properties: {
+                assignment: {
+                    type: 'string',
+                },
+                data: {
+                    description: 'Standard base64 containing one to 131072 bytes.',
+                    type: 'string',
+                },
+                location: {
+                    $ref: '#/definitions/BrowserFilesLocation',
+                },
+                path: {
+                    type: 'string',
+                },
+                workspaceId: {
+                    description: 'An owned Chat/project workspace ID, never an absolute filesystem path.',
+                    type: 'string',
+                },
+            },
+            required: ['assignment', 'data', 'path'],
+            type: 'object',
+        },
         BrowserFilesDone: {
             description: 'Publication succeeds only after the complete new file or directory is committed.',
             properties: {
@@ -23191,6 +23215,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'workspace.files.create': {
+                    description: 'Publish a small file atomically without replacing an existing entry.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/BrowserFilesCreateParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/BrowserFilesDone',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workspace.files.finish': {
                     description: 'Confined managed workspace browser operation.',
                     properties: {
@@ -23646,6 +23683,7 @@ export const schema = {
                 'workflows.validate',
                 'workspace.files.cancel',
                 'workspace.files.chunk',
+                'workspace.files.create',
                 'workspace.files.finish',
                 'workspace.files.list',
                 'workspace.files.mkdir',

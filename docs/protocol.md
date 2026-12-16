@@ -2062,6 +2062,20 @@ One acknowledged slice; retries must contain the same bytes at the same offset.
 | `uploadId`    | Yes      | `string`                                                 |                                                                        |
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
+## BrowserFilesCreateParams
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+Create one new regular file. ZIP extraction and larger files use staged uploads.
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `data`        | Yes      | `string`                                                 | Standard base64 containing one to 131072 bytes.                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `path`        | Yes      | `string`                                                 |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+
 ## BrowserFilesDone
 
 Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
@@ -11429,6 +11443,7 @@ Every gateway method with its params and result; the method name is the key.
 | `workflows.validate`                  | Yes      | Object (fields below) |                                                                                                        |
 | `workspace.files.cancel`              | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.chunk`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
+| `workspace.files.create`              | Yes      | Object (fields below) | Publish a small file atomically without replacing an existing entry.                                   |
 | `workspace.files.finish`              | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.list`                | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.mkdir`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
@@ -13501,6 +13516,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [BrowserFilesChunkParams](protocol.md#browserfileschunkparams) |             |
 | `result` | Yes      | [BrowserFilesPosition](protocol.md#browserfilesposition)       |             |
+
+**workspace.files.create**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [BrowserFilesCreateParams](protocol.md#browserfilescreateparams) |             |
+| `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)                 |             |
 
 **workspace.files.finish**
 

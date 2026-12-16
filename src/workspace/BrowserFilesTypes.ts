@@ -40,6 +40,15 @@ export interface BrowserFilesReadParams extends BrowserFilesTarget {
     readonly revision?: string;
 }
 
+/** Bounded so the encoded payload and path fit one isolated filesystem request. */
+export const browserFilesCreateBytes = 131072;
+
+/** Create one new regular file. ZIP extraction and larger files use staged uploads. */
+export interface BrowserFilesCreateParams extends BrowserFilesTarget {
+    /** Standard base64 containing one to 131072 bytes. */
+    readonly data: string;
+}
+
 /** Uploads publish a new file or extract a ZIP into a new directory, without replacing existing data. */
 export interface BrowserFilesStartParams extends BrowserFilesTarget {
     readonly byteLength: string;

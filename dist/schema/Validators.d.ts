@@ -1247,6 +1247,10 @@ export declare function workspaceFilesCancelResult(value: unknown): boolean;
 export declare function workspaceFilesChunkParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.chunk`. */
 export declare function workspaceFilesChunkResult(value: unknown): boolean;
+/** Validates the params of `workspace.files.create`. */
+export declare function workspaceFilesCreateParams(value: unknown): boolean;
+/** Validates the result of `workspace.files.create`. */
+export declare function workspaceFilesCreateResult(value: unknown): boolean;
 /** Validates the params of `workspace.files.finish`. */
 export declare function workspaceFilesFinishParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.finish`. */
