@@ -1689,14 +1689,6 @@ export function robloxTelemetryProjectsParams(value) {
 export function robloxTelemetryProjectsResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.telemetry.projects/properties/result', value);
 }
-/** Validates the params of `self.emotions`. */
-export function selfEmotionsParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/self.emotions/properties/params', value);
-}
-/** Validates the result of `self.emotions`. */
-export function selfEmotionsResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/self.emotions/properties/result', value);
-}
 /** Validates the params of `sessions.delete`. */
 export function sessionsDeleteParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.delete/properties/params', value);

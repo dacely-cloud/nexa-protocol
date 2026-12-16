@@ -3325,22 +3325,6 @@ export function robloxTelemetryProjectsResult(value: unknown): boolean {
     );
 }
 
-/** Validates the params of `self.emotions`. */
-export function selfEmotionsParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/self.emotions/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `self.emotions`. */
-export function selfEmotionsResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/self.emotions/properties/result',
-        value,
-    );
-}
-
 /** Validates the params of `sessions.delete`. */
 export function sessionsDeleteParams(value: unknown): boolean {
     return validator.validate(

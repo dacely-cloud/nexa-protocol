@@ -384,8 +384,6 @@ export declare enum Method {
     RobloxTelemetryPerformance = "roblox.telemetry.performance",
     /** Calls `roblox.telemetry.projects`. */
     RobloxTelemetryProjects = "roblox.telemetry.projects",
-    /** Calls `self.emotions`. */
-    SelfEmotions = "self.emotions",
     /** Calls `sessions.delete`. */
     SessionsDelete = "sessions.delete",
     /** Calls `sessions.download`. */

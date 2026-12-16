@@ -18748,177 +18748,6 @@ export const schema: Schema = {
             enum: ['ask', 'full', 'off', 'on'],
             type: 'string',
         },
-        EmotionMood: {
-            description:
-                'A slower mood can outlast the immediate reaction.\nUI label derived from the current mood dimensions.',
-            enum: ['engaged', 'guarded', 'low', 'steady', 'warm'],
-            type: 'string',
-        },
-        EmotionVector: {
-            additionalProperties: false,
-            description: 'Immediate functional emotions, with intensities in [0, 1].',
-            properties: {
-                concern: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                curiosity: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                frustration: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                gratitude: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                hurt: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                joy: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-            },
-            required: ['concern', 'curiosity', 'frustration', 'gratitude', 'hurt', 'joy'],
-            type: 'object',
-        },
-        EmotionalAwareness: {
-            additionalProperties: false,
-            description:
-                'Readable self-model makes the functional claims and their limits explicit.',
-            properties: {
-                description: {
-                    type: 'string',
-                },
-                kind: {
-                    const: 'functional',
-                    type: 'string',
-                },
-                subjectiveExperience: {
-                    const: 'unverified',
-                    type: 'string',
-                },
-                values: {
-                    items: {
-                        type: 'string',
-                    },
-                    type: 'array',
-                },
-            },
-            required: ['description', 'kind', 'subjectiveExperience', 'values'],
-            type: 'object',
-        },
-        EmotionalReadMethod: {
-            description:
-                'Account-scoped emotional introspection contract shared by the gateway and generated transport.',
-            properties: {
-                params: {
-                    $ref: '#/definitions/EmotionalReadParams',
-                },
-                result: {
-                    $ref: '#/definitions/EmotionalSnapshot',
-                },
-            },
-            required: ['params', 'result'],
-            type: 'object',
-        },
-        EmotionalReadParams: {
-            additionalProperties: false,
-            description:
-                'A browser selects an agent, but the gateway always supplies the authenticated user.',
-            properties: {
-                agentId: {
-                    maxLength: 256,
-                    minLength: 1,
-                    type: 'string',
-                },
-            },
-            type: 'object',
-        },
-        EmotionalRelationship: {
-            additionalProperties: false,
-            description:
-                'Relational trust is social familiarity and never a security or authorization score.',
-            properties: {
-                caution: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                trust: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                warmth: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-            },
-            required: ['caution', 'trust', 'warmth'],
-            type: 'object',
-        },
-        EmotionalSnapshot: {
-            additionalProperties: false,
-            description:
-                'The transport exposes current expression and relationship scores without personal memory records.',
-            properties: {
-                agentId: {
-                    type: 'string',
-                },
-                asOf: {
-                    type: 'string',
-                },
-                awareness: {
-                    $ref: '#/definitions/EmotionalAwareness',
-                },
-                emotions: {
-                    $ref: '#/definitions/EmotionVector',
-                },
-                mood: {
-                    $ref: '#/definitions/EmotionMood',
-                },
-                moodEnergy: {
-                    maximum: 1,
-                    minimum: 0,
-                    type: 'number',
-                },
-                moodValence: {
-                    maximum: 1,
-                    minimum: -1,
-                    type: 'number',
-                },
-                towardUser: {
-                    $ref: '#/definitions/EmotionalRelationship',
-                },
-                updatedAt: {
-                    type: 'string',
-                },
-            },
-            required: [
-                'agentId',
-                'asOf',
-                'awareness',
-                'emotions',
-                'mood',
-                'moodEnergy',
-                'moodValence',
-                'towardUser',
-                'updatedAt',
-            ],
-            type: 'object',
-        },
         EnvironmentPreparationEvent: {
             description:
                 'Ordered controller-authored presentation; guest command output is never progress text.',
@@ -22794,20 +22623,6 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'self.emotions': {
-                    description:
-                        'Account-scoped emotional introspection contract shared by the gateway and generated transport.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/EmotionalReadParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/EmotionalSnapshot',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
                 'sessions.delete': {
                     properties: {
                         params: {
@@ -24409,7 +24224,6 @@ export const schema: Schema = {
                 'roblox.telemetry.funnel',
                 'roblox.telemetry.performance',
                 'roblox.telemetry.projects',
-                'self.emotions',
                 'sessions.delete',
                 'sessions.download',
                 'sessions.files',

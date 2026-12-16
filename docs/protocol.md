@@ -10490,93 +10490,6 @@ Running OUTSIDE the sandbox at all. A separate axis from the approval mode.
 
 Type: `"ask"` / `"full"` / `"off"` / `"on"`.
 
-## EmotionMood
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-A slower mood can outlast the immediate reaction.
-
-Type: `"engaged"` / `"guarded"` / `"low"` / `"steady"` / `"warm"`.
-
-## EmotionVector
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-Immediate functional emotions, with intensities in [0, 1].
-
-| Field         | Required | Type     | Description |
-| ------------- | -------- | -------- | ----------- |
-| `concern`     | Yes      | `number` |             |
-| `curiosity`   | Yes      | `number` |             |
-| `frustration` | Yes      | `number` |             |
-| `gratitude`   | Yes      | `number` |             |
-| `hurt`        | Yes      | `number` |             |
-| `joy`         | Yes      | `number` |             |
-
-## EmotionalAwareness
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-Readable self-model makes the functional claims and their limits explicit.
-
-| Field                  | Required | Type              | Description |
-| ---------------------- | -------- | ----------------- | ----------- |
-| `description`          | Yes      | `string`          |             |
-| `kind`                 | Yes      | `"functional"`    |             |
-| `subjectiveExperience` | Yes      | `"unverified"`    |             |
-| `values`               | Yes      | Array of `string` |             |
-
-## EmotionalReadMethod
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-Account-scoped emotional introspection contract shared by the gateway and generated transport.
-
-| Field    | Required | Type                                                   | Description |
-| -------- | -------- | ------------------------------------------------------ | ----------- |
-| `params` | Yes      | [EmotionalReadParams](protocol.md#emotionalreadparams) |             |
-| `result` | Yes      | [EmotionalSnapshot](protocol.md#emotionalsnapshot)     |             |
-
-## EmotionalReadParams
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-A browser selects an agent, but the gateway always supplies the authenticated user.
-
-| Field     | Required | Type     | Description |
-| --------- | -------- | -------- | ----------- |
-| `agentId` | No       | `string` |             |
-
-## EmotionalRelationship
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-Relational trust is social familiarity and never a security or authorization score.
-
-| Field     | Required | Type     | Description |
-| --------- | -------- | -------- | ----------- |
-| `caution` | Yes      | `number` |             |
-| `trust`   | Yes      | `number` |             |
-| `warmth`  | Yes      | `number` |             |
-
-## EmotionalSnapshot
-
-Module: `nexa-protocol/self/EmotionTypes.js`.
-
-The transport exposes current expression and relationship scores without personal memory records.
-
-| Field         | Required | Type                                                       | Description |
-| ------------- | -------- | ---------------------------------------------------------- | ----------- |
-| `agentId`     | Yes      | `string`                                                   |             |
-| `asOf`        | Yes      | `string`                                                   |             |
-| `awareness`   | Yes      | [EmotionalAwareness](protocol.md#emotionalawareness)       |             |
-| `emotions`    | Yes      | [EmotionVector](protocol.md#emotionvector)                 |             |
-| `mood`        | Yes      | [EmotionMood](protocol.md#emotionmood)                     |             |
-| `moodEnergy`  | Yes      | `number`                                                   |             |
-| `moodValence` | Yes      | `number`                                                   |             |
-| `towardUser`  | Yes      | [EmotionalRelationship](protocol.md#emotionalrelationship) |             |
-| `updatedAt`   | Yes      | `string`                                                   |             |
-
 ## EnvironmentPreparationEvent
 
 Module: `nexa-protocol/dataplane/EnvironmentPreparationTypes.js`.
@@ -11347,7 +11260,6 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.projects`           | Yes      | Object (fields below) |                                                                                                        |
-| `self.emotions`                       | Yes      | Object (fields below) | Account-scoped emotional introspection contract shared by the gateway and generated transport.         |
 | `sessions.delete`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.download`                   | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.files`                      | Yes      | Object (fields below) |                                                                                                        |
@@ -12844,13 +12756,6 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | --------------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)        |             |
 | `result` | Yes      | Array of [TelemetryProject](protocol.md#telemetryproject) |             |
-
-**self.emotions**
-
-| Field    | Required | Type                                                   | Description |
-| -------- | -------- | ------------------------------------------------------ | ----------- |
-| `params` | Yes      | [EmotionalReadParams](protocol.md#emotionalreadparams) |             |
-| `result` | Yes      | [EmotionalSnapshot](protocol.md#emotionalsnapshot)     |             |
 
 **sessions.delete**
 

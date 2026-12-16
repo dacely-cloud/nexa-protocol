@@ -231,7 +231,6 @@ import type { FunnelReport } from '../roblox/telemetry/FunnelTypes.js';
 import type { PerformanceReport } from '../roblox/telemetry/PerformanceTypes.js';
 import type { TelemetryProject } from '../roblox/telemetry/StoreTypes.js';
 import type { Job } from '../scheduler/Types.js';
-import type { EmotionalReadMethod } from '../self/EmotionTypes.js';
 import type { Session } from '../session/SessionTypes.js';
 import type { GraphValidation } from '../workflows/GraphTypes.js';
 import type {
@@ -1093,8 +1092,6 @@ export interface GatewayMethods {
     readonly 'environment.admin.operation': VmAdministrationOperationMethod;
     /** Exact observed generations and stable request IDs protect administrative lifecycle operations. */
     readonly 'environment.admin.mutate': VmAdministrationMutateMethod;
-    /** Private emotional state toward the authenticated caller; no user selector is accepted. */
-    readonly 'self.emotions': EmotionalReadMethod;
     readonly 'design.create': DesignCreateMethod;
     readonly 'design.duplicate': DesignDuplicateMethod;
     readonly 'design.import': DesignImportMethod;
