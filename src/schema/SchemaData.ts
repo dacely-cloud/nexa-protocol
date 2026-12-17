@@ -36704,6 +36704,11 @@ export const schema: Schema = {
                 providerId: {
                     type: 'string',
                 },
+                siteId: {
+                    description:
+                        'Assigned Compute site when recorded by the controller, independent of gateway location.',
+                    type: 'string',
+                },
                 userId: {
                     type: 'string',
                 },
@@ -36723,6 +36728,14 @@ export const schema: Schema = {
                 },
                 observedAtMs: {
                     type: 'string',
+                },
+                providers: {
+                    description:
+                        'Configured provider scopes, including those with no accounts on this page.',
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
                 },
                 resources: {
                     $ref: '#/definitions/VmUsageNetworkResources',

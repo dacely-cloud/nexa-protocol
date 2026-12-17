@@ -12,6 +12,8 @@ export interface VmUsageNetworkTotals {
 /** One passive account observation contains no host route, native authority or guest credential. */
 export interface VmUsageNetworkRow {
     readonly providerId: string;
+    /** Assigned Compute site when recorded by the controller, independent of gateway location. */
+    readonly siteId?: string;
     readonly userId: string;
     readonly environment: VmUsageEnvironment;
 }
@@ -44,6 +46,8 @@ export interface VmUsageNetworkHostResources {
 /** A bounded page and full-network totals retain the source's observation time. */
 export interface VmUsageNetworkSnapshot {
     readonly observedAtMs: string;
+    /** Configured provider scopes, including those with no accounts on this page. */
+    readonly providers?: readonly string[];
     readonly totals: VmUsageNetworkTotals;
     /** Absent while older Compute controllers or gateways are in service. */
     readonly resources?: VmUsageNetworkResources;

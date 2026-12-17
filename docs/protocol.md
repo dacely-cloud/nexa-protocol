@@ -19920,11 +19920,12 @@ Module: `nexa-protocol/dataplane/VmUsageNetworkTypes.js`.
 
 One passive account observation contains no host route, native authority or guest credential.
 
-| Field         | Required | Type                                                 | Description |
-| ------------- | -------- | ---------------------------------------------------- | ----------- |
-| `environment` | Yes      | [VmUsageEnvironment](protocol.md#vmusageenvironment) |             |
-| `providerId`  | Yes      | `string`                                             |             |
-| `userId`      | Yes      | `string`                                             |             |
+| Field         | Required | Type                                                 | Description                                                                             |
+| ------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `environment` | Yes      | [VmUsageEnvironment](protocol.md#vmusageenvironment) |                                                                                         |
+| `providerId`  | Yes      | `string`                                             |                                                                                         |
+| `siteId`      | No       | `string`                                             | Assigned Compute site when recorded by the controller, independent of gateway location. |
+| `userId`      | Yes      | `string`                                             |                                                                                         |
 
 ## VmUsageNetworkSnapshot
 
@@ -19932,14 +19933,15 @@ Module: `nexa-protocol/dataplane/VmUsageNetworkTypes.js`.
 
 A bounded page and full-network totals retain the source's observation time.
 
-| Field           | Required | Type                                                                   | Description                                                        |
-| --------------- | -------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `hostResources` | No       | [VmUsageNetworkHostResources](protocol.md#vmusagenetworkhostresources) |                                                                    |
-| `nextCursor`    | Yes      | `null,string`                                                          |                                                                    |
-| `observedAtMs`  | Yes      | `string`                                                               |                                                                    |
-| `resources`     | No       | [VmUsageNetworkResources](protocol.md#vmusagenetworkresources)         | Absent while older Compute controllers or gateways are in service. |
-| `rows`          | Yes      | Array of [VmUsageNetworkRow](protocol.md#vmusagenetworkrow)            |                                                                    |
-| `totals`        | Yes      | [VmUsageNetworkTotals](protocol.md#vmusagenetworktotals)               |                                                                    |
+| Field           | Required | Type                                                                   | Description                                                                |
+| --------------- | -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `hostResources` | No       | [VmUsageNetworkHostResources](protocol.md#vmusagenetworkhostresources) |                                                                            |
+| `nextCursor`    | Yes      | `null,string`                                                          |                                                                            |
+| `observedAtMs`  | Yes      | `string`                                                               |                                                                            |
+| `providers`     | No       | Array of `string`                                                      | Configured provider scopes, including those with no accounts on this page. |
+| `resources`     | No       | [VmUsageNetworkResources](protocol.md#vmusagenetworkresources)         | Absent while older Compute controllers or gateways are in service.         |
+| `rows`          | Yes      | Array of [VmUsageNetworkRow](protocol.md#vmusagenetworkrow)            |                                                                            |
+| `totals`        | Yes      | [VmUsageNetworkTotals](protocol.md#vmusagenetworktotals)               |                                                                            |
 
 ## VmUsageNetworkTotals
 
