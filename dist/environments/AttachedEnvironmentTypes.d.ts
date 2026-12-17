@@ -128,9 +128,9 @@ export interface AttachEnvironmentParams {
     /** Scoped owner can extract bounded text from an authorized legacy Excel workbook. */
     readonly excelText?: true;
     /**
-     * Linux owner offers Nexa's preinstalled Rustudio at /usr/local/bin/rustudio with
-     * /usr/bin/python3 and ordinary workspace file and command operations. Send only
-     * with `attachedRobloxStudio`. Each replica requires its own opt-in and its source's.
+     * Linux owner offers Nexa's preinstalled Roblox editor at
+     * /usr/local/bin/nexa-roblox-editor with /usr/bin/python3 and ordinary workspace file
+     * and command operations. Send only with `attachedRobloxStudio`. Each replica requires its own opt-in and its source's.
      * Account access and publication are separate permissions.
      */
     readonly robloxStudio?: true;

@@ -180,7 +180,7 @@ export interface GatewayFeatures {
     readonly attachedExcelText?: true;
     /** An attachment owner may expose named MCP servers for tool discovery and calls. */
     readonly attachedMcp?: true;
-    /** Linux attachments may offer their preinstalled Nexa Rustudio runtime. */
+    /** Linux attachments may offer their preinstalled Nexa Roblox editor. */
     readonly attachedRobloxStudio?: true;
     /** Attached environments may declare `roots`, the directories the agent's file tools may use. */
     readonly attachedRoots?: true;

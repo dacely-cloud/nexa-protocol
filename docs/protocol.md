@@ -997,7 +997,7 @@ Describes an environment to attach.
 | `replicaOf`           | No       | `string`                                                                | Set when attaching a replica: the id of the environment it was replicated from, attached on     |
 | `replicaReservations` | No       | `true`                                                                  | May retain a single-use sibling snapshot. Requires replication and attachedReplicaReservations. |
 | `replication`         | No       | `"filesystem-v1"`                                                       | The host can answer `replicate`, `promote` and `discard` for this environment under this        |
-| `robloxStudio`        | No       | `true`                                                                  | Linux owner offers Nexa's preinstalled Rustudio at /usr/local/bin/rustudio with                 |
+| `robloxStudio`        | No       | `true`                                                                  | Linux owner offers Nexa's preinstalled Roblox editor at                                         |
 | `root`                | Yes      | `string`                                                                | Absolute path of the working directory tools start in.                                          |
 | `roots`               | No       | Array of [AttachedEnvironmentRoot](protocol.md#attachedenvironmentroot) | Every directory the agent's file tools may use, when it is more than `root` alone. `root`       |
 | `verification`        | No       | `"process-tree-v1"`                                                     | Private responder capability. Send only when the gateway advertises scoped execution.           |
@@ -4955,7 +4955,7 @@ IDs cannot override the authenticated account.
 
 Optional host-operation behaviour a connector supports beyond the base contract.
 
-Type: `"process-output-wait"` / `"process-output-wide"` / `"process-stdio-channel"`.
+Type: `"process-output-wait"` / `"process-output-wide"`.
 
 ## ConnectorHostInventoryView
 
@@ -11010,7 +11010,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                |
 | `attachedReplicaReservations`  | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.        |
 | `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
-| `attachedRobloxStudio`         | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Rustudio runtime.                          |
+| `attachedRobloxStudio`         | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Roblox editor.                             |
 | `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.     |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
 | `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |

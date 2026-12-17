@@ -2318,7 +2318,7 @@ export const schema: Schema = {
                 robloxStudio: {
                     const: true,
                     description:
-                        "Linux owner offers Nexa's preinstalled Rustudio at /usr/local/bin/rustudio with\n/usr/bin/python3 and ordinary workspace file and command operations. Send only\nwith `attachedRobloxStudio`. Each replica requires its own opt-in and its source's.\nAccount access and publication are separate permissions.",
+                        "Linux owner offers Nexa's preinstalled Roblox editor at\n/usr/local/bin/nexa-roblox-editor with /usr/bin/python3 and ordinary workspace file\nand command operations. Send only with `attachedRobloxStudio`. Each replica requires its own opt-in and its source's.\nAccount access and publication are separate permissions.",
                     type: 'boolean',
                 },
                 root: {
@@ -9324,7 +9324,7 @@ export const schema: Schema = {
         ConnectorHostCapability: {
             description:
                 'Optional host-operation behaviour a connector supports beyond the base contract.\nAllowed values derive from the current runtime mapping.',
-            enum: ['process-output-wait', 'process-output-wide', 'process-stdio-channel'],
+            enum: ['process-output-wait', 'process-output-wide'],
             type: 'string',
         },
         ConnectorHostInventoryView: {
@@ -19779,7 +19779,7 @@ export const schema: Schema = {
                 attachedRobloxStudio: {
                     const: true,
                     description:
-                        'Linux attachments may offer their preinstalled Nexa Rustudio runtime.',
+                        'Linux attachments may offer their preinstalled Nexa Roblox editor.',
                     type: 'boolean',
                 },
                 attachedRoots: {
