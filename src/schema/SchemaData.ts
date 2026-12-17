@@ -11075,6 +11075,11 @@ export const schema: Schema = {
                     const: 'complete',
                     type: 'string',
                 },
+                transfer: {
+                    $ref: '#/definitions/DataUploadTransfer',
+                    description:
+                        'Present while bytes are still accepted and the gateway serves direct HTTP parts.',
+                },
             },
             required: [
                 'byteLength',
@@ -11121,6 +11126,11 @@ export const schema: Schema = {
                 },
                 state: {
                     $ref: '#/definitions/ConversationDataUploadState',
+                },
+                transfer: {
+                    $ref: '#/definitions/DataUploadTransfer',
+                    description:
+                        'Present while bytes are still accepted and the gateway serves direct HTTP parts.',
                 },
             },
             required: ['byteLength', 'context', 'filename', 'id', 'offset', 'state'],
@@ -11644,7 +11654,8 @@ export const schema: Schema = {
             additionalProperties: false,
         },
         DataUploadPosition: {
-            description: 'The durable position acknowledged after one bounded upload chunk.',
+            description:
+                'The durable position acknowledged after one bounded upload chunk or HTTP part.',
             properties: {
                 id: {
                     type: 'string',
@@ -11882,6 +11893,45 @@ export const schema: Schema = {
                 },
             },
             required: ['context', 'kind'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadTransfer: {
+            description:
+                "Direct HTTP transfer of one upload's bytes, authorized by a short-lived capability.",
+            properties: {
+                capability: {
+                    description:
+                        'Opaque credential bound to this upload, its account and its byte count.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{32,1024}$',
+                },
+                expiresAtMs: {
+                    description:
+                        'When the capability stops being accepted, in decimal milliseconds since the Unix epoch.',
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,15}$',
+                },
+                parallelParts: {
+                    description: 'Parts a client may send at the same time.',
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 16,
+                },
+                partBytes: {
+                    description: 'Largest part body the gateway accepts, as a decimal byte count.',
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,11}$',
+                },
+                path: {
+                    description:
+                        "Gateway path of the upload's part endpoint, without its offset segment.",
+                    type: 'string',
+                    pattern:
+                        '^/v1/uploads/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
+                },
+            },
+            required: ['capability', 'expiresAtMs', 'parallelParts', 'partBytes', 'path'],
             type: 'object',
             additionalProperties: false,
         },
@@ -19872,6 +19922,12 @@ export const schema: Schema = {
                         type: 'string',
                     },
                     type: 'array',
+                },
+                httpDataUploads: {
+                    const: true,
+                    description:
+                        'Started conversation uploads may carry a direct HTTP transfer for their bytes.',
+                    type: 'boolean',
                 },
                 jsonReplies: {
                     const: true,
@@ -41754,6 +41810,9 @@ export const schema: Schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
+        dataUploadPosition: {
+            $ref: '#/definitions/DataUploadPosition',
+        },
         environmentRequest: {
             $ref: '#/definitions/AttachedEnvironmentRequestData',
         },
@@ -41856,6 +41915,7 @@ export const schema: Schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
+        'dataUploadPosition',
         'environmentRequest',
         'error',
         'historyRecord',

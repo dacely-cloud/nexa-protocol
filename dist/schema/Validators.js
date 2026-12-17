@@ -31,6 +31,10 @@ export function changed(value) {
 export function conversationShareDescriptor(value) {
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
 }
+/** Validates a dataUploadPosition payload and narrows it to its declared type. */
+export function dataUploadPosition(value) {
+    return validator.validate('#/definitions/DataUploadPosition', value);
+}
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export function environmentRequest(value) {
     return validator.validate('#/definitions/AttachedEnvironmentRequestData', value);

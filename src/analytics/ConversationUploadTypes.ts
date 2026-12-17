@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
 import type { DataUploadContext } from './DataUploadTargetTypes.js';
-import type { DataUpload } from './DataUploadTypes.js';
+import type { DataUpload, DataUploadTransfer } from './DataUploadTypes.js';
 
 /** Observation state controls recovery; a completed or uncertain original never restarts receiving bytes. */
 export const ConversationDataUploadState = {
@@ -22,6 +22,8 @@ export interface ConversationDataUpload extends DataUpload {
     readonly context: DataUploadContext;
     readonly offset: string;
     readonly state: ConversationDataUploadState;
+    /** Present while bytes are still accepted and the gateway serves direct HTTP parts. */
+    readonly transfer?: DataUploadTransfer;
 }
 
 /** Completed files remain opaque source references, with a display path only after verified delivery. */

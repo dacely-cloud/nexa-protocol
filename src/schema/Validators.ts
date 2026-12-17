@@ -7,6 +7,7 @@ import { ConnectorInstructionsChecks } from './ConnectorInstructionsChecks.js';
 import { SchemaValidator } from './Schema.js';
 import { schema } from './SchemaData.js';
 import type { AgileChanged } from '../agile/interface/AgileView.js';
+import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type {
@@ -82,6 +83,11 @@ export function changed(value: unknown): value is ChangedData {
 /** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
 export function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor {
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
+}
+
+/** Validates a dataUploadPosition payload and narrows it to its declared type. */
+export function dataUploadPosition(value: unknown): value is DataUploadPosition {
+    return validator.validate('#/definitions/DataUploadPosition', value);
 }
 
 /** Validates a environmentRequest payload and narrows it to its declared type. */

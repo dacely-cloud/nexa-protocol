@@ -5823,17 +5823,18 @@ Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
 
 Completed files remain opaque source references, with a display path only after verified delivery.
 
-| Field        | Required | Type                                               | Description                                                                        |
-| ------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                           |                                                                                    |
-| `chunkBytes` | No       | `string`                                           | Maximum binary chunk size supported by this upload host; absent on older gateways. |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |                                                                                    |
-| `filename`   | Yes      | `string`                                           |                                                                                    |
-| `id`         | Yes      | `string`                                           |                                                                                    |
-| `offset`     | Yes      | `string`                                           |                                                                                    |
-| `path`       | Yes      | `string`                                           |                                                                                    |
-| `sha256`     | Yes      | `null,string`                                      |                                                                                    |
-| `state`      | Yes      | `"complete"`                                       |                                                                                    |
+| Field        | Required | Type                                                 | Description                                                                        |
+| ------------ | -------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                             |                                                                                    |
+| `chunkBytes` | No       | `string`                                             | Maximum binary chunk size supported by this upload host; absent on older gateways. |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)   |                                                                                    |
+| `filename`   | Yes      | `string`                                             |                                                                                    |
+| `id`         | Yes      | `string`                                             |                                                                                    |
+| `offset`     | Yes      | `string`                                             |                                                                                    |
+| `path`       | Yes      | `string`                                             |                                                                                    |
+| `sha256`     | Yes      | `null,string`                                        |                                                                                    |
+| `state`      | Yes      | `"complete"`                                         |                                                                                    |
+| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer) | Present while bytes are still accepted and the gateway serves direct HTTP parts.   |
 
 ## ConversationDataUpload
 
@@ -5850,6 +5851,7 @@ Upload byte admission always returns its exact conversation placement comparison
 | `id`         | Yes      | `string`                                                               |                                                                                    |
 | `offset`     | Yes      | `string`                                                               |                                                                                    |
 | `state`      | Yes      | [ConversationDataUploadState](protocol.md#conversationdatauploadstate) |                                                                                    |
+| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer)                   | Present while bytes are still accepted and the gateway serves direct HTTP parts.   |
 
 ## ConversationDataUploadState
 
@@ -6193,7 +6195,7 @@ Addresses an upload owned by the authenticated principal.
 
 Module: `nexa-protocol/analytics/DataUploadTypes.js`.
 
-The durable position acknowledged after one bounded upload chunk.
+The durable position acknowledged after one bounded upload chunk or HTTP part.
 
 | Field    | Required | Type     | Description |
 | -------- | -------- | -------- | ----------- |
@@ -6374,6 +6376,20 @@ A restricted workspace remains selected until the user explicitly chooses a supp
 | --------- | -------- | -------------------------------------------------- | ----------- |
 | `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
 | `kind`    | Yes      | `"unsupported"`                                    |             |
+
+## DataUploadTransfer
+
+Module: `nexa-protocol/analytics/DataUploadTypes.js`.
+
+Direct HTTP transfer of one upload's bytes, authorized by a short-lived capability.
+
+| Field           | Required | Type      | Description                                                                             |
+| --------------- | -------- | --------- | --------------------------------------------------------------------------------------- |
+| `capability`    | Yes      | `string`  | Opaque credential bound to this upload, its account and its byte count.                 |
+| `expiresAtMs`   | Yes      | `string`  | When the capability stops being accepted, in decimal milliseconds since the Unix epoch. |
+| `parallelParts` | Yes      | `integer` | Parts a client may send at the same time.                                               |
+| `partBytes`     | Yes      | `string`  | Largest part body the gateway accepts, as a decimal byte count.                         |
+| `path`          | Yes      | `string`  | Gateway path of the upload's part endpoint, without its offset segment.                 |
 
 ## DeadLetter
 
@@ -11019,6 +11035,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `designTidyPreview`            | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.             |
 | `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                  |
 | `events`                       | Yes      | Array of `string`                                  |                                                                                                |
+| `httpDataUploads`              | No       | `true`                                             | Started conversation uploads may carry a direct HTTP transfer for their bytes.                 |
 | `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                     |
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
