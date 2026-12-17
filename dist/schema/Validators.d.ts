@@ -615,6 +615,10 @@ export declare function devicesRevokeResult(value: unknown): boolean;
 export declare function environmentAdminFleetParams(value: unknown): boolean;
 /** Validates the result of `environment.admin.fleet`. */
 export declare function environmentAdminFleetResult(value: unknown): boolean;
+/** Validates the params of `environment.admin.hostProvisioning`. */
+export declare function environmentAdminHostProvisioningParams(value: unknown): boolean;
+/** Validates the result of `environment.admin.hostProvisioning`. */
+export declare function environmentAdminHostProvisioningResult(value: unknown): boolean;
 /** Validates the params of `environment.admin.inspect`. */
 export declare function environmentAdminInspectParams(value: unknown): boolean;
 /** Validates the result of `environment.admin.inspect`. */

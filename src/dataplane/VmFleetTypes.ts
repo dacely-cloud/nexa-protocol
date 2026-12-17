@@ -51,6 +51,10 @@ export interface VmFleetHost {
     readonly nodeId: string;
     readonly siteId: string;
     readonly poolId: string;
+    /** Whether new VMs may be assigned to this host under the operator's current switch. */
+    readonly provisioningEnabled?: boolean;
+    /** Whether configured policy permits enabling new assignments on this host. */
+    readonly provisioningAllowed?: boolean;
     readonly hostUse: 'dedicated' | 'cpu-coexist';
     readonly enrollment:
         | 'issued'
@@ -80,4 +84,23 @@ export interface VmFleetPage {
 export interface VmFleetMethod {
     readonly params: VmFleetRequest;
     readonly result: VmFleetPage;
+}
+
+/** The host's confirmed switch controls future VM allocations only. */
+export interface VmHostProvisioningResult {
+    readonly providerId: string;
+    readonly siteId: string;
+    readonly nodeId: string;
+    readonly enabled: boolean;
+}
+
+/** Set an explicit desired state for one enrolled host. Reuse the UUID when retrying. */
+export interface VmHostProvisioningRequest extends VmHostProvisioningResult {
+    readonly requestId: string;
+}
+
+/** Platform administrators can allow or pause new VM assignments within configured host policy. */
+export interface VmHostProvisioningMethod {
+    readonly params: VmHostProvisioningRequest;
+    readonly result: VmHostProvisioningResult;
 }

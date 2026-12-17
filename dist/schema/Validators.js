@@ -1193,6 +1193,14 @@ export function environmentAdminFleetParams(value) {
 export function environmentAdminFleetResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/environment.admin.fleet/properties/result', value);
 }
+/** Validates the params of `environment.admin.hostProvisioning`. */
+export function environmentAdminHostProvisioningParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/environment.admin.hostProvisioning/properties/params', value);
+}
+/** Validates the result of `environment.admin.hostProvisioning`. */
+export function environmentAdminHostProvisioningResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/environment.admin.hostProvisioning/properties/result', value);
+}
 /** Validates the params of `environment.admin.inspect`. */
 export function environmentAdminInspectParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/environment.admin.inspect/properties/params', value);

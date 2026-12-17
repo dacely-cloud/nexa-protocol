@@ -1,6 +1,6 @@
 # RPC reference
 
-All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 299 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 300 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -131,6 +131,7 @@ All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [devices.reject](#devicesreject)
 - [devices.revoke](#devicesrevoke)
 - [environment.admin.fleet](#environmentadminfleet)
+- [environment.admin.hostProvisioning](#environmentadminhostprovisioning)
 - [environment.admin.inspect](#environmentadmininspect)
 - [environment.admin.mutate](#environmentadminmutate)
 - [environment.admin.network](#environmentadminnetwork)
@@ -3680,6 +3681,37 @@ Parameters: [VmFleetRequest](protocol.md#vmfleetrequest).
 | `siteId`     | Yes      | `null,string` |             |
 
 Result: [VmFleetPage](protocol.md#vmfleetpage).
+
+## environment.admin.hostProvisioning
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.EnvironmentAdminHostProvisioning> = {
+    enabled: false,
+    nodeId: 'YOUR_NODEID',
+    providerId: 'YOUR_PROVIDERID',
+    requestId: 'YOUR_REQUESTID',
+    siteId: 'YOUR_SITEID',
+};
+const result: ResultOf<typeof Method.EnvironmentAdminHostProvisioning> = await client.call(
+    Method.EnvironmentAdminHostProvisioning,
+    params,
+);
+```
+
+Parameters: [VmHostProvisioningRequest](protocol.md#vmhostprovisioningrequest).
+
+| Field        | Required | Type      | Description |
+| ------------ | -------- | --------- | ----------- |
+| `enabled`    | Yes      | `boolean` |             |
+| `nodeId`     | Yes      | `string`  |             |
+| `providerId` | Yes      | `string`  |             |
+| `requestId`  | Yes      | `string`  |             |
+| `siteId`     | Yes      | `string`  |             |
+
+Result: [VmHostProvisioningResult](protocol.md#vmhostprovisioningresult).
 
 ## environment.admin.inspect
 

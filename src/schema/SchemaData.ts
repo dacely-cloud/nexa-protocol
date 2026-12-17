@@ -21836,6 +21836,20 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'environment.admin.hostProvisioning': {
+                    description:
+                        'Platform administrators can allow or pause new VM assignments within configured host policy.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VmHostProvisioningRequest',
+                        },
+                        result: {
+                            $ref: '#/definitions/VmHostProvisioningResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'environment.admin.inspect': {
                     description:
                         'Read one managed environment for an explicitly authorized platform operator.',
@@ -24162,6 +24176,7 @@ export const schema: Schema = {
                 'devices.reject',
                 'devices.revoke',
                 'environment.admin.fleet',
+                'environment.admin.hostProvisioning',
                 'environment.admin.inspect',
                 'environment.admin.mutate',
                 'environment.admin.network',
@@ -36198,6 +36213,16 @@ export const schema: Schema = {
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
                     maxLength: 128,
                 },
+                provisioningAllowed: {
+                    description:
+                        'Whether configured policy permits enabling new assignments on this host.',
+                    type: 'boolean',
+                },
+                provisioningEnabled: {
+                    description:
+                        "Whether new VMs may be assigned to this host under the operator's current switch.",
+                    type: 'boolean',
+                },
                 siteId: {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
@@ -36369,6 +36394,78 @@ export const schema: Schema = {
             },
             required: ['freshness', 'observedAtMs', 'residentBytes'],
             type: 'object',
+        },
+        VmHostProvisioningMethod: {
+            description:
+                'Platform administrators can allow or pause new VM assignments within configured host policy.',
+            properties: {
+                params: {
+                    $ref: '#/definitions/VmHostProvisioningRequest',
+                },
+                result: {
+                    $ref: '#/definitions/VmHostProvisioningResult',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
+        },
+        VmHostProvisioningRequest: {
+            description:
+                'Set an explicit desired state for one enrolled host. Reuse the UUID when retrying.',
+            properties: {
+                enabled: {
+                    type: 'boolean',
+                },
+                nodeId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+                providerId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+                requestId: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$',
+                    maxLength: 36,
+                },
+                siteId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+            },
+            required: ['enabled', 'nodeId', 'providerId', 'requestId', 'siteId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VmHostProvisioningResult: {
+            description: "The host's confirmed switch controls future VM allocations only.",
+            properties: {
+                enabled: {
+                    type: 'boolean',
+                },
+                nodeId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+                providerId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+                siteId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                    maxLength: 128,
+                },
+            },
+            required: ['enabled', 'nodeId', 'providerId', 'siteId'],
+            type: 'object',
+            additionalProperties: false,
         },
         VmProcessMemoryGroup: {
             description:

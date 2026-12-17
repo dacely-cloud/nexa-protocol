@@ -263,6 +263,8 @@ export var Method;
     Method["DevicesRevoke"] = "devices.revoke";
     /** Calls `environment.admin.fleet`. */
     Method["EnvironmentAdminFleet"] = "environment.admin.fleet";
+    /** Calls `environment.admin.hostProvisioning`. */
+    Method["EnvironmentAdminHostProvisioning"] = "environment.admin.hostProvisioning";
     /** Calls `environment.admin.inspect`. */
     Method["EnvironmentAdminInspect"] = "environment.admin.inspect";
     /** Calls `environment.admin.mutate`. */

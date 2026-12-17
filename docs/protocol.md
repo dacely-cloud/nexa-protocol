@@ -11198,6 +11198,7 @@ Every gateway method with its params and result; the method name is the key.
 | `devices.reject`                      | Yes      | Object (fields below) |                                                                                                        |
 | `devices.revoke`                      | Yes      | Object (fields below) |                                                                                                        |
 | `environment.admin.fleet`             | Yes      | Object (fields below) | Platform administrator read of an enrolled fleet, including unallocated nodes.                         |
+| `environment.admin.hostProvisioning`  | Yes      | Object (fields below) | Platform administrators can allow or pause new VM assignments within configured host policy.           |
 | `environment.admin.inspect`           | Yes      | Object (fields below) | Read one managed environment for an explicitly authorized platform operator.                           |
 | `environment.admin.mutate`            | Yes      | Object (fields below) | Admit one lifecycle operation without waiting for or claiming native completion.                       |
 | `environment.admin.network`           | Yes      | Object (fields below) | Only freshly verified platform administrators may request network observations.                        |
@@ -12322,6 +12323,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------- | ----------- |
 | `params` | Yes      | [VmFleetRequest](protocol.md#vmfleetrequest) |             |
 | `result` | Yes      | [VmFleetPage](protocol.md#vmfleetpage)       |             |
+
+**environment.admin.hostProvisioning**
+
+| Field    | Required | Type                                                               | Description |
+| -------- | -------- | ------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [VmHostProvisioningRequest](protocol.md#vmhostprovisioningrequest) |             |
+| `result` | Yes      | [VmHostProvisioningResult](protocol.md#vmhostprovisioningresult)   |             |
 
 **environment.admin.inspect**
 
@@ -19654,17 +19662,19 @@ Module: `nexa-protocol/dataplane/VmFleetTypes.js`.
 
 An enrollment can remain visible without a running guest, fresh telemetry, or placement authority.
 
-| Field         | Required | Type                                                                                                                   | Description |
-| ------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `allocation`  | Yes      | [VmFleetAllocation](protocol.md#vmfleetallocation) / `null`                                                            |             |
-| `enrollment`  | Yes      | `"activating"` / `"activation-revoked"` / `"enrolled"` / `"issued"` / `"maintenance"` / `"revalidating"` / `"revoked"` |             |
-| `hardware`    | Yes      | [VmFleetHardware](protocol.md#vmfleethardware) / `null`                                                                |             |
-| `hostUse`     | Yes      | `"cpu-coexist"` / `"dedicated"`                                                                                        |             |
-| `maintenance` | Yes      | `"active"` / `"draining"` / `"qualification-retired"` / `"released"` / `null`                                          |             |
-| `nodeId`      | Yes      | `string`                                                                                                               |             |
-| `placement`   | Yes      | `"maintenance"` / `"registered"` / `"stale"` / `"unavailable"`                                                         |             |
-| `poolId`      | Yes      | `string`                                                                                                               |             |
-| `siteId`      | Yes      | `string`                                                                                                               |             |
+| Field                 | Required | Type                                                                                                                   | Description                                                                       |
+| --------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `allocation`          | Yes      | [VmFleetAllocation](protocol.md#vmfleetallocation) / `null`                                                            |                                                                                   |
+| `enrollment`          | Yes      | `"activating"` / `"activation-revoked"` / `"enrolled"` / `"issued"` / `"maintenance"` / `"revalidating"` / `"revoked"` |                                                                                   |
+| `hardware`            | Yes      | [VmFleetHardware](protocol.md#vmfleethardware) / `null`                                                                |                                                                                   |
+| `hostUse`             | Yes      | `"cpu-coexist"` / `"dedicated"`                                                                                        |                                                                                   |
+| `maintenance`         | Yes      | `"active"` / `"draining"` / `"qualification-retired"` / `"released"` / `null`                                          |                                                                                   |
+| `nodeId`              | Yes      | `string`                                                                                                               |                                                                                   |
+| `placement`           | Yes      | `"maintenance"` / `"registered"` / `"stale"` / `"unavailable"`                                                         |                                                                                   |
+| `poolId`              | Yes      | `string`                                                                                                               |                                                                                   |
+| `provisioningAllowed` | No       | `boolean`                                                                                                              | Whether configured policy permits enabling new assignments on this host.          |
+| `provisioningEnabled` | No       | `boolean`                                                                                                              | Whether new VMs may be assigned to this host under the operator's current switch. |
+| `siteId`              | Yes      | `string`                                                                                                               |                                                                                   |
 
 ## VmFleetMethod
 
@@ -19741,6 +19751,44 @@ Host resident memory includes emulator overhead and is not guest application RAM
 | `freshness`     | Yes      | [VmUsageFreshness](protocol.md#vmusagefreshness) |             |
 | `observedAtMs`  | Yes      | `string`                                         |             |
 | `residentBytes` | Yes      | `string`                                         |             |
+
+## VmHostProvisioningMethod
+
+Module: `nexa-protocol/dataplane/VmFleetTypes.js`.
+
+Platform administrators can allow or pause new VM assignments within configured host policy.
+
+| Field    | Required | Type                                                               | Description |
+| -------- | -------- | ------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [VmHostProvisioningRequest](protocol.md#vmhostprovisioningrequest) |             |
+| `result` | Yes      | [VmHostProvisioningResult](protocol.md#vmhostprovisioningresult)   |             |
+
+## VmHostProvisioningRequest
+
+Module: `nexa-protocol/dataplane/VmFleetTypes.js`.
+
+Set an explicit desired state for one enrolled host. Reuse the UUID when retrying.
+
+| Field        | Required | Type      | Description |
+| ------------ | -------- | --------- | ----------- |
+| `enabled`    | Yes      | `boolean` |             |
+| `nodeId`     | Yes      | `string`  |             |
+| `providerId` | Yes      | `string`  |             |
+| `requestId`  | Yes      | `string`  |             |
+| `siteId`     | Yes      | `string`  |             |
+
+## VmHostProvisioningResult
+
+Module: `nexa-protocol/dataplane/VmFleetTypes.js`.
+
+The host's confirmed switch controls future VM allocations only.
+
+| Field        | Required | Type      | Description |
+| ------------ | -------- | --------- | ----------- |
+| `enabled`    | Yes      | `boolean` |             |
+| `nodeId`     | Yes      | `string`  |             |
+| `providerId` | Yes      | `string`  |             |
+| `siteId`     | Yes      | `string`  |             |
 
 ## VmProcessMemoryGroup
 

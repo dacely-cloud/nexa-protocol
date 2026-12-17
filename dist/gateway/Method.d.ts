@@ -260,6 +260,8 @@ export declare enum Method {
     DevicesRevoke = "devices.revoke",
     /** Calls `environment.admin.fleet`. */
     EnvironmentAdminFleet = "environment.admin.fleet",
+    /** Calls `environment.admin.hostProvisioning`. */
+    EnvironmentAdminHostProvisioning = "environment.admin.hostProvisioning",
     /** Calls `environment.admin.inspect`. */
     EnvironmentAdminInspect = "environment.admin.inspect",
     /** Calls `environment.admin.mutate`. */

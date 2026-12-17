@@ -28,7 +28,7 @@ import type { WorkspacePreferenceGetMethod, WorkspacePreferenceSetMethod } from 
 import type { EnvironmentPrepareMethod, EnvironmentStatusMethod } from '../dataplane/EnvironmentPreparationTypes.js';
 import type { EnvironmentVisitMethod } from '../dataplane/EnvironmentVisitTypes.js';
 import type { VmAdministrationInspectMethod, VmAdministrationOperationMethod, VmAdministrationMutateMethod } from '../dataplane/VmAdministrationTypes.js';
-import type { VmFleetMethod } from '../dataplane/VmFleetTypes.js';
+import type { VmFleetMethod, VmHostProvisioningMethod } from '../dataplane/VmFleetTypes.js';
 import type { VmUsageNetworkMethod } from '../dataplane/VmUsageNetworkTypes.js';
 import type { VmUsageAdministrativeMethod, VmUsageMethod } from '../dataplane/VmUsageTypes.js';
 import type { DecisionRunParams, DecisionRunResult } from '../decision/DecisionTypes.js';
@@ -731,6 +731,8 @@ export interface GatewayMethods {
     readonly 'environment.admin.network': VmUsageNetworkMethod;
     /** Paged enrolled host observations require the current platform administrator role. */
     readonly 'environment.admin.fleet': VmFleetMethod;
+    /** Only current platform administrators may change provisioning on an enrolled host. */
+    readonly 'environment.admin.hostProvisioning': VmHostProvisioningMethod;
     /** Platform operators inspect one account's managed VM through Nexa's protected Compute adapter. */
     readonly 'environment.admin.inspect': VmAdministrationInspectMethod;
     readonly 'environment.admin.operation': VmAdministrationOperationMethod;

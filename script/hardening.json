@@ -155,6 +155,44 @@
                 "maxLength": 128
             }
         },
+        "VmHostProvisioningRequest": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/providerId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            },
+            "properties/siteId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            },
+            "properties/nodeId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            },
+            "properties/requestId": {
+                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+                "maxLength": 36
+            }
+        },
+        "VmHostProvisioningResult": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/providerId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            },
+            "properties/siteId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            },
+            "properties/nodeId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+                "maxLength": 128
+            }
+        },
         "VmFleetPage": {
             "": {
                 "additionalProperties": false

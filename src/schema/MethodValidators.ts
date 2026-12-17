@@ -262,6 +262,8 @@ import {
     devicesRevokeResult,
     environmentAdminFleetParams,
     environmentAdminFleetResult,
+    environmentAdminHostProvisioningParams,
+    environmentAdminHostProvisioningResult,
     environmentAdminInspectParams,
     environmentAdminInspectResult,
     environmentAdminMutateParams,
@@ -892,6 +894,10 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'environment.admin.fleet': {
         params: environmentAdminFleetParams,
         result: environmentAdminFleetResult,
+    },
+    'environment.admin.hostProvisioning': {
+        params: environmentAdminHostProvisioningParams,
+        result: environmentAdminHostProvisioningResult,
     },
     'environment.admin.inspect': {
         params: environmentAdminInspectParams,

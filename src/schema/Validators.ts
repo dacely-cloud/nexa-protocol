@@ -2333,6 +2333,22 @@ export function environmentAdminFleetResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `environment.admin.hostProvisioning`. */
+export function environmentAdminHostProvisioningParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/environment.admin.hostProvisioning/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `environment.admin.hostProvisioning`. */
+export function environmentAdminHostProvisioningResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/environment.admin.hostProvisioning/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `environment.admin.inspect`. */
 export function environmentAdminInspectParams(value: unknown): boolean {
     return validator.validate(
