@@ -4955,7 +4955,7 @@ IDs cannot override the authenticated account.
 
 Optional host-operation behaviour a connector supports beyond the base contract.
 
-Type: `"process-output-wait"` / `"process-output-wide"`.
+Type: `"process-output-wait"` / `"process-output-wide"` / `"process-stdio-channel"`.
 
 ## ConnectorHostInventoryView
 
@@ -6191,11 +6191,23 @@ Addresses an upload owned by the authenticated principal.
 | ----- | -------- | -------- | ----------- |
 | `id`  | Yes      | `string` |             |
 
+## DataUploadPartReceipt
+
+Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
+
+Answer to one direct HTTP part: the durable offset, and the published file once that part
+
+| Field    | Required | Type                                                     | Description |
+| -------- | -------- | -------------------------------------------------------- | ----------- |
+| `file`   | No       | [ConversationDataFile](protocol.md#conversationdatafile) |             |
+| `id`     | Yes      | `string`                                                 |             |
+| `offset` | Yes      | `string`                                                 |             |
+
 ## DataUploadPosition
 
 Module: `nexa-protocol/analytics/DataUploadTypes.js`.
 
-The durable position acknowledged after one bounded upload chunk or HTTP part.
+The durable position acknowledged after one bounded upload chunk.
 
 | Field    | Required | Type     | Description |
 | -------- | -------- | -------- | ----------- |

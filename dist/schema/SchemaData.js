@@ -8993,7 +8993,7 @@ export const schema = {
         },
         ConnectorHostCapability: {
             description: 'Optional host-operation behaviour a connector supports beyond the base contract.\nAllowed values derive from the current runtime mapping.',
-            enum: ['process-output-wait', 'process-output-wide'],
+            enum: ['process-output-wait', 'process-output-wide', 'process-stdio-channel'],
             type: 'string',
         },
         ConnectorHostInventoryView: {
@@ -11228,8 +11228,27 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        DataUploadPartReceipt: {
+            description: 'Answer to one direct HTTP part: the durable offset, and the published file once that part\ncompleted the upload.',
+            properties: {
+                file: {
+                    $ref: '#/definitions/ConversationDataFile',
+                },
+                id: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
+                },
+                offset: {
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,11})$',
+                },
+            },
+            required: ['id', 'offset'],
+            type: 'object',
+            additionalProperties: false,
+        },
         DataUploadPosition: {
-            description: 'The durable position acknowledged after one bounded upload chunk or HTTP part.',
+            description: 'The durable position acknowledged after one bounded upload chunk.',
             properties: {
                 id: {
                     type: 'string',
@@ -40289,8 +40308,8 @@ export const schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
-        dataUploadPosition: {
-            $ref: '#/definitions/DataUploadPosition',
+        dataUploadPartReceipt: {
+            $ref: '#/definitions/DataUploadPartReceipt',
         },
         environmentRequest: {
             $ref: '#/definitions/AttachedEnvironmentRequestData',
@@ -40394,7 +40413,7 @@ export const schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
-        'dataUploadPosition',
+        'dataUploadPartReceipt',
         'environmentRequest',
         'error',
         'historyRecord',

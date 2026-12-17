@@ -1,5 +1,5 @@
 import type { AgileChanged } from '../agile/interface/AgileView.js';
-import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
+import type { DataUploadPartReceipt } from '../analytics/ConversationUploadTypes.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type { WorkspacePreferenceGetParams, WorkspacePreferenceSetParams, WorkspacePreferenceView } from '../dataplane/WorkspacePreferenceTypes.js';
@@ -38,8 +38,8 @@ export declare function challenge(value: unknown): value is ConnectChallengeData
 export declare function changed(value: unknown): value is ChangedData;
 /** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
 export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
-/** Validates a dataUploadPosition payload and narrows it to its declared type. */
-export declare function dataUploadPosition(value: unknown): value is DataUploadPosition;
+/** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
+export declare function dataUploadPartReceipt(value: unknown): value is DataUploadPartReceipt;
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export declare function environmentRequest(value: unknown): value is AttachedEnvironmentRequestData;
 /** Validates a error payload and narrows it to its declared type. */

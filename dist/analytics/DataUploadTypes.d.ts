@@ -12,8 +12,9 @@ export interface DataUpload {
  * @remarks
  * A part is the request `POST <gateway origin><path>/<offset>?c=<capability>` whose raw body holds
  * the bytes starting at `offset`. It needs no other header, so a browser sends it without a CORS
- * preflight. Parts may run in parallel; each answers with a {@link DataUploadPosition} holding the
- * contiguous prefix the target has durably written. A part may be repeated: it writes the same
+ * preflight. Parts may run in parallel; each answers with a `DataUploadPartReceipt` holding the
+ * contiguous prefix the target has durably written, and the published file when that part completed
+ * the upload. A part may be repeated: it writes the same
  * positions again. An expired capability is answered with status 401; starting the upload again
  * with the same request ID returns a fresh one.
  */
@@ -29,7 +30,7 @@ export interface DataUploadTransfer {
     /** When the capability stops being accepted, in decimal milliseconds since the Unix epoch. */
     readonly expiresAtMs: string;
 }
-/** The durable position acknowledged after one bounded upload chunk or HTTP part. */
+/** The durable position acknowledged after one bounded upload chunk. */
 export interface DataUploadPosition {
     readonly id: string;
     readonly offset: string;
