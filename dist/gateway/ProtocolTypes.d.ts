@@ -4,10 +4,9 @@ import type { SteeringImage } from './AttachmentTypes.js';
 import type { AgentProfileCreateParams, AgentProfileDeleteParams, AgentProfileUpdateParams, AgentProfileUpgradeParams, AgentProfilesResult } from '../agent/ProfileTypes.js';
 import type { AgileSessionCommand, AgileView } from '../agile/interface/AgileView.js';
 import type { AgileMaestroSteerParams } from '../agile/interface/AgileMaestro.js';
-import type { DataUploadChunkParams, DataUploadIdParams, DataUploadStartParams } from '../analytics/ConversationUploadRequests.js';
+import type { DataUploadIdParams, DataUploadStartParams } from '../analytics/ConversationUploadRequests.js';
 import type { ConversationDataFile, ConversationDataUpload } from '../analytics/ConversationUploadTypes.js';
 import type { DataUploadCreateParams, DataUploadSelectParams, DataUploadSelectionResult, DataUploadTarget, DataUploadTargetParams } from '../analytics/DataUploadTargetTypes.js';
-import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
 import type { ConnectionApplicationsCheckMethod, ConnectionApplicationsActivityMethod, ConnectionApplicationsStopMethod, ConnectionApplicationsLogoutMethod, ConnectionApplicationsSetupMethod, ConnectionHealthMethod, ConnectionModelsListMethod, ConnectionToolsInstallMethod, ConnectionToolsRemoveMethod, ConnectionToolsStatusMethod } from '../connections/ConnectionTypes.js';
 import type { Budget, BudgetEnforcement, BudgetPeriod, CreditScope, CreditSummary } from '../credit/Types.js';
@@ -259,8 +258,6 @@ export interface GatewayFeatures {
     readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
-    /** Disk upload chunks retain raw bytes from the wire through durable storage. */
-    readonly binaryDataUploads?: true;
     /** Started conversation uploads may carry a direct HTTP transfer for their bytes. */
     readonly httpDataUploads?: true;
     /** Concurrent workspace upload chunks per upload, each acknowledged with its own end offset. */
@@ -1029,10 +1026,6 @@ export interface GatewayMethods {
     readonly 'data.upload.start': {
         readonly params: DataUploadStartParams;
         readonly result: ConversationDataUpload;
-    };
-    readonly 'data.upload.chunk': {
-        readonly params: DataUploadChunkParams;
-        readonly result: DataUploadPosition;
     };
     readonly 'data.upload.finish': {
         readonly params: DataUploadIdParams;

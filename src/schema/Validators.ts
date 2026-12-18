@@ -1555,22 +1555,6 @@ export function dataUploadCancelResult(value: unknown): boolean {
     );
 }
 
-/** Validates the params of `data.upload.chunk`. */
-export function dataUploadChunkParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.chunk/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `data.upload.chunk`. */
-export function dataUploadChunkResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.chunk/properties/result',
-        value,
-    );
-}
-
 /** Validates the params of `data.upload.create`. */
 export function dataUploadCreateParams(value: unknown): boolean {
     return validator.validate(

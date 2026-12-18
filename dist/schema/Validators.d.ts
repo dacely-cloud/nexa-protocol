@@ -422,10 +422,6 @@ export declare function creditWalletHistoryResult(value: unknown): boolean;
 export declare function dataUploadCancelParams(value: unknown): boolean;
 /** Validates the result of `data.upload.cancel`. */
 export declare function dataUploadCancelResult(value: unknown): boolean;
-/** Validates the params of `data.upload.chunk`. */
-export declare function dataUploadChunkParams(value: unknown): boolean;
-/** Validates the result of `data.upload.chunk`. */
-export declare function dataUploadChunkResult(value: unknown): boolean;
 /** Validates the params of `data.upload.create`. */
 export declare function dataUploadCreateParams(value: unknown): boolean;
 /** Validates the result of `data.upload.create`. */

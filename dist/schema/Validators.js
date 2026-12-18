@@ -805,14 +805,6 @@ export function dataUploadCancelParams(value) {
 export function dataUploadCancelResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/data.upload.cancel/properties/result', value);
 }
-/** Validates the params of `data.upload.chunk`. */
-export function dataUploadChunkParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.chunk/properties/params', value);
-}
-/** Validates the result of `data.upload.chunk`. */
-export function dataUploadChunkResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.chunk/properties/result', value);
-}
 /** Validates the params of `data.upload.create`. */
 export function dataUploadCreateParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/data.upload.create/properties/params', value);

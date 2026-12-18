@@ -3,7 +3,6 @@
 
 import { BinaryEnvelopeEncoder } from './BinaryEnvelopeEncoder.js';
 import type { BinaryJsonValue as JsonValue } from './interface/BinaryJsonValue.js';
-import { BinaryUploadHeader } from './BinaryUploadHeader.js';
 import { BinaryEnvelopeDecoder } from './BinaryEnvelopeDecoder.js';
 import type { BinaryDecodeAdmission } from './interface/BinaryDecodeAdmission.js';
 import type { ArtifactSnapshotSource } from '../artifacts/ArtifactShareTypes.js';
@@ -22,22 +21,6 @@ export class BinaryEnvelope {
     /** Extracts carriers before JSON serialization, so large files never create giant JSON frames. */
     public static encodeValue(raw: unknown): Uint8Array<ArrayBuffer> | null {
         return BinaryEnvelopeEncoder.encode(raw);
-    }
-
-    /** Encodes one disk upload chunk without converting its bytes to a string. */
-    public static encodeUploadChunk(
-        requestId: string,
-        uploadId: string,
-        offset: string,
-        bytes: Uint8Array,
-    ): Uint8Array<ArrayBuffer> {
-        const header: Uint8Array<ArrayBuffer> = BinaryUploadHeader.encode(
-            requestId,
-            uploadId,
-            offset,
-            bytes.byteLength,
-        );
-        return this.#raw(header, bytes);
     }
 
     /** Encodes selected snapshot bytes without base64 or an unbounded JSON carrier. */

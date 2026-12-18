@@ -11046,11 +11046,6 @@ export const schema: Schema = {
                     type: 'string',
                     pattern: '^(0|[1-9][0-9]{0,11})$',
                 },
-                chunkBytes: {
-                    description:
-                        'Maximum binary chunk size supported by this upload host; absent on older gateways.',
-                    type: 'string',
-                },
                 context: {
                     $ref: '#/definitions/DataUploadContext',
                 },
@@ -11106,11 +11101,6 @@ export const schema: Schema = {
                 byteLength: {
                     type: 'string',
                     pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-                chunkBytes: {
-                    description:
-                        'Maximum binary chunk size supported by this upload host; absent on older gateways.',
-                    type: 'string',
                 },
                 context: {
                     $ref: '#/definitions/DataUploadContext',
@@ -11584,26 +11574,6 @@ export const schema: Schema = {
             description:
                 'Both choices require the same original context and immutable CAS request identity.',
         },
-        DataUploadChunkParams: {
-            description: 'One bounded base64 chunk with an exact byte offset.',
-            properties: {
-                data: {
-                    type: 'string',
-                },
-                id: {
-                    type: 'string',
-                    pattern:
-                        '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
-                },
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-            },
-            required: ['data', 'id', 'offset'],
-            type: 'object',
-            additionalProperties: false,
-        },
         DataUploadContext: {
             description:
                 'A client supplies a comparison context, never a machine address or private owner generation.',
@@ -11665,23 +11635,6 @@ export const schema: Schema = {
                 file: {
                     $ref: '#/definitions/ConversationDataFile',
                 },
-                id: {
-                    type: 'string',
-                    pattern:
-                        '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
-                },
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-            },
-            required: ['id', 'offset'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        DataUploadPosition: {
-            description: 'The durable position acknowledged after one bounded upload chunk.',
-            properties: {
                 id: {
                     type: 'string',
                     pattern:
@@ -19831,12 +19784,6 @@ export const schema: Schema = {
                     description: 'User media attachments are validated and forwarded to the agent.',
                     type: 'boolean',
                 },
-                binaryDataUploads: {
-                    const: true,
-                    description:
-                        'Disk upload chunks retain raw bytes from the wire through durable storage.',
-                    type: 'boolean',
-                },
                 binaryHistory: {
                     const: true,
                     description: 'History batches use acknowledged raw binary frames.',
@@ -21276,18 +21223,6 @@ export const schema: Schema = {
                         },
                         result: {
                             $ref: '#/definitions/OkResult',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'data.upload.chunk': {
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/DataUploadChunkParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/DataUploadPosition',
                         },
                     },
                     required: ['params', 'result'],
@@ -24209,7 +24144,6 @@ export const schema: Schema = {
                 'credit.wallet',
                 'credit.walletHistory',
                 'data.upload.cancel',
-                'data.upload.chunk',
                 'data.upload.create',
                 'data.upload.finish',
                 'data.upload.select',

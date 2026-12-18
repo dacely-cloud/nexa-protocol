@@ -6,8 +6,6 @@ export interface DataUpload {
     readonly id: string;
     readonly filename: string;
     readonly byteLength: string;
-    /** Maximum binary chunk size supported by this upload host; absent on older gateways. */
-    readonly chunkBytes?: string;
 }
 
 /**
@@ -33,12 +31,6 @@ export interface DataUploadTransfer {
     readonly parallelParts: number;
     /** When the capability stops being accepted, in decimal milliseconds since the Unix epoch. */
     readonly expiresAtMs: string;
-}
-
-/** The durable position acknowledged after one bounded upload chunk. */
-export interface DataUploadPosition {
-    readonly id: string;
-    readonly offset: string;
 }
 
 /** A complete source file the agent can process directly in its workspace. */

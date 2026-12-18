@@ -14,7 +14,6 @@ import type {
 import type { AgileSessionCommand, AgileView } from '../agile/interface/AgileView.js';
 import type { AgileMaestroSteerParams } from '../agile/interface/AgileMaestro.js';
 import type {
-    DataUploadChunkParams,
     DataUploadIdParams,
     DataUploadStartParams,
 } from '../analytics/ConversationUploadRequests.js';
@@ -29,7 +28,6 @@ import type {
     DataUploadTarget,
     DataUploadTargetParams,
 } from '../analytics/DataUploadTargetTypes.js';
-import type { DataUploadPosition } from '../analytics/DataUploadTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
 import type {
     ConnectionApplicationsCheckMethod,
@@ -581,8 +579,6 @@ export interface GatewayFeatures {
     readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
-    /** Disk upload chunks retain raw bytes from the wire through durable storage. */
-    readonly binaryDataUploads?: true;
     /** Started conversation uploads may carry a direct HTTP transfer for their bytes. */
     readonly httpDataUploads?: true;
     /** Concurrent workspace upload chunks per upload, each acknowledged with its own end offset. */
@@ -1377,10 +1373,6 @@ export interface GatewayMethods {
     readonly 'data.upload.start': {
         readonly params: DataUploadStartParams;
         readonly result: ConversationDataUpload;
-    };
-    readonly 'data.upload.chunk': {
-        readonly params: DataUploadChunkParams;
-        readonly result: DataUploadPosition;
     };
     readonly 'data.upload.finish': {
         readonly params: DataUploadIdParams;

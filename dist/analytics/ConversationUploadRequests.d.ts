@@ -6,12 +6,6 @@ export interface DataUploadStartParams {
     readonly filename: string;
     readonly byteLength: string;
 }
-/** One bounded base64 chunk with an exact byte offset. */
-export interface DataUploadChunkParams {
-    readonly id: string;
-    readonly offset: string;
-    readonly data: string;
-}
 /** Addresses an upload owned by the authenticated principal. */
 export interface DataUploadIdParams {
     readonly id: string;

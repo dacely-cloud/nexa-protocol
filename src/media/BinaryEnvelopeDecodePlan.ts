@@ -136,8 +136,6 @@ export class BinaryEnvelopeDecodePlan {
             return 0;
         }
         switch (json['method']) {
-            case 'data.upload.chunk':
-                return 4 * 1024 * 1024;
             case 'artifacts.share.publishSnapshot':
                 return ArtifactSnapshotIdentity.maximumBytes;
             default:

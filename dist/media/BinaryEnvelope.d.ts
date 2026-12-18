@@ -8,8 +8,6 @@ export declare class BinaryEnvelope {
     static encode(text: string): Uint8Array<ArrayBuffer> | null;
     /** Extracts carriers before JSON serialization, so large files never create giant JSON frames. */
     static encodeValue(raw: unknown): Uint8Array<ArrayBuffer> | null;
-    /** Encodes one disk upload chunk without converting its bytes to a string. */
-    static encodeUploadChunk(requestId: string, uploadId: string, offset: string, bytes: Uint8Array): Uint8Array<ArrayBuffer>;
     /** Encodes selected snapshot bytes without base64 or an unbounded JSON carrier. */
     static encodeArtifactSnapshot(requestId: string, source: ArtifactSnapshotSource, bytes: Uint8Array): Uint8Array<ArrayBuffer>;
     /** Restores an admitted frame; optional allocation credit remains owned by its request. */

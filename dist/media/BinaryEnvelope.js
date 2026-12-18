@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 import { BinaryEnvelopeEncoder } from './BinaryEnvelopeEncoder.js';
-import { BinaryUploadHeader } from './BinaryUploadHeader.js';
 import { BinaryEnvelopeDecoder } from './BinaryEnvelopeDecoder.js';
 import { ArtifactSnapshotIdentity } from '../artifacts/ArtifactSnapshotIdentity.js';
 import { BinaryEncoding } from './interface/BinaryEncoding.js';
@@ -16,11 +15,6 @@ export class BinaryEnvelope {
     /** Extracts carriers before JSON serialization, so large files never create giant JSON frames. */
     static encodeValue(raw) {
         return BinaryEnvelopeEncoder.encode(raw);
-    }
-    /** Encodes one disk upload chunk without converting its bytes to a string. */
-    static encodeUploadChunk(requestId, uploadId, offset, bytes) {
-        const header = BinaryUploadHeader.encode(requestId, uploadId, offset, bytes.byteLength);
-        return this.#raw(header, bytes);
     }
     /** Encodes selected snapshot bytes without base64 or an unbounded JSON carrier. */
     static encodeArtifactSnapshot(requestId, source, bytes) {

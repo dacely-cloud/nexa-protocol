@@ -4,6 +4,6 @@ export interface BinaryEncodingValues {
     readonly Base64: 'base64';
     /** An ordered array of byte numbers in the JSON-facing protocol. */
     readonly Array: 'array';
-    /** A raw disk-upload chunk, without JSON expansion. */
+    /** Raw bytes carried beside the JSON header, without JSON expansion. */
     readonly Bytes: 'bytes';
 }

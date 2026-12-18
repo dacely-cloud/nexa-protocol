@@ -1,6 +1,6 @@
 # RPC reference
 
-All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 300 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 300 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 299 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -82,7 +82,6 @@ All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [credit.wallet](#creditwallet)
 - [credit.walletHistory](#creditwallethistory)
 - [data.upload.cancel](#datauploadcancel)
-- [data.upload.chunk](#datauploadchunk)
 - [data.upload.create](#datauploadcreate)
 - [data.upload.finish](#datauploadfinish)
 - [data.upload.select](#datauploadselect)
@@ -2260,33 +2259,6 @@ Parameters: [DataUploadIdParams](protocol.md#datauploadidparams).
 | `id`  | Yes      | `string` |             |
 
 Result: [OkResult](protocol.md#okresult).
-
-## data.upload.chunk
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.DataUploadChunk> = {
-    data: 'YOUR_DATA',
-    id: 'YOUR_ID',
-    offset: 'YOUR_OFFSET',
-};
-const result: ResultOf<typeof Method.DataUploadChunk> = await client.call(
-    Method.DataUploadChunk,
-    params,
-);
-```
-
-Parameters: [DataUploadChunkParams](protocol.md#datauploadchunkparams).
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `data`   | Yes      | `string` |             |
-| `id`     | Yes      | `string` |             |
-| `offset` | Yes      | `string` |             |
-
-Result: [DataUploadPosition](protocol.md#datauploadposition).
 
 ## data.upload.create
 

@@ -5824,18 +5824,17 @@ Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
 
 Completed files remain opaque source references, with a display path only after verified delivery.
 
-| Field        | Required | Type                                                 | Description                                                                        |
-| ------------ | -------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                             |                                                                                    |
-| `chunkBytes` | No       | `string`                                             | Maximum binary chunk size supported by this upload host; absent on older gateways. |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)   |                                                                                    |
-| `filename`   | Yes      | `string`                                             |                                                                                    |
-| `id`         | Yes      | `string`                                             |                                                                                    |
-| `offset`     | Yes      | `string`                                             |                                                                                    |
-| `path`       | Yes      | `string`                                             |                                                                                    |
-| `sha256`     | Yes      | `null,string`                                        |                                                                                    |
-| `state`      | Yes      | `"complete"`                                         |                                                                                    |
-| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer) | Present while bytes are still accepted and the gateway serves direct HTTP parts.   |
+| Field        | Required | Type                                                 | Description                                                                      |
+| ------------ | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                             |                                                                                  |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)   |                                                                                  |
+| `filename`   | Yes      | `string`                                             |                                                                                  |
+| `id`         | Yes      | `string`                                             |                                                                                  |
+| `offset`     | Yes      | `string`                                             |                                                                                  |
+| `path`       | Yes      | `string`                                             |                                                                                  |
+| `sha256`     | Yes      | `null,string`                                        |                                                                                  |
+| `state`      | Yes      | `"complete"`                                         |                                                                                  |
+| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer) | Present while bytes are still accepted and the gateway serves direct HTTP parts. |
 
 ## ConversationDataUpload
 
@@ -5843,16 +5842,15 @@ Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
 
 Upload byte admission always returns its exact conversation placement comparison.
 
-| Field        | Required | Type                                                                   | Description                                                                        |
-| ------------ | -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                                               |                                                                                    |
-| `chunkBytes` | No       | `string`                                                               | Maximum binary chunk size supported by this upload host; absent on older gateways. |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)                     |                                                                                    |
-| `filename`   | Yes      | `string`                                                               |                                                                                    |
-| `id`         | Yes      | `string`                                                               |                                                                                    |
-| `offset`     | Yes      | `string`                                                               |                                                                                    |
-| `state`      | Yes      | [ConversationDataUploadState](protocol.md#conversationdatauploadstate) |                                                                                    |
-| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer)                   | Present while bytes are still accepted and the gateway serves direct HTTP parts.   |
+| Field        | Required | Type                                                                   | Description                                                                      |
+| ------------ | -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                                               |                                                                                  |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)                     |                                                                                  |
+| `filename`   | Yes      | `string`                                                               |                                                                                  |
+| `id`         | Yes      | `string`                                                               |                                                                                  |
+| `offset`     | Yes      | `string`                                                               |                                                                                  |
+| `state`      | Yes      | [ConversationDataUploadState](protocol.md#conversationdatauploadstate) |                                                                                  |
+| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer)                   | Present while bytes are still accepted and the gateway serves direct HTTP parts. |
 
 ## ConversationDataUploadState
 
@@ -6140,18 +6138,6 @@ Variant 2: [DataUploadSelectHost](protocol.md#datauploadselecthost)
 | `grantRevision` | Yes      | `string` |             |
 | `kind`          | Yes      | `"host"` |             |
 
-## DataUploadChunkParams
-
-Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
-
-One bounded base64 chunk with an exact byte offset.
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `data`   | Yes      | `string` |             |
-| `id`     | Yes      | `string` |             |
-| `offset` | Yes      | `string` |             |
-
 ## DataUploadContext
 
 Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
@@ -6203,17 +6189,6 @@ Answer to one direct HTTP part: the durable offset, and the published file once 
 | `file`   | No       | [ConversationDataFile](protocol.md#conversationdatafile) |             |
 | `id`     | Yes      | `string`                                                 |             |
 | `offset` | Yes      | `string`                                                 |             |
-
-## DataUploadPosition
-
-Module: `nexa-protocol/analytics/DataUploadTypes.js`.
-
-The durable position acknowledged after one bounded upload chunk.
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `id`     | Yes      | `string` |             |
-| `offset` | Yes      | `string` |             |
 
 ## DataUploadSelectHost
 
@@ -11028,7 +11003,6 @@ Methods, events, and additive capabilities supported by this gateway.
 | `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.     |
 | `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
 | `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |
-| `binaryDataUploads`            | No       | `true`                                             | Disk upload chunks retain raw bytes from the wire through durable storage.                     |
 | `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                            |
 | `binaryMedia`                  | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                 |
 | `conversationRetryModel`       | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.      |
@@ -11179,7 +11153,6 @@ Every gateway method with its params and result; the method name is the key.
 | `credit.wallet`                       | Yes      | Object (fields below) |                                                                                                        |
 | `credit.walletHistory`                | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.cancel`                  | Yes      | Object (fields below) |                                                                                                        |
-| `data.upload.chunk`                   | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.create`                  | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.finish`                  | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.select`                  | Yes      | Object (fields below) |                                                                                                        |
@@ -12010,13 +11983,6 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------- | ----------- |
 | `params` | Yes      | [DataUploadIdParams](protocol.md#datauploadidparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                     |             |
-
-**data.upload.chunk**
-
-| Field    | Required | Type                                                       | Description |
-| -------- | -------- | ---------------------------------------------------------- | ----------- |
-| `params` | Yes      | [DataUploadChunkParams](protocol.md#datauploadchunkparams) |             |
-| `result` | Yes      | [DataUploadPosition](protocol.md#datauploadposition)       |             |
 
 **data.upload.create**
 

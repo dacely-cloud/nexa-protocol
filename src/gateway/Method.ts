@@ -165,8 +165,6 @@ export enum Method {
     CreditWalletHistory = 'credit.walletHistory',
     /** Calls `data.upload.cancel`. */
     DataUploadCancel = 'data.upload.cancel',
-    /** Calls `data.upload.chunk`. */
-    DataUploadChunk = 'data.upload.chunk',
     /** Calls `data.upload.create`. */
     DataUploadCreate = 'data.upload.create',
     /** Calls `data.upload.finish`. */

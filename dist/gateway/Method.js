@@ -165,8 +165,6 @@ export var Method;
     Method["CreditWalletHistory"] = "credit.walletHistory";
     /** Calls `data.upload.cancel`. */
     Method["DataUploadCancel"] = "data.upload.cancel";
-    /** Calls `data.upload.chunk`. */
-    Method["DataUploadChunk"] = "data.upload.chunk";
     /** Calls `data.upload.create`. */
     Method["DataUploadCreate"] = "data.upload.create";
     /** Calls `data.upload.finish`. */
