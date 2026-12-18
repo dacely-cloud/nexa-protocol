@@ -4955,7 +4955,7 @@ IDs cannot override the authenticated account.
 
 Optional host-operation behaviour a connector supports beyond the base contract.
 
-Type: `"process-output-wait"` / `"process-output-wide"` / `"process-stdio-channel"`.
+Type: `"process-output-wait"` / `"process-output-wide"`.
 
 ## ConnectorHostInventoryView
 
@@ -17884,7 +17884,7 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 
 Automatic requests can only retrieve passive dependencies.
 
-Type: `1` / `13` / `24` / `3` / `4`.
+Type: `1` / `13` / `24` / `3` / `4` / `63`.
 
 ## RobloxPreviewImportResult
 
@@ -17904,7 +17904,7 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 
 A separate, user-selected dependency can also be a model containing scripts.
 
-Type: `1` / `10` / `13` / `24` / `3` / `4`.
+Type: `1` / `10` / `13` / `24` / `3` / `4` / `63`.
 
 ## SafeguardFallback
 

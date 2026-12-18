@@ -8993,7 +8993,7 @@ export const schema = {
         },
         ConnectorHostCapability: {
             description: 'Optional host-operation behaviour a connector supports beyond the base contract.\nAllowed values derive from the current runtime mapping.',
-            enum: ['process-output-wait', 'process-output-wide', 'process-stdio-channel'],
+            enum: ['process-output-wait', 'process-output-wide'],
             type: 'string',
         },
         ConnectorHostInventoryView: {
@@ -31538,7 +31538,7 @@ export const schema = {
                 base64: {
                     type: 'string',
                     minLength: 4,
-                    maxLength: 5592408,
+                    maxLength: 16774488,
                 },
             },
             required: ['assetId', 'assetTypeId', 'base64'],
@@ -31547,7 +31547,7 @@ export const schema = {
         },
         RobloxPreviewAssetType: {
             description: 'Automatic requests can only retrieve passive dependencies.',
-            enum: [1, 13, 24, 3, 4],
+            enum: [1, 13, 24, 3, 4, 63],
             type: 'number',
         },
         RobloxPreviewImportResult: {
@@ -31564,7 +31564,7 @@ export const schema = {
                 base64: {
                     type: 'string',
                     minLength: 4,
-                    maxLength: 5592408,
+                    maxLength: 16774488,
                 },
             },
             required: ['assetId', 'assetTypeId', 'base64'],
@@ -31573,7 +31573,7 @@ export const schema = {
         },
         RobloxPreviewImportType: {
             description: 'A separate, user-selected dependency can also be a model containing scripts.',
-            enum: [1, 10, 13, 24, 3, 4],
+            enum: [1, 10, 13, 24, 3, 4, 63],
             type: 'number',
         },
         SafeguardFallback: {

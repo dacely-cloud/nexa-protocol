@@ -5,12 +5,21 @@ export declare const RobloxPreviewAssetType: {
     readonly Mesh: 4;
     readonly Decal: 13;
     readonly Animation: 24;
+    /**
+     * A TexturePack: the gateway returns a sanitized version 2 pack holding only its numeric
+     * settings and the IDs of its colour, normal, metalness and roughness maps.
+     */
+    readonly TexturePack: 63;
 };
 export type RobloxPreviewAssetType = (typeof RobloxPreviewAssetType)[keyof typeof RobloxPreviewAssetType];
-/** Decoded and wire bounds for a single preview dependency. */
+/**
+ * Decoded and wire bounds for a single preview dependency. Ours, not Roblox's: one gateway
+ * WebSocket frame holds 16 MiB (Nexa's own payload limit), and this is the largest file whose
+ * base64 fits in one frame with 2 KiB left for the JSON around it. There is no file count.
+ */
 export declare const RobloxPreviewLimits: {
     readonly maximumBytes: number;
-    readonly maximumBase64: 5592408;
+    readonly maximumBase64: 16774488;
 };
 /** The signed-in principal supplies the Roblox account, independently of the document. */
 export interface RobloxPreviewAssetParams {
@@ -30,6 +39,11 @@ export declare const RobloxPreviewImportType: {
     readonly Mesh: 4;
     readonly Decal: 13;
     readonly Animation: 24;
+    /**
+     * A TexturePack: the gateway returns a sanitized version 2 pack holding only its numeric
+     * settings and the IDs of its colour, normal, metalness and roughness maps.
+     */
+    readonly TexturePack: 63;
     readonly Model: 10;
 };
 export type RobloxPreviewImportType = (typeof RobloxPreviewImportType)[keyof typeof RobloxPreviewImportType];
