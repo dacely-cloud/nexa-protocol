@@ -3888,9 +3888,8 @@ How a client identifies itself in the handshake.
 | Field                     | Required | Type                                                   | Description                                                                                       |
 | ------------------------- | -------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `acceptsAttachments`      | No       | `boolean`                                              | Whether this client receives sent files; false states their paths instead, absent tries one send. |
-| `attachmentDownloads`     | No       | `boolean`                                              | The client reads `download` on delivered files and fetches their bytes from it.                   |
 | `id`                      | Yes      | `string`                                               | Stable per install, so a reconnect is recognisable in the logs.                                   |
-| `metadataOnlyAttachments` | No       | `boolean`                                              | Deliver saved file descriptors; clients explicitly request original bytes.                        |
+| `metadataOnlyAttachments` | No       | `boolean`                                              | The client never receives a delivered file's bytes over the WebSocket.                            |
 | `mode`                    | Yes      | `"automation"` / `"cli"` / `"node"` / `"tui"` / `"ui"` |                                                                                                   |
 | `platform`                | Yes      | `string`                                               |                                                                                                   |
 | `version`                 | Yes      | `string`                                               |                                                                                                   |

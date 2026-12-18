@@ -438,20 +438,18 @@ export interface ConnectClientInfo {
     readonly version: string;
     readonly platform: string;
     readonly mode: 'cli' | 'ui' | 'tui' | 'node' | 'automation';
-    /** Deliver saved file descriptors; clients explicitly request original bytes. */
+    /**
+     * The client never receives a delivered file's bytes over the WebSocket.
+     *
+     * @remarks
+     * It fetches them from the descriptor's `download` link, or from the conversation's history once
+     * that link has expired.
+     */
     readonly metadataOnlyAttachments?: boolean;
     /** False skips background VM wake for clients that only need stateless model decisions. */
     readonly workspace?: boolean;
     /** Whether this client receives sent files; false states their paths instead, absent tries one send. */
     readonly acceptsAttachments?: boolean;
-    /**
-     * The client reads `download` on delivered files and fetches their bytes from it.
-     *
-     * @remarks
-     * Only such a client is sent the field, because an older one refuses a descriptor that has it.
-     * A client that also asks for metadata only then gets no file bytes over the WebSocket.
-     */
-    readonly attachmentDownloads?: boolean;
 }
 
 /** The `connect` frame's params. */

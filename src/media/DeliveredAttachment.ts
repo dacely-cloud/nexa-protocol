@@ -31,8 +31,9 @@ export interface DeliveredAttachment {
      * one. The response has `Content-Length`, answers byte `Range` requests and may be cached as
      * immutable, so a video can play from it while it streams. It serves the bytes while the agent
      * still reads the file, and the response ends early when that read fails. It expires; the saved
-     * file stays available through the conversation's history. Sent only to a client that declares
-     * `attachmentDownloads`, and absent when the bytes are only in that history.
+     * file stays available through the conversation's history. Present on every live delivery of a
+     * file that the conversation saves or that goes to a client asking for metadata only, and absent
+     * from the history and from an unsaved file whose bytes the client received over the WebSocket.
      * @pattern ^/v1/files/[A-Za-z0-9_-]{43}$
      */
     readonly download?: string;
