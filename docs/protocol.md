@@ -6520,15 +6520,16 @@ Module: `nexa-protocol/media/DeliveredAttachment.js`.
 
 A file delivered to an application through the gateway.
 
-| Field         | Required | Type      | Description                                                             |
-| ------------- | -------- | --------- | ----------------------------------------------------------------------- |
-| `asFile`      | No       | `boolean` |                                                                         |
-| `byteLength`  | Yes      | `number`  | Size of the accompanying binary WebSocket payload.                      |
-| `description` | No       | `string`  |                                                                         |
-| `filename`    | Yes      | `string`  |                                                                         |
-| `id`          | Yes      | `string`  | Stable delivery identifier shared by the event and terminal result.     |
-| `mimeType`    | Yes      | `string`  |                                                                         |
-| `website`     | No       | `boolean` | The server verified that the bounded ZIP contains a website entry page. |
+| Field         | Required | Type      | Description                                                                                |
+| ------------- | -------- | --------- | ------------------------------------------------------------------------------------------ |
+| `asFile`      | No       | `boolean` |                                                                                            |
+| `byteLength`  | Yes      | `number`  | Size of the file, whether its bytes come as a binary WebSocket payload or from `download`. |
+| `description` | No       | `string`  |                                                                                            |
+| `download`    | No       | `string`  | Capability path on the gateway's HTTP origin that serves this file's bytes to a plain GET. |
+| `filename`    | Yes      | `string`  |                                                                                            |
+| `id`          | Yes      | `string`  | Stable delivery identifier shared by the event and terminal result.                        |
+| `mimeType`    | Yes      | `string`  |                                                                                            |
+| `website`     | No       | `boolean` | The server verified that the bounded ZIP contains a website entry page.                    |
 
 ## DeliveryArchiveMember
 

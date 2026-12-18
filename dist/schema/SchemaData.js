@@ -11719,13 +11719,18 @@ export const schema = {
                     type: 'boolean',
                 },
                 byteLength: {
-                    description: 'Size of the accompanying binary WebSocket payload.',
+                    description: 'Size of the file, whether its bytes come as a binary WebSocket payload or from `download`.',
                     maximum: 314572800,
                     minimum: 0,
                     type: 'number',
                 },
                 description: {
                     maxLength: 65536,
+                    type: 'string',
+                },
+                download: {
+                    description: "Capability path on the gateway's HTTP origin that serves this file's bytes to a plain GET.",
+                    pattern: '^/v1/files/[A-Za-z0-9_-]{43}$',
                     type: 'string',
                 },
                 filename: {
