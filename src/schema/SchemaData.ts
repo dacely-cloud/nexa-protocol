@@ -11591,16 +11591,83 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        DataUploadCreateFile: {
+            description:
+                'The first file a create starts: the fields of a `data.upload.start` other than its context.',
+            properties: {
+                byteLength: {
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,11})$',
+                },
+                filename: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 120,
+                },
+                requestId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                },
+            },
+            required: ['byteLength', 'filename', 'requestId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         DataUploadCreateParams: {
             description:
-                'Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes.',
+                'Creates an empty conversation through the idempotent conversation creator; it accepts no user\ntext or file bytes.',
             properties: {
+                file: {
+                    $ref: '#/definitions/DataUploadCreateFile',
+                },
                 requestId: {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
                 },
             },
             required: ['requestId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadCreated: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/DataUploadTargetUnselected',
+                },
+                {
+                    $ref: '#/definitions/DataUploadTargetLocal',
+                },
+                {
+                    $ref: '#/definitions/DataUploadTargetHost',
+                },
+                {
+                    $ref: '#/definitions/DataUploadTargetUnsupported',
+                },
+                {
+                    $ref: '#/definitions/DataUploadCreatedManaged',
+                },
+            ],
+            description: "A new conversation's upload target, as `data.upload.create` answers it.",
+        },
+        DataUploadCreatedManaged: {
+            description: "A new conversation placed on the account's managed VM.",
+            properties: {
+                context: {
+                    $ref: '#/definitions/DataUploadContext',
+                },
+                kind: {
+                    const: 'managed',
+                    type: 'string',
+                },
+                maximumBytes: {
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,11})$',
+                },
+                upload: {
+                    $ref: '#/definitions/ConversationDataUpload',
+                },
+            },
+            required: ['context', 'kind', 'maximumBytes'],
             type: 'object',
             additionalProperties: false,
         },
@@ -21229,7 +21296,7 @@ export const schema: Schema = {
                             $ref: '#/definitions/DataUploadCreateParams',
                         },
                         result: {
-                            $ref: '#/definitions/DataUploadTarget',
+                            $ref: '#/definitions/DataUploadCreated',
                         },
                     },
                     required: ['params', 'result'],

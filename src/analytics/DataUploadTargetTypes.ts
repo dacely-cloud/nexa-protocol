@@ -113,7 +113,20 @@ export interface DataUploadSelectionResult {
     readonly target: DataUploadTarget;
 }
 
-/** Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes. */
+/**
+ * Creates an empty conversation through the idempotent conversation creator; it accepts no user
+ * text or file bytes.
+ * @remarks
+ * `file` names the first file to start in the new conversation, as `data.upload.start` would.
+ */
 export interface DataUploadCreateParams {
     readonly requestId: string;
+    readonly file?: DataUploadCreateFile;
+}
+
+/** The first file a create starts: the fields of a `data.upload.start` other than its context. */
+export interface DataUploadCreateFile {
+    readonly requestId: string;
+    readonly filename: string;
+    readonly byteLength: string;
 }

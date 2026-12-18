@@ -1513,6 +1513,29 @@
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
             }
         },
+        "DataUploadCreateFile": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/byteLength": {
+                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            },
+            "properties/filename": {
+                "minLength": 1,
+                "maxLength": 120
+            },
+            "properties/requestId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+        },
+        "DataUploadCreatedManaged": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/maximumBytes": {
+                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            }
+        },
         "DataUploadSelectHost": {
             "": {
                 "additionalProperties": false

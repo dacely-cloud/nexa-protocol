@@ -6149,15 +6149,88 @@ A client supplies a comparison context, never a machine address or private owner
 | `selectionRevision` | Yes      | `string` |             |
 | `sessionId`         | Yes      | `string` |             |
 
+## DataUploadCreateFile
+
+Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
+
+The first file a create starts: the fields of a `data.upload.start` other than its context.
+
+| Field        | Required | Type     | Description |
+| ------------ | -------- | -------- | ----------- |
+| `byteLength` | Yes      | `string` |             |
+| `filename`   | Yes      | `string` |             |
+| `requestId`  | Yes      | `string` |             |
+
 ## DataUploadCreateParams
 
 Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
 
-Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes.
+Creates an empty conversation through the idempotent conversation creator; it accepts no user
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `requestId` | Yes      | `string` |             |
+| Field       | Required | Type                                                     | Description |
+| ----------- | -------- | -------------------------------------------------------- | ----------- |
+| `file`      | No       | [DataUploadCreateFile](protocol.md#datauploadcreatefile) |             |
+| `requestId` | Yes      | `string`                                                 |             |
+
+## DataUploadCreated
+
+Module: `nexa-protocol/analytics/DataUploadCreateTypes.js`.
+
+A new conversation's upload target, as `data.upload.create` answers it.
+
+Variant 1: [DataUploadTargetUnselected](protocol.md#datauploadtargetunselected)
+
+| Field     | Required | Type                                               | Description |
+| --------- | -------- | -------------------------------------------------- | ----------- |
+| `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+| `kind`    | Yes      | `"unselected"`                                     |             |
+
+Variant 2: [DataUploadTargetLocal](protocol.md#datauploadtargetlocal)
+
+| Field          | Required | Type                                               | Description |
+| -------------- | -------- | -------------------------------------------------- | ----------- |
+| `context`      | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+| `kind`         | Yes      | `"local"`                                          |             |
+| `maximumBytes` | Yes      | `string`                                           |             |
+
+Variant 3: [DataUploadTargetHost](protocol.md#datauploadtargethost)
+
+| Field          | Required | Type                                                                           | Description |
+| -------------- | -------- | ------------------------------------------------------------------------------ | ----------- |
+| `context`      | Yes      | [DataUploadContext](protocol.md#datauploadcontext)                             |             |
+| `kind`         | Yes      | `"host"`                                                                       |             |
+| `maximumBytes` | Yes      | `string`                                                                       |             |
+| `selection`    | Yes      | [ConnectorWorkspaceHostSelection](protocol.md#connectorworkspacehostselection) |             |
+| `state`        | Yes      | [DataUploadHostState](protocol.md#datauploadhoststate)                         |             |
+
+Variant 4: [DataUploadTargetUnsupported](protocol.md#datauploadtargetunsupported)
+
+| Field     | Required | Type                                               | Description |
+| --------- | -------- | -------------------------------------------------- | ----------- |
+| `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+| `kind`    | Yes      | `"unsupported"`                                    |             |
+
+Variant 5: [DataUploadCreatedManaged](protocol.md#datauploadcreatedmanaged)
+
+| Field          | Required | Type                                                         | Description |
+| -------------- | -------- | ------------------------------------------------------------ | ----------- |
+| `context`      | Yes      | [DataUploadContext](protocol.md#datauploadcontext)           |             |
+| `kind`         | Yes      | `"managed"`                                                  |             |
+| `maximumBytes` | Yes      | `string`                                                     |             |
+| `upload`       | No       | [ConversationDataUpload](protocol.md#conversationdataupload) |             |
+
+## DataUploadCreatedManaged
+
+Module: `nexa-protocol/analytics/DataUploadCreateTypes.js`.
+
+A new conversation placed on the account's managed VM.
+
+| Field          | Required | Type                                                         | Description |
+| -------------- | -------- | ------------------------------------------------------------ | ----------- |
+| `context`      | Yes      | [DataUploadContext](protocol.md#datauploadcontext)           |             |
+| `kind`         | Yes      | `"managed"`                                                  |             |
+| `maximumBytes` | Yes      | `string`                                                     |             |
+| `upload`       | No       | [ConversationDataUpload](protocol.md#conversationdataupload) |             |
 
 ## DataUploadHostState
 
@@ -11988,7 +12061,7 @@ Every gateway method with its params and result; the method name is the key.
 | Field    | Required | Type                                                         | Description |
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [DataUploadCreateParams](protocol.md#datauploadcreateparams) |             |
-| `result` | Yes      | [DataUploadTarget](protocol.md#datauploadtarget)             |             |
+| `result` | Yes      | [DataUploadCreated](protocol.md#datauploadcreated)           |             |
 
 **data.upload.finish**
 

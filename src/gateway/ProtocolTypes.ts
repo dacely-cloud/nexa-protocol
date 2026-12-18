@@ -28,6 +28,7 @@ import type {
     DataUploadTarget,
     DataUploadTargetParams,
 } from '../analytics/DataUploadTargetTypes.js';
+import type { DataUploadCreated } from '../analytics/DataUploadCreateTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
 import type {
     ConnectionApplicationsCheckMethod,
@@ -1358,7 +1359,7 @@ export interface GatewayMethods {
     readonly 'processes.resize': { readonly params: ProcessResize; readonly result: OkResult };
     readonly 'data.upload.create': {
         readonly params: DataUploadCreateParams;
-        readonly result: DataUploadTarget;
+        readonly result: DataUploadCreated;
     };
     readonly 'data.upload.target': {
         readonly params: DataUploadTargetParams;

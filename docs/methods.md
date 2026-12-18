@@ -2277,11 +2277,12 @@ const result: ResultOf<typeof Method.DataUploadCreate> = await client.call(
 
 Parameters: [DataUploadCreateParams](protocol.md#datauploadcreateparams).
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `requestId` | Yes      | `string` |             |
+| Field       | Required | Type                                                     | Description |
+| ----------- | -------- | -------------------------------------------------------- | ----------- |
+| `file`      | No       | [DataUploadCreateFile](protocol.md#datauploadcreatefile) |             |
+| `requestId` | Yes      | `string`                                                 |             |
 
-Result: [DataUploadTarget](protocol.md#datauploadtarget).
+Result: [DataUploadCreated](protocol.md#datauploadcreated).
 
 ## data.upload.finish
 
