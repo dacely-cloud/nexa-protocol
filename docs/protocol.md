@@ -11053,7 +11053,6 @@ Methods, events, and additive capabilities supported by this gateway.
 | `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                     |
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
-| `maestroMutationModel`         | No       | `true`                                             | Maestro policy methods accept the independent Mutation Testing model preference.               |
 | `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.           |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
@@ -14978,7 +14977,6 @@ Which models Maestro may choose from.
 | `disabledModels`    | Yes      | Array of [MaestroModelRef](protocol.md#maestromodelref) | Individual models switched off.                                                            |
 | `disabledProviders` | Yes      | Array of `string`                                       | Provider families switched off.                                                            |
 | `leadModel`         | Yes      | [MaestroModelRef](protocol.md#maestromodelref) / `null` | A pinned lead model; null lets Maestro choose per step.                                    |
-| `mutationModel`     | No       | [MaestroModelRef](protocol.md#maestromodelref) / `null` | Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing.       |
 | `tryNewModelsEarly` | No       | `boolean`                                               | Lets newly discovered models that have no published results yet lead important steps, on a |
 
 ## MaestroModelUse
@@ -15117,7 +15115,6 @@ Opts a settings client in to receiving newer policy fields it understands.
 
 | Field            | Required | Type   | Description |
 | ---------------- | -------- | ------ | ----------- |
-| `mutationModel`  | No       | `true` |             |
 | `nuanceResearch` | No       | `true` |             |
 
 ## MaestroPolicySetMethod

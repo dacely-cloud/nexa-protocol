@@ -150,8 +150,6 @@ export interface MaestroModelRef {
     readonly provider: string;
     readonly model: string;
 }
-/** Default for accounts without a Mutation Testing override. The registry resolves its carriers. */
-export declare const MAESTRO_MUTATION_MODEL_DEFAULT: MaestroModelRef;
 /** The connection currently serving a provider or model. */
 export interface MaestroConnection {
     readonly kind: MaestroConnectionKind;
@@ -189,8 +187,6 @@ export interface MaestroModelRules {
     readonly baseModel: MaestroModelRef | null;
     /** A pinned lead model; null lets Maestro choose per step. */
     readonly leadModel: MaestroModelRef | null;
-    /** Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing. */
-    readonly mutationModel?: MaestroModelRef | null;
     /**
      * Lets newly discovered models that have no published results yet lead important steps, on a
      * conservative prior. Absent or false keeps them to supporting and low-stakes steps until a
@@ -288,7 +284,6 @@ export interface MaestroPolicySetParams {
 }
 /** Opts a settings client in to receiving newer policy fields it understands. */
 export interface MaestroPolicyReadParams {
-    readonly mutationModel?: true;
     readonly nuanceResearch?: true;
 }
 /** A published benchmark result Maestro seeds its registry with. */

@@ -172,8 +172,6 @@ export interface GatewayFeatures {
     readonly userRegion?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
-    /** Maestro policy methods accept the independent Mutation Testing model preference. */
-    readonly maestroMutationModel?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
     readonly maestroNuanceResearch?: true;
     /** Clients can attach their own environments and serve `environment.request` events. */

@@ -4382,7 +4382,6 @@ Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 
 | Field            | Required | Type   | Description |
 | ---------------- | -------- | ------ | ----------- |
-| `mutationModel`  | No       | `true` |             |
 | `nuanceResearch` | No       | `true` |             |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).

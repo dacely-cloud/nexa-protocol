@@ -19231,11 +19231,6 @@ export const schema = {
                     description: 'Maestro can be selected as a model and its policy, catalog and runs read.',
                     type: 'boolean',
                 },
-                maestroMutationModel: {
-                    const: true,
-                    description: 'Maestro policy methods accept the independent Mutation Testing model preference.',
-                    type: 'boolean',
-                },
                 maestroNuanceResearch: {
                     const: true,
                     description: 'Maestro policy methods accept the independent Nuance Hunter web research preference.',
@@ -26219,17 +26214,6 @@ export const schema = {
                     ],
                     description: 'A pinned lead model; null lets Maestro choose per step.',
                 },
-                mutationModel: {
-                    anyOf: [
-                        {
-                            $ref: '#/definitions/MaestroModelRef',
-                        },
-                        {
-                            type: 'null',
-                        },
-                    ],
-                    description: 'Mutation Testing only. Omitted uses DeepSeek V4.1 Flash, and null uses Auto routing.',
-                },
                 tryNewModelsEarly: {
                     description: 'Lets newly discovered models that have no published results yet lead important steps, on a\nconservative prior. Absent or false keeps them to supporting and low-stakes steps until a\nleaderboard publishes results for them; they stay enabled either way.',
                     type: 'boolean',
@@ -26490,10 +26474,6 @@ export const schema = {
         MaestroPolicyReadParams: {
             description: 'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
-                mutationModel: {
-                    const: true,
-                    type: 'boolean',
-                },
                 nuanceResearch: {
                     const: true,
                     type: 'boolean',
