@@ -7377,6 +7377,10 @@ export const schema = {
                     description: 'Whether this client receives sent files; false states their paths instead, absent tries one send.',
                     type: 'boolean',
                 },
+                attachmentDownloads: {
+                    description: 'The client reads `download` on delivered files and fetches their bytes from it.',
+                    type: 'boolean',
+                },
                 id: {
                     description: 'Stable per install, so a reconnect is recognisable in the logs.',
                     type: 'string',
