@@ -31,6 +31,8 @@ export interface TurnActivityEvent {
      * @maximum 2147483647
      */
     readonly elapsedSeconds: number;
+    /** Display name of the model that made a reported decision, when known. */
+    readonly decisionModel?: string;
 }
 
 /** Existing clients can display the status while newer clients read its structured activity. */
@@ -39,4 +41,6 @@ export interface TurnActivityStatusEvent {
     readonly status: string;
     readonly detail?: string;
     readonly activity?: TurnActivityEvent;
+    /** Alternatives for a clarification, in the same language as the question in detail. */
+    readonly clarificationOptions?: readonly string[];
 }

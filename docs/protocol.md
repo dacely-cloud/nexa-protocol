@@ -18959,6 +18959,7 @@ Bounded live activity and time spent in this stage; it is not a completion estim
 
 | Field            | Required | Type                                               | Description                                                                                    |
 | ---------------- | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `decisionModel`  | No       | `string`                                           | Display name of the model that made a reported decision, when known.                           |
 | `detail`         | Yes      | `string`                                           | The complete stage note, never cut to fit: the longest a producer writes is a quick decision's |
 | `elapsedSeconds` | Yes      | `number`                                           |                                                                                                |
 | `phase`          | Yes      | [TurnActivityPhase](protocol.md#turnactivityphase) |                                                                                                |
@@ -18978,12 +18979,13 @@ Module: `nexa-protocol/agent/TurnActivityTypes.js`.
 
 Existing clients can display the status while newer clients read its structured activity.
 
-| Field      | Required | Type                                               | Description |
-| ---------- | -------- | -------------------------------------------------- | ----------- |
-| `activity` | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |             |
-| `detail`   | No       | `string`                                           |             |
-| `status`   | Yes      | `string`                                           |             |
-| `type`     | Yes      | `"status"`                                         |             |
+| Field                  | Required | Type                                               | Description                                                                       |
+| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
+| `detail`               | No       | `string`                                           |                                                                                   |
+| `status`               | Yes      | `string`                                           |                                                                                   |
+| `type`                 | Yes      | `"status"`                                         |                                                                                   |
 
 ## TurnEndData
 
@@ -20212,12 +20214,13 @@ Variant 1: [MaestroEvent](protocol.md#maestroevent)
 
 Variant 2: [TurnActivityStatusEvent](protocol.md#turnactivitystatusevent)
 
-| Field      | Required | Type                                               | Description |
-| ---------- | -------- | -------------------------------------------------- | ----------- |
-| `activity` | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |             |
-| `detail`   | No       | `string`                                           |             |
-| `status`   | Yes      | `string`                                           |             |
-| `type`     | Yes      | `"status"`                                         |             |
+| Field                  | Required | Type                                               | Description                                                                       |
+| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
+| `detail`               | No       | `string`                                           |                                                                                   |
+| `status`               | Yes      | `string`                                           |                                                                                   |
+| `type`                 | Yes      | `"status"`                                         |                                                                                   |
 
 Variant 3: [GraphicEvent](protocol.md#graphicevent)
 

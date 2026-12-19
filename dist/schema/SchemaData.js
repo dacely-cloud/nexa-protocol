@@ -33561,6 +33561,10 @@ export const schema = {
         TurnActivityEvent: {
             description: 'Bounded live activity and time spent in this stage; it is not a completion estimate.',
             properties: {
+                decisionModel: {
+                    description: 'Display name of the model that made a reported decision, when known.',
+                    type: 'string',
+                },
                 detail: {
                     description: "The complete stage note, never cut to fit: the longest a producer writes is a quick decision's\nactions plus its 240-character note (under 750 characters). Clients shorten it for display only.",
                     maxLength: 1000,
@@ -33601,6 +33605,13 @@ export const schema = {
             properties: {
                 activity: {
                     $ref: '#/definitions/TurnActivityEvent',
+                },
+                clarificationOptions: {
+                    description: 'Alternatives for a clarification, in the same language as the question in detail.',
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
                 },
                 detail: {
                     type: 'string',
