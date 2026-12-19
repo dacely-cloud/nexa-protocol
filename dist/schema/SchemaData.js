@@ -28860,6 +28860,132 @@ export const schema = {
             required: ['requestId', 'workflowId'],
             type: 'object',
         },
+        PlayActivity: {
+            description: 'A replacement snapshot for one live playtest, including its terminal receipt.',
+            properties: {
+                action: {
+                    type: 'string',
+                },
+                costUsd: {
+                    description: 'When measured, the amount spent on quick decisions in USD.',
+                    type: 'number',
+                },
+                count: {
+                    type: 'number',
+                },
+                decisions: {
+                    items: {
+                        $ref: '#/definitions/PlayDecision',
+                    },
+                    type: 'array',
+                },
+                elapsedSeconds: {
+                    type: 'number',
+                },
+                findings: {
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+                goal: {
+                    type: 'string',
+                },
+                handoffs: {
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+                health: {
+                    type: 'number',
+                },
+                id: {
+                    type: 'string',
+                },
+                mode: {
+                    enum: ['manual', 'reflex', 'replay', 'stopped'],
+                    type: 'string',
+                },
+                p50Ms: {
+                    type: 'number',
+                },
+                p99Ms: {
+                    type: 'number',
+                },
+                place: {
+                    type: 'string',
+                },
+                replay: {
+                    description: 'Workspace path to the saved sequence.',
+                    type: 'string',
+                },
+                stale: {
+                    type: 'number',
+                },
+                target: {
+                    type: 'string',
+                },
+                threat: {
+                    type: 'string',
+                },
+                thumbnail: {
+                    description: 'Base64 PNG or JPEG of a game view when rendering was enabled.',
+                    type: 'string',
+                },
+            },
+            required: [
+                'count',
+                'decisions',
+                'elapsedSeconds',
+                'findings',
+                'handoffs',
+                'id',
+                'mode',
+                'place',
+                'stale',
+            ],
+            type: 'object',
+        },
+        PlayDecision: {
+            description: 'Repeated identical choices share a row within a Play session.',
+            properties: {
+                action: {
+                    description: 'The selected control label supplied by the planner.',
+                    type: 'string',
+                },
+                at: {
+                    description: 'Wall clock seconds from opening Play.',
+                    type: 'number',
+                },
+                count: {
+                    description: 'Consecutive identical outcomes, including this one.',
+                    type: 'number',
+                },
+                latencyMs: {
+                    description: 'Measured time waiting for Athena.',
+                    type: 'number',
+                },
+                observation: {
+                    description: 'What the player saw just before deciding.',
+                    type: 'string',
+                },
+                options: {
+                    description: 'Legal controls at the decision point.',
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+                outcome: {
+                    description: 'Whether the input reached the running game.',
+                    enum: ['applied', 'done', 'help', 'invalid', 'stale'],
+                    type: 'string',
+                },
+            },
+            required: ['action', 'at', 'count', 'latencyMs', 'observation', 'options', 'outcome'],
+            type: 'object',
+        },
         PortCardinality: {
             enum: ['item', 'list', 'stream'],
             type: 'string',
@@ -33615,6 +33741,10 @@ export const schema = {
                 },
                 detail: {
                     type: 'string',
+                },
+                play: {
+                    $ref: '#/definitions/PlayActivity',
+                    description: 'A structured live playtest update on status playing.',
                 },
                 status: {
                     type: 'string',

@@ -16425,6 +16425,50 @@ Module: `nexa-protocol/workflows/planning/PlanningTypes.js`.
 | `requestId`  | Yes      | `string` |             |
 | `workflowId` | Yes      | `string` |             |
 
+## PlayActivity
+
+Module: `nexa-protocol/agent/TurnActivityTypes.js`.
+
+A replacement snapshot for one live playtest, including its terminal receipt.
+
+| Field            | Required | Type                                               | Description                                                   |
+| ---------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------- |
+| `action`         | No       | `string`                                           |                                                               |
+| `costUsd`        | No       | `number`                                           | When measured, the amount spent on quick decisions in USD.    |
+| `count`          | Yes      | `number`                                           |                                                               |
+| `decisions`      | Yes      | Array of [PlayDecision](protocol.md#playdecision)  |                                                               |
+| `elapsedSeconds` | Yes      | `number`                                           |                                                               |
+| `findings`       | Yes      | Array of `string`                                  |                                                               |
+| `goal`           | No       | `string`                                           |                                                               |
+| `handoffs`       | Yes      | Array of `string`                                  |                                                               |
+| `health`         | No       | `number`                                           |                                                               |
+| `id`             | Yes      | `string`                                           |                                                               |
+| `mode`           | Yes      | `"manual"` / `"reflex"` / `"replay"` / `"stopped"` |                                                               |
+| `p50Ms`          | No       | `number`                                           |                                                               |
+| `p99Ms`          | No       | `number`                                           |                                                               |
+| `place`          | Yes      | `string`                                           |                                                               |
+| `replay`         | No       | `string`                                           | Workspace path to the saved sequence.                         |
+| `stale`          | Yes      | `number`                                           |                                                               |
+| `target`         | No       | `string`                                           |                                                               |
+| `threat`         | No       | `string`                                           |                                                               |
+| `thumbnail`      | No       | `string`                                           | Base64 PNG or JPEG of a game view when rendering was enabled. |
+
+## PlayDecision
+
+Module: `nexa-protocol/agent/TurnActivityTypes.js`.
+
+Repeated identical choices share a row within a Play session.
+
+| Field         | Required | Type                                                        | Description                                         |
+| ------------- | -------- | ----------------------------------------------------------- | --------------------------------------------------- |
+| `action`      | Yes      | `string`                                                    | The selected control label supplied by the planner. |
+| `at`          | Yes      | `number`                                                    | Wall clock seconds from opening Play.               |
+| `count`       | Yes      | `number`                                                    | Consecutive identical outcomes, including this one. |
+| `latencyMs`   | Yes      | `number`                                                    | Measured time waiting for Athena.                   |
+| `observation` | Yes      | `string`                                                    | What the player saw just before deciding.           |
+| `options`     | Yes      | Array of `string`                                           | Legal controls at the decision point.               |
+| `outcome`     | Yes      | `"applied"` / `"done"` / `"help"` / `"invalid"` / `"stale"` | Whether the input reached the running game.         |
+
 ## PortCardinality
 
 Module: `nexa-protocol/workflows/ComponentTypes.js`.
@@ -18984,6 +19028,7 @@ Existing clients can display the status while newer clients read its structured 
 | `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
 | `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
 | `detail`               | No       | `string`                                           |                                                                                   |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
 | `status`               | Yes      | `string`                                           |                                                                                   |
 | `type`                 | Yes      | `"status"`                                         |                                                                                   |
 
@@ -20219,6 +20264,7 @@ Variant 2: [TurnActivityStatusEvent](protocol.md#turnactivitystatusevent)
 | `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
 | `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
 | `detail`               | No       | `string`                                           |                                                                                   |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
 | `status`               | Yes      | `string`                                           |                                                                                   |
 | `type`                 | Yes      | `"status"`                                         |                                                                                   |
 

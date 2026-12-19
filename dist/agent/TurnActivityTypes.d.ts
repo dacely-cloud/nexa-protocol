@@ -37,4 +37,48 @@ export interface TurnActivityStatusEvent {
     readonly activity?: TurnActivityEvent;
     /** Alternatives for a clarification, in the same language as the question in detail. */
     readonly clarificationOptions?: readonly string[];
+    /** A structured live playtest update on status playing. */
+    readonly play?: PlayActivity;
+}
+/** Repeated identical choices share a row within a Play session. */
+export interface PlayDecision {
+    /** What the player saw just before deciding. */
+    readonly observation: string;
+    /** The selected control label supplied by the planner. */
+    readonly action: string;
+    /** Legal controls at the decision point. */
+    readonly options: readonly string[];
+    /** Wall clock seconds from opening Play. */
+    readonly at: number;
+    /** Measured time waiting for Athena. */
+    readonly latencyMs: number;
+    /** Whether the input reached the running game. */
+    readonly outcome: 'applied' | 'stale' | 'help' | 'done' | 'invalid';
+    /** Consecutive identical outcomes, including this one. */
+    readonly count: number;
+}
+/** A replacement snapshot for one live playtest, including its terminal receipt. */
+export interface PlayActivity {
+    readonly id: string;
+    readonly place: string;
+    readonly goal?: string;
+    readonly mode: 'manual' | 'reflex' | 'replay' | 'stopped';
+    readonly elapsedSeconds: number;
+    readonly health?: number;
+    readonly action?: string;
+    readonly threat?: string;
+    readonly target?: string;
+    /** Base64 PNG or JPEG of a game view when rendering was enabled. */
+    readonly thumbnail?: string;
+    readonly decisions: readonly PlayDecision[];
+    readonly handoffs: readonly string[];
+    readonly findings: readonly string[];
+    /** Workspace path to the saved sequence. */
+    readonly replay?: string;
+    readonly count: number;
+    readonly stale: number;
+    readonly p50Ms?: number;
+    readonly p99Ms?: number;
+    /** When measured, the amount spent on quick decisions in USD. */
+    readonly costUsd?: number;
 }
