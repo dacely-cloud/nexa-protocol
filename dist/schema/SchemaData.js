@@ -35960,6 +35960,10 @@ export const schema = {
                 },
                 {
                     properties: {
+                        cost: {
+                            $ref: '#/definitions/ReplyCost',
+                            description: 'Cumulative receipts for this reply, including workers. Replaces the previous snapshot.',
+                        },
                         type: {
                             const: 'usage',
                             type: 'string',

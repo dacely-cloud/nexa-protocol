@@ -20319,10 +20319,11 @@ Variant 15: Object (fields below)
 
 Variant 16: Object (fields below)
 
-| Field   | Required | Type                                 | Description |
-| ------- | -------- | ------------------------------------ | ----------- |
-| `type`  | Yes      | `"usage"`                            |             |
-| `usage` | Yes      | [TokenUsage](protocol.md#tokenusage) |             |
+| Field   | Required | Type                                 | Description                                                                            |
+| ------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------- |
+| `cost`  | No       | [ReplyCost](protocol.md#replycost)   | Cumulative receipts for this reply, including workers. Replaces the previous snapshot. |
+| `type`  | Yes      | `"usage"`                            |                                                                                        |
+| `usage` | Yes      | [TokenUsage](protocol.md#tokenusage) |                                                                                        |
 
 Variant 17: Object (fields below)
 

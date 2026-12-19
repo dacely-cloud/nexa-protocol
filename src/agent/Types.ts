@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
 import type { ChatModelSelection } from '../connections/ConnectionTypes.js';
+import type { ReplyCost } from '../credit/SpendTypes.js';
 import type { Graphic } from '../graphics/Graphic.js';
 import type { MaestroEvent } from '../maestro/MaestroTypes.js';
 import type { DeliveredAttachment } from '../media/DeliveredAttachment.js';
@@ -132,7 +133,12 @@ export type TurnEvent =
           readonly summary: string;
       }
     /** Cumulative usage for this turn, including completed passes and the current live snapshot. */
-    | { readonly type: 'usage'; readonly usage: TokenUsage }
+    | {
+          readonly type: 'usage';
+          readonly usage: TokenUsage;
+          /** Cumulative receipts for this reply, including workers. Replaces the previous snapshot. */
+          readonly cost?: ReplyCost;
+      }
     /** A provider-native event with no neutral equivalent (the rich NCAP frames). */
     | { readonly type: 'native'; readonly source: string; readonly data: unknown }
     | TurnActivityStatusEvent
