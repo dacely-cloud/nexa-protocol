@@ -25,6 +25,18 @@ export const WALLET_EMPTY_REASON = 'wallet-empty' as const;
 /** Token counts of a slice of spend. */
 export interface SpendTokens {
     /**
+     * Submitted ElevenLabs speech characters, including acting directions.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly speechCharacters?: number;
+    /**
+     * ElevenLabs credits reported on individual responses. Absent when unavailable.
+     * @minimum 0
+     * @TJS-type integer
+     */
+    readonly elevenLabsCredits?: number;
+    /**
      * @minimum 0
      * @TJS-type integer
      */

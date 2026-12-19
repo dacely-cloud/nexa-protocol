@@ -18439,12 +18439,14 @@ One model's spend on one route in a reply or a conversation.
 | ------------------- | -------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
 | `cachedInputTokens` | Yes      | `integer`                            |                                                                                                     |
 | `calls`             | Yes      | `integer`                            |                                                                                                     |
+| `elevenLabsCredits` | No       | `integer`                            | ElevenLabs credits reported on individual responses. Absent when unavailable.                       |
 | `estimated`         | Yes      | `boolean`                            | True when part of the amount was priced from listed rates rather than reported by the provider.     |
 | `inputTokens`       | Yes      | `integer`                            |                                                                                                     |
 | `microcents`        | Yes      | `string`                             | USD microcents (1e-8 USD) as a decimal string: what the wallet or the key was charged, or the       |
 | `model`             | Yes      | `string`                             | The model that ran, as its provider names it.                                                       |
 | `outputTokens`      | Yes      | `integer`                            |                                                                                                     |
 | `route`             | Yes      | [SpendRoute](protocol.md#spendroute) |                                                                                                     |
+| `speechCharacters`  | No       | `integer`                            | Submitted ElevenLabs speech characters, including acting directions.                                |
 | `unpricedCalls`     | Yes      | `integer`                            | Calls with no known price, which `microcents` leaves out; equal to `calls` means no price is known. |
 | `via`               | Yes      | `string`                             | Who was charged: `nerva` for the wallet and exemptions, the API key's provider id (`openrouter`,    |
 
@@ -18454,15 +18456,17 @@ Module: `nexa-protocol/credit/SpendTypes.js`.
 
 One model's spend on a route over today, this month and all time.
 
-| Field               | Required | Type                                   | Description               |
-| ------------------- | -------- | -------------------------------------- | ------------------------- |
-| `cachedInputTokens` | Yes      | `integer`                              |                           |
-| `inputTokens`       | Yes      | `integer`                              |                           |
-| `model`             | Yes      | `string`                               |                           |
-| `month`             | Yes      | [SpendAmount](protocol.md#spendamount) | This calendar month, UTC. |
-| `outputTokens`      | Yes      | `integer`                              |                           |
-| `today`             | Yes      | [SpendAmount](protocol.md#spendamount) | Today, UTC.               |
-| `total`             | Yes      | [SpendAmount](protocol.md#spendamount) |                           |
+| Field               | Required | Type                                   | Description                                                                   |
+| ------------------- | -------- | -------------------------------------- | ----------------------------------------------------------------------------- |
+| `cachedInputTokens` | Yes      | `integer`                              |                                                                               |
+| `elevenLabsCredits` | No       | `integer`                              | ElevenLabs credits reported on individual responses. Absent when unavailable. |
+| `inputTokens`       | Yes      | `integer`                              |                                                                               |
+| `model`             | Yes      | `string`                               |                                                                               |
+| `month`             | Yes      | [SpendAmount](protocol.md#spendamount) | This calendar month, UTC.                                                     |
+| `outputTokens`      | Yes      | `integer`                              |                                                                               |
+| `speechCharacters`  | No       | `integer`                              | Submitted ElevenLabs speech characters, including acting directions.          |
+| `today`             | Yes      | [SpendAmount](protocol.md#spendamount) | Today, UTC.                                                                   |
+| `total`             | Yes      | [SpendAmount](protocol.md#spendamount) |                                                                               |
 
 ## SpendPage
 

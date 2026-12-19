@@ -32506,6 +32506,11 @@ export const schema = {
                     minimum: 0,
                     type: 'integer',
                 },
+                elevenLabsCredits: {
+                    description: 'ElevenLabs credits reported on individual responses. Absent when unavailable.',
+                    minimum: 0,
+                    type: 'integer',
+                },
                 estimated: {
                     description: 'True when part of the amount was priced from listed rates rather than reported by the provider.',
                     type: 'boolean',
@@ -32531,6 +32536,11 @@ export const schema = {
                 },
                 route: {
                     $ref: '#/definitions/SpendRoute',
+                },
+                speechCharacters: {
+                    description: 'Submitted ElevenLabs speech characters, including acting directions.',
+                    minimum: 0,
+                    type: 'integer',
                 },
                 unpricedCalls: {
                     description: 'Calls with no known price, which `microcents` leaves out; equal to `calls` means no price is known.',
@@ -32565,6 +32575,11 @@ export const schema = {
                     minimum: 0,
                     type: 'integer',
                 },
+                elevenLabsCredits: {
+                    description: 'ElevenLabs credits reported on individual responses. Absent when unavailable.',
+                    minimum: 0,
+                    type: 'integer',
+                },
                 inputTokens: {
                     minimum: 0,
                     type: 'integer',
@@ -32578,6 +32593,11 @@ export const schema = {
                     description: 'This calendar month, UTC.',
                 },
                 outputTokens: {
+                    minimum: 0,
+                    type: 'integer',
+                },
+                speechCharacters: {
+                    description: 'Submitted ElevenLabs speech characters, including acting directions.',
                     minimum: 0,
                     type: 'integer',
                 },
