@@ -47,7 +47,7 @@ export interface TurnActivityStatusEvent {
     readonly play?: PlayActivity;
 }
 
-/** Repeated identical choices share a row within a Play session. */
+/** One input receipt. Older sessions may group repeated identical choices. */
 export interface PlayDecision {
     /** What the player saw just before deciding. */
     readonly observation: string;
@@ -57,7 +57,9 @@ export interface PlayDecision {
     readonly options: readonly string[];
     /** Wall clock seconds from opening Play. */
     readonly at: number;
-    /** Measured time waiting for Athena. */
+    /** Omitted for Athena decisions. Other inputs do not affect inference statistics. */
+    readonly source?: 'direct' | 'prediction' | 'model';
+    /** Time waiting for Athena, or dispatch time for other inputs, in milliseconds. */
     readonly latencyMs: number;
     /** Whether the input reached the running game. */
     readonly outcome: 'applied' | 'stale' | 'help' | 'done' | 'invalid';
@@ -78,6 +80,10 @@ export interface PlayActivity {
     readonly target?: string;
     /** Base64 PNG or JPEG of a game view when rendering was enabled. */
     readonly thumbnail?: string;
+    /** Capture time in seconds from opening Play, carried with a new thumbnail. */
+    readonly frameAt?: number;
+    /** Observed counters and goal conditions. Never raw state or text inputs. */
+    readonly progress?: readonly PlayProgress[];
     readonly decisions: readonly PlayDecision[];
     readonly handoffs: readonly string[];
     readonly findings: readonly string[];
@@ -93,4 +99,11 @@ export interface PlayActivity {
     readonly p99Ms?: number;
     /** When measured, the amount spent on quick decisions in USD. */
     readonly costUsd?: number;
+}
+
+/** A scalar from the player's state or a selected objective. */
+export interface PlayProgress {
+    readonly label: string;
+    readonly value: number | boolean;
+    readonly goal?: number | boolean;
 }

@@ -29957,6 +29957,11 @@ export const schema: Schema = {
                     },
                     type: 'array',
                 },
+                frameAt: {
+                    description:
+                        'Capture time in seconds from opening Play, carried with a new thumbnail.',
+                    type: 'number',
+                },
                 goal: {
                     type: 'string',
                 },
@@ -29984,6 +29989,14 @@ export const schema: Schema = {
                 },
                 place: {
                     type: 'string',
+                },
+                progress: {
+                    description:
+                        'Observed counters and goal conditions. Never raw state or text inputs.',
+                    items: {
+                        $ref: '#/definitions/PlayProgress',
+                    },
+                    type: 'array',
                 },
                 replay: {
                     description: 'Workspace path to the saved sequence.',
@@ -30026,7 +30039,7 @@ export const schema: Schema = {
             type: 'object',
         },
         PlayDecision: {
-            description: 'Repeated identical choices share a row within a Play session.',
+            description: 'One input receipt. Older sessions may group repeated identical choices.',
             properties: {
                 action: {
                     description: 'The selected control label supplied by the planner.',
@@ -30041,7 +30054,8 @@ export const schema: Schema = {
                     type: 'number',
                 },
                 latencyMs: {
-                    description: 'Measured time waiting for Athena.',
+                    description:
+                        'Time waiting for Athena, or dispatch time for other inputs, in milliseconds.',
                     type: 'number',
                 },
                 observation: {
@@ -30060,8 +30074,30 @@ export const schema: Schema = {
                     enum: ['applied', 'done', 'help', 'invalid', 'stale'],
                     type: 'string',
                 },
+                source: {
+                    description:
+                        'Omitted for Athena decisions. Other inputs do not affect inference statistics.',
+                    enum: ['direct', 'model', 'prediction'],
+                    type: 'string',
+                },
             },
             required: ['action', 'at', 'count', 'latencyMs', 'observation', 'options', 'outcome'],
+            type: 'object',
+        },
+        PlayProgress: {
+            description: "A scalar from the player's state or a selected objective.",
+            properties: {
+                goal: {
+                    type: ['number', 'boolean'],
+                },
+                label: {
+                    type: 'string',
+                },
+                value: {
+                    type: ['number', 'boolean'],
+                },
+            },
+            required: ['label', 'value'],
             type: 'object',
         },
         PortCardinality: {
