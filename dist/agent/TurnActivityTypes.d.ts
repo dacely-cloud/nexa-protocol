@@ -75,6 +75,10 @@ export interface PlayActivity {
     readonly findings: readonly string[];
     /** Workspace path to the saved sequence. */
     readonly replay?: string;
+    /** Recorded input batches for an explicit save. Omitted for typed text. */
+    readonly replayInputs?: string;
+    /** Session start in Unix milliseconds. */
+    readonly startedAt?: number;
     readonly count: number;
     readonly stale: number;
     readonly p50Ms?: number;

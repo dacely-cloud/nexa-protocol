@@ -28920,7 +28920,15 @@ export const schema = {
                     description: 'Workspace path to the saved sequence.',
                     type: 'string',
                 },
+                replayInputs: {
+                    description: 'Recorded input batches for an explicit save. Omitted for typed text.',
+                    type: 'string',
+                },
                 stale: {
+                    type: 'number',
+                },
+                startedAt: {
+                    description: 'Session start in Unix milliseconds.',
                     type: 'number',
                 },
                 target: {
