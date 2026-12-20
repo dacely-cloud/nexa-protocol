@@ -18282,6 +18282,7 @@ The payload of a {@link GATEWAY_EVENTS.SessionMessage} event.
 | `streamId`    | No       | `string`                                                    | The run this message started, so a viewer can join the stream already in flight. |
 | `target`      | No       | [SteeringTarget](protocol.md#steeringtarget)                |                                                                                  |
 | `text`        | Yes      | `string`                                                    |                                                                                  |
+| `voiceNote`   | No       | [VoiceNote](protocol.md#voicenote)                          | Available on voice-note user messages, including replay from history.            |
 
 ## SessionRef
 
@@ -18578,12 +18579,13 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 The acknowledgement of a streaming run.
 
-| Field        | Required | Type     | Description                                                               |
-| ------------ | -------- | -------- | ------------------------------------------------------------------------- |
-| `inputId`    | No       | `string` | Original saved input identity, assigned by the authorized gateway.        |
-| `runId`      | Yes      | `string` | The SERVER's name for the run, which is the one `tasks.*` uses.           |
-| `sessionKey` | No       | `string` | Resolved durable conversation identity, including a newly allocated chat. |
-| `streamId`   | Yes      | `string` |                                                                           |
+| Field        | Required | Type                               | Description                                                                  |
+| ------------ | -------- | ---------------------------------- | ---------------------------------------------------------------------------- |
+| `inputId`    | No       | `string`                           | Original saved input identity, assigned by the authorized gateway.           |
+| `runId`      | Yes      | `string`                           | The SERVER's name for the run, which is the one `tasks.*` uses.              |
+| `sessionKey` | No       | `string`                           | Resolved durable conversation identity, including a newly allocated chat.    |
+| `streamId`   | Yes      | `string`                           |                                                                              |
+| `voiceNote`  | No       | [VoiceNote](protocol.md#voicenote) | A saved recording and its final transcript, when the input was a voice note. |
 
 ## StreamParams
 
@@ -20150,6 +20152,20 @@ Replaceable ASR hypothesis for the current utterance.
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"interim"` |             |
 | `text` | Yes      | `string`    |             |
+
+## VoiceNote
+
+Module: `nexa-protocol/gateway/ProtocolEventTypes.js`.
+
+A completed user recording. Fetch the WAV by attachmentId within the owning session.
+
+| Field          | Required | Type              | Description                                                          |
+| -------------- | -------- | ----------------- | -------------------------------------------------------------------- |
+| `attachmentId` | Yes      | `string`          |                                                                      |
+| `byteLength`   | Yes      | `integer`         | Exact WAV length including the container header.                     |
+| `durationMs`   | Yes      | `integer`         |                                                                      |
+| `transcript`   | Yes      | `string`          | Final transcript in the engine’s configured mode (clean by default). |
+| `waveform`     | Yes      | Array of `number` | 64 peaks from left to right, normalized to [0, 1].                   |
 
 ## VoiceStartParams
 

@@ -33461,6 +33461,11 @@ export const schema: Schema = {
                 text: {
                     type: 'string',
                 },
+                voiceNote: {
+                    $ref: '#/definitions/VoiceNote',
+                    description:
+                        'Available on voice-note user messages, including replay from history.',
+                },
             },
             required: ['at', 'principalId', 'role', 'sessionId', 'text'],
             type: 'object',
@@ -34049,6 +34054,11 @@ export const schema: Schema = {
                 },
                 streamId: {
                     type: 'string',
+                },
+                voiceNote: {
+                    $ref: '#/definitions/VoiceNote',
+                    description:
+                        'A saved recording and its final transcript, when the input was a voice note.',
                 },
             },
             required: ['runId', 'streamId'],
@@ -37214,6 +37224,49 @@ export const schema: Schema = {
             },
             required: ['kind', 'text'],
             type: 'object',
+        },
+        VoiceNote: {
+            description:
+                'A completed user recording. Fetch the WAV by attachmentId within the owning session.',
+            properties: {
+                attachmentId: {
+                    type: 'string',
+                    pattern:
+                        '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+                },
+                byteLength: {
+                    description: 'Exact WAV length including the container header.',
+                    type: 'integer',
+                    minimum: 1324,
+                    maximum: 1920044,
+                },
+                durationMs: {
+                    type: 'integer',
+                    minimum: 20,
+                    maximum: 30000,
+                },
+                transcript: {
+                    description:
+                        'Final transcript in the engine’s configured mode (clean by default).',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 65536,
+                },
+                waveform: {
+                    description: '64 peaks from left to right, normalized to [0, 1].',
+                    items: {
+                        type: 'number',
+                        minimum: 0,
+                        maximum: 1,
+                    },
+                    type: 'array',
+                    minItems: 64,
+                    maxItems: 64,
+                },
+            },
+            required: ['attachmentId', 'byteLength', 'durationMs', 'transcript', 'waveform'],
+            type: 'object',
+            additionalProperties: false,
         },
         VoiceStartParams: {
             description:

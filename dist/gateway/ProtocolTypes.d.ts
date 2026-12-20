@@ -97,7 +97,7 @@ import type { SessionFileListParams } from './interface/SessionFileListParams.js
 import type { SessionFilePage } from './interface/SessionFilePage.js';
 import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
 import type { ConversationShareListResult, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
-import type { ApprovalRequestedData, AskParams, AskResult } from './ProtocolEventTypes.js';
+import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
 import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewImportResult } from './RobloxPreviewTypes.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
@@ -344,6 +344,8 @@ export interface SteerParams {
 }
 /** The acknowledgement of a streaming run. */
 export interface StreamAccepted {
+    /** A saved recording and its final transcript, when the input was a voice note. */
+    readonly voiceNote?: VoiceNote;
     /** Original saved input identity, assigned by the authorized gateway. */
     readonly inputId?: string;
     /** Resolved durable conversation identity, including a newly allocated chat. */

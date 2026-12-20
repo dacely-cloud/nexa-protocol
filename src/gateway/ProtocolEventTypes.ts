@@ -69,8 +69,22 @@ export interface TurnEndData extends LiveHistoryIdentity {
     readonly sessionId?: string;
 }
 
+/** A completed user recording. Fetch the WAV by attachmentId within the owning session. */
+export interface VoiceNote {
+    readonly attachmentId: string;
+    /** Exact WAV length including the container header. */
+    readonly byteLength: number;
+    readonly durationMs: number;
+    /** 64 peaks from left to right, normalized to [0, 1]. */
+    readonly waveform: readonly number[];
+    /** Final transcript in the engine’s configured mode (clean by default). */
+    readonly transcript: string;
+}
+
 /** The payload of a {@link GATEWAY_EVENTS.SessionMessage} event. */
 export interface SessionMessageData {
+    /** Available on voice-note user messages, including replay from history. */
+    readonly voiceNote?: VoiceNote;
     readonly target?: SteeringTarget;
     /** Attachments sent with this message, preserved for session viewers. */
     readonly attachments?: readonly InboundAttachment[];

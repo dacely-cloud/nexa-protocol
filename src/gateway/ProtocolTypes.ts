@@ -404,7 +404,7 @@ import type {
     ConversationShareStatus,
     ConversationShareTarget,
 } from '../session/ConversationShareTypes.js';
-import type { ApprovalRequestedData, AskParams, AskResult } from './ProtocolEventTypes.js';
+import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
 import type {
     RedTeamGetMethod,
     RedTeamListMethod,
@@ -668,6 +668,8 @@ export interface SteerParams {
 
 /** The acknowledgement of a streaming run. */
 export interface StreamAccepted {
+    /** A saved recording and its final transcript, when the input was a voice note. */
+    readonly voiceNote?: VoiceNote;
     /** Original saved input identity, assigned by the authorized gateway. */
     readonly inputId?: string;
     /** Resolved durable conversation identity, including a newly allocated chat. */
