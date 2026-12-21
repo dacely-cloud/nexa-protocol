@@ -3,6 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { VoiceNoteLimits } from '../dist/gateway/VoiceNoteLimits.js';
 import { Base64 } from '../dist/media/Base64.js';
 import { agentStreamResult, sessionMessage, historyRecord } from '../dist/schema/Validators.js';
 
@@ -30,15 +31,19 @@ test('voice receipts use the same bounds on acceptance, broadcast and replay', (
     check({}, true);
     check({ voiceNote: note }, true);
     check({ voiceNote: { ...note, durationMs: 30_000, byteLength: 1_920_044 } }, true);
+    const maximum = { ...note, durationMs: 600_000, byteLength: 38_400_044 };
+    assert.equal(VoiceNoteLimits.maxSeconds * 1000, maximum.durationMs);
+    assert.equal(VoiceNoteLimits.maxBytes, maximum.byteLength);
+    check({ voiceNote: maximum }, true);
     for (const invalid of [
         { transcript: '' },
         { transcript: 'x'.repeat(65_537) },
         { attachmentId: '../file' },
         { waveform: Array(65).fill(0.1) },
         { waveform: Array(64).fill(1.1) },
-        { durationMs: 30_001 },
+        { durationMs: maximum.durationMs + 1 },
         { byteLength: 1323 },
-        { byteLength: 1_920_045 },
+        { byteLength: maximum.byteLength + 1 },
     ]) {
         check({ voiceNote: { ...note, ...invalid } }, false);
     }

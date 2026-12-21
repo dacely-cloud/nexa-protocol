@@ -8,8 +8,8 @@
             "properties/attachmentId": {
                 "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
             },
-            "properties/byteLength": { "type": "integer", "minimum": 1324, "maximum": 1920044 },
-            "properties/durationMs": { "type": "integer", "minimum": 20, "maximum": 30000 },
+            "properties/byteLength": { "type": "integer", "minimum": 1324, "maximum": 38400044 },
+            "properties/durationMs": { "type": "integer", "minimum": 20, "maximum": 600000 },
             "properties/waveform": { "minItems": 64, "maxItems": 64 },
             "properties/waveform/items": { "minimum": 0, "maximum": 1 },
             "properties/transcript": { "minLength": 1, "maxLength": 65536 }

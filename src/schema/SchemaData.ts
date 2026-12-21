@@ -37245,12 +37245,12 @@ export const schema: Schema = {
                     description: 'Exact WAV length including the container header.',
                     type: 'integer',
                     minimum: 1324,
-                    maximum: 1920044,
+                    maximum: 38400044,
                 },
                 durationMs: {
                     type: 'integer',
                     minimum: 20,
-                    maximum: 30000,
+                    maximum: 600000,
                 },
                 transcript: {
                     description:
