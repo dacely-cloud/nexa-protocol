@@ -29930,7 +29930,7 @@ export const schema: Schema = {
         },
         PlayActivity: {
             description:
-                'A replacement snapshot for one live playtest, including its terminal receipt.',
+                'A live playtest snapshot. Terminal updates contain the full input history.',
             properties: {
                 action: {
                     type: 'string',
@@ -29941,6 +29941,13 @@ export const schema: Schema = {
                 },
                 count: {
                     type: 'number',
+                },
+                decisionOffset: {
+                    description:
+                        'Zero-based first input index for a live suffix. Omitted for a full timeline.\nMerge by index, since state-only events can repeat the latest input.',
+                    maximum: 4294967295,
+                    minimum: 0,
+                    type: 'integer',
                 },
                 decisions: {
                     items: {

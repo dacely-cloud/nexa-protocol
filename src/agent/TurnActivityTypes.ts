@@ -67,7 +67,7 @@ export interface PlayDecision {
     readonly count: number;
 }
 
-/** A replacement snapshot for one live playtest, including its terminal receipt. */
+/** A live playtest snapshot. Terminal updates contain the full input history. */
 export interface PlayActivity {
     readonly id: string;
     readonly place: string;
@@ -84,6 +84,13 @@ export interface PlayActivity {
     readonly frameAt?: number;
     /** Observed counters and goal conditions. Never raw state or text inputs. */
     readonly progress?: readonly PlayProgress[];
+    /**
+     * Zero-based first input index for a live suffix. Omitted for a full timeline.
+     * Merge by index, since state-only events can repeat the latest input.
+     * @minimum 0
+     * @maximum 4294967295
+     */
+    readonly decisionOffset?: number;
     readonly decisions: readonly PlayDecision[];
     readonly handoffs: readonly string[];
     readonly findings: readonly string[];

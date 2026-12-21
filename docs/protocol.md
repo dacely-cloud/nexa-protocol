@@ -16429,33 +16429,34 @@ Module: `nexa-protocol/workflows/planning/PlanningTypes.js`.
 
 Module: `nexa-protocol/agent/TurnActivityTypes.js`.
 
-A replacement snapshot for one live playtest, including its terminal receipt.
+A live playtest snapshot. Terminal updates contain the full input history.
 
-| Field            | Required | Type                                               | Description                                                              |
-| ---------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------ |
-| `action`         | No       | `string`                                           |                                                                          |
-| `costUsd`        | No       | `number`                                           | When measured, the amount spent on quick decisions in USD.               |
-| `count`          | Yes      | `number`                                           |                                                                          |
-| `decisions`      | Yes      | Array of [PlayDecision](protocol.md#playdecision)  |                                                                          |
-| `elapsedSeconds` | Yes      | `number`                                           |                                                                          |
-| `findings`       | Yes      | Array of `string`                                  |                                                                          |
-| `frameAt`        | No       | `number`                                           | Capture time in seconds from opening Play, carried with a new thumbnail. |
-| `goal`           | No       | `string`                                           |                                                                          |
-| `handoffs`       | Yes      | Array of `string`                                  |                                                                          |
-| `health`         | No       | `number`                                           |                                                                          |
-| `id`             | Yes      | `string`                                           |                                                                          |
-| `mode`           | Yes      | `"manual"` / `"reflex"` / `"replay"` / `"stopped"` |                                                                          |
-| `p50Ms`          | No       | `number`                                           |                                                                          |
-| `p99Ms`          | No       | `number`                                           |                                                                          |
-| `place`          | Yes      | `string`                                           |                                                                          |
-| `progress`       | No       | Array of [PlayProgress](protocol.md#playprogress)  | Observed counters and goal conditions. Never raw state or text inputs.   |
-| `replay`         | No       | `string`                                           | Workspace path to the saved sequence.                                    |
-| `replayInputs`   | No       | `string`                                           | Recorded input batches for an explicit save. Omitted for typed text.     |
-| `stale`          | Yes      | `number`                                           |                                                                          |
-| `startedAt`      | No       | `number`                                           | Session start in Unix milliseconds.                                      |
-| `target`         | No       | `string`                                           |                                                                          |
-| `threat`         | No       | `string`                                           |                                                                          |
-| `thumbnail`      | No       | `string`                                           | Base64 PNG or JPEG of a game view when rendering was enabled.            |
+| Field            | Required | Type                                               | Description                                                                  |
+| ---------------- | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `action`         | No       | `string`                                           |                                                                              |
+| `costUsd`        | No       | `number`                                           | When measured, the amount spent on quick decisions in USD.                   |
+| `count`          | Yes      | `number`                                           |                                                                              |
+| `decisionOffset` | No       | `integer`                                          | Zero-based first input index for a live suffix. Omitted for a full timeline. |
+| `decisions`      | Yes      | Array of [PlayDecision](protocol.md#playdecision)  |                                                                              |
+| `elapsedSeconds` | Yes      | `number`                                           |                                                                              |
+| `findings`       | Yes      | Array of `string`                                  |                                                                              |
+| `frameAt`        | No       | `number`                                           | Capture time in seconds from opening Play, carried with a new thumbnail.     |
+| `goal`           | No       | `string`                                           |                                                                              |
+| `handoffs`       | Yes      | Array of `string`                                  |                                                                              |
+| `health`         | No       | `number`                                           |                                                                              |
+| `id`             | Yes      | `string`                                           |                                                                              |
+| `mode`           | Yes      | `"manual"` / `"reflex"` / `"replay"` / `"stopped"` |                                                                              |
+| `p50Ms`          | No       | `number`                                           |                                                                              |
+| `p99Ms`          | No       | `number`                                           |                                                                              |
+| `place`          | Yes      | `string`                                           |                                                                              |
+| `progress`       | No       | Array of [PlayProgress](protocol.md#playprogress)  | Observed counters and goal conditions. Never raw state or text inputs.       |
+| `replay`         | No       | `string`                                           | Workspace path to the saved sequence.                                        |
+| `replayInputs`   | No       | `string`                                           | Recorded input batches for an explicit save. Omitted for typed text.         |
+| `stale`          | Yes      | `number`                                           |                                                                              |
+| `startedAt`      | No       | `number`                                           | Session start in Unix milliseconds.                                          |
+| `target`         | No       | `string`                                           |                                                                              |
+| `threat`         | No       | `string`                                           |                                                                              |
+| `thumbnail`      | No       | `string`                                           | Base64 PNG or JPEG of a game view when rendering was enabled.                |
 
 ## PlayDecision
 

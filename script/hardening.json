@@ -1,5 +1,8 @@
 {
     "constraints": {
+        "PlayActivity": {
+            "properties/decisionOffset": { "type": "integer" }
+        },
         "VoiceNote": {
             "": { "additionalProperties": false },
             "properties/attachmentId": {
