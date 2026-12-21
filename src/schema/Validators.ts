@@ -3971,6 +3971,22 @@ export function voiceStopResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `voice.transcribe`. */
+export function voiceTranscribeParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.transcribe/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.transcribe`. */
+export function voiceTranscribeResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.transcribe/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `workflows.attention.list`. */
 export function workflowsAttentionListParams(value: unknown): boolean {
     return validator.validate(

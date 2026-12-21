@@ -2013,6 +2013,14 @@ export function voiceStopParams(value) {
 export function voiceStopResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.stop/properties/result', value);
 }
+/** Validates the params of `voice.transcribe`. */
+export function voiceTranscribeParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.transcribe/properties/params', value);
+}
+/** Validates the result of `voice.transcribe`. */
+export function voiceTranscribeResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.transcribe/properties/result', value);
+}
 /** Validates the params of `workflows.attention.list`. */
 export function workflowsAttentionListParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workflows.attention.list/properties/params', value);

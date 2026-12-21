@@ -23188,6 +23188,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'voice.transcribe': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceStarted',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workflows.attention.list': {
                     properties: {
                         params: {
@@ -24290,6 +24302,7 @@ export const schema: Schema = {
                 'voice.audio',
                 'voice.start',
                 'voice.stop',
+                'voice.transcribe',
                 'workflows.attention.list',
                 'workflows.catalog',
                 'workflows.create',

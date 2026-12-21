@@ -11303,6 +11303,7 @@ Every gateway method with its params and result; the method name is the key.
 | `voice.audio`                         | Yes      | Object (fields below) |                                                                                                        |
 | `voice.start`                         | Yes      | Object (fields below) |                                                                                                        |
 | `voice.stop`                          | Yes      | Object (fields below) |                                                                                                        |
+| `voice.transcribe`                    | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.attention.list`            | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.catalog`                   | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.create`                    | Yes      | Object (fields below) |                                                                                                        |
@@ -13039,6 +13040,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------- | ----------- |
 | `params` | Yes      | [VoiceStopParams](protocol.md#voicestopparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)               |             |
+
+**voice.transcribe**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
+| `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)           |             |
 
 **workflows.attention.list**
 

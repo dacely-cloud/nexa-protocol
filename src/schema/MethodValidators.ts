@@ -466,6 +466,8 @@ import {
     voiceStartResult,
     voiceStopParams,
     voiceStopResult,
+    voiceTranscribeParams,
+    voiceTranscribeResult,
     workflowsAttentionListParams,
     workflowsAttentionListResult,
     workflowsCatalogParams,
@@ -1085,6 +1087,7 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'voice.audio': { params: voiceAudioParams, result: voiceAudioResult },
     'voice.start': { params: voiceStartParams, result: voiceStartResult },
     'voice.stop': { params: voiceStopParams, result: voiceStopResult },
+    'voice.transcribe': { params: voiceTranscribeParams, result: voiceTranscribeResult },
     'workflows.attention.list': {
         params: workflowsAttentionListParams,
         result: workflowsAttentionListResult,

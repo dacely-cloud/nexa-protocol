@@ -1631,6 +1631,10 @@ export interface GatewayMethods {
     readonly 'agent.stream': { readonly params: StreamParams; readonly result: StreamAccepted };
     readonly 'voice.start': { readonly params: VoiceStartParams; readonly result: VoiceStarted };
     readonly 'voice.audio': { readonly params: VoiceAudioParams; readonly result: OkResult };
+    readonly 'voice.transcribe': {
+        readonly params: Record<string, never>;
+        readonly result: VoiceStarted;
+    };
     readonly 'voice.stop': { readonly params: VoiceStopParams; readonly result: OkResult };
     readonly 'sessions.list': {
         readonly params: SessionListParams;

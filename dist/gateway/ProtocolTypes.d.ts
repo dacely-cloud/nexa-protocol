@@ -1310,6 +1310,10 @@ export interface GatewayMethods {
         readonly params: VoiceAudioParams;
         readonly result: OkResult;
     };
+    readonly 'voice.transcribe': {
+        readonly params: Record<string, never>;
+        readonly result: VoiceStarted;
+    };
     readonly 'voice.stop': {
         readonly params: VoiceStopParams;
         readonly result: OkResult;

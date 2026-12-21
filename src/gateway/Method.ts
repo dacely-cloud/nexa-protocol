@@ -467,6 +467,8 @@ export enum Method {
     VoiceStart = 'voice.start',
     /** Calls `voice.stop`. */
     VoiceStop = 'voice.stop',
+    /** Calls `voice.transcribe`. */
+    VoiceTranscribe = 'voice.transcribe',
     /** Calls `workflows.attention.list`. */
     WorkflowsAttentionList = 'workflows.attention.list',
     /** Calls `workflows.catalog`. */

@@ -1026,6 +1026,10 @@ export declare function voiceStartResult(value: unknown): boolean;
 export declare function voiceStopParams(value: unknown): boolean;
 /** Validates the result of `voice.stop`. */
 export declare function voiceStopResult(value: unknown): boolean;
+/** Validates the params of `voice.transcribe`. */
+export declare function voiceTranscribeParams(value: unknown): boolean;
+/** Validates the result of `voice.transcribe`. */
+export declare function voiceTranscribeResult(value: unknown): boolean;
 /** Validates the params of `workflows.attention.list`. */
 export declare function workflowsAttentionListParams(value: unknown): boolean;
 /** Validates the result of `workflows.attention.list`. */
