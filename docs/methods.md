@@ -6409,14 +6409,16 @@ const result: ResultOf<typeof Method.VoiceCompanionResult> = await client.call(
 
 Parameters: [VoiceCompanionResultParams](protocol.md#voicecompanionresultparams).
 
-| Field      | Required | Type                                                      | Description                                                                      |
-| ---------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `actionId` | Yes      | `string`                                                  | The `id` of the action event.                                                    |
-| `callId`   | Yes      | `string`                                                  |                                                                                  |
-| `detail`   | No       | `string`                                                  | What the client opened, or why it could not.                                     |
-| `messages` | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
-| `ok`       | Yes      | `boolean`                                                 |                                                                                  |
-| `older`    | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
+| Field         | Required | Type                                                      | Description                                                                      |
+| ------------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `actionId`    | Yes      | `string`                                                  | The `id` of the action event.                                                    |
+| `callId`      | Yes      | `string`                                                  |                                                                                  |
+| `detail`      | No       | `string`                                                  | What the client opened, or why it could not.                                     |
+| `messages`    | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
+| `observation` | No       | [VoiceObservation](protocol.md#voiceobservation)          | What the target shows after a {@link VoiceOperateAction}.                        |
+| `ok`          | Yes      | `boolean`                                                 |                                                                                  |
+| `older`       | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
+| `over`        | No       | `boolean`                                                 | The run is over: the user took over, or its target left the screen.              |
 
 Result: [OkResult](protocol.md#okresult).
 

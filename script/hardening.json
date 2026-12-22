@@ -35,6 +35,7 @@
             "properties/pages": { "maxItems": 100 },
             "properties/actions": { "maxItems": 32 },
             "properties/actions/items": { "maxLength": 64 },
+            "properties/live": { "maxItems": 8 },
             "properties/locale": { "maxLength": 35 }
         },
         "VoiceCompanionStartParams": {
@@ -98,6 +99,43 @@
         },
         "VoiceHighlightAction": {
             "properties/marks": { "minItems": 1, "maxItems": 50 }
+        },
+        "VoiceLiveTargetInfo": {
+            "": { "additionalProperties": false },
+            "properties/id": { "minLength": 1, "maxLength": 128 },
+            "properties/title": { "maxLength": 200 }
+        },
+        "VoiceItem": {
+            "": { "additionalProperties": false },
+            "properties/ref": { "minLength": 1, "maxLength": 40 },
+            "properties/role": { "minLength": 1, "maxLength": 40 },
+            "properties/name": { "maxLength": 120 },
+            "properties/state": { "maxLength": 120 },
+            "properties/value": { "maxLength": 200 }
+        },
+        "VoiceObservation": {
+            "": { "additionalProperties": false },
+            "properties/title": { "maxLength": 200 },
+            "properties/state": { "maxLength": 1000 },
+            "properties/items": { "maxItems": 80 },
+            "properties/events": { "maxItems": 10 },
+            "properties/events/items": { "maxLength": 200 },
+            "properties/acts": { "maxItems": 40 },
+            "properties/acts/items": { "minLength": 1, "maxLength": 40 }
+        },
+        "VoiceLiveAct": {
+            "": { "additionalProperties": false },
+            "properties/act": { "minLength": 1, "maxLength": 40 },
+            "properties/ref": { "minLength": 1, "maxLength": 40 },
+            "properties/text": { "maxLength": 4000 },
+            "properties/to": { "maxItems": 3 }
+        },
+        "VoiceOperateAction": {
+            "properties/run": { "minLength": 1, "maxLength": 128 },
+            "properties/target": { "minLength": 1, "maxLength": 128 }
+        },
+        "VoiceReleaseAction": {
+            "properties/run": { "minLength": 1, "maxLength": 128 }
         },
         "VoiceNote": {
             "": { "additionalProperties": false },
