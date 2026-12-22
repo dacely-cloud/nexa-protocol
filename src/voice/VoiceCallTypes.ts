@@ -1,6 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import type {
+    VoiceActionEvent,
+    VoiceInterruptedEvent,
+    VoicePromptedEvent,
+    VoiceStateEvent,
+} from './VoiceCompanionTypes.js';
+
 /** Replaceable ASR hypothesis for the current utterance. */
 export interface VoiceInterimEvent {
     readonly kind: 'interim';
@@ -10,6 +17,10 @@ export interface VoiceInterimEvent {
 /** A voice call status change or transcript. */
 export type VoiceCallEvent =
     | VoiceInterimEvent
+    | VoiceStateEvent
+    | VoiceInterruptedEvent
+    | VoiceActionEvent
+    | VoicePromptedEvent
     | { readonly kind: 'heard'; readonly text: string }
     | { readonly kind: 'said'; readonly text: string }
     | { readonly kind: 'status'; readonly text: string }

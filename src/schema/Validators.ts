@@ -3939,6 +3939,70 @@ export function voiceAudioResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `voice.companion.interrupt`. */
+export function voiceCompanionInterruptParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.interrupt/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.interrupt`. */
+export function voiceCompanionInterruptResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.interrupt/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.companion.result`. */
+export function voiceCompanionResultParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.result/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.result`. */
+export function voiceCompanionResultResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.result/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.companion.start`. */
+export function voiceCompanionStartParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.start/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.start`. */
+export function voiceCompanionStartResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.start/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.companion.view`. */
+export function voiceCompanionViewParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.view/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.view`. */
+export function voiceCompanionViewResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.view/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `voice.start`. */
 export function voiceStartParams(value: unknown): boolean {
     return validator.validate(

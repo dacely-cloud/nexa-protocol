@@ -1,6 +1,6 @@
 # RPC reference
 
-All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 300 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 305 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 304 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -231,6 +231,10 @@ All 301 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [teams.remove](#teamsremove)
 - [teams.setMember](#teamssetmember)
 - [voice.audio](#voiceaudio)
+- [voice.companion.interrupt](#voicecompanioninterrupt)
+- [voice.companion.result](#voicecompanionresult)
+- [voice.companion.start](#voicecompanionstart)
+- [voice.companion.view](#voicecompanionview)
 - [voice.start](#voicestart)
 - [voice.stop](#voicestop)
 - [voice.transcribe](#voicetranscribe)
@@ -6235,6 +6239,126 @@ Parameters: [VoiceAudioParams](protocol.md#voiceaudioparams).
 | -------- | -------- | -------- | -------------------------------------------------- |
 | `callId` | Yes      | `string` |                                                    |
 | `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported. |
+
+Result: [OkResult](protocol.md#okresult).
+
+## voice.companion.interrupt
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionInterrupt> = {
+    callId: 'YOUR_CALLID',
+};
+const result: ResultOf<typeof Method.VoiceCompanionInterrupt> = await client.call(
+    Method.VoiceCompanionInterrupt,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionInterruptParams](protocol.md#voicecompanioninterruptparams).
+
+| Field            | Required | Type     | Description                                                                             |
+| ---------------- | -------- | -------- | --------------------------------------------------------------------------------------- |
+| `callId`         | Yes      | `string` |                                                                                         |
+| `interruptionId` | No       | `string` | The `id` of the interruption this position belongs to.                                  |
+| `playedMs`       | No       | `number` | Companion audio actually played since the last `speaking` state event, in milliseconds. |
+
+Result: [OkResult](protocol.md#okresult).
+
+## voice.companion.result
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionResult> = {
+    actionId: 'YOUR_ACTIONID',
+    callId: 'YOUR_CALLID',
+    ok: false,
+};
+const result: ResultOf<typeof Method.VoiceCompanionResult> = await client.call(
+    Method.VoiceCompanionResult,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionResultParams](protocol.md#voicecompanionresultparams).
+
+| Field      | Required | Type      | Description                                  |
+| ---------- | -------- | --------- | -------------------------------------------- |
+| `actionId` | Yes      | `string`  | The `id` of the action event.                |
+| `callId`   | Yes      | `string`  |                                              |
+| `detail`   | No       | `string`  | What the client opened, or why it could not. |
+| `ok`       | Yes      | `boolean` |                                              |
+
+Result: [OkResult](protocol.md#okresult).
+
+## voice.companion.start
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionStart> = {
+    mode: 'call',
+    view: {
+        actions: [],
+        form: 'desktop',
+        page: 'YOUR_PAGE',
+        pages: [],
+        surface: 'desktop',
+    },
+};
+const result: ResultOf<typeof Method.VoiceCompanionStart> = await client.call(
+    Method.VoiceCompanionStart,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionStartParams](protocol.md#voicecompanionstartparams).
+
+| Field            | Required | Type                                                 | Description                                                                             |
+| ---------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts. |
+| `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                         |
+| `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                         |
+
+Result: [VoiceStarted](protocol.md#voicestarted).
+
+## voice.companion.view
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionView> = {
+    callId: 'YOUR_CALLID',
+    view: {
+        actions: [],
+        form: 'desktop',
+        page: 'YOUR_PAGE',
+        pages: [],
+        surface: 'desktop',
+    },
+};
+const result: ResultOf<typeof Method.VoiceCompanionView> = await client.call(
+    Method.VoiceCompanionView,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionViewParams](protocol.md#voicecompanionviewparams).
+
+| Field            | Required | Type                                                 | Description                                                   |
+| ---------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------- |
+| `callId`         | Yes      | `string`                                             |                                                               |
+| `conversationId` | No       | `string`                                             | The chat now open. Omitted means that no chat is open.        |
+| `mode`           | No       | [VoiceCompanionMode](protocol.md#voicecompanionmode) | The mode now shown. Omitted leaves it unchanged.              |
+| `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged. |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                               |
 
 Result: [OkResult](protocol.md#okresult).
 

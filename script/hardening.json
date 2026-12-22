@@ -3,6 +3,39 @@
         "PlayActivity": {
             "properties/decisionOffset": { "type": "integer" }
         },
+        "VoiceCompanionPage": {
+            "": { "additionalProperties": false },
+            "properties/id": { "minLength": 1, "maxLength": 128 },
+            "properties/title": { "minLength": 1, "maxLength": 200 }
+        },
+        "VoiceCompanionView": {
+            "": { "additionalProperties": false },
+            "properties/page": { "maxLength": 256 },
+            "properties/pages": { "maxItems": 100 },
+            "properties/actions": { "maxItems": 32 },
+            "properties/locale": { "maxLength": 35 }
+        },
+        "VoiceCompanionStartParams": {
+            "": { "additionalProperties": false },
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 }
+        },
+        "VoiceCompanionViewParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 }
+        },
+        "VoiceCompanionInterruptParams": {
+            "": { "additionalProperties": false },
+            "properties/playedMs": { "minimum": 0, "maximum": 3600000 },
+            "properties/interruptionId": { "minLength": 1, "maxLength": 128 },
+            "properties/callId": { "minLength": 1, "maxLength": 128 }
+        },
+        "VoiceCompanionResultParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/actionId": { "minLength": 1, "maxLength": 128 },
+            "properties/detail": { "maxLength": 2000 }
+        },
         "VoiceNote": {
             "": { "additionalProperties": false },
             "properties/attachmentId": {

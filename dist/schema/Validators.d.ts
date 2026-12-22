@@ -1018,6 +1018,22 @@ export declare function teamsSetMemberResult(value: unknown): boolean;
 export declare function voiceAudioParams(value: unknown): boolean;
 /** Validates the result of `voice.audio`. */
 export declare function voiceAudioResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.interrupt`. */
+export declare function voiceCompanionInterruptParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.interrupt`. */
+export declare function voiceCompanionInterruptResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.result`. */
+export declare function voiceCompanionResultParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.result`. */
+export declare function voiceCompanionResultResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.start`. */
+export declare function voiceCompanionStartParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.start`. */
+export declare function voiceCompanionStartResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.view`. */
+export declare function voiceCompanionViewParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.view`. */
+export declare function voiceCompanionViewResult(value: unknown): boolean;
 /** Validates the params of `voice.start`. */
 export declare function voiceStartParams(value: unknown): boolean;
 /** Validates the result of `voice.start`. */

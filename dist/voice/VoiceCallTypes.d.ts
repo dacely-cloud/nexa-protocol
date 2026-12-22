@@ -1,10 +1,11 @@
+import type { VoiceActionEvent, VoiceInterruptedEvent, VoicePromptedEvent, VoiceStateEvent } from './VoiceCompanionTypes.js';
 /** Replaceable ASR hypothesis for the current utterance. */
 export interface VoiceInterimEvent {
     readonly kind: 'interim';
     readonly text: string;
 }
 /** A voice call status change or transcript. */
-export type VoiceCallEvent = VoiceInterimEvent | {
+export type VoiceCallEvent = VoiceInterimEvent | VoiceStateEvent | VoiceInterruptedEvent | VoiceActionEvent | VoicePromptedEvent | {
     readonly kind: 'heard';
     readonly text: string;
 } | {

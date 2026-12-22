@@ -463,6 +463,14 @@ export enum Method {
     TeamsSetMember = 'teams.setMember',
     /** Calls `voice.audio`. */
     VoiceAudio = 'voice.audio',
+    /** Calls `voice.companion.interrupt`. */
+    VoiceCompanionInterrupt = 'voice.companion.interrupt',
+    /** Calls `voice.companion.result`. */
+    VoiceCompanionResult = 'voice.companion.result',
+    /** Calls `voice.companion.start`. */
+    VoiceCompanionStart = 'voice.companion.start',
+    /** Calls `voice.companion.view`. */
+    VoiceCompanionView = 'voice.companion.view',
     /** Calls `voice.start`. */
     VoiceStart = 'voice.start',
     /** Calls `voice.stop`. */

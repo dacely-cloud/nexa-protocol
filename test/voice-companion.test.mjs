@@ -1,0 +1,62 @@
+// SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
+// SPDX-License-Identifier: LicenseRef-Proprietary
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+    voice,
+    voiceCompanionInterruptParams,
+    voiceCompanionResultParams,
+    voiceCompanionStartParams,
+    voiceCompanionViewParams,
+} from '../dist/schema/Validators.js';
+
+const view = {
+    surface: 'web',
+    form: 'phone',
+    page: 'chat',
+    pages: [{ id: 'chat', title: 'Chat' }],
+    actions: ['navigate', 'card', 'end'],
+};
+
+test('a companion call accepts one bounded client view', () => {
+    assert.equal(voiceCompanionStartParams({ mode: 'call', view }), true);
+    assert.equal(voiceCompanionViewParams({ callId: 'call', view, muted: true }), true);
+    for (const invalid of [
+        { mode: 'other', view },
+        { mode: 'call' },
+        { mode: 'call', view: { ...view, actions: ['buy'] } },
+        { mode: 'call', view: { ...view, form: 'watch' } },
+        { mode: 'call', view: { ...view, extra: true } },
+        { mode: 'call', view: { ...view, pages: Array(101).fill(view.pages[0]) } },
+    ]) {
+        assert.equal(voiceCompanionStartParams(invalid), false);
+    }
+    const result = { callId: 'call', actionId: 'one', ok: true };
+    assert.equal(voiceCompanionResultParams(result), true);
+    assert.equal(voiceCompanionResultParams({ ...result, detail: 'x'.repeat(2001) }), false);
+});
+
+test('an interruption may report the playback position', () => {
+    assert.equal(voiceCompanionInterruptParams({ callId: 'call' }), true);
+    assert.equal(
+        voiceCompanionInterruptParams({ callId: 'call', playedMs: 812.5, interruptionId: 'cut' }),
+        true,
+    );
+    assert.equal(voiceCompanionInterruptParams({ callId: 'call', playedMs: -1 }), false);
+});
+
+test('companion events carry a state, an action or a delegated prompt', () => {
+    for (const event of [
+        { kind: 'state', state: 'hearing' },
+        { kind: 'interrupted' },
+        { kind: 'interrupted', id: 'cut' },
+        { kind: 'action', id: 'one', action: { kind: 'navigate', page: 'chat' } },
+        { kind: 'action', id: 'two', action: { kind: 'end' } },
+        { kind: 'prompted', conversationId: 'chat', target: 'maestro', text: 'Build it.' },
+    ]) {
+        assert.equal(voice(event), true, JSON.stringify(event));
+    }
+    assert.equal(voice({ kind: 'state', state: 'sleeping' }), false);
+    assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'buy' } }), false);
+});

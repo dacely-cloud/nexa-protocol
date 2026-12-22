@@ -1997,6 +1997,38 @@ export function voiceAudioParams(value) {
 export function voiceAudioResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.audio/properties/result', value);
 }
+/** Validates the params of `voice.companion.interrupt`. */
+export function voiceCompanionInterruptParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.interrupt/properties/params', value);
+}
+/** Validates the result of `voice.companion.interrupt`. */
+export function voiceCompanionInterruptResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.interrupt/properties/result', value);
+}
+/** Validates the params of `voice.companion.result`. */
+export function voiceCompanionResultParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.result/properties/params', value);
+}
+/** Validates the result of `voice.companion.result`. */
+export function voiceCompanionResultResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.result/properties/result', value);
+}
+/** Validates the params of `voice.companion.start`. */
+export function voiceCompanionStartParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.start/properties/params', value);
+}
+/** Validates the result of `voice.companion.start`. */
+export function voiceCompanionStartResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.start/properties/result', value);
+}
+/** Validates the params of `voice.companion.view`. */
+export function voiceCompanionViewParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.view/properties/params', value);
+}
+/** Validates the result of `voice.companion.view`. */
+export function voiceCompanionViewResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.view/properties/result', value);
+}
 /** Validates the params of `voice.start`. */
 export function voiceStartParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.start/properties/params', value);

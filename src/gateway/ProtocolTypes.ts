@@ -404,7 +404,12 @@ import type {
     ConversationShareStatus,
     ConversationShareTarget,
 } from '../session/ConversationShareTypes.js';
-import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
+import type {
+    ApprovalRequestedData,
+    AskParams,
+    AskResult,
+    VoiceNote,
+} from './ProtocolEventTypes.js';
 import type {
     RedTeamGetMethod,
     RedTeamListMethod,
@@ -420,6 +425,12 @@ import type {
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
+import type {
+    VoiceCompanionInterruptParams,
+    VoiceCompanionResultParams,
+    VoiceCompanionStartParams,
+    VoiceCompanionViewParams,
+} from '../voice/VoiceCompanionTypes.js';
 
 /** The payload of a {@link GATEWAY_EVENTS.ConnectChallenge}. */
 export interface ConnectChallengeData {
@@ -488,6 +499,8 @@ export interface GatewayFeatures {
     readonly designStrokeDashOffset?: true;
     /** Supports coarse per-turn regional context for news and local information. */
     readonly userRegion?: true;
+    /** Spoken calls with the voice companion, which prompts, watches and navigates for the user. */
+    readonly voiceCompanion?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
@@ -1634,6 +1647,22 @@ export interface GatewayMethods {
     readonly 'voice.transcribe': {
         readonly params: Record<string, never>;
         readonly result: VoiceStarted;
+    };
+    readonly 'voice.companion.start': {
+        readonly params: VoiceCompanionStartParams;
+        readonly result: VoiceStarted;
+    };
+    readonly 'voice.companion.view': {
+        readonly params: VoiceCompanionViewParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.interrupt': {
+        readonly params: VoiceCompanionInterruptParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.result': {
+        readonly params: VoiceCompanionResultParams;
+        readonly result: OkResult;
     };
     readonly 'voice.stop': { readonly params: VoiceStopParams; readonly result: OkResult };
     readonly 'sessions.list': {

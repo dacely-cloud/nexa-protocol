@@ -19224,6 +19224,11 @@ export const schema = {
                     description: 'Supports coarse per-turn regional context for news and local information.',
                     type: 'boolean',
                 },
+                voiceCompanion: {
+                    const: true,
+                    description: 'Spoken calls with the voice companion, which prompts, watches and navigates for the user.',
+                    type: 'boolean',
+                },
                 webPolicy: {
                     const: true,
                     description: 'Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including\nautomatic reads of search results, redirects, mirrors and search snippets.',
@@ -22343,6 +22348,54 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'voice.companion.interrupt': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionInterruptParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.companion.result': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionResultParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.companion.start': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionStartParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceStarted',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.companion.view': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionViewParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'voice.start': {
                     properties: {
                         params: {
@@ -23478,6 +23531,10 @@ export const schema = {
                 'teams.remove',
                 'teams.setMember',
                 'voice.audio',
+                'voice.companion.interrupt',
+                'voice.companion.result',
+                'voice.companion.start',
+                'voice.companion.view',
                 'voice.start',
                 'voice.stop',
                 'voice.transcribe',
@@ -35755,6 +35812,23 @@ export const schema = {
             enum: ['preparing', 'running', 'stopped', 'unavailable'],
             type: 'string',
         },
+        VoiceActionEvent: {
+            description: 'Requests one interface action. The client answers with `voice.companion.result`.',
+            properties: {
+                action: {
+                    $ref: '#/definitions/VoiceUiAction',
+                },
+                id: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'action',
+                    type: 'string',
+                },
+            },
+            required: ['action', 'id', 'kind'],
+            type: 'object',
+        },
         VoiceAudioParams: {
             description: 'One chunk of captured call audio.',
             properties: {
@@ -35771,6 +35845,18 @@ export const schema = {
         },
         VoiceCallEvent: {
             anyOf: [
+                {
+                    $ref: '#/definitions/VoiceStateEvent',
+                },
+                {
+                    $ref: '#/definitions/VoiceInterruptedEvent',
+                },
+                {
+                    $ref: '#/definitions/VoiceActionEvent',
+                },
+                {
+                    $ref: '#/definitions/VoicePromptedEvent',
+                },
                 {
                     $ref: '#/definitions/VoiceInterimEvent',
                 },
@@ -35829,6 +35915,262 @@ export const schema = {
             ],
             description: 'A voice call status change or transcript.',
         },
+        VoiceCardAction: {
+            description: 'Shows a short card while the companion speaks.',
+            properties: {
+                body: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'card',
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                },
+                tone: {
+                    enum: ['error', 'info', 'success', 'warning'],
+                    type: 'string',
+                },
+            },
+            required: ['body', 'kind', 'title'],
+            type: 'object',
+        },
+        VoiceClosePanelAction: {
+            description: 'Closes the open side panel.',
+            properties: {
+                kind: {
+                    const: 'close-panel',
+                    type: 'string',
+                },
+            },
+            required: ['kind'],
+            type: 'object',
+        },
+        VoiceCompanionForm: {
+            description: 'Screen class of the client, used to choose which interface actions suit it.',
+            enum: ['desktop', 'phone', 'tablet', 'ultrawide'],
+            type: 'string',
+        },
+        VoiceCompanionInterruptParams: {
+            description: "Stops the companion's current speech without ending the call or the work it watches.",
+            properties: {
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                interruptionId: {
+                    description: 'The `id` of the interruption this position belongs to.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                playedMs: {
+                    description: 'Companion audio actually played since the last `speaking` state event, in milliseconds.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 3600000,
+                },
+            },
+            required: ['callId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCompanionMode: {
+            description: '`call` fills the screen with the conversation; `watch` keeps the normal chat usable beside it.',
+            enum: ['call', 'watch'],
+            type: 'string',
+        },
+        VoiceCompanionPage: {
+            description: 'One page the client can open by itself.',
+            properties: {
+                id: {
+                    description: 'Client-owned id, returned in {@link VoiceNavigateAction}.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                title: {
+                    description: 'Name the user knows the page by.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 200,
+                },
+            },
+            required: ['id', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCompanionResultParams: {
+            description: 'Outcome of one {@link VoiceActionEvent}.',
+            properties: {
+                actionId: {
+                    description: 'The `id` of the action event.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                detail: {
+                    description: 'What the client opened, or why it could not.',
+                    type: 'string',
+                    maxLength: 2000,
+                },
+                ok: {
+                    type: 'boolean',
+                },
+            },
+            required: ['actionId', 'callId', 'ok'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCompanionStartParams: {
+            description: 'Opens a voice companion call.',
+            properties: {
+                conversationId: {
+                    description: 'The chat open on screen. Its running work is watched and it receives delegated prompts.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                mode: {
+                    $ref: '#/definitions/VoiceCompanionMode',
+                },
+                muted: {
+                    description: 'The microphone starts muted, so no audio follows until the user unmutes.',
+                    type: 'boolean',
+                },
+                view: {
+                    $ref: '#/definitions/VoiceCompanionView',
+                },
+            },
+            required: ['mode', 'view'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCompanionState: {
+            description: 'What the companion is doing. `hearing` means the user is speaking.',
+            enum: ['hearing', 'listening', 'speaking', 'thinking'],
+            type: 'string',
+        },
+        VoiceCompanionSurface: {
+            description: 'The application the companion speaks through.',
+            enum: ['desktop', 'web'],
+            type: 'string',
+        },
+        VoiceCompanionView: {
+            description: 'What the client shows now and exactly what it can do when asked.',
+            properties: {
+                actions: {
+                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others.',
+                    items: {
+                        enum: [
+                            'card',
+                            'close-panel',
+                            'draft',
+                            'end',
+                            'mode',
+                            'navigate',
+                            'new-conversation',
+                            'open-artifact',
+                            'open-conversation',
+                            'open-panel',
+                            'scroll',
+                            'theme',
+                        ],
+                        type: 'string',
+                    },
+                    type: 'array',
+                    maxItems: 32,
+                },
+                form: {
+                    $ref: '#/definitions/VoiceCompanionForm',
+                },
+                locale: {
+                    description: 'BCP 47 interface language. The spoken language still decides the reply language.',
+                    type: 'string',
+                    maxLength: 35,
+                },
+                page: {
+                    description: 'Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.',
+                    type: 'string',
+                    maxLength: 256,
+                },
+                pages: {
+                    items: {
+                        $ref: '#/definitions/VoiceCompanionPage',
+                    },
+                    type: 'array',
+                    maxItems: 100,
+                },
+                surface: {
+                    $ref: '#/definitions/VoiceCompanionSurface',
+                },
+            },
+            required: ['actions', 'form', 'page', 'pages', 'surface'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCompanionViewParams: {
+            description: 'Reports a changed page, open chat, mode or microphone. The call continues.',
+            properties: {
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                conversationId: {
+                    description: 'The chat now open. Omitted means that no chat is open.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                mode: {
+                    $ref: '#/definitions/VoiceCompanionMode',
+                    description: 'The mode now shown. Omitted leaves it unchanged.',
+                },
+                muted: {
+                    description: 'Whether the microphone is muted. Omitted leaves it unchanged.',
+                    type: 'boolean',
+                },
+                view: {
+                    $ref: '#/definitions/VoiceCompanionView',
+                },
+            },
+            required: ['callId', 'view'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceDraftAction: {
+            description: 'Puts text in the composer without sending it.',
+            properties: {
+                kind: {
+                    const: 'draft',
+                    type: 'string',
+                },
+                text: {
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'text'],
+            type: 'object',
+        },
+        VoiceEndAction: {
+            description: 'Ends the call. The client stops it once queued speech has played.',
+            properties: {
+                kind: {
+                    const: 'end',
+                    type: 'string',
+                },
+            },
+            required: ['kind'],
+            type: 'object',
+        },
         VoiceInterimEvent: {
             description: 'Replaceable ASR hypothesis for the current utterance.',
             properties: {
@@ -35841,6 +36183,61 @@ export const schema = {
                 },
             },
             required: ['kind', 'text'],
+            type: 'object',
+        },
+        VoiceInterruptedEvent: {
+            description: 'Speech was cut off. The client drops its queued audio at once.',
+            properties: {
+                id: {
+                    description: 'Present when the gateway needs the playback position. The client answers with\n`voice.companion.interrupt` carrying this id and `playedMs`.',
+                    type: 'string',
+                },
+                kind: {
+                    const: 'interrupted',
+                    type: 'string',
+                },
+            },
+            required: ['kind'],
+            type: 'object',
+        },
+        VoiceModeAction: {
+            description: 'Switches between the full-screen call and the chat with voice.',
+            properties: {
+                kind: {
+                    const: 'mode',
+                    type: 'string',
+                },
+                mode: {
+                    $ref: '#/definitions/VoiceCompanionMode',
+                },
+            },
+            required: ['kind', 'mode'],
+            type: 'object',
+        },
+        VoiceNavigateAction: {
+            description: 'Opens one of the pages the client advertised.',
+            properties: {
+                kind: {
+                    const: 'navigate',
+                    type: 'string',
+                },
+                page: {
+                    description: 'Id from {@link VoiceCompanionView.pages}.',
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'page'],
+            type: 'object',
+        },
+        VoiceNewConversationAction: {
+            description: 'Opens an empty chat.',
+            properties: {
+                kind: {
+                    const: 'new-conversation',
+                    type: 'string',
+                },
+            },
+            required: ['kind'],
             type: 'object',
         },
         VoiceNote: {
@@ -35883,6 +36280,98 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        VoiceOpenArtifactAction: {
+            description: 'Opens a saved artifact.',
+            properties: {
+                artifactId: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'open-artifact',
+                    type: 'string',
+                },
+            },
+            required: ['artifactId', 'kind'],
+            type: 'object',
+        },
+        VoiceOpenConversationAction: {
+            description: 'Opens a saved chat.',
+            properties: {
+                conversationId: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'open-conversation',
+                    type: 'string',
+                },
+            },
+            required: ['conversationId', 'kind'],
+            type: 'object',
+        },
+        VoiceOpenPanelAction: {
+            description: 'Opens a side panel of the chat.',
+            properties: {
+                kind: {
+                    const: 'open-panel',
+                    type: 'string',
+                },
+                panel: {
+                    $ref: '#/definitions/VoicePanel',
+                },
+            },
+            required: ['kind', 'panel'],
+            type: 'object',
+        },
+        VoicePanel: {
+            description: 'A side panel of the chat.',
+            enum: ['agents', 'agile', 'artifacts', 'files', 'workspace'],
+            type: 'string',
+        },
+        VoicePromptTarget: {
+            description: 'The agent that carries out a delegated prompt.',
+            enum: ['maestro', 'nexa'],
+            type: 'string',
+        },
+        VoicePromptedEvent: {
+            description: 'The companion sent a prompt to a chat as the user. The client shows it and attaches to the run.',
+            properties: {
+                conversationId: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'prompted',
+                    type: 'string',
+                },
+                runId: {
+                    description: 'The started run. Absent when the text was added to work that was already running.',
+                    type: 'string',
+                },
+                target: {
+                    $ref: '#/definitions/VoicePromptTarget',
+                },
+                text: {
+                    description: 'The exact message saved in the chat.',
+                    type: 'string',
+                },
+            },
+            required: ['conversationId', 'kind', 'target', 'text'],
+            type: 'object',
+        },
+        VoiceScrollAction: {
+            description: 'Scrolls the open chat.',
+            properties: {
+                kind: {
+                    const: 'scroll',
+                    type: 'string',
+                },
+                to: {
+                    enum: ['latest', 'top'],
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'to'],
+            type: 'object',
+        },
         VoiceStartParams: {
             description: "Opens a spoken call. The conversation is the agent's, so a call can continue a typed thread.",
             properties: {
@@ -35910,6 +36399,20 @@ export const schema = {
             required: ['callId', 'frameBytes', 'sampleRate'],
             type: 'object',
         },
+        VoiceStateEvent: {
+            description: "The companion's activity changed.",
+            properties: {
+                kind: {
+                    const: 'state',
+                    type: 'string',
+                },
+                state: {
+                    $ref: '#/definitions/VoiceCompanionState',
+                },
+            },
+            required: ['kind', 'state'],
+            type: 'object',
+        },
         VoiceStopParams: {
             description: 'Ends a voice call.',
             properties: {
@@ -35919,6 +36422,62 @@ export const schema = {
             },
             required: ['callId'],
             type: 'object',
+        },
+        VoiceThemeAction: {
+            description: 'Changes the interface theme.',
+            properties: {
+                kind: {
+                    const: 'theme',
+                    type: 'string',
+                },
+                theme: {
+                    enum: ['dark', 'light', 'system'],
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'theme'],
+            type: 'object',
+        },
+        VoiceUiAction: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/VoiceNavigateAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceOpenConversationAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceNewConversationAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceOpenPanelAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceClosePanelAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceOpenArtifactAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceDraftAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceScrollAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceThemeAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceModeAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceCardAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceEndAction',
+                },
+            ],
+            description: 'Something the companion asks the client to do in its interface.',
         },
         WalletHistoryEntry: {
             description: 'A durable payment or settled request, without exposing provider payment identifiers.',

@@ -1,0 +1,212 @@
+// SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
+// SPDX-License-Identifier: LicenseRef-Proprietary
+
+/** `call` fills the screen with the conversation; `watch` keeps the normal chat usable beside it. */
+export type VoiceCompanionMode = 'call' | 'watch';
+
+/** The application the companion speaks through. */
+export type VoiceCompanionSurface = 'web' | 'desktop';
+
+/** Screen class of the client, used to choose which interface actions suit it. */
+export type VoiceCompanionForm = 'phone' | 'tablet' | 'desktop' | 'ultrawide';
+
+/** One page the client can open by itself. */
+export interface VoiceCompanionPage {
+    /** Client-owned id, returned in {@link VoiceNavigateAction}. */
+    readonly id: string;
+    /** Name the user knows the page by. */
+    readonly title: string;
+}
+
+/** What the client shows now and exactly what it can do when asked. */
+export interface VoiceCompanionView {
+    readonly surface: VoiceCompanionSurface;
+    readonly form: VoiceCompanionForm;
+    /** Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice. */
+    readonly page: string;
+    readonly pages: readonly VoiceCompanionPage[];
+    /** Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others. */
+    readonly actions: readonly VoiceUiActionKind[];
+    /** BCP 47 interface language. The spoken language still decides the reply language. */
+    readonly locale?: string;
+}
+
+/** Opens a voice companion call. */
+export interface VoiceCompanionStartParams {
+    readonly mode: VoiceCompanionMode;
+    /** The chat open on screen. Its running work is watched and it receives delegated prompts. */
+    readonly conversationId?: string;
+    readonly view: VoiceCompanionView;
+    /** The microphone starts muted, so no audio follows until the user unmutes. */
+    readonly muted?: boolean;
+}
+
+/** Reports a changed page, open chat, mode or microphone. The call continues. */
+export interface VoiceCompanionViewParams {
+    readonly callId: string;
+    readonly view: VoiceCompanionView;
+    /** The chat now open. Omitted means that no chat is open. */
+    readonly conversationId?: string;
+    /** The mode now shown. Omitted leaves it unchanged. */
+    readonly mode?: VoiceCompanionMode;
+    /** Whether the microphone is muted. Omitted leaves it unchanged. */
+    readonly muted?: boolean;
+}
+
+/**
+ * Stops the companion's current speech without ending the call or the work it watches.
+ *
+ * @remarks
+ * With an {@link interruptionId} it stops nothing: it answers a {@link VoiceInterruptedEvent} with
+ * the playback position, so the companion knows which of its words were heard.
+ */
+export interface VoiceCompanionInterruptParams {
+    readonly callId: string;
+    /** Companion audio actually played since the last `speaking` state event, in milliseconds. */
+    readonly playedMs?: number;
+    /** The `id` of the interruption this position belongs to. */
+    readonly interruptionId?: string;
+}
+
+/** Outcome of one {@link VoiceActionEvent}. */
+export interface VoiceCompanionResultParams {
+    readonly callId: string;
+    /** The `id` of the action event. */
+    readonly actionId: string;
+    readonly ok: boolean;
+    /** What the client opened, or why it could not. */
+    readonly detail?: string;
+}
+
+/** A side panel of the chat. */
+export type VoicePanel = 'agents' | 'files' | 'workspace' | 'artifacts' | 'agile';
+
+/** Opens one of the pages the client advertised. */
+export interface VoiceNavigateAction {
+    readonly kind: 'navigate';
+    /** Id from {@link VoiceCompanionView.pages}. */
+    readonly page: string;
+}
+
+/** Opens a saved chat. */
+export interface VoiceOpenConversationAction {
+    readonly kind: 'open-conversation';
+    readonly conversationId: string;
+}
+
+/** Opens an empty chat. */
+export interface VoiceNewConversationAction {
+    readonly kind: 'new-conversation';
+}
+
+/** Opens a side panel of the chat. */
+export interface VoiceOpenPanelAction {
+    readonly kind: 'open-panel';
+    readonly panel: VoicePanel;
+}
+
+/** Closes the open side panel. */
+export interface VoiceClosePanelAction {
+    readonly kind: 'close-panel';
+}
+
+/** Opens a saved artifact. */
+export interface VoiceOpenArtifactAction {
+    readonly kind: 'open-artifact';
+    readonly artifactId: string;
+}
+
+/** Puts text in the composer without sending it. */
+export interface VoiceDraftAction {
+    readonly kind: 'draft';
+    readonly text: string;
+}
+
+/** Scrolls the open chat. */
+export interface VoiceScrollAction {
+    readonly kind: 'scroll';
+    readonly to: 'latest' | 'top';
+}
+
+/** Changes the interface theme. */
+export interface VoiceThemeAction {
+    readonly kind: 'theme';
+    readonly theme: 'light' | 'dark' | 'system';
+}
+
+/** Switches between the full-screen call and the chat with voice. */
+export interface VoiceModeAction {
+    readonly kind: 'mode';
+    readonly mode: VoiceCompanionMode;
+}
+
+/** Shows a short card while the companion speaks. */
+export interface VoiceCardAction {
+    readonly kind: 'card';
+    readonly title: string;
+    readonly body: string;
+    readonly tone?: 'info' | 'success' | 'warning' | 'error';
+}
+
+/** Ends the call. The client stops it once queued speech has played. */
+export interface VoiceEndAction {
+    readonly kind: 'end';
+}
+
+/** Something the companion asks the client to do in its interface. */
+export type VoiceUiAction =
+    | VoiceNavigateAction
+    | VoiceOpenConversationAction
+    | VoiceNewConversationAction
+    | VoiceOpenPanelAction
+    | VoiceClosePanelAction
+    | VoiceOpenArtifactAction
+    | VoiceDraftAction
+    | VoiceScrollAction
+    | VoiceThemeAction
+    | VoiceModeAction
+    | VoiceCardAction
+    | VoiceEndAction;
+
+/** Every kind of {@link VoiceUiAction}. */
+export type VoiceUiActionKind = VoiceUiAction['kind'];
+
+/** What the companion is doing. `hearing` means the user is speaking. */
+export type VoiceCompanionState = 'listening' | 'hearing' | 'thinking' | 'speaking';
+
+/** The companion's activity changed. */
+export interface VoiceStateEvent {
+    readonly kind: 'state';
+    readonly state: VoiceCompanionState;
+}
+
+/** Speech was cut off. The client drops its queued audio at once. */
+export interface VoiceInterruptedEvent {
+    readonly kind: 'interrupted';
+    /**
+     * Present when the gateway needs the playback position. The client answers with
+     * `voice.companion.interrupt` carrying this id and `playedMs`.
+     */
+    readonly id?: string;
+}
+
+/** Requests one interface action. The client answers with `voice.companion.result`. */
+export interface VoiceActionEvent {
+    readonly kind: 'action';
+    readonly id: string;
+    readonly action: VoiceUiAction;
+}
+
+/** The agent that carries out a delegated prompt. */
+export type VoicePromptTarget = 'nexa' | 'maestro';
+
+/** The companion sent a prompt to a chat as the user. The client shows it and attaches to the run. */
+export interface VoicePromptedEvent {
+    readonly kind: 'prompted';
+    readonly conversationId: string;
+    /** The started run. Absent when the text was added to work that was already running. */
+    readonly runId?: string;
+    readonly target: VoicePromptTarget;
+    /** The exact message saved in the chat. */
+    readonly text: string;
+}
