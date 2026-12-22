@@ -465,6 +465,14 @@ export var Method;
     Method["TeamsSetMember"] = "teams.setMember";
     /** Calls `voice.audio`. */
     Method["VoiceAudio"] = "voice.audio";
+    /** Calls `voice.calls.delete`. */
+    Method["VoiceCallsDelete"] = "voice.calls.delete";
+    /** Calls `voice.calls.export`. */
+    Method["VoiceCallsExport"] = "voice.calls.export";
+    /** Calls `voice.calls.list`. */
+    Method["VoiceCallsList"] = "voice.calls.list";
+    /** Calls `voice.calls.read`. */
+    Method["VoiceCallsRead"] = "voice.calls.read";
     /** Calls `voice.companion.interrupt`. */
     Method["VoiceCompanionInterrupt"] = "voice.companion.interrupt";
     /** Calls `voice.companion.result`. */

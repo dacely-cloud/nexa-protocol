@@ -1,6 +1,6 @@
 # RPC reference
 
-All 306 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 305 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 310 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 309 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -232,6 +232,10 @@ All 306 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [teams.remove](#teamsremove)
 - [teams.setMember](#teamssetmember)
 - [voice.audio](#voiceaudio)
+- [voice.calls.delete](#voicecallsdelete)
+- [voice.calls.export](#voicecallsexport)
+- [voice.calls.list](#voicecallslist)
+- [voice.calls.read](#voicecallsread)
 - [voice.companion.interrupt](#voicecompanioninterrupt)
 - [voice.companion.result](#voicecompanionresult)
 - [voice.companion.start](#voicecompanionstart)
@@ -6262,6 +6266,103 @@ Parameters: [VoiceAudioParams](protocol.md#voiceaudioparams).
 | `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported. |
 
 Result: [OkResult](protocol.md#okresult).
+
+## voice.calls.delete
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCallsDelete> = {
+    callId: 'YOUR_CALLID',
+};
+const result: ResultOf<typeof Method.VoiceCallsDelete> = await client.call(
+    Method.VoiceCallsDelete,
+    params,
+);
+```
+
+Parameters: [VoiceCallDeleteParams](protocol.md#voicecalldeleteparams).
+
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `callId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## voice.calls.export
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCallsExport> = {
+    callId: 'YOUR_CALLID',
+    format: 'markdown',
+};
+const result: ResultOf<typeof Method.VoiceCallsExport> = await client.call(
+    Method.VoiceCallsExport,
+    params,
+);
+```
+
+Parameters: [VoiceCallExportParams](protocol.md#voicecallexportparams).
+
+| Field      | Required | Type                                           | Description                                                       |
+| ---------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| `callId`   | Yes      | `string`                                       |                                                                   |
+| `format`   | Yes      | [VoiceCallFormat](protocol.md#voicecallformat) |                                                                   |
+| `timeZone` | No       | `string`                                       | An IANA time zone for the times in the document. UTC when absent. |
+
+Result: [VoiceCallExportResult](protocol.md#voicecallexportresult).
+
+## voice.calls.list
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCallsList> = {};
+const result: ResultOf<typeof Method.VoiceCallsList> = await client.call(
+    Method.VoiceCallsList,
+    params,
+);
+```
+
+Parameters: [VoiceCallListParams](protocol.md#voicecalllistparams).
+
+| Field    | Required | Type      | Description                                                                                |
+| -------- | -------- | --------- | ------------------------------------------------------------------------------------------ |
+| `before` | No       | `integer` | Only calls that started before this moment: the `startedAt` of the last call already read. |
+| `limit`  | No       | `integer` |                                                                                            |
+| `query`  | No       | `string`  | Only calls with a line that holds every one of these words.                                |
+
+Result: [VoiceCallListResult](protocol.md#voicecalllistresult).
+
+## voice.calls.read
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCallsRead> = {
+    callId: 'YOUR_CALLID',
+};
+const result: ResultOf<typeof Method.VoiceCallsRead> = await client.call(
+    Method.VoiceCallsRead,
+    params,
+);
+```
+
+Parameters: [VoiceCallReadParams](protocol.md#voicecallreadparams).
+
+| Field    | Required | Type      | Description                  |
+| -------- | -------- | --------- | ---------------------------- |
+| `after`  | No       | `integer` | Only lines after this `seq`. |
+| `callId` | Yes      | `string`  |                              |
+| `limit`  | No       | `integer` |                              |
+
+Result: [VoiceCallReadResult](protocol.md#voicecallreadresult).
 
 ## voice.companion.interrupt
 

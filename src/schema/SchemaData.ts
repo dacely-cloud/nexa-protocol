@@ -19971,6 +19971,12 @@ export const schema: Schema = {
                         'Supports coarse per-turn regional context for news and local information.',
                     type: 'boolean',
                 },
+                voiceCalls: {
+                    const: true,
+                    description:
+                        "The account's past voice calls can be listed, searched, read, downloaded and deleted.",
+                    type: 'boolean',
+                },
                 voiceCompanion: {
                     const: true,
                     description:
@@ -23184,6 +23190,54 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'voice.calls.delete': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCallDeleteParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.calls.export': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCallExportParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceCallExportResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.calls.list': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCallListParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceCallListResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.calls.read': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCallReadParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceCallReadResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'voice.companion.interrupt': {
                     properties: {
                         params: {
@@ -24369,6 +24423,10 @@ export const schema: Schema = {
                 'teams.remove',
                 'teams.setMember',
                 'voice.audio',
+                'voice.calls.delete',
+                'voice.calls.export',
+                'voice.calls.list',
+                'voice.calls.read',
                 'voice.companion.interrupt',
                 'voice.companion.result',
                 'voice.companion.start',
@@ -37306,6 +37364,67 @@ export const schema: Schema = {
             required: ['callId', 'pcm'],
             type: 'object',
         },
+        VoiceCallDeleteParams: {
+            description: 'The call to delete for good.',
+            properties: {
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['callId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCallEntry: {
+            description: 'A call in a list.',
+            properties: {
+                callId: {
+                    type: 'string',
+                },
+                chatId: {
+                    description: 'The chat that was open on screen.',
+                    type: 'string',
+                },
+                endedAt: {
+                    description: 'Absent while the call runs, and when its end was not recorded.',
+                    type: 'number',
+                },
+                form: {
+                    description: 'The kind of device, such as `phone`.',
+                    type: 'string',
+                },
+                locale: {
+                    type: 'string',
+                },
+                match: {
+                    $ref: '#/definitions/VoiceCallLine',
+                    description: 'The latest line that holds the searched words.',
+                },
+                mode: {
+                    type: 'string',
+                },
+                opening: {
+                    description: "The caller's first words.",
+                    type: 'string',
+                },
+                startedAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                surface: {
+                    description: 'The kind of client, such as `web`.',
+                    type: 'string',
+                },
+                updatedAt: {
+                    description: 'When the last line was saved.',
+                    type: 'number',
+                },
+            },
+            required: ['callId', 'form', 'mode', 'opening', 'startedAt', 'surface', 'updatedAt'],
+            type: 'object',
+        },
         VoiceCallEvent: {
             anyOf: [
                 {
@@ -37377,6 +37496,263 @@ export const schema: Schema = {
                 },
             ],
             description: 'A voice call status change or transcript.',
+        },
+        VoiceCallExportParams: {
+            description: 'One call as a document.',
+            properties: {
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                format: {
+                    $ref: '#/definitions/VoiceCallFormat',
+                },
+                timeZone: {
+                    description:
+                        'An IANA time zone for the times in the document. UTC when absent.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+            },
+            required: ['callId', 'format'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCallExportResult: {
+            description: 'A complete document to save.',
+            properties: {
+                content: {
+                    type: 'string',
+                },
+                fileName: {
+                    type: 'string',
+                },
+                mimeType: {
+                    type: 'string',
+                },
+            },
+            required: ['content', 'fileName', 'mimeType'],
+            type: 'object',
+        },
+        VoiceCallFormat: {
+            description: 'A format in which a voice call can be downloaded.',
+            enum: ['markdown', 'text'],
+            type: 'string',
+        },
+        VoiceCallLine: {
+            description: 'One line of a voice call, in the order it happened.',
+            properties: {
+                at: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                cut: {
+                    description: 'The companion was cut off after these words.',
+                    type: 'boolean',
+                },
+                seq: {
+                    type: 'number',
+                },
+                speaker: {
+                    $ref: '#/definitions/VoiceCallSpeaker',
+                },
+                step: {
+                    $ref: '#/definitions/VoiceCallStep',
+                },
+                unsure: {
+                    description:
+                        'Playback had begun, and nothing confirmed that all of these words were heard.',
+                    type: 'boolean',
+                },
+                words: {
+                    description:
+                        'The words said, or for the companion the words really heard. Empty for a step.',
+                    type: 'string',
+                },
+            },
+            required: ['at', 'seq', 'speaker', 'words'],
+            type: 'object',
+        },
+        VoiceCallListParams: {
+            description: "Which of the account's calls to list, newest first.",
+            properties: {
+                before: {
+                    description:
+                        'Only calls that started before this moment: the `startedAt` of the last call already read.',
+                    type: 'integer',
+                    minimum: 0,
+                },
+                limit: {
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 100,
+                },
+                query: {
+                    description: 'Only calls with a line that holds every one of these words.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 200,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCallListResult: {
+            description: 'A page of calls.',
+            properties: {
+                calls: {
+                    items: {
+                        $ref: '#/definitions/VoiceCallEntry',
+                    },
+                    type: 'array',
+                },
+                more: {
+                    description: 'Whether older calls follow.',
+                    type: 'boolean',
+                },
+            },
+            required: ['calls', 'more'],
+            type: 'object',
+        },
+        VoiceCallReadParams: {
+            description: 'Which lines of one call to read.',
+            properties: {
+                after: {
+                    description: 'Only lines after this `seq`.',
+                    type: 'integer',
+                    minimum: 0,
+                },
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                limit: {
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 1000,
+                },
+            },
+            required: ['callId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceCallReadResult: {
+            description: 'A call and a page of its lines.',
+            properties: {
+                call: {
+                    $ref: '#/definitions/VoiceCallSummary',
+                },
+                lines: {
+                    items: {
+                        $ref: '#/definitions/VoiceCallLine',
+                    },
+                    type: 'array',
+                },
+                more: {
+                    description: 'Whether later lines follow.',
+                    type: 'boolean',
+                },
+            },
+            required: ['call', 'lines', 'more'],
+            type: 'object',
+        },
+        VoiceCallSpeaker: {
+            description: 'Whose line of a voice call it is. A step is something the companion did.',
+            enum: ['caller', 'companion', 'step'],
+            type: 'string',
+        },
+        VoiceCallStep: {
+            description: 'Something the companion did during a call.',
+            properties: {
+                asked: {
+                    description: "The caller's words that led to it.",
+                    type: 'string',
+                },
+                chatId: {
+                    type: 'string',
+                },
+                detail: {
+                    type: 'string',
+                },
+                handle: {
+                    description: "The companion's short name of the work.",
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                ok: {
+                    type: 'boolean',
+                },
+                prompt: {
+                    description: 'What was passed on to a chat.',
+                    type: 'string',
+                },
+                runId: {
+                    type: 'string',
+                },
+                step: {
+                    description:
+                        "The companion's own name for it, such as `send`, `voice` or the kind of a screen action.",
+                    type: 'string',
+                },
+                target: {
+                    enum: ['maestro', 'nexa'],
+                    type: 'string',
+                },
+                voiceId: {
+                    type: 'string',
+                },
+            },
+            required: ['ok', 'step'],
+            type: 'object',
+        },
+        VoiceCallSummary: {
+            description: 'A saved voice call without its lines.',
+            properties: {
+                callId: {
+                    type: 'string',
+                },
+                chatId: {
+                    description: 'The chat that was open on screen.',
+                    type: 'string',
+                },
+                endedAt: {
+                    description: 'Absent while the call runs, and when its end was not recorded.',
+                    type: 'number',
+                },
+                form: {
+                    description: 'The kind of device, such as `phone`.',
+                    type: 'string',
+                },
+                locale: {
+                    type: 'string',
+                },
+                mode: {
+                    type: 'string',
+                },
+                opening: {
+                    description: "The caller's first words.",
+                    type: 'string',
+                },
+                startedAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                surface: {
+                    description: 'The kind of client, such as `web`.',
+                    type: 'string',
+                },
+                updatedAt: {
+                    description: 'When the last line was saved.',
+                    type: 'number',
+                },
+            },
+            required: ['callId', 'form', 'mode', 'opening', 'startedAt', 'surface', 'updatedAt'],
+            type: 'object',
         },
         VoiceCardAction: {
             description: 'Shows a short card while the companion speaks.',

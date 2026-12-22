@@ -462,6 +462,14 @@ export declare enum Method {
     TeamsSetMember = "teams.setMember",
     /** Calls `voice.audio`. */
     VoiceAudio = "voice.audio",
+    /** Calls `voice.calls.delete`. */
+    VoiceCallsDelete = "voice.calls.delete",
+    /** Calls `voice.calls.export`. */
+    VoiceCallsExport = "voice.calls.export",
+    /** Calls `voice.calls.list`. */
+    VoiceCallsList = "voice.calls.list",
+    /** Calls `voice.calls.read`. */
+    VoiceCallsRead = "voice.calls.read",
     /** Calls `voice.companion.interrupt`. */
     VoiceCompanionInterrupt = "voice.companion.interrupt",
     /** Calls `voice.companion.result`. */

@@ -3,6 +3,27 @@
         "PlayActivity": {
             "properties/decisionOffset": { "type": "integer" }
         },
+        "VoiceCallListParams": {
+            "": { "additionalProperties": false },
+            "properties/query": { "minLength": 1, "maxLength": 200 },
+            "properties/before": { "type": "integer", "minimum": 0 },
+            "properties/limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        },
+        "VoiceCallReadParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/after": { "type": "integer", "minimum": 0 },
+            "properties/limit": { "type": "integer", "minimum": 1, "maximum": 1000 }
+        },
+        "VoiceCallExportParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/timeZone": { "minLength": 1, "maxLength": 64 }
+        },
+        "VoiceCallDeleteParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 }
+        },
         "VoiceCompanionPage": {
             "": { "additionalProperties": false },
             "properties/id": { "minLength": 1, "maxLength": 128 },

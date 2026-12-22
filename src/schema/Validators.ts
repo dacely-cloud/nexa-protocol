@@ -3955,6 +3955,70 @@ export function voiceAudioResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `voice.calls.delete`. */
+export function voiceCallsDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.calls.delete`. */
+export function voiceCallsDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.delete/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.calls.export`. */
+export function voiceCallsExportParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.export/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.calls.export`. */
+export function voiceCallsExportResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.export/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.calls.list`. */
+export function voiceCallsListParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.list/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.calls.list`. */
+export function voiceCallsListResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.list/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.calls.read`. */
+export function voiceCallsReadParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.read/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.calls.read`. */
+export function voiceCallsReadResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.calls.read/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `voice.companion.interrupt`. */
 export function voiceCompanionInterruptParams(value: unknown): boolean {
     return validator.validate(

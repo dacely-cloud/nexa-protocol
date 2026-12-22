@@ -11035,6 +11035,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                     |
 | `transcriptBlocks`             | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                   |
 | `userRegion`                   | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                      |
+| `voiceCalls`                   | No       | `true`                                             | The account's past voice calls can be listed, searched, read, downloaded and deleted.          |
 | `voiceCompanion`               | No       | `true`                                             | Spoken calls with the voice companion, which prompts, watches and navigates for the user.      |
 | `webPolicy`                    | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including |
 | `workflowDraftsVersion`        | No       | `1`                                                |                                                                                                |
@@ -11303,6 +11304,10 @@ Every gateway method with its params and result; the method name is the key.
 | `teams.remove`                        | Yes      | Object (fields below) |                                                                                                        |
 | `teams.setMember`                     | Yes      | Object (fields below) |                                                                                                        |
 | `voice.audio`                         | Yes      | Object (fields below) |                                                                                                        |
+| `voice.calls.delete`                  | Yes      | Object (fields below) |                                                                                                        |
+| `voice.calls.export`                  | Yes      | Object (fields below) |                                                                                                        |
+| `voice.calls.list`                    | Yes      | Object (fields below) |                                                                                                        |
+| `voice.calls.read`                    | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.interrupt`           | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.result`              | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.start`               | Yes      | Object (fields below) |                                                                                                        |
@@ -13039,6 +13044,34 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------ | ----------- |
 | `params` | Yes      | [VoiceAudioParams](protocol.md#voiceaudioparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                 |             |
+
+**voice.calls.delete**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceCallDeleteParams](protocol.md#voicecalldeleteparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                           |             |
+
+**voice.calls.export**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceCallExportParams](protocol.md#voicecallexportparams) |             |
+| `result` | Yes      | [VoiceCallExportResult](protocol.md#voicecallexportresult) |             |
+
+**voice.calls.list**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [VoiceCallListParams](protocol.md#voicecalllistparams) |             |
+| `result` | Yes      | [VoiceCallListResult](protocol.md#voicecalllistresult) |             |
+
+**voice.calls.read**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [VoiceCallReadParams](protocol.md#voicecallreadparams) |             |
+| `result` | Yes      | [VoiceCallReadResult](protocol.md#voicecallreadresult) |             |
 
 **voice.companion.interrupt**
 
@@ -20185,6 +20218,36 @@ One chunk of captured call audio.
 | `callId` | Yes      | `string` |                                                    |
 | `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported. |
 
+## VoiceCallDeleteParams
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+The call to delete for good.
+
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `callId` | Yes      | `string` |             |
+
+## VoiceCallEntry
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A call in a list.
+
+| Field       | Required | Type                                       | Description                                                    |
+| ----------- | -------- | ------------------------------------------ | -------------------------------------------------------------- |
+| `callId`    | Yes      | `string`                                   |                                                                |
+| `chatId`    | No       | `string`                                   | The chat that was open on screen.                              |
+| `endedAt`   | No       | `number`                                   | Absent while the call runs, and when its end was not recorded. |
+| `form`      | Yes      | `string`                                   | The kind of device, such as `phone`.                           |
+| `locale`    | No       | `string`                                   |                                                                |
+| `match`     | No       | [VoiceCallLine](protocol.md#voicecallline) | The latest line that holds the searched words.                 |
+| `mode`      | Yes      | `string`                                   |                                                                |
+| `opening`   | Yes      | `string`                                   | The caller's first words.                                      |
+| `startedAt` | Yes      | `number`                                   | Epoch milliseconds.                                            |
+| `surface`   | Yes      | `string`                                   | The kind of client, such as `web`.                             |
+| `updatedAt` | Yes      | `number`                                   | When the last line was saved.                                  |
+
 ## VoiceCallEvent
 
 Module: `nexa-protocol/voice/VoiceCallTypes.js`.
@@ -20257,6 +20320,148 @@ Variant 9: Object (fields below)
 | --------- | -------- | --------- | ----------- |
 | `kind`    | Yes      | `"error"` |             |
 | `message` | Yes      | `string`  |             |
+
+## VoiceCallExportParams
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+One call as a document.
+
+| Field      | Required | Type                                           | Description                                                       |
+| ---------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| `callId`   | Yes      | `string`                                       |                                                                   |
+| `format`   | Yes      | [VoiceCallFormat](protocol.md#voicecallformat) |                                                                   |
+| `timeZone` | No       | `string`                                       | An IANA time zone for the times in the document. UTC when absent. |
+
+## VoiceCallExportResult
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A complete document to save.
+
+| Field      | Required | Type     | Description |
+| ---------- | -------- | -------- | ----------- |
+| `content`  | Yes      | `string` |             |
+| `fileName` | Yes      | `string` |             |
+| `mimeType` | Yes      | `string` |             |
+
+## VoiceCallFormat
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A format in which a voice call can be downloaded.
+
+Type: `"markdown"` / `"text"`.
+
+## VoiceCallLine
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+One line of a voice call, in the order it happened.
+
+| Field     | Required | Type                                             | Description                                                                    |
+| --------- | -------- | ------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `at`      | Yes      | `number`                                         | Epoch milliseconds.                                                            |
+| `cut`     | No       | `boolean`                                        | The companion was cut off after these words.                                   |
+| `seq`     | Yes      | `number`                                         |                                                                                |
+| `speaker` | Yes      | [VoiceCallSpeaker](protocol.md#voicecallspeaker) |                                                                                |
+| `step`    | No       | [VoiceCallStep](protocol.md#voicecallstep)       |                                                                                |
+| `unsure`  | No       | `boolean`                                        | Playback had begun, and nothing confirmed that all of these words were heard.  |
+| `words`   | Yes      | `string`                                         | The words said, or for the companion the words really heard. Empty for a step. |
+
+## VoiceCallListParams
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+Which of the account's calls to list, newest first.
+
+| Field    | Required | Type      | Description                                                                                |
+| -------- | -------- | --------- | ------------------------------------------------------------------------------------------ |
+| `before` | No       | `integer` | Only calls that started before this moment: the `startedAt` of the last call already read. |
+| `limit`  | No       | `integer` |                                                                                            |
+| `query`  | No       | `string`  | Only calls with a line that holds every one of these words.                                |
+
+## VoiceCallListResult
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A page of calls.
+
+| Field   | Required | Type                                                  | Description                 |
+| ------- | -------- | ----------------------------------------------------- | --------------------------- |
+| `calls` | Yes      | Array of [VoiceCallEntry](protocol.md#voicecallentry) |                             |
+| `more`  | Yes      | `boolean`                                             | Whether older calls follow. |
+
+## VoiceCallReadParams
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+Which lines of one call to read.
+
+| Field    | Required | Type      | Description                  |
+| -------- | -------- | --------- | ---------------------------- |
+| `after`  | No       | `integer` | Only lines after this `seq`. |
+| `callId` | Yes      | `string`  |                              |
+| `limit`  | No       | `integer` |                              |
+
+## VoiceCallReadResult
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A call and a page of its lines.
+
+| Field   | Required | Type                                                | Description                 |
+| ------- | -------- | --------------------------------------------------- | --------------------------- |
+| `call`  | Yes      | [VoiceCallSummary](protocol.md#voicecallsummary)    |                             |
+| `lines` | Yes      | Array of [VoiceCallLine](protocol.md#voicecallline) |                             |
+| `more`  | Yes      | `boolean`                                           | Whether later lines follow. |
+
+## VoiceCallSpeaker
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+Whose line of a voice call it is. A step is something the companion did.
+
+Type: `"caller"` / `"companion"` / `"step"`.
+
+## VoiceCallStep
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+Something the companion did during a call.
+
+| Field     | Required | Type                   | Description                                                                              |
+| --------- | -------- | ---------------------- | ---------------------------------------------------------------------------------------- |
+| `asked`   | No       | `string`               | The caller's words that led to it.                                                       |
+| `chatId`  | No       | `string`               |                                                                                          |
+| `detail`  | No       | `string`               |                                                                                          |
+| `handle`  | No       | `string`               | The companion's short name of the work.                                                  |
+| `name`    | No       | `string`               |                                                                                          |
+| `ok`      | Yes      | `boolean`              |                                                                                          |
+| `prompt`  | No       | `string`               | What was passed on to a chat.                                                            |
+| `runId`   | No       | `string`               |                                                                                          |
+| `step`    | Yes      | `string`               | The companion's own name for it, such as `send`, `voice` or the kind of a screen action. |
+| `target`  | No       | `"maestro"` / `"nexa"` |                                                                                          |
+| `voiceId` | No       | `string`               |                                                                                          |
+
+## VoiceCallSummary
+
+Module: `nexa-protocol/voice/VoiceTranscriptTypes.js`.
+
+A saved voice call without its lines.
+
+| Field       | Required | Type     | Description                                                    |
+| ----------- | -------- | -------- | -------------------------------------------------------------- |
+| `callId`    | Yes      | `string` |                                                                |
+| `chatId`    | No       | `string` | The chat that was open on screen.                              |
+| `endedAt`   | No       | `number` | Absent while the call runs, and when its end was not recorded. |
+| `form`      | Yes      | `string` | The kind of device, such as `phone`.                           |
+| `locale`    | No       | `string` |                                                                |
+| `mode`      | Yes      | `string` |                                                                |
+| `opening`   | Yes      | `string` | The caller's first words.                                      |
+| `startedAt` | Yes      | `number` | Epoch milliseconds.                                            |
+| `surface`   | Yes      | `string` | The kind of client, such as `web`.                             |
+| `updatedAt` | Yes      | `number` | When the last line was saved.                                  |
 
 ## VoiceCardAction
 

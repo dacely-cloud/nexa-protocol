@@ -1022,6 +1022,22 @@ export declare function teamsSetMemberResult(value: unknown): boolean;
 export declare function voiceAudioParams(value: unknown): boolean;
 /** Validates the result of `voice.audio`. */
 export declare function voiceAudioResult(value: unknown): boolean;
+/** Validates the params of `voice.calls.delete`. */
+export declare function voiceCallsDeleteParams(value: unknown): boolean;
+/** Validates the result of `voice.calls.delete`. */
+export declare function voiceCallsDeleteResult(value: unknown): boolean;
+/** Validates the params of `voice.calls.export`. */
+export declare function voiceCallsExportParams(value: unknown): boolean;
+/** Validates the result of `voice.calls.export`. */
+export declare function voiceCallsExportResult(value: unknown): boolean;
+/** Validates the params of `voice.calls.list`. */
+export declare function voiceCallsListParams(value: unknown): boolean;
+/** Validates the result of `voice.calls.list`. */
+export declare function voiceCallsListResult(value: unknown): boolean;
+/** Validates the params of `voice.calls.read`. */
+export declare function voiceCallsReadParams(value: unknown): boolean;
+/** Validates the result of `voice.calls.read`. */
+export declare function voiceCallsReadResult(value: unknown): boolean;
 /** Validates the params of `voice.companion.interrupt`. */
 export declare function voiceCompanionInterruptParams(value: unknown): boolean;
 /** Validates the result of `voice.companion.interrupt`. */

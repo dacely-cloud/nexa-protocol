@@ -431,6 +431,15 @@ import type {
     VoiceCompanionStartParams,
     VoiceCompanionViewParams,
 } from '../voice/VoiceCompanionTypes.js';
+import type {
+    VoiceCallDeleteParams,
+    VoiceCallExportParams,
+    VoiceCallExportResult,
+    VoiceCallListParams,
+    VoiceCallListResult,
+    VoiceCallReadParams,
+    VoiceCallReadResult,
+} from '../voice/VoiceTranscriptTypes.js';
 
 /** The payload of a {@link GATEWAY_EVENTS.ConnectChallenge}. */
 export interface ConnectChallengeData {
@@ -501,6 +510,8 @@ export interface GatewayFeatures {
     readonly userRegion?: true;
     /** Spoken calls with the voice companion, which prompts, watches and navigates for the user. */
     readonly voiceCompanion?: true;
+    /** The account's past voice calls can be listed, searched, read, downloaded and deleted. */
+    readonly voiceCalls?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
@@ -1680,6 +1691,22 @@ export interface GatewayMethods {
     };
     readonly 'voice.companion.result': {
         readonly params: VoiceCompanionResultParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.calls.list': {
+        readonly params: VoiceCallListParams;
+        readonly result: VoiceCallListResult;
+    };
+    readonly 'voice.calls.read': {
+        readonly params: VoiceCallReadParams;
+        readonly result: VoiceCallReadResult;
+    };
+    readonly 'voice.calls.export': {
+        readonly params: VoiceCallExportParams;
+        readonly result: VoiceCallExportResult;
+    };
+    readonly 'voice.calls.delete': {
+        readonly params: VoiceCallDeleteParams;
         readonly result: OkResult;
     };
     readonly 'voice.stop': { readonly params: VoiceStopParams; readonly result: OkResult };
