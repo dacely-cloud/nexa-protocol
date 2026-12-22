@@ -36903,6 +36903,21 @@ export const schema = {
             required: ['kind', 'theme'],
             type: 'object',
         },
+        VoiceTranscriptAction: {
+            description: "Shows the saved transcript of one of the caller's voice calls, with ways to download it.",
+            properties: {
+                callId: {
+                    description: 'The call, as `voice.calls.read` takes it. It may be the call that is running.',
+                    type: 'string',
+                },
+                kind: {
+                    const: 'transcript',
+                    type: 'string',
+                },
+            },
+            required: ['callId', 'kind'],
+            type: 'object',
+        },
         VoiceUiAction: {
             anyOf: [
                 {
@@ -36922,6 +36937,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/VoiceShowAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceTranscriptAction',
                 },
                 {
                     $ref: '#/definitions/VoiceStageAction',

@@ -106,6 +106,12 @@ export interface VoiceShowAction {
     /** Name of the file or website. Omitted means the latest result. */
     readonly name?: string;
 }
+/** Shows the saved transcript of one of the caller's voice calls, with ways to download it. */
+export interface VoiceTranscriptAction {
+    readonly kind: 'transcript';
+    /** The call, as `voice.calls.read` takes it. It may be the call that is running. */
+    readonly callId: string;
+}
 /** Steps through the shown results, changes their size or puts them away. */
 export interface VoiceStageAction {
     readonly kind: 'stage';
@@ -152,7 +158,7 @@ export interface VoiceEndAction {
     readonly kind: 'end';
 }
 /** Something the companion asks the client to do in its interface. */
-export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceStageAction | VoiceMediaAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
+export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceTranscriptAction | VoiceStageAction | VoiceMediaAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
 /** Every kind of {@link VoiceUiAction}. */
 export type VoiceUiActionKind = VoiceUiAction['kind'];
 /** What the companion is doing. `hearing` means the user is speaking. */

@@ -20838,6 +20838,17 @@ Changes the interface theme.
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
+## VoiceTranscriptAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Shows the saved transcript of one of the caller's voice calls, with ways to download it.
+
+| Field    | Required | Type           | Description                                                                   |
+| -------- | -------- | -------------- | ----------------------------------------------------------------------------- |
+| `callId` | Yes      | `string`       | The call, as `voice.calls.read` takes it. It may be the call that is running. |
+| `kind`   | Yes      | `"transcript"` |                                                                               |
+
 ## VoiceUiAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20885,14 +20896,21 @@ Variant 6: [VoiceShowAction](protocol.md#voiceshowaction)
 | `kind`           | Yes      | `"show"` |                                                               |
 | `name`           | No       | `string` | Name of the file or website. Omitted means the latest result. |
 
-Variant 7: [VoiceStageAction](protocol.md#voicestageaction)
+Variant 7: [VoiceTranscriptAction](protocol.md#voicetranscriptaction)
+
+| Field    | Required | Type           | Description                                                                   |
+| -------- | -------- | -------------- | ----------------------------------------------------------------------------- |
+| `callId` | Yes      | `string`       | The call, as `voice.calls.read` takes it. It may be the call that is running. |
+| `kind`   | Yes      | `"transcript"` |                                                                               |
+
+Variant 8: [VoiceStageAction](protocol.md#voicestageaction)
 
 | Field  | Required | Type                                                              | Description |
 | ------ | -------- | ----------------------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"stage"`                                                         |             |
 | `to`   | Yes      | `"close"` / `"fullscreen"` / `"next"` / `"previous"` / `"window"` |             |
 
-Variant 8: [VoiceMediaAction](protocol.md#voicemediaaction)
+Variant 9: [VoiceMediaAction](protocol.md#voicemediaaction)
 
 | Field     | Required | Type                                                                               | Description                                                                           |
 | --------- | -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -20901,35 +20919,35 @@ Variant 8: [VoiceMediaAction](protocol.md#voicemediaaction)
 | `kind`    | Yes      | `"media"`                                                                          |                                                                                       |
 | `to`      | No       | `number`                                                                           | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
-Variant 9: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 10: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 10: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 11: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 11: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 12: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 12: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 13: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 13: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 14: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -20938,7 +20956,7 @@ Variant 13: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 14: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 15: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |

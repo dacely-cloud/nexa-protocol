@@ -125,6 +125,13 @@ export interface VoiceShowAction {
     readonly name?: string;
 }
 
+/** Shows the saved transcript of one of the caller's voice calls, with ways to download it. */
+export interface VoiceTranscriptAction {
+    readonly kind: 'transcript';
+    /** The call, as `voice.calls.read` takes it. It may be the call that is running. */
+    readonly callId: string;
+}
+
 /** Steps through the shown results, changes their size or puts them away. */
 export interface VoiceStageAction {
     readonly kind: 'stage';
@@ -186,6 +193,7 @@ export type VoiceUiAction =
     | VoiceOpenPanelAction
     | VoiceClosePanelAction
     | VoiceShowAction
+    | VoiceTranscriptAction
     | VoiceStageAction
     | VoiceMediaAction
     | VoiceDraftAction
