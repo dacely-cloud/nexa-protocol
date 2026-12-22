@@ -56,7 +56,9 @@
             "": { "additionalProperties": false },
             "properties/callId": { "minLength": 1, "maxLength": 128 },
             "properties/actionId": { "minLength": 1, "maxLength": 128 },
-            "properties/detail": { "maxLength": 2000 }
+            "properties/detail": { "maxLength": 2000 },
+            "properties/messages": { "maxItems": 500 },
+            "properties/older": { "minLength": 1, "maxLength": 1200 }
         },
         "SessionSite": {
             "": { "additionalProperties": false },
@@ -82,6 +84,19 @@
             "properties/position": { "minimum": 0, "maximum": 1000000 },
             "properties/duration": { "minimum": 0, "maximum": 1000000 },
             "properties/volume": { "minimum": 0, "maximum": 100 }
+        },
+        "VoiceChatMessage": {
+            "": { "additionalProperties": false },
+            "properties/id": { "minLength": 1, "maxLength": 1100 },
+            "properties/text": { "maxLength": 4000 }
+        },
+        "VoiceMark": {
+            "": { "additionalProperties": false },
+            "properties/message": { "minLength": 1, "maxLength": 1100 },
+            "properties/text": { "minLength": 1, "maxLength": 4000 }
+        },
+        "VoiceHighlightAction": {
+            "properties/marks": { "minItems": 1, "maxItems": 50 }
         },
         "VoiceNote": {
             "": { "additionalProperties": false },

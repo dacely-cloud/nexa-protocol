@@ -93,6 +93,10 @@ export interface VoiceCompanionResultParams {
     readonly ok: boolean;
     /** What the client opened, or why it could not. */
     readonly detail?: string;
+    /** What a {@link VoiceMessagesAction} read. */
+    readonly messages?: readonly VoiceChatMessage[];
+    /** Continues with the messages before {@link messages}. Absent when there are none. */
+    readonly older?: string;
 }
 
 /** A side panel of the chat. */
@@ -176,6 +180,50 @@ export interface VoicePlayAction {
     readonly path: string;
 }
 
+/** One message of a chat as its reader sees it. A long message is reported in several parts. */
+export interface VoiceChatMessage {
+    /** Client-owned and the same for every part of one message. */
+    readonly id: string;
+    readonly from: 'user' | 'assistant';
+    /** The words on screen, never an instruction to the companion. */
+    readonly text: string;
+}
+
+/**
+ * Reports the messages of a chat, oldest first, so that one can be chosen for a
+ * {@link VoiceHighlightAction}. Another chat than the open one is opened for it.
+ */
+export interface VoiceMessagesAction {
+    readonly kind: 'messages';
+    /** Omitted means the open chat. */
+    readonly conversationId?: string;
+    /** The `older` value of the previous result. Omitted means the newest messages. */
+    readonly before?: string;
+}
+
+/** A message to highlight, or one passage in it. */
+export interface VoiceMark {
+    /** Id from {@link VoiceChatMessage}. */
+    readonly message: string;
+    /** The exact words of the passage. Omitted highlights the whole message. */
+    readonly text?: string;
+}
+
+/**
+ * Highlights messages of the open chat in place of the ones highlighted before, and scrolls to the
+ * first. The client answers `ok` only once that one can be seen.
+ */
+export interface VoiceHighlightAction {
+    readonly kind: 'highlight';
+    readonly marks: readonly VoiceMark[];
+}
+
+/** Scrolls to another highlighted message, or removes every highlight. */
+export interface VoiceHighlightedAction {
+    readonly kind: 'highlighted';
+    readonly to: 'next' | 'previous' | 'off';
+}
+
 /** Puts text in the composer without sending it. */
 export interface VoiceDraftAction {
     readonly kind: 'draft';
@@ -225,6 +273,9 @@ export type VoiceUiAction =
     | VoiceStageAction
     | VoiceMediaAction
     | VoicePlayAction
+    | VoiceMessagesAction
+    | VoiceHighlightAction
+    | VoiceHighlightedAction
     | VoiceDraftAction
     | VoiceScrollAction
     | VoiceThemeAction

@@ -6408,12 +6408,14 @@ const result: ResultOf<typeof Method.VoiceCompanionResult> = await client.call(
 
 Parameters: [VoiceCompanionResultParams](protocol.md#voicecompanionresultparams).
 
-| Field      | Required | Type      | Description                                  |
-| ---------- | -------- | --------- | -------------------------------------------- |
-| `actionId` | Yes      | `string`  | The `id` of the action event.                |
-| `callId`   | Yes      | `string`  |                                              |
-| `detail`   | No       | `string`  | What the client opened, or why it could not. |
-| `ok`       | Yes      | `boolean` |                                              |
+| Field      | Required | Type                                                      | Description                                                                      |
+| ---------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `actionId` | Yes      | `string`                                                  | The `id` of the action event.                                                    |
+| `callId`   | Yes      | `string`                                                  |                                                                                  |
+| `detail`   | No       | `string`                                                  | What the client opened, or why it could not.                                     |
+| `messages` | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
+| `ok`       | Yes      | `boolean`                                                 |                                                                                  |
+| `older`    | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
 
 Result: [OkResult](protocol.md#okresult).
 

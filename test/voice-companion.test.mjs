@@ -82,3 +82,26 @@ test('companion events carry a state, an action or a delegated prompt', () => {
         false,
     );
 });
+
+test('a chat reports its messages, and one or a passage of it is highlighted', () => {
+    const result = { callId: 'call', actionId: 'one', ok: true };
+    const message = { id: 'response:s1', from: 'assistant', text: 'It costs 12 dollars.' };
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: [message], older: 'input:1' }),
+        true,
+    );
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: Array(501).fill(message) }),
+        false,
+    );
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: [{ ...message, html: '<b>' }] }),
+        false,
+    );
+    const act = (action) => voice({ kind: 'action', id: 'one', action });
+    assert.equal(act({ kind: 'messages', conversationId: 'chat', before: 'input:1' }), true);
+    assert.equal(act({ kind: 'highlight', marks: [{ message: 'response:s1', text: '12' }] }), true);
+    assert.equal(act({ kind: 'highlight', marks: [] }), false);
+    assert.equal(act({ kind: 'highlighted', to: 'next' }), true);
+    assert.equal(act({ kind: 'highlighted', to: 'all' }), false);
+});
