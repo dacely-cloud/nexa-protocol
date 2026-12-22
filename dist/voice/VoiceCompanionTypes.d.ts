@@ -41,6 +41,8 @@ export interface VoiceLiveTargetInfo {
     /** `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. */
     readonly kind: 'page' | 'frame' | 'roblox';
     readonly title: string;
+    /** The chat that delivered what is shown. */
+    readonly conversationId?: string;
 }
 /** One thing a live target names. */
 export interface VoiceItem {
