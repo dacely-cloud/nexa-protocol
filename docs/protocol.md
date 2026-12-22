@@ -20578,6 +20578,7 @@ What the client shows now and exactly what it can do when asked.
 | `actions` | Yes      | Array of `string`                                             | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
 | `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)          |                                                                                                |
 | `locale`  | No       | `string`                                                      | BCP 47 interface language. The spoken language still decides the reply language.               |
+| `music`   | No       | [VoiceMusicState](protocol.md#voicemusicstate)                | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
 | `page`    | Yes      | `string`                                                      | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
 | `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage) |                                                                                                |
 | `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)    |                                                                                                |
@@ -20645,12 +20646,12 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Controls the media that is shown or playing.
 
-| Field     | Required | Type                                                                               | Description                                                                           |
-| --------- | -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `by`      | No       | `number`                                                                           | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
-| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"unmute"` / `"volume"` |                                                                                       |
-| `kind`    | Yes      | `"media"`                                                                          |                                                                                       |
-| `to`      | No       | `number`                                                                           | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
+| Field     | Required | Type                                                                                          | Description                                                                           |
+| --------- | -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `by`      | No       | `number`                                                                                      | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
+| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"stop"` / `"unmute"` / `"volume"` | `stop` ends music and removes its player. A shown video pauses at its start.          |
+| `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
+| `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
 ## VoiceModeAction
 
@@ -20662,6 +20663,20 @@ Switches between the full-screen call and the chat with voice.
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
+
+## VoiceMusicState
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Where the call's music is. The client reports it whenever it changes other than by playing on.
+
+| Field      | Required | Type      | Description                                                                     |
+| ---------- | -------- | --------- | ------------------------------------------------------------------------------- |
+| `duration` | No       | `number`  | Length in seconds, once it is known.                                            |
+| `playing`  | Yes      | `boolean` |                                                                                 |
+| `position` | Yes      | `number`  | Position in seconds when this was reported.                                     |
+| `title`    | Yes      | `string`  |                                                                                 |
+| `volume`   | Yes      | `number`  | The listener's level from 0 to 100, without the lowering while somebody speaks. |
 
 ## VoiceNavigateAction
 
@@ -20727,6 +20742,18 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 A side panel of the chat.
 
 Type: `"agents"` / `"agile"` / `"artifacts"` / `"files"` / `"workspace"`.
+
+## VoicePlayAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Plays music or another recording in the call, beside the companion's voice.
+
+| Field   | Required | Type     | Description                                                                          |
+| ------- | -------- | -------- | ------------------------------------------------------------------------------------ |
+| `kind`  | Yes      | `"play"` |                                                                                      |
+| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges. |
+| `title` | Yes      | `string` |                                                                                      |
 
 ## VoicePromptTarget
 
@@ -20912,42 +20939,50 @@ Variant 8: [VoiceStageAction](protocol.md#voicestageaction)
 
 Variant 9: [VoiceMediaAction](protocol.md#voicemediaaction)
 
-| Field     | Required | Type                                                                               | Description                                                                           |
-| --------- | -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `by`      | No       | `number`                                                                           | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
-| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"unmute"` / `"volume"` |                                                                                       |
-| `kind`    | Yes      | `"media"`                                                                          |                                                                                       |
-| `to`      | No       | `number`                                                                           | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
+| Field     | Required | Type                                                                                          | Description                                                                           |
+| --------- | -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `by`      | No       | `number`                                                                                      | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
+| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"stop"` / `"unmute"` / `"volume"` | `stop` ends music and removes its player. A shown video pauses at its start.          |
+| `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
+| `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
-Variant 10: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 10: [VoicePlayAction](protocol.md#voiceplayaction)
+
+| Field   | Required | Type     | Description                                                                          |
+| ------- | -------- | -------- | ------------------------------------------------------------------------------------ |
+| `kind`  | Yes      | `"play"` |                                                                                      |
+| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges. |
+| `title` | Yes      | `string` |                                                                                      |
+
+Variant 11: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 11: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 12: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 12: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 13: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 13: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 14: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 14: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 15: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -20956,7 +20991,7 @@ Variant 14: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 15: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 16: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |

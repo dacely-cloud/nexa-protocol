@@ -57,6 +57,12 @@ test('companion events carry a state, an action or a delegated prompt', () => {
         { kind: 'action', id: 'four', action: { kind: 'show', conversationId: 'c', name: 'x' } },
         { kind: 'action', id: 'five', action: { kind: 'stage', to: 'next' } },
         { kind: 'action', id: 'six', action: { kind: 'media', command: 'seek', by: -10 } },
+        { kind: 'action', id: 'seven', action: { kind: 'media', command: 'stop' } },
+        {
+            kind: 'action',
+            id: 'eight',
+            action: { kind: 'play', title: 'Song', path: `/v1/audio/${'a'.repeat(43)}` },
+        },
         { kind: 'prompted', conversationId: 'chat', target: 'maestro', text: 'Build it.' },
     ]) {
         assert.equal(voice(event), true, JSON.stringify(event));
@@ -65,6 +71,14 @@ test('companion events carry a state, an action or a delegated prompt', () => {
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'buy' } }), false);
     assert.equal(
         voice({ kind: 'action', id: 'one', action: { kind: 'media', command: 'seek', to: -1 } }),
+        false,
+    );
+    assert.equal(
+        voice({
+            kind: 'action',
+            id: 'one',
+            action: { kind: 'play', title: 'Song', path: 'https://example.com/song.mp3' },
+        }),
         false,
     );
 });

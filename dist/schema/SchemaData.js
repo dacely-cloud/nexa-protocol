@@ -36510,6 +36510,10 @@ export const schema = {
                     type: 'string',
                     maxLength: 35,
                 },
+                music: {
+                    $ref: '#/definitions/VoiceMusicState',
+                    description: 'The music started by a {@link VoicePlayAction}, until it ends or is stopped.',
+                },
                 page: {
                     description: 'Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.',
                     type: 'string',
@@ -36624,7 +36628,8 @@ export const schema = {
                     maximum: 1000000,
                 },
                 command: {
-                    enum: ['mute', 'pause', 'play', 'restart', 'seek', 'unmute', 'volume'],
+                    description: '`stop` ends music and removes its player. A shown video pauses at its start.',
+                    enum: ['mute', 'pause', 'play', 'restart', 'seek', 'stop', 'unmute', 'volume'],
                     type: 'string',
                 },
                 kind: {
@@ -36654,6 +36659,40 @@ export const schema = {
             },
             required: ['kind', 'mode'],
             type: 'object',
+        },
+        VoiceMusicState: {
+            description: "Where the call's music is. The client reports it whenever it changes other than by playing on.",
+            properties: {
+                duration: {
+                    description: 'Length in seconds, once it is known.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                playing: {
+                    type: 'boolean',
+                },
+                position: {
+                    description: 'Position in seconds when this was reported.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+                volume: {
+                    description: "The listener's level from 0 to 100, without the lowering while somebody speaks.",
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 100,
+                },
+            },
+            required: ['playing', 'position', 'title', 'volume'],
+            type: 'object',
+            additionalProperties: false,
         },
         VoiceNavigateAction: {
             description: 'Opens one of the pages the client advertised.',
@@ -36753,6 +36792,28 @@ export const schema = {
             description: 'A side panel of the chat.',
             enum: ['agents', 'agile', 'artifacts', 'files', 'workspace'],
             type: 'string',
+        },
+        VoicePlayAction: {
+            description: "Plays music or another recording in the call, beside the companion's voice.",
+            properties: {
+                kind: {
+                    const: 'play',
+                    type: 'string',
+                },
+                path: {
+                    description: 'Gateway-relative capability path that serves the recording, whole or in byte ranges.',
+                    type: 'string',
+                    pattern: '^/v1/audio/[A-Za-z0-9_-]{43}$',
+                    maxLength: 54,
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+            },
+            required: ['kind', 'path', 'title'],
+            type: 'object',
         },
         VoicePromptTarget: {
             description: 'The agent that carries out a delegated prompt.',
@@ -36946,6 +37007,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/VoiceMediaAction',
+                },
+                {
+                    $ref: '#/definitions/VoicePlayAction',
                 },
                 {
                     $ref: '#/definitions/VoiceDraftAction',

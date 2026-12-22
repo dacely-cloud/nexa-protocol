@@ -32,6 +32,20 @@ export interface VoiceCompanionView {
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
     readonly locale?: string;
+    /** The music started by a {@link VoicePlayAction}, until it ends or is stopped. */
+    readonly music?: VoiceMusicState;
+}
+
+/** Where the call's music is. The client reports it whenever it changes other than by playing on. */
+export interface VoiceMusicState {
+    readonly title: string;
+    readonly playing: boolean;
+    /** Position in seconds when this was reported. */
+    readonly position: number;
+    /** Length in seconds, once it is known. */
+    readonly duration?: number;
+    /** The listener's level from 0 to 100, without the lowering while somebody speaks. */
+    readonly volume: number;
 }
 
 /** Opens a voice companion call. */
@@ -141,11 +155,25 @@ export interface VoiceStageAction {
 /** Controls the media that is shown or playing. */
 export interface VoiceMediaAction {
     readonly kind: 'media';
-    readonly command: 'play' | 'pause' | 'restart' | 'seek' | 'volume' | 'mute' | 'unmute';
+    /** `stop` ends music and removes its player. A shown video pauses at its start. */
+    readonly command: 'play' | 'pause' | 'stop' | 'restart' | 'seek' | 'volume' | 'mute' | 'unmute';
     /** `seek`: the position in seconds. `volume`: the level from 0 to 100. */
     readonly to?: number;
     /** Instead of {@link to}: the change in seconds or volume, negative for back or quieter. */
     readonly by?: number;
+}
+
+/**
+ * Plays music or another recording in the call, beside the companion's voice.
+ *
+ * @remarks
+ * The client answers `ok` only once the sound has really started, and otherwise with the reason.
+ */
+export interface VoicePlayAction {
+    readonly kind: 'play';
+    readonly title: string;
+    /** Gateway-relative capability path that serves the recording, whole or in byte ranges. */
+    readonly path: string;
 }
 
 /** Puts text in the composer without sending it. */
@@ -196,6 +224,7 @@ export type VoiceUiAction =
     | VoiceTranscriptAction
     | VoiceStageAction
     | VoiceMediaAction
+    | VoicePlayAction
     | VoiceDraftAction
     | VoiceScrollAction
     | VoiceThemeAction
