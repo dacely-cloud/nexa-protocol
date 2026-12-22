@@ -22,6 +22,12 @@ const view = {
 test('a companion call accepts one bounded client view', () => {
     assert.equal(voiceCompanionStartParams({ mode: 'call', view }), true);
     assert.equal(voiceCompanionViewParams({ callId: 'call', view, muted: true }), true);
+    assert.equal(voiceCompanionViewParams({ callId: 'call', view, silent: true }), true);
+    const speaks = (languages) =>
+        voiceCompanionStartParams({ mode: 'call', view: { ...view, languages } });
+    assert.equal(speaks(['fr-CA', 'en']), true);
+    assert.equal(speaks(Array(17).fill('fr')), false);
+    assert.equal(speaks(['x'.repeat(36)]), false);
     const newer = { ...view, actions: [...view.actions, 'from-a-later-release'] };
     assert.equal(voiceCompanionStartParams({ mode: 'call', view: newer }), true);
     for (const invalid of [

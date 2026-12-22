@@ -20589,15 +20589,16 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 What the client shows now and exactly what it can do when asked.
 
-| Field     | Required | Type                                                          | Description                                                                                    |
-| --------- | -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `actions` | Yes      | Array of `string`                                             | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
-| `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)          |                                                                                                |
-| `locale`  | No       | `string`                                                      | BCP 47 interface language. The spoken language still decides the reply language.               |
-| `music`   | No       | [VoiceMusicState](protocol.md#voicemusicstate)                | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
-| `page`    | Yes      | `string`                                                      | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
-| `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage) |                                                                                                |
-| `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)    |                                                                                                |
+| Field       | Required | Type                                                          | Description                                                                                    |
+| ----------- | -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `actions`   | Yes      | Array of `string`                                             | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `form`      | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)          |                                                                                                |
+| `languages` | No       | Array of `string`                                             | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
+| `locale`    | No       | `string`                                                      | BCP 47 interface language. The spoken language still decides the reply language.               |
+| `music`     | No       | [VoiceMusicState](protocol.md#voicemusicstate)                | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
+| `page`      | Yes      | `string`                                                      | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
+| `pages`     | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage) |                                                                                                |
+| `surface`   | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)    |                                                                                                |
 
 ## VoiceCompanionViewParams
 
@@ -20605,13 +20606,14 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Reports a changed page, open chat, mode or microphone. The call continues.
 
-| Field            | Required | Type                                                 | Description                                                   |
-| ---------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------- |
-| `callId`         | Yes      | `string`                                             |                                                               |
-| `conversationId` | No       | `string`                                             | The chat now open. Omitted means that no chat is open.        |
-| `mode`           | No       | [VoiceCompanionMode](protocol.md#voicecompanionmode) | The mode now shown. Omitted leaves it unchanged.              |
-| `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged. |
-| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                               |
+| Field            | Required | Type                                                 | Description                                                                                        |
+| ---------------- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `callId`         | Yes      | `string`                                             |                                                                                                    |
+| `conversationId` | No       | `string`                                             | The chat now open. Omitted means that no chat is open.                                             |
+| `mode`           | No       | [VoiceCompanionMode](protocol.md#voicecompanionmode) | The mode now shown. Omitted leaves it unchanged.                                                   |
+| `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged.                                      |
+| `silent`         | No       | `boolean`                                            | Whether the user is being told that the microphone delivers no sound. Omitted leaves it unchanged. |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                                    |
 
 ## VoiceDraftAction
 

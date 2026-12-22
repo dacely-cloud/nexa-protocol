@@ -36552,6 +36552,15 @@ export const schema = {
                 form: {
                     $ref: '#/definitions/VoiceCompanionForm',
                 },
+                languages: {
+                    description: 'BCP 47 languages the user set in the browser or system, the most wanted first. Many people\nnever change what a device came with, so they are a hint at what the user speaks and no more.',
+                    items: {
+                        type: 'string',
+                        maxLength: 35,
+                    },
+                    type: 'array',
+                    maxItems: 16,
+                },
                 locale: {
                     description: 'BCP 47 interface language. The spoken language still decides the reply language.',
                     type: 'string',
@@ -36601,6 +36610,10 @@ export const schema = {
                 },
                 muted: {
                     description: 'Whether the microphone is muted. Omitted leaves it unchanged.',
+                    type: 'boolean',
+                },
+                silent: {
+                    description: 'Whether the user is being told that the microphone delivers no sound. Omitted leaves it unchanged.',
                     type: 'boolean',
                 },
                 view: {

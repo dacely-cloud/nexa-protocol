@@ -25,6 +25,11 @@ export interface VoiceCompanionView {
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
     readonly locale?: string;
+    /**
+     * BCP 47 languages the user set in the browser or system, the most wanted first. Many people
+     * never change what a device came with, so they are a hint at what the user speaks and no more.
+     */
+    readonly languages?: readonly string[];
     /** The music started by a {@link VoicePlayAction}, until it ends or is stopped. */
     readonly music?: VoiceMusicState;
 }
@@ -60,6 +65,8 @@ export interface VoiceCompanionViewParams {
     readonly mode?: VoiceCompanionMode;
     /** Whether the microphone is muted. Omitted leaves it unchanged. */
     readonly muted?: boolean;
+    /** Whether the user is being told that the microphone delivers no sound. Omitted leaves it unchanged. */
+    readonly silent?: boolean;
 }
 /**
  * Stops the companion's current speech without ending the call or the work it watches.

@@ -6478,13 +6478,14 @@ const result: ResultOf<typeof Method.VoiceCompanionView> = await client.call(
 
 Parameters: [VoiceCompanionViewParams](protocol.md#voicecompanionviewparams).
 
-| Field            | Required | Type                                                 | Description                                                   |
-| ---------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------- |
-| `callId`         | Yes      | `string`                                             |                                                               |
-| `conversationId` | No       | `string`                                             | The chat now open. Omitted means that no chat is open.        |
-| `mode`           | No       | [VoiceCompanionMode](protocol.md#voicecompanionmode) | The mode now shown. Omitted leaves it unchanged.              |
-| `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged. |
-| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                               |
+| Field            | Required | Type                                                 | Description                                                                                        |
+| ---------------- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `callId`         | Yes      | `string`                                             |                                                                                                    |
+| `conversationId` | No       | `string`                                             | The chat now open. Omitted means that no chat is open.                                             |
+| `mode`           | No       | [VoiceCompanionMode](protocol.md#voicecompanionmode) | The mode now shown. Omitted leaves it unchanged.                                                   |
+| `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged.                                      |
+| `silent`         | No       | `boolean`                                            | Whether the user is being told that the microphone delivers no sound. Omitted leaves it unchanged. |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                                    |
 
 Result: [OkResult](protocol.md#okresult).
 

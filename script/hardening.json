@@ -35,7 +35,9 @@
             "properties/pages": { "maxItems": 100 },
             "properties/actions": { "maxItems": 32 },
             "properties/actions/items": { "maxLength": 64 },
-            "properties/locale": { "maxLength": 35 }
+            "properties/locale": { "maxLength": 35 },
+            "properties/languages": { "maxItems": 16 },
+            "properties/languages/items": { "maxLength": 35 }
         },
         "VoiceCompanionStartParams": {
             "": { "additionalProperties": false },
