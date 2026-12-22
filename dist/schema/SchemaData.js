@@ -36124,25 +36124,10 @@ export const schema = {
             description: 'What the client shows now and exactly what it can do when asked.',
             properties: {
                 actions: {
-                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others.',
+                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.',
                     items: {
-                        enum: [
-                            'card',
-                            'close-panel',
-                            'draft',
-                            'end',
-                            'media',
-                            'mode',
-                            'navigate',
-                            'new-conversation',
-                            'open-conversation',
-                            'open-panel',
-                            'scroll',
-                            'show',
-                            'stage',
-                            'theme',
-                        ],
                         type: 'string',
+                        maxLength: 64,
                     },
                     type: 'array',
                     maxItems: 32,

@@ -20368,14 +20368,14 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 What the client shows now and exactly what it can do when asked.
 
-| Field     | Required | Type                                                                                                                                                                                                            | Description                                                                                 |
-| --------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `actions` | Yes      | Array of `"card"` / `"close-panel"` / `"draft"` / `"end"` / `"media"` / `"mode"` / `"navigate"` / `"new-conversation"` / `"open-conversation"` / `"open-panel"` / `"scroll"` / `"show"` / `"stage"` / `"theme"` | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others.            |
-| `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)                                                                                                                                                            |                                                                                             |
-| `locale`  | No       | `string`                                                                                                                                                                                                        | BCP 47 interface language. The spoken language still decides the reply language.            |
-| `page`    | Yes      | `string`                                                                                                                                                                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice. |
-| `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)                                                                                                                                                   |                                                                                             |
-| `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)                                                                                                                                                      |                                                                                             |
+| Field     | Required | Type                                                          | Description                                                                                    |
+| --------- | -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `actions` | Yes      | Array of `string`                                             | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)          |                                                                                                |
+| `locale`  | No       | `string`                                                      | BCP 47 interface language. The spoken language still decides the reply language.               |
+| `page`    | Yes      | `string`                                                      | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
+| `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage) |                                                                                                |
+| `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)    |                                                                                                |
 
 ## VoiceCompanionViewParams
 

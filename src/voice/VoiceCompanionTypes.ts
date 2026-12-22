@@ -25,8 +25,11 @@ export interface VoiceCompanionView {
     /** Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice. */
     readonly page: string;
     readonly pages: readonly VoiceCompanionPage[];
-    /** Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others. */
-    readonly actions: readonly VoiceUiActionKind[];
+    /**
+     * Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a
+     * kind it does not know, so a client and a gateway of different releases can still talk.
+     */
+    readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
     readonly locale?: string;
 }
