@@ -36787,6 +36787,12 @@ export const schema = {
         VoiceLiveTargetInfo: {
             description: 'Something on screen that the companion can watch and operate step by step.',
             properties: {
+                conversationId: {
+                    description: 'The chat that delivered what is shown.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
                 id: {
                     type: 'string',
                     minLength: 1,

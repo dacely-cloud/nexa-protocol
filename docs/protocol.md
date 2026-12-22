@@ -20715,11 +20715,12 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Something on screen that the companion can watch and operate step by step.
 
-| Field   | Required | Type                              | Description                                                                                 |
-| ------- | -------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
-| `id`    | Yes      | `string`                          |                                                                                             |
-| `kind`  | Yes      | `"frame"` / `"page"` / `"roblox"` | `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. |
-| `title` | Yes      | `string`                          |                                                                                             |
+| Field            | Required | Type                              | Description                                                                                 |
+| ---------------- | -------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `conversationId` | No       | `string`                          | The chat that delivered what is shown.                                                      |
+| `id`             | Yes      | `string`                          |                                                                                             |
+| `kind`           | Yes      | `"frame"` / `"page"` / `"roblox"` | `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. |
+| `title`          | Yes      | `string`                          |                                                                                             |
 
 ## VoiceMark
 

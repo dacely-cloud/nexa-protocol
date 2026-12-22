@@ -103,6 +103,7 @@
         "VoiceLiveTargetInfo": {
             "": { "additionalProperties": false },
             "properties/id": { "minLength": 1, "maxLength": 128 },
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 },
             "properties/title": { "maxLength": 200 }
         },
         "VoiceItem": {
