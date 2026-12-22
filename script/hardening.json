@@ -112,7 +112,8 @@
             "properties/role": { "minLength": 1, "maxLength": 40 },
             "properties/name": { "maxLength": 120 },
             "properties/state": { "maxLength": 120 },
-            "properties/value": { "maxLength": 200 }
+            "properties/value": { "maxLength": 200 },
+            "properties/near": { "minLength": 1, "maxLength": 400 }
         },
         "VoiceObservation": {
             "": { "additionalProperties": false },

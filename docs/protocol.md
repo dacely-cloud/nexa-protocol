@@ -20687,13 +20687,15 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 One thing a live target names.
 
-| Field   | Required | Type     | Description                                          |
-| ------- | -------- | -------- | ---------------------------------------------------- |
-| `name`  | Yes      | `string` |                                                      |
-| `ref`   | Yes      | `string` | Stable while the thing exists and never reused.      |
-| `role`  | Yes      | `string` | What it is: button, textbox, slider, object, player. |
-| `state` | No       | `string` | Such as "checked", "12 studs left" or "disabled".    |
-| `value` | No       | `string` |                                                      |
+| Field   | Required | Type     | Description                                                                                   |
+| ------- | -------- | -------- | --------------------------------------------------------------------------------------------- |
+| `name`  | Yes      | `string` |                                                                                               |
+| `near`  | No       | `string` | What surrounds it, such as the words and fields of its form and where a link leads. Whether a |
+| `ref`   | Yes      | `string` | Stable while the thing exists and never reused.                                               |
+| `role`  | Yes      | `string` | What it is: button, textbox, slider, object, player.                                          |
+| `shows` | No       | `true`   | Said by the application about its own controls: a press only shows something else.            |
+| `state` | No       | `string` | Such as "checked", "12 studs left" or "disabled".                                             |
+| `value` | No       | `string` |                                                                                               |
 
 ## VoiceLiveAct
 
