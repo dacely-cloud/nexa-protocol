@@ -37920,6 +37920,11 @@ export const schema: Schema = {
                         'The run is over: the user took over, or its target left the screen.',
                     type: 'boolean',
                 },
+                reason: {
+                    $ref: '#/definitions/VoicePlayRefusal',
+                    description:
+                        'Why a {@link VoicePlayAction} is not heard. Only with `ok` false.',
+                },
             },
             required: ['actionId', 'callId', 'ok'],
             type: 'object',
@@ -38012,6 +38017,11 @@ export const schema: Schema = {
                     $ref: '#/definitions/VoiceMusicState',
                     description:
                         'The music started by a {@link VoicePlayAction}, until it ends or is stopped.',
+                },
+                musicEnded: {
+                    $ref: '#/definitions/VoiceMusicEnd',
+                    description:
+                        'What became of the recording before, from its end until the next one starts.',
                 },
                 page: {
                     description:
@@ -38359,6 +38369,49 @@ export const schema: Schema = {
             required: ['kind', 'mode'],
             type: 'object',
         },
+        VoiceMusicEnd: {
+            description: 'How a recording ended.',
+            properties: {
+                duration: {
+                    description: 'Length in seconds, when it was known.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                item: {
+                    description: 'The queue id it was started with.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                position: {
+                    description: 'Where it ended, in seconds.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                reason: {
+                    description:
+                        '`stopped` means that somebody ended it or that another recording took its place.',
+                    enum: ['failed', 'finished', 'stopped'],
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+            },
+            required: ['position', 'reason', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceMusicSource: {
+            description:
+                "Which player a recording plays in: the page's own, or YouTube's embedded one.",
+            enum: ['file', 'youtube'],
+            type: 'string',
+        },
         VoiceMusicState: {
             description:
                 "Where the call's music is. The client reports it whenever it changes other than by playing on.",
@@ -38369,7 +38422,21 @@ export const schema: Schema = {
                     minimum: 0,
                     maximum: 1000000,
                 },
+                item: {
+                    description:
+                        'The {@link VoicePlayFileAction.item} or {@link VoicePlayYouTubeAction.item} it was started with.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                needsTap: {
+                    description:
+                        'The browser refused to start it, so its player waits for the listener to tap it.',
+                    type: 'boolean',
+                },
                 playing: {
+                    description:
+                        'Whether it can really be heard, not whether it was asked to play.',
                     type: 'boolean',
                 },
                 position: {
@@ -38377,6 +38444,10 @@ export const schema: Schema = {
                     type: 'number',
                     minimum: 0,
                     maximum: 1000000,
+                },
+                source: {
+                    $ref: '#/definitions/VoiceMusicSource',
+                    description: 'Omitted means `file`.',
                 },
                 title: {
                     type: 'string',
@@ -38570,10 +38641,16 @@ export const schema: Schema = {
             enum: ['agents', 'agile', 'artifacts', 'files', 'workspace'],
             type: 'string',
         },
-        VoicePlayAction: {
-            description:
-                "Plays music or another recording in the call, beside the companion's voice.",
+        VoicePlayFileAction: {
+            description: 'Plays a recording that the gateway serves.',
             properties: {
+                item: {
+                    description:
+                        'Opaque queue id, which the client repeats in the state and the end of this recording.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
                 kind: {
                     const: 'play',
                     type: 'string',
@@ -38593,6 +38670,39 @@ export const schema: Schema = {
             },
             required: ['kind', 'path', 'title'],
             type: 'object',
+            additionalProperties: false,
+        },
+        VoicePlayRefusal: {
+            description: 'Why a recording does not play.',
+            enum: ['failed', 'gone', 'needs-tap', 'not-embeddable', 'not-visible'],
+            type: 'string',
+        },
+        VoicePlayYouTubeAction: {
+            description: "Plays a video in YouTube's own embedded player, visible on the page.",
+            properties: {
+                item: {
+                    description:
+                        'Opaque queue id, which the client repeats in the state and the end of this recording.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                kind: {
+                    const: 'play',
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+                youtube: {
+                    $ref: '#/definitions/VoiceYouTubeVideo',
+                },
+            },
+            required: ['kind', 'title', 'youtube'],
+            type: 'object',
+            additionalProperties: false,
         },
         VoicePromptTarget: {
             description: 'The agent that carries out a delegated prompt.',
@@ -38785,6 +38895,12 @@ export const schema: Schema = {
         VoiceUiAction: {
             anyOf: [
                 {
+                    $ref: '#/definitions/VoicePlayFileAction',
+                },
+                {
+                    $ref: '#/definitions/VoicePlayYouTubeAction',
+                },
+                {
                     $ref: '#/definitions/VoiceNavigateAction',
                 },
                 {
@@ -38810,9 +38926,6 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/VoiceMediaAction',
-                },
-                {
-                    $ref: '#/definitions/VoicePlayAction',
                 },
                 {
                     $ref: '#/definitions/VoiceMessagesAction',
@@ -38849,6 +38962,25 @@ export const schema: Schema = {
                 },
             ],
             description: 'Something the companion asks the client to do in its interface.',
+        },
+        VoiceYouTubeVideo: {
+            description: 'A video on YouTube.',
+            properties: {
+                start: {
+                    description: 'Where to begin, in seconds.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                videoId: {
+                    description: 'From a search result, never made up.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{11}$',
+                },
+            },
+            required: ['videoId'],
+            type: 'object',
+            additionalProperties: false,
         },
         WalletHistoryEntry: {
             description:

@@ -78,13 +78,33 @@
             "properties/to": { "minimum": 0, "maximum": 1000000 },
             "properties/by": { "minimum": -1000000, "maximum": 1000000 }
         },
-        "VoicePlayAction": {
+        "VoicePlayYouTubeAction": {
+            "": { "additionalProperties": false },
             "properties/title": { "minLength": 1, "maxLength": 300 },
+            "properties/item": { "minLength": 1, "maxLength": 64 }
+        },
+        "VoiceYouTubeVideo": {
+            "": { "additionalProperties": false },
+            "properties/videoId": { "pattern": "^[A-Za-z0-9_-]{11}$" },
+            "properties/start": { "minimum": 0, "maximum": 1000000 }
+        },
+        "VoiceMusicEnd": {
+            "": { "additionalProperties": false },
+            "properties/title": { "minLength": 1, "maxLength": 300 },
+            "properties/item": { "minLength": 1, "maxLength": 64 },
+            "properties/position": { "minimum": 0, "maximum": 1000000 },
+            "properties/duration": { "minimum": 0, "maximum": 1000000 }
+        },
+        "VoicePlayFileAction": {
+            "": { "additionalProperties": false },
+            "properties/title": { "minLength": 1, "maxLength": 300 },
+            "properties/item": { "minLength": 1, "maxLength": 64 },
             "properties/path": { "pattern": "^/v1/audio/[A-Za-z0-9_-]{43}$", "maxLength": 54 }
         },
         "VoiceMusicState": {
             "": { "additionalProperties": false },
             "properties/title": { "minLength": 1, "maxLength": 300 },
+            "properties/item": { "minLength": 1, "maxLength": 64 },
             "properties/position": { "minimum": 0, "maximum": 1000000 },
             "properties/duration": { "minimum": 0, "maximum": 1000000 },
             "properties/volume": { "minimum": 0, "maximum": 100 }

@@ -6419,6 +6419,7 @@ Parameters: [VoiceCompanionResultParams](protocol.md#voicecompanionresultparams)
 | `ok`          | Yes      | `boolean`                                                 |                                                                                  |
 | `older`       | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
 | `over`        | No       | `boolean`                                                 | The run is over: the user took over, or its target left the screen.              |
+| `reason`      | No       | [VoicePlayRefusal](protocol.md#voiceplayrefusal)          | Why a {@link VoicePlayAction} is not heard. Only with `ok` false.                |
 
 Result: [OkResult](protocol.md#okresult).
 

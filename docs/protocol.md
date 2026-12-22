@@ -20554,6 +20554,7 @@ Outcome of one {@link VoiceActionEvent}.
 | `ok`          | Yes      | `boolean`                                                 |                                                                                  |
 | `older`       | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
 | `over`        | No       | `boolean`                                                 | The run is over: the user took over, or its target left the screen.              |
+| `reason`      | No       | [VoicePlayRefusal](protocol.md#voiceplayrefusal)          | Why a {@link VoicePlayAction} is not heard. Only with `ok` false.                |
 
 ## VoiceCompanionStartParams
 
@@ -20591,17 +20592,18 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 What the client shows now and exactly what it can do when asked.
 
-| Field       | Required | Type                                                            | Description                                                                                    |
-| ----------- | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `actions`   | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
-| `form`      | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
-| `languages` | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
-| `live`      | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
-| `locale`    | No       | `string`                                                        | BCP 47 interface language. The spoken language still decides the reply language.               |
-| `music`     | No       | [VoiceMusicState](protocol.md#voicemusicstate)                  | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
-| `page`      | Yes      | `string`                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
-| `pages`     | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)   |                                                                                                |
-| `surface`   | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)      |                                                                                                |
+| Field        | Required | Type                                                            | Description                                                                                    |
+| ------------ | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `actions`    | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `form`       | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
+| `languages`  | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
+| `live`       | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
+| `locale`     | No       | `string`                                                        | BCP 47 interface language. The spoken language still decides the reply language.               |
+| `music`      | No       | [VoiceMusicState](protocol.md#voicemusicstate)                  | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
+| `musicEnded` | No       | [VoiceMusicEnd](protocol.md#voicemusicend)                      | What became of the recording before, from its end until the next one starts.                   |
+| `page`       | Yes      | `string`                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
+| `pages`      | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)   |                                                                                                |
+| `surface`    | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)      |                                                                                                |
 
 ## VoiceCompanionViewParams
 
@@ -20773,19 +20775,44 @@ Switches between the full-screen call and the chat with voice.
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
+## VoiceMusicEnd
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+How a recording ended.
+
+| Field      | Required | Type                                    | Description                                                                      |
+| ---------- | -------- | --------------------------------------- | -------------------------------------------------------------------------------- |
+| `duration` | No       | `number`                                | Length in seconds, when it was known.                                            |
+| `item`     | No       | `string`                                | The queue id it was started with.                                                |
+| `position` | Yes      | `number`                                | Where it ended, in seconds.                                                      |
+| `reason`   | Yes      | `"failed"` / `"finished"` / `"stopped"` | `stopped` means that somebody ended it or that another recording took its place. |
+| `title`    | Yes      | `string`                                |                                                                                  |
+
+## VoiceMusicSource
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Which player a recording plays in: the page's own, or YouTube's embedded one.
+
+Type: `"file"` / `"youtube"`.
+
 ## VoiceMusicState
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Where the call's music is. The client reports it whenever it changes other than by playing on.
 
-| Field      | Required | Type      | Description                                                                     |
-| ---------- | -------- | --------- | ------------------------------------------------------------------------------- |
-| `duration` | No       | `number`  | Length in seconds, once it is known.                                            |
-| `playing`  | Yes      | `boolean` |                                                                                 |
-| `position` | Yes      | `number`  | Position in seconds when this was reported.                                     |
-| `title`    | Yes      | `string`  |                                                                                 |
-| `volume`   | Yes      | `number`  | The listener's level from 0 to 100, without the lowering while somebody speaks. |
+| Field      | Required | Type                                             | Description                                                                                      |
+| ---------- | -------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `duration` | No       | `number`                                         | Length in seconds, once it is known.                                                             |
+| `item`     | No       | `string`                                         | The {@link VoicePlayFileAction.item} or {@link VoicePlayYouTubeAction.item} it was started with. |
+| `needsTap` | No       | `boolean`                                        | The browser refused to start it, so its player waits for the listener to tap it.                 |
+| `playing`  | Yes      | `boolean`                                        | Whether it can really be heard, not whether it was asked to play.                                |
+| `position` | Yes      | `number`                                         | Position in seconds when this was reported.                                                      |
+| `source`   | No       | [VoiceMusicSource](protocol.md#voicemusicsource) | Omitted means `file`.                                                                            |
+| `title`    | Yes      | `string`                                         |                                                                                                  |
+| `volume`   | Yes      | `number`                                         | The listener's level from 0 to 100, without the lowering while somebody speaks.                  |
 
 ## VoiceNavigateAction
 
@@ -20879,17 +20906,39 @@ A side panel of the chat.
 
 Type: `"agents"` / `"agile"` / `"artifacts"` / `"files"` / `"workspace"`.
 
-## VoicePlayAction
+## VoicePlayFileAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
-Plays music or another recording in the call, beside the companion's voice.
+Plays a recording that the gateway serves.
 
-| Field   | Required | Type     | Description                                                                          |
-| ------- | -------- | -------- | ------------------------------------------------------------------------------------ |
-| `kind`  | Yes      | `"play"` |                                                                                      |
-| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges. |
-| `title` | Yes      | `string` |                                                                                      |
+| Field   | Required | Type     | Description                                                                           |
+| ------- | -------- | -------- | ------------------------------------------------------------------------------------- |
+| `item`  | No       | `string` | Opaque queue id, which the client repeats in the state and the end of this recording. |
+| `kind`  | Yes      | `"play"` |                                                                                       |
+| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges.  |
+| `title` | Yes      | `string` |                                                                                       |
+
+## VoicePlayRefusal
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Why a recording does not play.
+
+Type: `"failed"` / `"gone"` / `"needs-tap"` / `"not-embeddable"` / `"not-visible"`.
+
+## VoicePlayYouTubeAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Plays a video in YouTube's own embedded player, visible on the page.
+
+| Field     | Required | Type                                               | Description                                                                           |
+| --------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `item`    | No       | `string`                                           | Opaque queue id, which the client repeats in the state and the end of this recording. |
+| `kind`    | Yes      | `"play"`                                           |                                                                                       |
+| `title`   | Yes      | `string`                                           |                                                                                       |
+| `youtube` | Yes      | [VoiceYouTubeVideo](protocol.md#voiceyoutubevideo) |                                                                                       |
 
 ## VoicePromptTarget
 
@@ -21029,40 +21078,58 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Something the companion asks the client to do in its interface.
 
-Variant 1: [VoiceNavigateAction](protocol.md#voicenavigateaction)
+Variant 1: [VoicePlayFileAction](protocol.md#voiceplayfileaction)
+
+| Field   | Required | Type     | Description                                                                           |
+| ------- | -------- | -------- | ------------------------------------------------------------------------------------- |
+| `item`  | No       | `string` | Opaque queue id, which the client repeats in the state and the end of this recording. |
+| `kind`  | Yes      | `"play"` |                                                                                       |
+| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges.  |
+| `title` | Yes      | `string` |                                                                                       |
+
+Variant 2: [VoicePlayYouTubeAction](protocol.md#voiceplayyoutubeaction)
+
+| Field     | Required | Type                                               | Description                                                                           |
+| --------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `item`    | No       | `string`                                           | Opaque queue id, which the client repeats in the state and the end of this recording. |
+| `kind`    | Yes      | `"play"`                                           |                                                                                       |
+| `title`   | Yes      | `string`                                           |                                                                                       |
+| `youtube` | Yes      | [VoiceYouTubeVideo](protocol.md#voiceyoutubevideo) |                                                                                       |
+
+Variant 3: [VoiceNavigateAction](protocol.md#voicenavigateaction)
 
 | Field  | Required | Type         | Description                               |
 | ------ | -------- | ------------ | ----------------------------------------- |
 | `kind` | Yes      | `"navigate"` |                                           |
 | `page` | Yes      | `string`     | Id from {@link VoiceCompanionView.pages}. |
 
-Variant 2: [VoiceOpenConversationAction](protocol.md#voiceopenconversationaction)
+Variant 4: [VoiceOpenConversationAction](protocol.md#voiceopenconversationaction)
 
 | Field            | Required | Type                  | Description |
 | ---------------- | -------- | --------------------- | ----------- |
 | `conversationId` | Yes      | `string`              |             |
 | `kind`           | Yes      | `"open-conversation"` |             |
 
-Variant 3: [VoiceNewConversationAction](protocol.md#voicenewconversationaction)
+Variant 5: [VoiceNewConversationAction](protocol.md#voicenewconversationaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"new-conversation"` |             |
 
-Variant 4: [VoiceOpenPanelAction](protocol.md#voiceopenpanelaction)
+Variant 6: [VoiceOpenPanelAction](protocol.md#voiceopenpanelaction)
 
 | Field   | Required | Type                                 | Description |
 | ------- | -------- | ------------------------------------ | ----------- |
 | `kind`  | Yes      | `"open-panel"`                       |             |
 | `panel` | Yes      | [VoicePanel](protocol.md#voicepanel) |             |
 
-Variant 5: [VoiceClosePanelAction](protocol.md#voiceclosepanelaction)
+Variant 7: [VoiceClosePanelAction](protocol.md#voiceclosepanelaction)
 
 | Field  | Required | Type            | Description |
 | ------ | -------- | --------------- | ----------- |
 | `kind` | Yes      | `"close-panel"` |             |
 
-Variant 6: [VoiceShowAction](protocol.md#voiceshowaction)
+Variant 8: [VoiceShowAction](protocol.md#voiceshowaction)
 
 | Field            | Required | Type     | Description                                                   |
 | ---------------- | -------- | -------- | ------------------------------------------------------------- |
@@ -21070,21 +21137,21 @@ Variant 6: [VoiceShowAction](protocol.md#voiceshowaction)
 | `kind`           | Yes      | `"show"` |                                                               |
 | `name`           | No       | `string` | Name of the file or website. Omitted means the latest result. |
 
-Variant 7: [VoiceTranscriptAction](protocol.md#voicetranscriptaction)
+Variant 9: [VoiceTranscriptAction](protocol.md#voicetranscriptaction)
 
 | Field    | Required | Type           | Description                                                                   |
 | -------- | -------- | -------------- | ----------------------------------------------------------------------------- |
 | `callId` | Yes      | `string`       | The call, as `voice.calls.read` takes it. It may be the call that is running. |
 | `kind`   | Yes      | `"transcript"` |                                                                               |
 
-Variant 8: [VoiceStageAction](protocol.md#voicestageaction)
+Variant 10: [VoiceStageAction](protocol.md#voicestageaction)
 
 | Field  | Required | Type                                                              | Description |
 | ------ | -------- | ----------------------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"stage"`                                                         |             |
 | `to`   | Yes      | `"close"` / `"fullscreen"` / `"next"` / `"previous"` / `"window"` |             |
 
-Variant 9: [VoiceMediaAction](protocol.md#voicemediaaction)
+Variant 11: [VoiceMediaAction](protocol.md#voicemediaaction)
 
 | Field     | Required | Type                                                                                          | Description                                                                           |
 | --------- | -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -21093,15 +21160,7 @@ Variant 9: [VoiceMediaAction](protocol.md#voicemediaaction)
 | `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
 | `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
-Variant 10: [VoicePlayAction](protocol.md#voiceplayaction)
-
-| Field   | Required | Type     | Description                                                                          |
-| ------- | -------- | -------- | ------------------------------------------------------------------------------------ |
-| `kind`  | Yes      | `"play"` |                                                                                      |
-| `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges. |
-| `title` | Yes      | `string` |                                                                                      |
-
-Variant 11: [VoiceMessagesAction](protocol.md#voicemessagesaction)
+Variant 12: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 
 | Field            | Required | Type         | Description                                                                  |
 | ---------------- | -------- | ------------ | ---------------------------------------------------------------------------- |
@@ -21109,21 +21168,21 @@ Variant 11: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 | `conversationId` | No       | `string`     | Omitted means the open chat.                                                 |
 | `kind`           | Yes      | `"messages"` |                                                                              |
 
-Variant 12: [VoiceHighlightAction](protocol.md#voicehighlightaction)
+Variant 13: [VoiceHighlightAction](protocol.md#voicehighlightaction)
 
 | Field   | Required | Type                                        | Description |
 | ------- | -------- | ------------------------------------------- | ----------- |
 | `kind`  | Yes      | `"highlight"`                               |             |
 | `marks` | Yes      | Array of [VoiceMark](protocol.md#voicemark) |             |
 
-Variant 13: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
+Variant 14: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
 
 | Field  | Required | Type                              | Description |
 | ------ | -------- | --------------------------------- | ----------- |
 | `kind` | Yes      | `"highlighted"`                   |             |
 | `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
 
-Variant 14: [VoiceOperateAction](protocol.md#voiceoperateaction)
+Variant 15: [VoiceOperateAction](protocol.md#voiceoperateaction)
 
 | Field    | Required | Type                                     | Description                                                                             |
 | -------- | -------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -21132,42 +21191,42 @@ Variant 14: [VoiceOperateAction](protocol.md#voiceoperateaction)
 | `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
 | `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
 
-Variant 15: [VoiceReleaseAction](protocol.md#voicereleaseaction)
+Variant 16: [VoiceReleaseAction](protocol.md#voicereleaseaction)
 
 | Field  | Required | Type        | Description |
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"release"` |             |
 | `run`  | Yes      | `string`    |             |
 
-Variant 16: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 17: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 17: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 18: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 18: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 19: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 19: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 20: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 20: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 21: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -21176,11 +21235,22 @@ Variant 20: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 21: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 22: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |
 | `kind` | Yes      | `"end"` |             |
+
+## VoiceYouTubeVideo
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+A video on YouTube.
+
+| Field     | Required | Type     | Description                          |
+| --------- | -------- | -------- | ------------------------------------ |
+| `start`   | No       | `number` | Where to begin, in seconds.          |
+| `videoId` | Yes      | `string` | From a search result, never made up. |
 
 ## WalletHistoryEntry
 

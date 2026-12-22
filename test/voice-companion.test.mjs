@@ -144,3 +144,29 @@ test('a live target reports a bounded observation after each step', () => {
     }
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'operate', step } }), false);
 });
+
+test('a YouTube video is named by its id alone, and its player tells what became of it', () => {
+    const play = (action) =>
+        voice({ kind: 'action', id: 'one', action: { kind: 'play', title: 'Song', ...action } });
+    const youtube = { videoId: 'aB3_-678901', start: 12 };
+    assert.equal(play({ youtube }), true);
+    assert.equal(play({ item: 'q1', youtube }), true);
+    assert.equal(play({ youtube: { videoId: 'https://x.y' } }), false);
+    assert.equal(play({ youtube: { videoId: 'aB3_-6789012' } }), false);
+    assert.equal(play({ youtube, path: `/v1/audio/${'a'.repeat(43)}` }), false);
+    assert.equal(play({}), false);
+    const refused = { callId: 'call', actionId: 'one', ok: false };
+    assert.equal(voiceCompanionResultParams({ ...refused, reason: 'needs-tap' }), true);
+    assert.equal(voiceCompanionResultParams({ ...refused, reason: 'tired' }), false);
+    const seen = (more) => voiceCompanionStartParams({ mode: 'watch', view: { ...view, ...more } });
+    const music = { title: 'Song', playing: false, position: 0, volume: 80 };
+    assert.equal(seen({ music }), true);
+    assert.equal(
+        seen({ music: { ...music, item: 'q1', source: 'youtube', needsTap: true } }),
+        true,
+    );
+    assert.equal(seen({ music: { ...music, source: 'radio' } }), false);
+    const musicEnded = { title: 'Song', item: 'q1', reason: 'finished', position: 200 };
+    assert.equal(seen({ musicEnded }), true);
+    assert.equal(seen({ musicEnded: { ...musicEnded, reason: 'bored' } }), false);
+});

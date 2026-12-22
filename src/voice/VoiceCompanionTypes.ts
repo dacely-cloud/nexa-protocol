@@ -39,6 +39,8 @@ export interface VoiceCompanionView {
     readonly languages?: readonly string[];
     /** The music started by a {@link VoicePlayAction}, until it ends or is stopped. */
     readonly music?: VoiceMusicState;
+    /** What became of the recording before, from its end until the next one starts. */
+    readonly musicEnded?: VoiceMusicEnd;
     /** What can be operated step by step now, the default one first. */
     readonly live?: readonly VoiceLiveTargetInfo[];
 }
@@ -98,10 +100,20 @@ export interface VoiceLiveAct {
     readonly amount?: number;
 }
 
+/** Which player a recording plays in: the page's own, or YouTube's embedded one. */
+export type VoiceMusicSource = 'file' | 'youtube';
+
 /** Where the call's music is. The client reports it whenever it changes other than by playing on. */
 export interface VoiceMusicState {
     readonly title: string;
+    /** The {@link VoicePlayFileAction.item} or {@link VoicePlayYouTubeAction.item} it was started with. */
+    readonly item?: string;
+    /** Omitted means `file`. */
+    readonly source?: VoiceMusicSource;
+    /** Whether it can really be heard, not whether it was asked to play. */
     readonly playing: boolean;
+    /** The browser refused to start it, so its player waits for the listener to tap it. */
+    readonly needsTap?: boolean;
     /** Position in seconds when this was reported. */
     readonly position: number;
     /** Length in seconds, once it is known. */
@@ -109,6 +121,29 @@ export interface VoiceMusicState {
     /** The listener's level from 0 to 100, without the lowering while somebody speaks. */
     readonly volume: number;
 }
+
+/** How a recording ended. */
+export interface VoiceMusicEnd {
+    readonly title: string;
+    /** The queue id it was started with. */
+    readonly item?: string;
+    /** `stopped` means that somebody ended it or that another recording took its place. */
+    readonly reason: 'finished' | 'stopped' | 'failed';
+    /** Where it ended, in seconds. */
+    readonly position: number;
+    /** Length in seconds, when it was known. */
+    readonly duration?: number;
+}
+
+/**
+ * Why a recording does not play.
+ *
+ * @remarks
+ * `not-embeddable`: its owner allows it on YouTube's own site only. `gone`: it was removed or is
+ * private. `needs-tap`: the browser wants the listener to start it, and its player waits for that.
+ * `not-visible`: YouTube's player may only start while it is on screen.
+ */
+export type VoicePlayRefusal = 'not-embeddable' | 'gone' | 'needs-tap' | 'not-visible' | 'failed';
 
 /** Opens a voice companion call. */
 export interface VoiceCompanionStartParams {
@@ -159,6 +194,8 @@ export interface VoiceCompanionResultParams {
     readonly ok: boolean;
     /** What the client opened, or why it could not. */
     readonly detail?: string;
+    /** Why a {@link VoicePlayAction} is not heard. Only with `ok` false. */
+    readonly reason?: VoicePlayRefusal;
     /** What a {@link VoiceMessagesAction} read. */
     readonly messages?: readonly VoiceChatMessage[];
     /** Continues with the messages before {@link messages}. Absent when there are none. */
@@ -237,18 +274,47 @@ export interface VoiceMediaAction {
     readonly by?: number;
 }
 
-/**
- * Plays music or another recording in the call, beside the companion's voice.
- *
- * @remarks
- * The client answers `ok` only once the sound has really started, and otherwise with the reason.
- */
-export interface VoicePlayAction {
+/** Plays a recording that the gateway serves. */
+export interface VoicePlayFileAction {
     readonly kind: 'play';
     readonly title: string;
+    /** Opaque queue id, which the client repeats in the state and the end of this recording. */
+    readonly item?: string;
     /** Gateway-relative capability path that serves the recording, whole or in byte ranges. */
     readonly path: string;
 }
+
+/** A video on YouTube. */
+export interface VoiceYouTubeVideo {
+    /** From a search result, never made up. */
+    readonly videoId: string;
+    /** Where to begin, in seconds. */
+    readonly start?: number;
+}
+
+/**
+ * Plays a video in YouTube's own embedded player, visible on the page.
+ *
+ * @remarks
+ * Sent only to a client whose {@link VoiceCompanionView.actions} names `play-youtube`.
+ */
+export interface VoicePlayYouTubeAction {
+    readonly kind: 'play';
+    readonly title: string;
+    /** Opaque queue id, which the client repeats in the state and the end of this recording. */
+    readonly item?: string;
+    readonly youtube: VoiceYouTubeVideo;
+}
+
+/**
+ * Plays music or another recording in the call, beside the companion's voice, in place of the one
+ * that plays.
+ *
+ * @remarks
+ * The client answers `ok` only once the sound has really started, and otherwise with a
+ * {@link VoicePlayRefusal}.
+ */
+export type VoicePlayAction = VoicePlayFileAction | VoicePlayYouTubeAction;
 
 /** One message of a chat as its reader sees it. A long message is reported in several parts. */
 export interface VoiceChatMessage {
