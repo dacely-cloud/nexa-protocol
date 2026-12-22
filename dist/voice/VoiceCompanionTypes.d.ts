@@ -92,10 +92,30 @@ export interface VoiceOpenPanelAction {
 export interface VoiceClosePanelAction {
     readonly kind: 'close-panel';
 }
-/** Opens a saved artifact. */
-export interface VoiceOpenArtifactAction {
-    readonly kind: 'open-artifact';
-    readonly artifactId: string;
+/**
+ * Shows a delivered result itself, large: the running website, the image, the playing video or song,
+ * the document, the 3D model or the game.
+ */
+export interface VoiceShowAction {
+    readonly kind: 'show';
+    /** The chat that made it. Omitted means the open chat. */
+    readonly conversationId?: string;
+    /** Name of the file or website. Omitted means the latest result. */
+    readonly name?: string;
+}
+/** Steps through the shown results, changes their size or puts them away. */
+export interface VoiceStageAction {
+    readonly kind: 'stage';
+    readonly to: 'next' | 'previous' | 'fullscreen' | 'window' | 'close';
+}
+/** Controls the media that is shown or playing. */
+export interface VoiceMediaAction {
+    readonly kind: 'media';
+    readonly command: 'play' | 'pause' | 'restart' | 'seek' | 'volume' | 'mute' | 'unmute';
+    /** `seek`: the position in seconds. `volume`: the level from 0 to 100. */
+    readonly to?: number;
+    /** Instead of {@link to}: the change in seconds or volume, negative for back or quieter. */
+    readonly by?: number;
 }
 /** Puts text in the composer without sending it. */
 export interface VoiceDraftAction {
@@ -129,7 +149,7 @@ export interface VoiceEndAction {
     readonly kind: 'end';
 }
 /** Something the companion asks the client to do in its interface. */
-export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceOpenArtifactAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
+export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceStageAction | VoiceMediaAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
 /** Every kind of {@link VoiceUiAction}. */
 export type VoiceUiActionKind = VoiceUiAction['kind'];
 /** What the companion is doing. `hearing` means the user is speaking. */

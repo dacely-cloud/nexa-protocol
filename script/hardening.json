@@ -36,6 +36,14 @@
             "properties/actionId": { "minLength": 1, "maxLength": 128 },
             "properties/detail": { "maxLength": 2000 }
         },
+        "VoiceShowAction": {
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 },
+            "properties/name": { "minLength": 1, "maxLength": 512 }
+        },
+        "VoiceMediaAction": {
+            "properties/to": { "minimum": 0, "maximum": 1000000 },
+            "properties/by": { "minimum": -1000000, "maximum": 1000000 }
+        },
         "VoiceNote": {
             "": { "additionalProperties": false },
             "properties/attachmentId": {

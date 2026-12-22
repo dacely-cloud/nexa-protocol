@@ -20338,14 +20338,14 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 What the client shows now and exactly what it can do when asked.
 
-| Field     | Required | Type                                                                                                                                                                                             | Description                                                                                 |
-| --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `actions` | Yes      | Array of `"card"` / `"close-panel"` / `"draft"` / `"end"` / `"mode"` / `"navigate"` / `"new-conversation"` / `"open-artifact"` / `"open-conversation"` / `"open-panel"` / `"scroll"` / `"theme"` | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others.            |
-| `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)                                                                                                                                             |                                                                                             |
-| `locale`  | No       | `string`                                                                                                                                                                                         | BCP 47 interface language. The spoken language still decides the reply language.            |
-| `page`    | Yes      | `string`                                                                                                                                                                                         | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice. |
-| `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)                                                                                                                                    |                                                                                             |
-| `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)                                                                                                                                       |                                                                                             |
+| Field     | Required | Type                                                                                                                                                                                                            | Description                                                                                 |
+| --------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `actions` | Yes      | Array of `"card"` / `"close-panel"` / `"draft"` / `"end"` / `"media"` / `"mode"` / `"navigate"` / `"new-conversation"` / `"open-conversation"` / `"open-panel"` / `"scroll"` / `"show"` / `"stage"` / `"theme"` | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others.            |
+| `form`    | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)                                                                                                                                                            |                                                                                             |
+| `locale`  | No       | `string`                                                                                                                                                                                                        | BCP 47 interface language. The spoken language still decides the reply language.            |
+| `page`    | Yes      | `string`                                                                                                                                                                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice. |
+| `pages`   | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)                                                                                                                                                   |                                                                                             |
+| `surface` | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)                                                                                                                                                      |                                                                                             |
 
 ## VoiceCompanionViewParams
 
@@ -20404,6 +20404,19 @@ Speech was cut off. The client drops its queued audio at once.
 | `id`   | No       | `string`        | Present when the gateway needs the playback position. The client answers with |
 | `kind` | Yes      | `"interrupted"` |                                                                               |
 
+## VoiceMediaAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Controls the media that is shown or playing.
+
+| Field     | Required | Type                                                                               | Description                                                                           |
+| --------- | -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `by`      | No       | `number`                                                                           | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
+| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"unmute"` / `"volume"` |                                                                                       |
+| `kind`    | Yes      | `"media"`                                                                          |                                                                                       |
+| `to`      | No       | `number`                                                                           | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
+
 ## VoiceModeAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20449,17 +20462,6 @@ A completed user recording. Fetch the WAV by attachmentId within the owning sess
 | `durationMs`   | Yes      | `integer`         |                                                                      |
 | `transcript`   | Yes      | `string`          | Final transcript in the engine’s configured mode (clean by default). |
 | `waveform`     | Yes      | Array of `number` | 64 peaks from left to right, normalized to [0, 1].                   |
-
-## VoiceOpenArtifactAction
-
-Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
-
-Opens a saved artifact.
-
-| Field        | Required | Type              | Description |
-| ------------ | -------- | ----------------- | ----------- |
-| `artifactId` | Yes      | `string`          |             |
-| `kind`       | Yes      | `"open-artifact"` |             |
 
 ## VoiceOpenConversationAction
 
@@ -20523,6 +20525,29 @@ Scrolls the open chat.
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
+
+## VoiceShowAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Shows a delivered result itself, large: the running website, the image, the playing video or song,
+
+| Field            | Required | Type     | Description                                                   |
+| ---------------- | -------- | -------- | ------------------------------------------------------------- |
+| `conversationId` | No       | `string` | The chat that made it. Omitted means the open chat.           |
+| `kind`           | Yes      | `"show"` |                                                               |
+| `name`           | No       | `string` | Name of the file or website. Omitted means the latest result. |
+
+## VoiceStageAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Steps through the shown results, changes their size or puts them away.
+
+| Field  | Required | Type                                                              | Description |
+| ------ | -------- | ----------------------------------------------------------------- | ----------- |
+| `kind` | Yes      | `"stage"`                                                         |             |
+| `to`   | Yes      | `"close"` / `"fullscreen"` / `"next"` / `"previous"` / `"window"` |             |
 
 ## VoiceStartParams
 
@@ -20617,42 +20642,59 @@ Variant 5: [VoiceClosePanelAction](protocol.md#voiceclosepanelaction)
 | ------ | -------- | --------------- | ----------- |
 | `kind` | Yes      | `"close-panel"` |             |
 
-Variant 6: [VoiceOpenArtifactAction](protocol.md#voiceopenartifactaction)
+Variant 6: [VoiceShowAction](protocol.md#voiceshowaction)
 
-| Field        | Required | Type              | Description |
-| ------------ | -------- | ----------------- | ----------- |
-| `artifactId` | Yes      | `string`          |             |
-| `kind`       | Yes      | `"open-artifact"` |             |
+| Field            | Required | Type     | Description                                                   |
+| ---------------- | -------- | -------- | ------------------------------------------------------------- |
+| `conversationId` | No       | `string` | The chat that made it. Omitted means the open chat.           |
+| `kind`           | Yes      | `"show"` |                                                               |
+| `name`           | No       | `string` | Name of the file or website. Omitted means the latest result. |
 
-Variant 7: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 7: [VoiceStageAction](protocol.md#voicestageaction)
+
+| Field  | Required | Type                                                              | Description |
+| ------ | -------- | ----------------------------------------------------------------- | ----------- |
+| `kind` | Yes      | `"stage"`                                                         |             |
+| `to`   | Yes      | `"close"` / `"fullscreen"` / `"next"` / `"previous"` / `"window"` |             |
+
+Variant 8: [VoiceMediaAction](protocol.md#voicemediaaction)
+
+| Field     | Required | Type                                                                               | Description                                                                           |
+| --------- | -------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `by`      | No       | `number`                                                                           | Instead of {@link to}: the change in seconds or volume, negative for back or quieter. |
+| `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"unmute"` / `"volume"` |                                                                                       |
+| `kind`    | Yes      | `"media"`                                                                          |                                                                                       |
+| `to`      | No       | `number`                                                                           | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
+
+Variant 9: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 8: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 10: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 9: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 11: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 10: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 12: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 11: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 13: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -20661,7 +20703,7 @@ Variant 11: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 12: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 14: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |

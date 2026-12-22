@@ -37485,13 +37485,15 @@ export const schema: Schema = {
                             'close-panel',
                             'draft',
                             'end',
+                            'media',
                             'mode',
                             'navigate',
                             'new-conversation',
-                            'open-artifact',
                             'open-conversation',
                             'open-panel',
                             'scroll',
+                            'show',
+                            'stage',
                             'theme',
                         ],
                         type: 'string',
@@ -37615,6 +37617,35 @@ export const schema: Schema = {
             required: ['kind'],
             type: 'object',
         },
+        VoiceMediaAction: {
+            description: 'Controls the media that is shown or playing.',
+            properties: {
+                by: {
+                    description:
+                        'Instead of {@link to}: the change in seconds or volume, negative for back or quieter.',
+                    type: 'number',
+                    minimum: -1000000,
+                    maximum: 1000000,
+                },
+                command: {
+                    enum: ['mute', 'pause', 'play', 'restart', 'seek', 'unmute', 'volume'],
+                    type: 'string',
+                },
+                kind: {
+                    const: 'media',
+                    type: 'string',
+                },
+                to: {
+                    description:
+                        '`seek`: the position in seconds. `volume`: the level from 0 to 100.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+            },
+            required: ['command', 'kind'],
+            type: 'object',
+        },
         VoiceModeAction: {
             description: 'Switches between the full-screen call and the chat with voice.',
             properties: {
@@ -37698,20 +37729,6 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
-        VoiceOpenArtifactAction: {
-            description: 'Opens a saved artifact.',
-            properties: {
-                artifactId: {
-                    type: 'string',
-                },
-                kind: {
-                    const: 'open-artifact',
-                    type: 'string',
-                },
-            },
-            required: ['artifactId', 'kind'],
-            type: 'object',
-        },
         VoiceOpenConversationAction: {
             description: 'Opens a saved chat.',
             properties: {
@@ -37786,6 +37803,45 @@ export const schema: Schema = {
                 },
                 to: {
                     enum: ['latest', 'top'],
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'to'],
+            type: 'object',
+        },
+        VoiceShowAction: {
+            description:
+                'Shows a delivered result itself, large: the running website, the image, the playing video or song,\nthe document, the 3D model or the game.',
+            properties: {
+                conversationId: {
+                    description: 'The chat that made it. Omitted means the open chat.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                kind: {
+                    const: 'show',
+                    type: 'string',
+                },
+                name: {
+                    description: 'Name of the file or website. Omitted means the latest result.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+            },
+            required: ['kind'],
+            type: 'object',
+        },
+        VoiceStageAction: {
+            description: 'Steps through the shown results, changes their size or puts them away.',
+            properties: {
+                kind: {
+                    const: 'stage',
+                    type: 'string',
+                },
+                to: {
+                    enum: ['close', 'fullscreen', 'next', 'previous', 'window'],
                     type: 'string',
                 },
             },
@@ -37879,7 +37935,13 @@ export const schema: Schema = {
                     $ref: '#/definitions/VoiceClosePanelAction',
                 },
                 {
-                    $ref: '#/definitions/VoiceOpenArtifactAction',
+                    $ref: '#/definitions/VoiceShowAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceStageAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceMediaAction',
                 },
                 {
                     $ref: '#/definitions/VoiceDraftAction',

@@ -53,10 +53,18 @@ test('companion events carry a state, an action or a delegated prompt', () => {
         { kind: 'interrupted', id: 'cut' },
         { kind: 'action', id: 'one', action: { kind: 'navigate', page: 'chat' } },
         { kind: 'action', id: 'two', action: { kind: 'end' } },
+        { kind: 'action', id: 'three', action: { kind: 'show' } },
+        { kind: 'action', id: 'four', action: { kind: 'show', conversationId: 'c', name: 'x' } },
+        { kind: 'action', id: 'five', action: { kind: 'stage', to: 'next' } },
+        { kind: 'action', id: 'six', action: { kind: 'media', command: 'seek', by: -10 } },
         { kind: 'prompted', conversationId: 'chat', target: 'maestro', text: 'Build it.' },
     ]) {
         assert.equal(voice(event), true, JSON.stringify(event));
     }
     assert.equal(voice({ kind: 'state', state: 'sleeping' }), false);
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'buy' } }), false);
+    assert.equal(
+        voice({ kind: 'action', id: 'one', action: { kind: 'media', command: 'seek', to: -1 } }),
+        false,
+    );
 });
