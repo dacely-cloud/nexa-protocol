@@ -1,6 +1,6 @@
 # RPC reference
 
-All 305 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 304 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 306 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 305 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -211,6 +211,7 @@ All 305 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [sessions.share.rotate](#sessionssharerotate)
 - [sessions.share.set](#sessionsshareset)
 - [sessions.share.update](#sessionsshareupdate)
+- [sessions.site](#sessionssite)
 - [sessions.sprint](#sessionssprint)
 - [sessions.subscribe](#sessionssubscribe)
 - [sessions.transcript](#sessionstranscript)
@@ -5779,6 +5780,26 @@ Parameters: [ConversationShareTarget](protocol.md#conversationsharetarget).
 | `sessionId` | Yes      | `string` |             |
 
 Result: [ConversationShareStatus](protocol.md#conversationsharestatus).
+
+## sessions.site
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsSite> = {
+    sessionId: 'YOUR_SESSIONID',
+};
+const result: ResultOf<typeof Method.SessionsSite> = await client.call(Method.SessionsSite, params);
+```
+
+Parameters: [SessionRef](protocol.md#sessionref).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `sessionId` | Yes      | `string` |             |
+
+Result: [SessionSiteResult](protocol.md#sessionsiteresult).
 
 ## sessions.sprint
 

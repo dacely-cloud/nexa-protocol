@@ -938,6 +938,10 @@ export declare function sessionsShareSetResult(value: unknown): boolean;
 export declare function sessionsShareUpdateParams(value: unknown): boolean;
 /** Validates the result of `sessions.share.update`. */
 export declare function sessionsShareUpdateResult(value: unknown): boolean;
+/** Validates the params of `sessions.site`. */
+export declare function sessionsSiteParams(value: unknown): boolean;
+/** Validates the result of `sessions.site`. */
+export declare function sessionsSiteResult(value: unknown): boolean;
 /** Validates the params of `sessions.sprint`. */
 export declare function sessionsSprintParams(value: unknown): boolean;
 /** Validates the result of `sessions.sprint`. */

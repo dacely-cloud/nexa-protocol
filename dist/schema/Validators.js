@@ -1837,6 +1837,14 @@ export function sessionsShareUpdateParams(value) {
 export function sessionsShareUpdateResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.update/properties/result', value);
 }
+/** Validates the params of `sessions.site`. */
+export function sessionsSiteParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.site/properties/params', value);
+}
+/** Validates the result of `sessions.site`. */
+export function sessionsSiteResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.site/properties/result', value);
+}
 /** Validates the params of `sessions.sprint`. */
 export function sessionsSprintParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.sprint/properties/params', value);

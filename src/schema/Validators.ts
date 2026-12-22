@@ -3619,6 +3619,22 @@ export function sessionsShareUpdateResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `sessions.site`. */
+export function sessionsSiteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.site/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.site`. */
+export function sessionsSiteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.site/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `sessions.sprint`. */
 export function sessionsSprintParams(value: unknown): boolean {
     return validator.validate(

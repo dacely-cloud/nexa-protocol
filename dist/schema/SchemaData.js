@@ -22077,6 +22077,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.site': {
+                    description: "Reads the website that a server started by this conversation serves inside the owner's VM right now.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionRef',
+                        },
+                        result: {
+                            $ref: '#/definitions/SessionSiteResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.sprint': {
                     properties: {
                         params: {
@@ -23511,6 +23524,7 @@ export const schema = {
                 'sessions.share.rotate',
                 'sessions.share.set',
                 'sessions.share.update',
+                'sessions.site',
                 'sessions.sprint',
                 'sessions.subscribe',
                 'sessions.transcript',
@@ -32341,6 +32355,49 @@ export const schema = {
                 },
             },
             required: ['sessionId'],
+            type: 'object',
+        },
+        SessionSite: {
+            description: 'The files of one website as its own server answered them, taken at one moment.',
+            properties: {
+                archive: {
+                    description: 'ZIP archive with `index.html` at its root, as Base64.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 13981016,
+                },
+                port: {
+                    description: 'Port the server listens on inside the VM.',
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 65535,
+                },
+                title: {
+                    description: 'Title of its first page, or an empty string.',
+                    type: 'string',
+                    maxLength: 200,
+                },
+            },
+            required: ['archive', 'port', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        SessionSiteResult: {
+            description: 'Answer to `sessions.site`.',
+            properties: {
+                site: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/SessionSite',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                    description: 'Null when no server of this conversation is running.',
+                },
+            },
+            required: ['site'],
             type: 'object',
         },
         SessionTurnReceiptParams: {

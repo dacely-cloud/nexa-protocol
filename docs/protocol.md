@@ -11282,6 +11282,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.share.rotate`               | Yes      | Object (fields below) | Replaces the owner's existing conversation link and invalidates its previous token.                    |
 | `sessions.share.set`                  | Yes      | Object (fields below) | Publishes the owner's conversation as it is now, or revokes its public link.                           |
 | `sessions.share.update`               | Yes      | Object (fields below) | Replaces the published transcript with the conversation as it is now and keeps the link.               |
+| `sessions.site`                       | Yes      | Object (fields below) | Reads the website that a server started by this conversation serves inside the owner's VM right now.   |
 | `sessions.sprint`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.subscribe`                  | Yes      | Object (fields below) | Session fan-out. Explicit rather than implied by scope: a `read` credential holds every                |
 | `sessions.transcript`                 | Yes      | Object (fields below) | Compact transcript blocks with original journal byte cursors.                                          |
@@ -12891,6 +12892,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |             |
 | `result` | Yes      | [ConversationShareStatus](protocol.md#conversationsharestatus) |             |
+
+**sessions.site**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionRef](protocol.md#sessionref)               |             |
+| `result` | Yes      | [SessionSiteResult](protocol.md#sessionsiteresult) |             |
 
 **sessions.sprint**
 
@@ -18335,6 +18343,28 @@ Names one session, for the subscription methods.
 | Field       | Required | Type     | Description |
 | ----------- | -------- | -------- | ----------- |
 | `sessionId` | Yes      | `string` |             |
+
+## SessionSite
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+The files of one website as its own server answered them, taken at one moment.
+
+| Field     | Required | Type      | Description                                           |
+| --------- | -------- | --------- | ----------------------------------------------------- |
+| `archive` | Yes      | `string`  | ZIP archive with `index.html` at its root, as Base64. |
+| `port`    | Yes      | `integer` | Port the server listens on inside the VM.             |
+| `title`   | Yes      | `string`  | Title of its first page, or an empty string.          |
+
+## SessionSiteResult
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Answer to `sessions.site`.
+
+| Field  | Required | Type                                            | Description                                          |
+| ------ | -------- | ----------------------------------------------- | ---------------------------------------------------- |
+| `site` | Yes      | [SessionSite](protocol.md#sessionsite) / `null` | Null when no server of this conversation is running. |
 
 ## SessionTurnReceiptParams
 

@@ -423,6 +423,8 @@ export var Method;
     Method["SessionsShareSet"] = "sessions.share.set";
     /** Calls `sessions.share.update`. */
     Method["SessionsShareUpdate"] = "sessions.share.update";
+    /** Calls `sessions.site`. */
+    Method["SessionsSite"] = "sessions.site";
     /** Calls `sessions.sprint`. */
     Method["SessionsSprint"] = "sessions.sprint";
     /** Calls `sessions.subscribe`. */

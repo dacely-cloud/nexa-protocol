@@ -969,6 +969,22 @@ export interface SessionFileParams {
     readonly attachmentId: string;
 }
 
+/** The files of one website as its own server answered them, taken at one moment. */
+export interface SessionSite {
+    /** Port the server listens on inside the VM. */
+    readonly port: number;
+    /** Title of its first page, or an empty string. */
+    readonly title: string;
+    /** ZIP archive with `index.html` at its root, as Base64. */
+    readonly archive: string;
+}
+
+/** Answer to `sessions.site`. */
+export interface SessionSiteResult {
+    /** Null when no server of this conversation is running. */
+    readonly site: SessionSite | null;
+}
+
 /** Independent inference accepts caller input and returns a validated JSON document. */
 /** A spending limit for one credit scope; the limit is integer micro-cents, never a floating-point amount. */
 export interface BudgetSetParams {
@@ -1569,6 +1585,8 @@ export interface GatewayMethods {
         readonly params: SessionFileListParams;
         readonly result: SessionFilePage;
     };
+    /** Reads the website that a server started by this conversation serves inside the owner's VM right now. */
+    readonly 'sessions.site': { readonly params: SessionRef; readonly result: SessionSiteResult };
     readonly 'sessions.planning': { readonly params: SessionRef; readonly result: AgileView };
     readonly 'sessions.sprint': {
         readonly params: AgileSessionCommand;

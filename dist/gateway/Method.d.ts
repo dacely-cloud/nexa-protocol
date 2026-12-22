@@ -420,6 +420,8 @@ export declare enum Method {
     SessionsShareSet = "sessions.share.set",
     /** Calls `sessions.share.update`. */
     SessionsShareUpdate = "sessions.share.update",
+    /** Calls `sessions.site`. */
+    SessionsSite = "sessions.site",
     /** Calls `sessions.sprint`. */
     SessionsSprint = "sessions.sprint",
     /** Calls `sessions.subscribe`. */
