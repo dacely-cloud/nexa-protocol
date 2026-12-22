@@ -472,6 +472,8 @@ export declare enum Method {
     VoiceCallsRead = "voice.calls.read",
     /** Calls `voice.companion.interrupt`. */
     VoiceCompanionInterrupt = "voice.companion.interrupt",
+    /** Calls `voice.companion.queue`. */
+    VoiceCompanionQueue = "voice.companion.queue",
     /** Calls `voice.companion.result`. */
     VoiceCompanionResult = "voice.companion.result",
     /** Calls `voice.companion.start`. */

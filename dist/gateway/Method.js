@@ -475,6 +475,8 @@ export var Method;
     Method["VoiceCallsRead"] = "voice.calls.read";
     /** Calls `voice.companion.interrupt`. */
     Method["VoiceCompanionInterrupt"] = "voice.companion.interrupt";
+    /** Calls `voice.companion.queue`. */
+    Method["VoiceCompanionQueue"] = "voice.companion.queue";
     /** Calls `voice.companion.result`. */
     Method["VoiceCompanionResult"] = "voice.companion.result";
     /** Calls `voice.companion.start`. */

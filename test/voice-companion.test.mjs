@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
     voice,
     voiceCompanionInterruptParams,
+    voiceCompanionQueueParams,
     voiceCompanionResultParams,
     voiceCompanionStartParams,
     voiceCompanionViewParams,
@@ -143,6 +144,26 @@ test('a live target reports a bounded observation after each step', () => {
         assert.equal(voice({ kind: 'action', id: 'one', action }), true);
     }
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'operate', step } }), false);
+});
+
+test('the queue is shown whole and changed one thing at a time', () => {
+    const queue = {
+        kind: 'queue',
+        items: [{ item: 'q1', title: 'Song', by: 'Somebody', duration: 214 }],
+        now: 'q1',
+        repeat: 'off',
+        shuffle: false,
+        endless: true,
+    };
+    const shown = (more) => voice({ kind: 'action', id: 'one', action: { ...queue, ...more } });
+    assert.equal(shown({}), true);
+    assert.equal(shown({ repeat: 'twice' }), false);
+    assert.equal(shown({ items: [{ item: 'q1' }] }), false);
+    const change = { callId: 'call', change: 'move', item: 'q1', before: 'q3' };
+    assert.equal(voiceCompanionQueueParams(change), true);
+    assert.equal(voiceCompanionQueueParams({ callId: 'call', change: 'next' }), true);
+    assert.equal(voiceCompanionQueueParams({ ...change, change: 'burn' }), false);
+    assert.equal(voiceCompanionQueueParams({ ...change, path: '/x' }), false);
 });
 
 test('a YouTube video is named by its id alone, and its player tells what became of it', () => {

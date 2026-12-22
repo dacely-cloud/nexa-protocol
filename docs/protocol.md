@@ -11309,6 +11309,7 @@ Every gateway method with its params and result; the method name is the key.
 | `voice.calls.list`                    | Yes      | Object (fields below) |                                                                                                        |
 | `voice.calls.read`                    | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.interrupt`           | Yes      | Object (fields below) |                                                                                                        |
+| `voice.companion.queue`               | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.result`              | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.start`               | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.view`                | Yes      | Object (fields below) |                                                                                                        |
@@ -13079,6 +13080,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [VoiceCompanionInterruptParams](protocol.md#voicecompanioninterruptparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                                           |             |
+
+**voice.companion.queue**
+
+| Field    | Required | Type                                                               | Description |
+| -------- | -------- | ------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [VoiceCompanionQueueParams](protocol.md#voicecompanionqueueparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                                   |             |
 
 **voice.companion.result**
 
@@ -20538,6 +20546,21 @@ One page the client can open by itself.
 | `id`    | Yes      | `string` | Client-owned id, returned in {@link VoiceNavigateAction}. |
 | `title` | Yes      | `string` | Name the user knows the page by.                          |
 
+## VoiceCompanionQueueParams
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Changes the queue. The gateway answers with a new {@link VoiceQueueAction}.
+
+| Field     | Required | Type                                             | Description                                                               |
+| --------- | -------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| `before`  | No       | `string`                                         | The recording that `move` puts it before. Without it, it goes to the end. |
+| `callId`  | Yes      | `string`                                         |                                                                           |
+| `change`  | Yes      | [VoiceQueueChange](protocol.md#voicequeuechange) |                                                                           |
+| `item`    | No       | `string`                                         | Which recording `play`, `remove` and `move` mean.                         |
+| `repeat`  | No       | [VoiceQueueRepeat](protocol.md#voicequeuerepeat) | For `repeat`.                                                             |
+| `shuffle` | No       | `boolean`                                        | For `shuffle`.                                                            |
+
 ## VoiceCompanionResultParams
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20962,6 +20985,50 @@ The companion sent a prompt to a chat as the user. The client shows it and attac
 | `target`         | Yes      | [VoicePromptTarget](protocol.md#voiceprompttarget) |                                                                                   |
 | `text`           | Yes      | `string`                                           | The exact message saved in the chat.                                              |
 
+## VoiceQueueAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Shows the whole queue in place of what was shown before.
+
+| Field     | Required | Type                                                  | Description                                                            |
+| --------- | -------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| `endless` | Yes      | `boolean`                                             | More fitting recordings are being looked for and follow by themselves. |
+| `items`   | Yes      | Array of [VoiceQueueItem](protocol.md#voicequeueitem) | What was played, plays and comes next, in that order.                  |
+| `kind`    | Yes      | `"queue"`                                             |                                                                        |
+| `now`     | No       | `string`                                              | The {@link VoiceQueueItem.item} that is on now.                        |
+| `repeat`  | Yes      | [VoiceQueueRepeat](protocol.md#voicequeuerepeat)      |                                                                        |
+| `shuffle` | Yes      | `boolean`                                             |                                                                        |
+
+## VoiceQueueChange
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What the listener changed in the queue by hand.
+
+Type: `"clear"` / `"move"` / `"next"` / `"play"` / `"previous"` / `"remove"` / `"repeat"` / `"shuffle"`.
+
+## VoiceQueueItem
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+One recording of the call's queue.
+
+| Field      | Required | Type     | Description                                               |
+| ---------- | -------- | -------- | --------------------------------------------------------- |
+| `by`       | No       | `string` | Who performs it, when that is known.                      |
+| `duration` | No       | `number` | Length in seconds, when it is known.                      |
+| `item`     | Yes      | `string` | Opaque id, the same as in the play action that starts it. |
+| `title`    | Yes      | `string` |                                                           |
+
+## VoiceQueueRepeat
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What plays once the last recording of a queue is over, or `one` for the present one again.
+
+Type: `"all"` / `"off"` / `"one"`.
+
 ## VoiceReleaseAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -21160,7 +21227,18 @@ Variant 11: [VoiceMediaAction](protocol.md#voicemediaaction)
 | `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
 | `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
-Variant 12: [VoiceMessagesAction](protocol.md#voicemessagesaction)
+Variant 12: [VoiceQueueAction](protocol.md#voicequeueaction)
+
+| Field     | Required | Type                                                  | Description                                                            |
+| --------- | -------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| `endless` | Yes      | `boolean`                                             | More fitting recordings are being looked for and follow by themselves. |
+| `items`   | Yes      | Array of [VoiceQueueItem](protocol.md#voicequeueitem) | What was played, plays and comes next, in that order.                  |
+| `kind`    | Yes      | `"queue"`                                             |                                                                        |
+| `now`     | No       | `string`                                              | The {@link VoiceQueueItem.item} that is on now.                        |
+| `repeat`  | Yes      | [VoiceQueueRepeat](protocol.md#voicequeuerepeat)      |                                                                        |
+| `shuffle` | Yes      | `boolean`                                             |                                                                        |
+
+Variant 13: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 
 | Field            | Required | Type         | Description                                                                  |
 | ---------------- | -------- | ------------ | ---------------------------------------------------------------------------- |
@@ -21168,21 +21246,21 @@ Variant 12: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 | `conversationId` | No       | `string`     | Omitted means the open chat.                                                 |
 | `kind`           | Yes      | `"messages"` |                                                                              |
 
-Variant 13: [VoiceHighlightAction](protocol.md#voicehighlightaction)
+Variant 14: [VoiceHighlightAction](protocol.md#voicehighlightaction)
 
 | Field   | Required | Type                                        | Description |
 | ------- | -------- | ------------------------------------------- | ----------- |
 | `kind`  | Yes      | `"highlight"`                               |             |
 | `marks` | Yes      | Array of [VoiceMark](protocol.md#voicemark) |             |
 
-Variant 14: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
+Variant 15: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
 
 | Field  | Required | Type                              | Description |
 | ------ | -------- | --------------------------------- | ----------- |
 | `kind` | Yes      | `"highlighted"`                   |             |
 | `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
 
-Variant 15: [VoiceOperateAction](protocol.md#voiceoperateaction)
+Variant 16: [VoiceOperateAction](protocol.md#voiceoperateaction)
 
 | Field    | Required | Type                                     | Description                                                                             |
 | -------- | -------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -21191,42 +21269,42 @@ Variant 15: [VoiceOperateAction](protocol.md#voiceoperateaction)
 | `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
 | `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
 
-Variant 16: [VoiceReleaseAction](protocol.md#voicereleaseaction)
+Variant 17: [VoiceReleaseAction](protocol.md#voicereleaseaction)
 
 | Field  | Required | Type        | Description |
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"release"` |             |
 | `run`  | Yes      | `string`    |             |
 
-Variant 17: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 18: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 18: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 19: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 19: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 20: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 20: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 21: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 21: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 22: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -21235,7 +21313,7 @@ Variant 21: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 22: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 23: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |

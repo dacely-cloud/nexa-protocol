@@ -1,6 +1,6 @@
 # RPC reference
 
-All 310 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 309 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 311 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 310 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -237,6 +237,7 @@ All 310 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [voice.calls.list](#voicecallslist)
 - [voice.calls.read](#voicecallsread)
 - [voice.companion.interrupt](#voicecompanioninterrupt)
+- [voice.companion.queue](#voicecompanionqueue)
 - [voice.companion.result](#voicecompanionresult)
 - [voice.companion.start](#voicecompanionstart)
 - [voice.companion.view](#voicecompanionview)
@@ -6387,6 +6388,35 @@ Parameters: [VoiceCompanionInterruptParams](protocol.md#voicecompanioninterruptp
 | `callId`         | Yes      | `string` |                                                                                         |
 | `interruptionId` | No       | `string` | The `id` of the interruption this position belongs to.                                  |
 | `playedMs`       | No       | `number` | Companion audio actually played since the last `speaking` state event, in milliseconds. |
+
+Result: [OkResult](protocol.md#okresult).
+
+## voice.companion.queue
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionQueue> = {
+    callId: 'YOUR_CALLID',
+    change: 'clear',
+};
+const result: ResultOf<typeof Method.VoiceCompanionQueue> = await client.call(
+    Method.VoiceCompanionQueue,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionQueueParams](protocol.md#voicecompanionqueueparams).
+
+| Field     | Required | Type                                             | Description                                                               |
+| --------- | -------- | ------------------------------------------------ | ------------------------------------------------------------------------- |
+| `before`  | No       | `string`                                         | The recording that `move` puts it before. Without it, it goes to the end. |
+| `callId`  | Yes      | `string`                                         |                                                                           |
+| `change`  | Yes      | [VoiceQueueChange](protocol.md#voicequeuechange) |                                                                           |
+| `item`    | No       | `string`                                         | Which recording `play`, `remove` and `move` mean.                         |
+| `repeat`  | No       | [VoiceQueueRepeat](protocol.md#voicequeuerepeat) | For `repeat`.                                                             |
+| `shuffle` | No       | `boolean`                                        | For `shuffle`.                                                            |
 
 Result: [OkResult](protocol.md#okresult).
 

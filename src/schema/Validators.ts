@@ -4035,6 +4035,22 @@ export function voiceCompanionInterruptResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `voice.companion.queue`. */
+export function voiceCompanionQueueParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.queue/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.queue`. */
+export function voiceCompanionQueueResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.queue/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `voice.companion.result`. */
 export function voiceCompanionResultParams(value: unknown): boolean {
     return validator.validate(

@@ -427,6 +427,7 @@ import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './Teleme
 import type { JsonValue } from '../json/JsonValue.js';
 import type {
     VoiceCompanionInterruptParams,
+    VoiceCompanionQueueParams,
     VoiceCompanionResultParams,
     VoiceCompanionStartParams,
     VoiceCompanionViewParams,
@@ -1687,6 +1688,10 @@ export interface GatewayMethods {
     };
     readonly 'voice.companion.interrupt': {
         readonly params: VoiceCompanionInterruptParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.queue': {
+        readonly params: VoiceCompanionQueueParams;
         readonly result: OkResult;
     };
     readonly 'voice.companion.result': {

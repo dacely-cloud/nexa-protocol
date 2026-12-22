@@ -103,7 +103,7 @@ import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewI
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
-import type { VoiceCompanionInterruptParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
+import type { VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
 import type { VoiceCallDeleteParams, VoiceCallExportParams, VoiceCallExportResult, VoiceCallListParams, VoiceCallListResult, VoiceCallReadParams, VoiceCallReadResult } from '../voice/VoiceTranscriptTypes.js';
 /** The payload of a {@link GATEWAY_EVENTS.ConnectChallenge}. */
 export interface ConnectChallengeData {
@@ -1349,6 +1349,10 @@ export interface GatewayMethods {
     };
     readonly 'voice.companion.interrupt': {
         readonly params: VoiceCompanionInterruptParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.queue': {
+        readonly params: VoiceCompanionQueueParams;
         readonly result: OkResult;
     };
     readonly 'voice.companion.result': {

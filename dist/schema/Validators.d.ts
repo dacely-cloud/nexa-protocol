@@ -1042,6 +1042,10 @@ export declare function voiceCallsReadResult(value: unknown): boolean;
 export declare function voiceCompanionInterruptParams(value: unknown): boolean;
 /** Validates the result of `voice.companion.interrupt`. */
 export declare function voiceCompanionInterruptResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.queue`. */
+export declare function voiceCompanionQueueParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.queue`. */
+export declare function voiceCompanionQueueResult(value: unknown): boolean;
 /** Validates the params of `voice.companion.result`. */
 export declare function voiceCompanionResultParams(value: unknown): boolean;
 /** Validates the result of `voice.companion.result`. */

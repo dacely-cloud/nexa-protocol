@@ -282,6 +282,51 @@ export interface VoicePlayYouTubeAction {
  * {@link VoicePlayRefusal}.
  */
 export type VoicePlayAction = VoicePlayFileAction | VoicePlayYouTubeAction;
+/** One recording of the call's queue. */
+export interface VoiceQueueItem {
+    /** Opaque id, the same as in the play action that starts it. */
+    readonly item: string;
+    readonly title: string;
+    /** Who performs it, when that is known. */
+    readonly by?: string;
+    /** Length in seconds, when it is known. */
+    readonly duration?: number;
+}
+/** What plays once the last recording of a queue is over, or `one` for the present one again. */
+export type VoiceQueueRepeat = 'off' | 'one' | 'all';
+/**
+ * Shows the whole queue in place of what was shown before.
+ *
+ * @remarks
+ * Sent only to a client whose {@link VoiceCompanionView.actions} names `queue`, and again after every
+ * change. The gateway starts each recording by itself with a {@link VoicePlayAction}.
+ */
+export interface VoiceQueueAction {
+    readonly kind: 'queue';
+    /** What was played, plays and comes next, in that order. */
+    readonly items: readonly VoiceQueueItem[];
+    /** The {@link VoiceQueueItem.item} that is on now. */
+    readonly now?: string;
+    readonly repeat: VoiceQueueRepeat;
+    readonly shuffle: boolean;
+    /** More fitting recordings are being looked for and follow by themselves. */
+    readonly endless: boolean;
+}
+/** What the listener changed in the queue by hand. */
+export type VoiceQueueChange = 'play' | 'remove' | 'move' | 'next' | 'previous' | 'clear' | 'repeat' | 'shuffle';
+/** Changes the queue. The gateway answers with a new {@link VoiceQueueAction}. */
+export interface VoiceCompanionQueueParams {
+    readonly callId: string;
+    readonly change: VoiceQueueChange;
+    /** Which recording `play`, `remove` and `move` mean. */
+    readonly item?: string;
+    /** The recording that `move` puts it before. Without it, it goes to the end. */
+    readonly before?: string;
+    /** For `repeat`. */
+    readonly repeat?: VoiceQueueRepeat;
+    /** For `shuffle`. */
+    readonly shuffle?: boolean;
+}
 /** One message of a chat as its reader sees it. A long message is reported in several parts. */
 export interface VoiceChatMessage {
     /** Client-owned and the same for every part of one message. */
@@ -370,7 +415,7 @@ export interface VoiceEndAction {
     readonly kind: 'end';
 }
 /** Something the companion asks the client to do in its interface. */
-export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceTranscriptAction | VoiceStageAction | VoiceMediaAction | VoicePlayAction | VoiceMessagesAction | VoiceHighlightAction | VoiceHighlightedAction | VoiceOperateAction | VoiceReleaseAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
+export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceTranscriptAction | VoiceStageAction | VoiceMediaAction | VoicePlayAction | VoiceQueueAction | VoiceMessagesAction | VoiceHighlightAction | VoiceHighlightedAction | VoiceOperateAction | VoiceReleaseAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
 /** Every kind of {@link VoiceUiAction}. */
 export type VoiceUiActionKind = VoiceUiAction['kind'];
 /** What the companion is doing. `hearing` means the user is speaking. */

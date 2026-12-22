@@ -22426,6 +22426,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'voice.companion.queue': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionQueueParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'voice.companion.result': {
                     properties: {
                         params: {
@@ -23603,6 +23615,7 @@ export const schema = {
                 'voice.calls.list',
                 'voice.calls.read',
                 'voice.companion.interrupt',
+                'voice.companion.queue',
                 'voice.companion.result',
                 'voice.companion.start',
                 'voice.companion.view',
@@ -36456,6 +36469,42 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        VoiceCompanionQueueParams: {
+            description: 'Changes the queue. The gateway answers with a new {@link VoiceQueueAction}.',
+            properties: {
+                before: {
+                    description: 'The recording that `move` puts it before. Without it, it goes to the end.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                change: {
+                    $ref: '#/definitions/VoiceQueueChange',
+                },
+                item: {
+                    description: 'Which recording `play`, `remove` and `move` mean.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                repeat: {
+                    $ref: '#/definitions/VoiceQueueRepeat',
+                    description: 'For `repeat`.',
+                },
+                shuffle: {
+                    description: 'For `shuffle`.',
+                    type: 'boolean',
+                },
+            },
+            required: ['callId', 'change'],
+            type: 'object',
+            additionalProperties: false,
+        },
         VoiceCompanionResultParams: {
             description: 'Outcome of one {@link VoiceActionEvent}.',
             properties: {
@@ -37274,6 +37323,79 @@ export const schema = {
             required: ['conversationId', 'kind', 'target', 'text'],
             type: 'object',
         },
+        VoiceQueueAction: {
+            description: 'Shows the whole queue in place of what was shown before.',
+            properties: {
+                endless: {
+                    description: 'More fitting recordings are being looked for and follow by themselves.',
+                    type: 'boolean',
+                },
+                items: {
+                    description: 'What was played, plays and comes next, in that order.',
+                    items: {
+                        $ref: '#/definitions/VoiceQueueItem',
+                    },
+                    type: 'array',
+                    maxItems: 200,
+                },
+                kind: {
+                    const: 'queue',
+                    type: 'string',
+                },
+                now: {
+                    description: 'The {@link VoiceQueueItem.item} that is on now.',
+                    type: 'string',
+                },
+                repeat: {
+                    $ref: '#/definitions/VoiceQueueRepeat',
+                },
+                shuffle: {
+                    type: 'boolean',
+                },
+            },
+            required: ['endless', 'items', 'kind', 'repeat', 'shuffle'],
+            type: 'object',
+        },
+        VoiceQueueChange: {
+            description: 'What the listener changed in the queue by hand.',
+            enum: ['clear', 'move', 'next', 'play', 'previous', 'remove', 'repeat', 'shuffle'],
+            type: 'string',
+        },
+        VoiceQueueItem: {
+            description: "One recording of the call's queue.",
+            properties: {
+                by: {
+                    description: 'Who performs it, when that is known.',
+                    type: 'string',
+                    maxLength: 300,
+                },
+                duration: {
+                    description: 'Length in seconds, when it is known.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                item: {
+                    description: 'Opaque id, the same as in the play action that starts it.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+            },
+            required: ['item', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceQueueRepeat: {
+            description: 'What plays once the last recording of a queue is over, or `one` for the present one again.',
+            enum: ['all', 'off', 'one'],
+            type: 'string',
+        },
         VoiceReleaseAction: {
             description: "Stops a run's current step at once and lets go of everything it holds.",
             properties: {
@@ -37458,6 +37580,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/VoiceMediaAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceQueueAction',
                 },
                 {
                     $ref: '#/definitions/VoiceMessagesAction',

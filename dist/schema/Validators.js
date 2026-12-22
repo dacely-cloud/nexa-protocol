@@ -2045,6 +2045,14 @@ export function voiceCompanionInterruptParams(value) {
 export function voiceCompanionInterruptResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.interrupt/properties/result', value);
 }
+/** Validates the params of `voice.companion.queue`. */
+export function voiceCompanionQueueParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.queue/properties/params', value);
+}
+/** Validates the result of `voice.companion.queue`. */
+export function voiceCompanionQueueResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.queue/properties/result', value);
+}
 /** Validates the params of `voice.companion.result`. */
 export function voiceCompanionResultParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.result/properties/params', value);

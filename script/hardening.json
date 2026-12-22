@@ -56,6 +56,22 @@
             "properties/interruptionId": { "minLength": 1, "maxLength": 128 },
             "properties/callId": { "minLength": 1, "maxLength": 128 }
         },
+        "VoiceCompanionQueueParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/item": { "minLength": 1, "maxLength": 64 },
+            "properties/before": { "minLength": 1, "maxLength": 64 }
+        },
+        "VoiceQueueAction": {
+            "properties/items": { "maxItems": 200 }
+        },
+        "VoiceQueueItem": {
+            "": { "additionalProperties": false },
+            "properties/item": { "minLength": 1, "maxLength": 64 },
+            "properties/title": { "minLength": 1, "maxLength": 300 },
+            "properties/by": { "maxLength": 300 },
+            "properties/duration": { "minimum": 0, "maximum": 1000000 }
+        },
         "VoiceCompanionResultParams": {
             "": { "additionalProperties": false },
             "properties/callId": { "minLength": 1, "maxLength": 128 },

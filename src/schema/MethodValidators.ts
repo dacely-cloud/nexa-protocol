@@ -474,6 +474,8 @@ import {
     voiceCallsReadResult,
     voiceCompanionInterruptParams,
     voiceCompanionInterruptResult,
+    voiceCompanionQueueParams,
+    voiceCompanionQueueResult,
     voiceCompanionResultParams,
     voiceCompanionResultResult,
     voiceCompanionStartParams,
@@ -1111,6 +1113,10 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'voice.companion.interrupt': {
         params: voiceCompanionInterruptParams,
         result: voiceCompanionInterruptResult,
+    },
+    'voice.companion.queue': {
+        params: voiceCompanionQueueParams,
+        result: voiceCompanionQueueResult,
     },
     'voice.companion.result': {
         params: voiceCompanionResultParams,
