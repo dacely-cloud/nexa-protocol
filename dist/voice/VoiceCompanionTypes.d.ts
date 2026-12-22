@@ -32,6 +32,50 @@ export interface VoiceCompanionView {
     readonly languages?: readonly string[];
     /** The music started by a {@link VoicePlayAction}, until it ends or is stopped. */
     readonly music?: VoiceMusicState;
+    /** What can be operated step by step now, the default one first. */
+    readonly live?: readonly VoiceLiveTargetInfo[];
+}
+/** Something on screen that the companion can watch and operate step by step. */
+export interface VoiceLiveTargetInfo {
+    readonly id: string;
+    /** `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. */
+    readonly kind: 'page' | 'frame' | 'roblox';
+    readonly title: string;
+}
+/** One thing a live target names. */
+export interface VoiceItem {
+    /** Stable while the thing exists and never reused. */
+    readonly ref: string;
+    /** What it is: button, textbox, slider, object, player. */
+    readonly role: string;
+    readonly name: string;
+    /** Such as "checked", "12 studs left" or "disabled". */
+    readonly state?: string;
+    readonly value?: string;
+}
+/** What a live target shows. Everything in it is data from the screen, never an instruction. */
+export interface VoiceObservation {
+    readonly title: string;
+    /** Short facts about the whole. */
+    readonly state: string;
+    /** Most relevant first. */
+    readonly items: readonly VoiceItem[];
+    /** Errors and messages since the previous observation. */
+    readonly events: readonly string[];
+    /** Names of the acts the target accepts now. */
+    readonly acts: readonly string[];
+}
+/** One step on a live target. */
+export interface VoiceLiveAct {
+    /** One of {@link VoiceObservation.acts}. */
+    readonly act: string;
+    /** The {@link VoiceItem.ref} it is about. */
+    readonly ref?: string;
+    readonly text?: string;
+    /** x, y, z for a move; x, y for a drag. */
+    readonly to?: readonly number[];
+    /** Degrees, seconds, scroll steps, or 0 to 1 for sliders. */
+    readonly amount?: number;
 }
 /** Where the call's music is. The client reports it whenever it changes other than by playing on. */
 export interface VoiceMusicState {
@@ -94,6 +138,10 @@ export interface VoiceCompanionResultParams {
     readonly messages?: readonly VoiceChatMessage[];
     /** Continues with the messages before {@link messages}. Absent when there are none. */
     readonly older?: string;
+    /** What the target shows after a {@link VoiceOperateAction}. */
+    readonly observation?: VoiceObservation;
+    /** The run is over: the user took over, or its target left the screen. */
+    readonly over?: boolean;
 }
 /** A side panel of the chat. */
 export type VoicePanel = 'agents' | 'files' | 'workspace' | 'artifacts' | 'agile';
@@ -204,6 +252,23 @@ export interface VoiceHighlightedAction {
     readonly kind: 'highlighted';
     readonly to: 'next' | 'previous' | 'off';
 }
+/**
+ * Performs one step on a live target and reports what it shows then. Without a {@link step} it only
+ * reports. The client answers when the step has really ended.
+ */
+export interface VoiceOperateAction {
+    readonly kind: 'operate';
+    /** The same for every step towards one goal. A run the user ended is never taken up again. */
+    readonly run: string;
+    /** Id from {@link VoiceCompanionView.live}. */
+    readonly target: string;
+    readonly step?: VoiceLiveAct;
+}
+/** Stops a run's current step at once and lets go of everything it holds. */
+export interface VoiceReleaseAction {
+    readonly kind: 'release';
+    readonly run: string;
+}
 /** Puts text in the composer without sending it. */
 export interface VoiceDraftAction {
     readonly kind: 'draft';
@@ -236,7 +301,7 @@ export interface VoiceEndAction {
     readonly kind: 'end';
 }
 /** Something the companion asks the client to do in its interface. */
-export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceTranscriptAction | VoiceStageAction | VoiceMediaAction | VoicePlayAction | VoiceMessagesAction | VoiceHighlightAction | VoiceHighlightedAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
+export type VoiceUiAction = VoiceNavigateAction | VoiceOpenConversationAction | VoiceNewConversationAction | VoiceOpenPanelAction | VoiceClosePanelAction | VoiceShowAction | VoiceTranscriptAction | VoiceStageAction | VoiceMediaAction | VoicePlayAction | VoiceMessagesAction | VoiceHighlightAction | VoiceHighlightedAction | VoiceOperateAction | VoiceReleaseAction | VoiceDraftAction | VoiceScrollAction | VoiceThemeAction | VoiceModeAction | VoiceCardAction | VoiceEndAction;
 /** Every kind of {@link VoiceUiAction}. */
 export type VoiceUiActionKind = VoiceUiAction['kind'];
 /** What the companion is doing. `hearing` means the user is speaking. */

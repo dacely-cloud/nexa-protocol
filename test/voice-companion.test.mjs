@@ -113,3 +113,34 @@ test('a chat reports its messages, and one or a passage of it is highlighted', (
     assert.equal(act({ kind: 'highlighted', to: 'next' }), true);
     assert.equal(act({ kind: 'highlighted', to: 'all' }), false);
 });
+
+test('a live target reports a bounded observation after each step', () => {
+    const live = [{ id: 'page', kind: 'page', title: 'Settings' }];
+    assert.equal(voiceCompanionStartParams({ mode: 'watch', view: { ...view, live } }), true);
+    const observation = {
+        title: 'Settings',
+        state: 'open',
+        items: [{ ref: 'b1', role: 'button', name: 'Save', state: 'disabled' }],
+        events: [],
+        acts: ['press', 'type'],
+    };
+    const result = { callId: 'call', actionId: 'one', ok: true, observation };
+    assert.equal(voiceCompanionResultParams(result), true);
+    assert.equal(voiceCompanionResultParams({ ...result, ok: false, over: true }), true);
+    for (const wrong of [
+        { ...observation, items: Array(81).fill(observation.items[0]) },
+        { ...observation, events: ['x'.repeat(201)] },
+        { ...observation, secret: 'x' },
+    ]) {
+        assert.equal(voiceCompanionResultParams({ ...result, observation: wrong }), false);
+    }
+    const step = { act: 'press', ref: 'b1' };
+    for (const action of [
+        { kind: 'operate', run: 'r', target: 'page' },
+        { kind: 'operate', run: 'r', target: 'page', step },
+        { kind: 'release', run: 'r' },
+    ]) {
+        assert.equal(voice({ kind: 'action', id: 'one', action }), true);
+    }
+    assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'operate', step } }), false);
+});

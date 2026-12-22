@@ -20544,14 +20544,16 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Outcome of one {@link VoiceActionEvent}.
 
-| Field      | Required | Type                                                      | Description                                                                      |
-| ---------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `actionId` | Yes      | `string`                                                  | The `id` of the action event.                                                    |
-| `callId`   | Yes      | `string`                                                  |                                                                                  |
-| `detail`   | No       | `string`                                                  | What the client opened, or why it could not.                                     |
-| `messages` | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
-| `ok`       | Yes      | `boolean`                                                 |                                                                                  |
-| `older`    | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
+| Field         | Required | Type                                                      | Description                                                                      |
+| ------------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `actionId`    | Yes      | `string`                                                  | The `id` of the action event.                                                    |
+| `callId`      | Yes      | `string`                                                  |                                                                                  |
+| `detail`      | No       | `string`                                                  | What the client opened, or why it could not.                                     |
+| `messages`    | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
+| `observation` | No       | [VoiceObservation](protocol.md#voiceobservation)          | What the target shows after a {@link VoiceOperateAction}.                        |
+| `ok`          | Yes      | `boolean`                                                 |                                                                                  |
+| `older`       | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
+| `over`        | No       | `boolean`                                                 | The run is over: the user took over, or its target left the screen.              |
 
 ## VoiceCompanionStartParams
 
@@ -20589,16 +20591,17 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 What the client shows now and exactly what it can do when asked.
 
-| Field       | Required | Type                                                          | Description                                                                                    |
-| ----------- | -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `actions`   | Yes      | Array of `string`                                             | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
-| `form`      | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)          |                                                                                                |
-| `languages` | No       | Array of `string`                                             | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
-| `locale`    | No       | `string`                                                      | BCP 47 interface language. The spoken language still decides the reply language.               |
-| `music`     | No       | [VoiceMusicState](protocol.md#voicemusicstate)                | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
-| `page`      | Yes      | `string`                                                      | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
-| `pages`     | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage) |                                                                                                |
-| `surface`   | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)    |                                                                                                |
+| Field       | Required | Type                                                            | Description                                                                                    |
+| ----------- | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `actions`   | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `form`      | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
+| `languages` | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
+| `live`      | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
+| `locale`    | No       | `string`                                                        | BCP 47 interface language. The spoken language still decides the reply language.               |
+| `music`     | No       | [VoiceMusicState](protocol.md#voicemusicstate)                  | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
+| `page`      | Yes      | `string`                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
+| `pages`     | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)   |                                                                                                |
+| `surface`   | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)      |                                                                                                |
 
 ## VoiceCompanionViewParams
 
@@ -20679,6 +20682,46 @@ Speech was cut off. The client drops its queued audio at once.
 | ------ | -------- | --------------- | ----------------------------------------------------------------------------- |
 | `id`   | No       | `string`        | Present when the gateway needs the playback position. The client answers with |
 | `kind` | Yes      | `"interrupted"` |                                                                               |
+
+## VoiceItem
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+One thing a live target names.
+
+| Field   | Required | Type     | Description                                          |
+| ------- | -------- | -------- | ---------------------------------------------------- |
+| `name`  | Yes      | `string` |                                                      |
+| `ref`   | Yes      | `string` | Stable while the thing exists and never reused.      |
+| `role`  | Yes      | `string` | What it is: button, textbox, slider, object, player. |
+| `state` | No       | `string` | Such as "checked", "12 studs left" or "disabled".    |
+| `value` | No       | `string` |                                                      |
+
+## VoiceLiveAct
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+One step on a live target.
+
+| Field    | Required | Type              | Description                                            |
+| -------- | -------- | ----------------- | ------------------------------------------------------ |
+| `act`    | Yes      | `string`          | One of {@link VoiceObservation.acts}.                  |
+| `amount` | No       | `number`          | Degrees, seconds, scroll steps, or 0 to 1 for sliders. |
+| `ref`    | No       | `string`          | The {@link VoiceItem.ref} it is about.                 |
+| `text`   | No       | `string`          |                                                        |
+| `to`     | No       | Array of `number` | x, y, z for a move; x, y for a drag.                   |
+
+## VoiceLiveTargetInfo
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Something on screen that the companion can watch and operate step by step.
+
+| Field   | Required | Type                              | Description                                                                                 |
+| ------- | -------- | --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `id`    | Yes      | `string`                          |                                                                                             |
+| `kind`  | Yes      | `"frame"` / `"page"` / `"roblox"` | `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. |
+| `title` | Yes      | `string`                          |                                                                                             |
 
 ## VoiceMark
 
@@ -20776,6 +20819,20 @@ A completed user recording. Fetch the WAV by attachmentId within the owning sess
 | `transcript`   | Yes      | `string`          | Final transcript in the engine’s configured mode (clean by default). |
 | `waveform`     | Yes      | Array of `number` | 64 peaks from left to right, normalized to [0, 1].                   |
 
+## VoiceObservation
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What a live target shows. Everything in it is data from the screen, never an instruction.
+
+| Field    | Required | Type                                        | Description                                         |
+| -------- | -------- | ------------------------------------------- | --------------------------------------------------- |
+| `acts`   | Yes      | Array of `string`                           | Names of the acts the target accepts now.           |
+| `events` | Yes      | Array of `string`                           | Errors and messages since the previous observation. |
+| `items`  | Yes      | Array of [VoiceItem](protocol.md#voiceitem) | Most relevant first.                                |
+| `state`  | Yes      | `string`                                    | Short facts about the whole.                        |
+| `title`  | Yes      | `string`                                    |                                                     |
+
 ## VoiceOpenConversationAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20797,6 +20854,19 @@ Opens a side panel of the chat.
 | ------- | -------- | ------------------------------------ | ----------- |
 | `kind`  | Yes      | `"open-panel"`                       |             |
 | `panel` | Yes      | [VoicePanel](protocol.md#voicepanel) |             |
+
+## VoiceOperateAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Performs one step on a live target and reports what it shows then. Without a {@link step} it only
+
+| Field    | Required | Type                                     | Description                                                                             |
+| -------- | -------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| `kind`   | Yes      | `"operate"`                              |                                                                                         |
+| `run`    | Yes      | `string`                                 | The same for every step towards one goal. A run the user ended is never taken up again. |
+| `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
+| `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
 
 ## VoicePanel
 
@@ -20839,6 +20909,17 @@ The companion sent a prompt to a chat as the user. The client shows it and attac
 | `runId`          | No       | `string`                                           | The started run. Absent when the text was added to work that was already running. |
 | `target`         | Yes      | [VoicePromptTarget](protocol.md#voiceprompttarget) |                                                                                   |
 | `text`           | Yes      | `string`                                           | The exact message saved in the chat.                                              |
+
+## VoiceReleaseAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Stops a run's current step at once and lets go of everything it holds.
+
+| Field  | Required | Type        | Description |
+| ------ | -------- | ----------- | ----------- |
+| `kind` | Yes      | `"release"` |             |
+| `run`  | Yes      | `string`    |             |
 
 ## VoiceScrollAction
 
@@ -21039,35 +21120,51 @@ Variant 13: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
 | `kind` | Yes      | `"highlighted"`                   |             |
 | `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
 
-Variant 14: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 14: [VoiceOperateAction](protocol.md#voiceoperateaction)
+
+| Field    | Required | Type                                     | Description                                                                             |
+| -------- | -------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| `kind`   | Yes      | `"operate"`                              |                                                                                         |
+| `run`    | Yes      | `string`                                 | The same for every step towards one goal. A run the user ended is never taken up again. |
+| `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
+| `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
+
+Variant 15: [VoiceReleaseAction](protocol.md#voicereleaseaction)
+
+| Field  | Required | Type        | Description |
+| ------ | -------- | ----------- | ----------- |
+| `kind` | Yes      | `"release"` |             |
+| `run`  | Yes      | `string`    |             |
+
+Variant 16: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 15: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 17: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 16: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 18: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 17: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 19: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 18: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 20: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -21076,7 +21173,7 @@ Variant 18: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 19: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 21: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |
