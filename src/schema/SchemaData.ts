@@ -37929,6 +37929,13 @@ export const schema: Schema = {
                         'The microphone starts muted, so no audio follows until the user unmutes.',
                     type: 'boolean',
                 },
+                timeZone: {
+                    description:
+                        'The caller\'s IANA time zone, such as `America/Toronto`, for words like "yesterday".',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 64,
+                },
                 view: {
                     $ref: '#/definitions/VoiceCompanionView',
                 },

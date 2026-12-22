@@ -39,7 +39,8 @@
         },
         "VoiceCompanionStartParams": {
             "": { "additionalProperties": false },
-            "properties/conversationId": { "minLength": 1, "maxLength": 512 }
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 },
+            "properties/timeZone": { "minLength": 1, "maxLength": 64 }
         },
         "VoiceCompanionViewParams": {
             "": { "additionalProperties": false },

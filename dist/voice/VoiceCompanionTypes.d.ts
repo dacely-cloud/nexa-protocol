@@ -47,6 +47,8 @@ export interface VoiceCompanionStartParams {
     readonly view: VoiceCompanionView;
     /** The microphone starts muted, so no audio follows until the user unmutes. */
     readonly muted?: boolean;
+    /** The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday". */
+    readonly timeZone?: string;
 }
 /** Reports a changed page, open chat, mode or microphone. The call continues. */
 export interface VoiceCompanionViewParams {
