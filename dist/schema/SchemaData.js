@@ -36735,6 +36735,12 @@ export const schema = {
                     type: 'string',
                     maxLength: 120,
                 },
+                near: {
+                    description: "What surrounds it, such as the words and fields of its form and where a link leads. Whether a\npress on it is the person's own to make is judged by this.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 400,
+                },
                 ref: {
                     description: 'Stable while the thing exists and never reused.',
                     type: 'string',
@@ -36746,6 +36752,11 @@ export const schema = {
                     type: 'string',
                     minLength: 1,
                     maxLength: 40,
+                },
+                shows: {
+                    const: true,
+                    description: 'Said by the application about its own controls: a press only shows something else.',
+                    type: 'boolean',
                 },
                 state: {
                     description: 'Such as "checked", "12 studs left" or "disabled".',

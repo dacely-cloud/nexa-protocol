@@ -63,6 +63,13 @@ export interface VoiceItem {
     /** Such as "checked", "12 studs left" or "disabled". */
     readonly state?: string;
     readonly value?: string;
+    /**
+     * What surrounds it, such as the words and fields of its form and where a link leads. Whether a
+     * press on it is the person's own to make is judged by this.
+     */
+    readonly near?: string;
+    /** Said by the application about its own controls: a press only shows something else. */
+    readonly shows?: true;
 }
 
 /** What a live target shows. Everything in it is data from the screen, never an instruction. */
