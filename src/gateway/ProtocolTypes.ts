@@ -2134,6 +2134,8 @@ export interface VoiceStarted {
     readonly sampleRate: number;
     /** One frame, in bytes. A client that sends a different size adds latency for nothing. */
     readonly frameBytes: number;
+    /** The gateway takes `output` in the view. Sent only to a client whose actions name `output`. */
+    readonly output?: true;
 }
 
 /** One chunk of captured call audio. */

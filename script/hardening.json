@@ -94,6 +94,18 @@
             "properties/to": { "minimum": 0, "maximum": 1000000 },
             "properties/by": { "minimum": -1000000, "maximum": 1000000 }
         },
+        "VoiceLoudnessAction": {
+            "properties/to": { "minimum": 0, "maximum": 200 },
+            "properties/by": { "minimum": -200, "maximum": 200 }
+        },
+        "VoiceOutputReport": {
+            "": { "additionalProperties": false },
+            "properties/outputRate": { "minimum": 0, "maximum": 1000000 },
+            "properties/inputRate": { "minimum": 0, "maximum": 1000000 },
+            "properties/volume": { "minimum": 0, "maximum": 200 },
+            "properties/firstMs": { "minimum": 0, "maximum": 1000000000 },
+            "properties/playedMs": { "minimum": 0, "maximum": 1000000000 }
+        },
         "VoicePlayYouTubeAction": {
             "": { "additionalProperties": false },
             "properties/title": { "minLength": 1, "maxLength": 300 },

@@ -46,6 +46,20 @@ test('a companion call accepts one bounded client view', () => {
     assert.equal(voiceCompanionResultParams({ ...result, detail: 'x'.repeat(2001) }), false);
 });
 
+test('a view may tell how the sound of the call works', () => {
+    const output = { state: 'running', outputRate: 48000, volume: 100, playedMs: 0 };
+    const seen = (more) =>
+        voiceCompanionViewParams({
+            callId: 'call',
+            view: { ...view, output: { ...output, ...more } },
+        });
+    assert.equal(seen({}), true);
+    assert.equal(seen({ trouble: 'inaudible', inputRate: 16000, firstMs: 812.5 }), true);
+    assert.equal(seen({ trouble: 'other' }), false);
+    assert.equal(seen({ volume: 201 }), false);
+    assert.equal(seen({ device: 'Headset' }), false);
+});
+
 test('an interruption may report the playback position', () => {
     assert.equal(voiceCompanionInterruptParams({ callId: 'call' }), true);
     assert.equal(
@@ -72,6 +86,8 @@ test('companion events carry a state, an action or a delegated prompt', () => {
             id: 'eight',
             action: { kind: 'play', title: 'Song', path: `/v1/audio/${'a'.repeat(43)}` },
         },
+        { kind: 'action', id: 'nine', action: { kind: 'loudness', by: 25 } },
+        { kind: 'action', id: 'ten', action: { kind: 'loudness', to: 200 } },
         { kind: 'prompted', conversationId: 'chat', target: 'maestro', text: 'Build it.' },
         { kind: 'unspoken', text: 'The site is ready.', conversationId: 'chat' },
         {
@@ -99,6 +115,10 @@ test('companion events carry a state, an action or a delegated prompt', () => {
         false,
     );
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'buy' } }), false);
+    assert.equal(
+        voice({ kind: 'action', id: 'one', action: { kind: 'loudness', to: 201 } }),
+        false,
+    );
     assert.equal(
         voice({ kind: 'action', id: 'one', action: { kind: 'media', command: 'seek', to: -1 } }),
         false,

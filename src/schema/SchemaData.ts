@@ -38035,7 +38035,7 @@ export const schema: Schema = {
             properties: {
                 actions: {
                     description:
-                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them.',
+                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.',
                     items: {
                         type: 'string',
                         maxLength: 64,
@@ -38079,6 +38079,11 @@ export const schema: Schema = {
                     $ref: '#/definitions/VoiceMusicEnd',
                     description:
                         'What became of the recording before, from its end until the next one starts.',
+                },
+                output: {
+                    $ref: '#/definitions/VoiceOutputReport',
+                    description:
+                        'How the sound of the call works here. Only for a gateway that answered `output` at the start.',
                 },
                 page: {
                     description:
@@ -38338,6 +38343,29 @@ export const schema: Schema = {
             required: ['id', 'kind', 'title'],
             type: 'object',
             additionalProperties: false,
+        },
+        VoiceLoudnessAction: {
+            description: "Changes how loud the companion's own voice is.",
+            properties: {
+                by: {
+                    description: 'Instead of {@link to}: the change, negative for quieter.',
+                    type: 'number',
+                    minimum: -200,
+                    maximum: 200,
+                },
+                kind: {
+                    const: 'loudness',
+                    type: 'string',
+                },
+                to: {
+                    description: 'The volume from 0 to 200, where 100 is usual.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 200,
+                },
+            },
+            required: ['kind'],
+            type: 'object',
         },
         VoiceMark: {
             description: 'A message to highlight, or one passage in it.',
@@ -38693,6 +38721,60 @@ export const schema: Schema = {
             required: ['kind', 'run', 'target'],
             type: 'object',
         },
+        VoiceOutputReport: {
+            description:
+                'How the sound of a call works on the client, so that a call nobody can hear is understood later.',
+            properties: {
+                firstMs: {
+                    description:
+                        'Milliseconds from the first received speech until its first sound was played.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000000,
+                },
+                inputRate: {
+                    description:
+                        'Sampling rate that the microphone itself has, where the browser tells it.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                outputRate: {
+                    description:
+                        'Sampling rate of the output in hertz. A headset in telephone mode has a low one.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000,
+                },
+                playedMs: {
+                    description: "Milliseconds of the companion's speech played so far.",
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1000000000,
+                },
+                state: {
+                    description: 'Whether the browser lets the page make sound.',
+                    enum: ['closed', 'interrupted', 'running', 'suspended'],
+                    type: 'string',
+                },
+                trouble: {
+                    description:
+                        'Why the client believes that something is not heard. Absent when it knows of nothing.',
+                    enum: ['inaudible', 'paused', 'silent'],
+                    type: 'string',
+                },
+                volume: {
+                    description:
+                        "How loud the companion's voice is now, from 0 to 200, where 100 is usual.",
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 200,
+                },
+            },
+            required: ['outputRate', 'playedMs', 'state', 'volume'],
+            type: 'object',
+            additionalProperties: false,
+        },
         VoicePanel: {
             description: 'A side panel of the chat.',
             enum: ['agents', 'agile', 'artifacts', 'files', 'workspace'],
@@ -38959,6 +39041,12 @@ export const schema: Schema = {
                         'One frame, in bytes. A client that sends a different size adds latency for nothing.',
                     type: 'number',
                 },
+                output: {
+                    const: true,
+                    description:
+                        'The gateway takes `output` in the view. Sent only to a client whose actions name `output`.',
+                    type: 'boolean',
+                },
                 sampleRate: {
                     description:
                         'The rate to capture at and to play back at. Resampling anywhere else is a defect.',
@@ -39058,6 +39146,9 @@ export const schema: Schema = {
                 },
                 {
                     $ref: '#/definitions/VoiceMediaAction',
+                },
+                {
+                    $ref: '#/definitions/VoiceLoudnessAction',
                 },
                 {
                     $ref: '#/definitions/VoiceQueueAction',

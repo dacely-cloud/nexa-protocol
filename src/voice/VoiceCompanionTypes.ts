@@ -33,7 +33,8 @@ export interface VoiceCompanionView {
      * kind it does not know, so a client and a gateway of different releases can still talk.
      *
      * A client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or
-     * `waiting` here too. Clients refuse event kinds they do not know, so no others get them.
+     * `waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that
+     * can tell about its sound names `output`, and sends {@link output} once the gateway takes it.
      */
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
@@ -49,6 +50,31 @@ export interface VoiceCompanionView {
     readonly musicEnded?: VoiceMusicEnd;
     /** What can be operated step by step now, the default one first. */
     readonly live?: readonly VoiceLiveTargetInfo[];
+    /** How the sound of the call works here. Only for a gateway that answered `output` at the start. */
+    readonly output?: VoiceOutputReport;
+}
+
+/**
+ * How the sound of a call works on the client, so that a call nobody can hear is understood later.
+ *
+ * @remarks
+ * It names no device. The client can not see the volume of the device itself or whether it is silenced.
+ */
+export interface VoiceOutputReport {
+    /** Why the client believes that something is not heard. Absent when it knows of nothing. */
+    readonly trouble?: 'paused' | 'silent' | 'inaudible';
+    /** Whether the browser lets the page make sound. */
+    readonly state: 'running' | 'suspended' | 'interrupted' | 'closed';
+    /** Sampling rate of the output in hertz. A headset in telephone mode has a low one. */
+    readonly outputRate: number;
+    /** Sampling rate that the microphone itself has, where the browser tells it. */
+    readonly inputRate?: number;
+    /** How loud the companion's voice is now, from 0 to 200, where 100 is usual. */
+    readonly volume: number;
+    /** Milliseconds from the first received speech until its first sound was played. */
+    readonly firstMs?: number;
+    /** Milliseconds of the companion's speech played so far. */
+    readonly playedMs: number;
 }
 
 /** Something on screen that the companion can watch and operate step by step. */
@@ -337,6 +363,21 @@ export interface VoiceQueueItem {
 export type VoiceQueueRepeat = 'off' | 'one' | 'all';
 
 /**
+ * Changes how loud the companion's own voice is.
+ *
+ * @remarks
+ * The client answers with the volume that it has now. It answers not `ok` when nothing changed, such as
+ * at the highest volume it has.
+ */
+export interface VoiceLoudnessAction {
+    readonly kind: 'loudness';
+    /** The volume from 0 to 200, where 100 is usual. */
+    readonly to?: number;
+    /** Instead of {@link to}: the change, negative for quieter. */
+    readonly by?: number;
+}
+
+/**
  * Shows the whole queue in place of what was shown before.
  *
  * @remarks
@@ -486,6 +527,7 @@ export type VoiceUiAction =
     | VoiceMediaAction
     | VoicePlayAction
     | VoiceQueueAction
+    | VoiceLoudnessAction
     | VoiceMessagesAction
     | VoiceHighlightAction
     | VoiceHighlightedAction

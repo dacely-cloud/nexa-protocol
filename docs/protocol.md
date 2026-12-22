@@ -20640,6 +20640,7 @@ What the client shows now and exactly what it can do when asked.
 | `locale`     | No       | `string`                                                        | BCP 47 interface language. The spoken language still decides the reply language.               |
 | `music`      | No       | [VoiceMusicState](protocol.md#voicemusicstate)                  | The music started by a {@link VoicePlayAction}, until it ends or is stopped.                   |
 | `musicEnded` | No       | [VoiceMusicEnd](protocol.md#voicemusicend)                      | What became of the recording before, from its end until the next one starts.                   |
+| `output`     | No       | [VoiceOutputReport](protocol.md#voiceoutputreport)              | How the sound of the call works here. Only for a gateway that answered `output` at the start.  |
 | `page`       | Yes      | `string`                                                        | Id of the open page. It may be absent from {@link pages} when it cannot be opened by voice.    |
 | `pages`      | Yes      | Array of [VoiceCompanionPage](protocol.md#voicecompanionpage)   |                                                                                                |
 | `surface`    | Yes      | [VoiceCompanionSurface](protocol.md#voicecompanionsurface)      |                                                                                                |
@@ -20766,6 +20767,18 @@ Something on screen that the companion can watch and operate step by step.
 | `id`             | Yes      | `string`                          |                                                                                             |
 | `kind`           | Yes      | `"frame"` / `"page"` / `"roblox"` | `page` is the application itself, `frame` a shown website or artifact, `roblox` a playtest. |
 | `title`          | Yes      | `string`                          |                                                                                             |
+
+## VoiceLoudnessAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Changes how loud the companion's own voice is.
+
+| Field  | Required | Type         | Description                                              |
+| ------ | -------- | ------------ | -------------------------------------------------------- |
+| `by`   | No       | `number`     | Instead of {@link to}: the change, negative for quieter. |
+| `kind` | Yes      | `"loudness"` |                                                          |
+| `to`   | No       | `number`     | The volume from 0 to 200, where 100 is usual.            |
 
 ## VoiceMark
 
@@ -20937,6 +20950,22 @@ Performs one step on a live target and reports what it shows then. Without a {@l
 | `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
 | `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
 
+## VoiceOutputReport
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+How the sound of a call works on the client, so that a call nobody can hear is understood later.
+
+| Field        | Required | Type                                                       | Description                                                                           |
+| ------------ | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `firstMs`    | No       | `number`                                                   | Milliseconds from the first received speech until its first sound was played.         |
+| `inputRate`  | No       | `number`                                                   | Sampling rate that the microphone itself has, where the browser tells it.             |
+| `outputRate` | Yes      | `number`                                                   | Sampling rate of the output in hertz. A headset in telephone mode has a low one.      |
+| `playedMs`   | Yes      | `number`                                                   | Milliseconds of the companion's speech played so far.                                 |
+| `state`      | Yes      | `"closed"` / `"interrupted"` / `"running"` / `"suspended"` | Whether the browser lets the page make sound.                                         |
+| `trouble`    | No       | `"inaudible"` / `"paused"` / `"silent"`                    | Why the client believes that something is not heard. Absent when it knows of nothing. |
+| `volume`     | Yes      | `number`                                                   | How loud the companion's voice is now, from 0 to 200, where 100 is usual.             |
+
 ## VoicePanel
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -21106,11 +21135,12 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 A started voice call.
 
-| Field        | Required | Type     | Description                                                                         |
-| ------------ | -------- | -------- | ----------------------------------------------------------------------------------- |
-| `callId`     | Yes      | `string` |                                                                                     |
-| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing. |
-| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.   |
+| Field        | Required | Type     | Description                                                                                |
+| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------ |
+| `callId`     | Yes      | `string` |                                                                                            |
+| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.        |
+| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`. |
+| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.          |
 
 ## VoiceStateEvent
 
@@ -21243,7 +21273,15 @@ Variant 11: [VoiceMediaAction](protocol.md#voicemediaaction)
 | `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
 | `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
 
-Variant 12: [VoiceQueueAction](protocol.md#voicequeueaction)
+Variant 12: [VoiceLoudnessAction](protocol.md#voiceloudnessaction)
+
+| Field  | Required | Type         | Description                                              |
+| ------ | -------- | ------------ | -------------------------------------------------------- |
+| `by`   | No       | `number`     | Instead of {@link to}: the change, negative for quieter. |
+| `kind` | Yes      | `"loudness"` |                                                          |
+| `to`   | No       | `number`     | The volume from 0 to 200, where 100 is usual.            |
+
+Variant 13: [VoiceQueueAction](protocol.md#voicequeueaction)
 
 | Field     | Required | Type                                                  | Description                                                            |
 | --------- | -------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -21254,7 +21292,7 @@ Variant 12: [VoiceQueueAction](protocol.md#voicequeueaction)
 | `repeat`  | Yes      | [VoiceQueueRepeat](protocol.md#voicequeuerepeat)      |                                                                        |
 | `shuffle` | Yes      | `boolean`                                             |                                                                        |
 
-Variant 13: [VoiceMessagesAction](protocol.md#voicemessagesaction)
+Variant 14: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 
 | Field            | Required | Type         | Description                                                                  |
 | ---------------- | -------- | ------------ | ---------------------------------------------------------------------------- |
@@ -21262,21 +21300,21 @@ Variant 13: [VoiceMessagesAction](protocol.md#voicemessagesaction)
 | `conversationId` | No       | `string`     | Omitted means the open chat.                                                 |
 | `kind`           | Yes      | `"messages"` |                                                                              |
 
-Variant 14: [VoiceHighlightAction](protocol.md#voicehighlightaction)
+Variant 15: [VoiceHighlightAction](protocol.md#voicehighlightaction)
 
 | Field   | Required | Type                                        | Description |
 | ------- | -------- | ------------------------------------------- | ----------- |
 | `kind`  | Yes      | `"highlight"`                               |             |
 | `marks` | Yes      | Array of [VoiceMark](protocol.md#voicemark) |             |
 
-Variant 15: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
+Variant 16: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
 
 | Field  | Required | Type                              | Description |
 | ------ | -------- | --------------------------------- | ----------- |
 | `kind` | Yes      | `"highlighted"`                   |             |
 | `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
 
-Variant 16: [VoiceOperateAction](protocol.md#voiceoperateaction)
+Variant 17: [VoiceOperateAction](protocol.md#voiceoperateaction)
 
 | Field    | Required | Type                                     | Description                                                                             |
 | -------- | -------- | ---------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -21285,42 +21323,42 @@ Variant 16: [VoiceOperateAction](protocol.md#voiceoperateaction)
 | `step`   | No       | [VoiceLiveAct](protocol.md#voiceliveact) |                                                                                         |
 | `target` | Yes      | `string`                                 | Id from {@link VoiceCompanionView.live}.                                                |
 
-Variant 17: [VoiceReleaseAction](protocol.md#voicereleaseaction)
+Variant 18: [VoiceReleaseAction](protocol.md#voicereleaseaction)
 
 | Field  | Required | Type        | Description |
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"release"` |             |
 | `run`  | Yes      | `string`    |             |
 
-Variant 18: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 19: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 19: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 20: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 20: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 21: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 21: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 22: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 22: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 23: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -21329,7 +21367,7 @@ Variant 22: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 23: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 24: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |
