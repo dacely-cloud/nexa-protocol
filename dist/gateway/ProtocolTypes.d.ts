@@ -1851,6 +1851,12 @@ export interface VoiceAudioParams {
     readonly callId: string;
     /** Base64 PCM16, mono, at the rate the call reported. */
     readonly pcm: string;
+    /**
+     * What the client's music player sent to the loudspeaker while `pcm` was captured, in the same
+     * format, of the same length and as loud as it was played. The call uses it to know that music
+     * in the microphone is nobody speaking. Absent while no music plays.
+     */
+    readonly music?: string;
 }
 /** Ends a voice call. */
 export interface VoiceStopParams {

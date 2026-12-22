@@ -37356,6 +37356,11 @@ export const schema: Schema = {
                 callId: {
                     type: 'string',
                 },
+                music: {
+                    description:
+                        "What the client's music player sent to the loudspeaker while `pcm` was captured, in the same\nformat, of the same length and as loud as it was played. The call uses it to know that music\nin the microphone is nobody speaking. Absent while no music plays.",
+                    type: 'string',
+                },
                 pcm: {
                     description: 'Base64 PCM16, mono, at the rate the call reported.',
                     type: 'string',

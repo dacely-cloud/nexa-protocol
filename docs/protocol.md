@@ -20213,10 +20213,11 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 One chunk of captured call audio.
 
-| Field    | Required | Type     | Description                                        |
-| -------- | -------- | -------- | -------------------------------------------------- |
-| `callId` | Yes      | `string` |                                                    |
-| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported. |
+| Field    | Required | Type     | Description                                                                                  |
+| -------- | -------- | -------- | -------------------------------------------------------------------------------------------- |
+| `callId` | Yes      | `string` |                                                                                              |
+| `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same |
+| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                           |
 
 ## VoiceCallDeleteParams
 
