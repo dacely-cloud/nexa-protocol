@@ -6,6 +6,8 @@ import type {
     VoiceInterruptedEvent,
     VoicePromptedEvent,
     VoiceStateEvent,
+    VoiceUnspokenEvent,
+    VoiceWaitingEvent,
 } from './VoiceCompanionTypes.js';
 
 /** Replaceable ASR hypothesis for the current utterance. */
@@ -21,6 +23,8 @@ export type VoiceCallEvent =
     | VoiceInterruptedEvent
     | VoiceActionEvent
     | VoicePromptedEvent
+    | VoiceUnspokenEvent
+    | VoiceWaitingEvent
     | { readonly kind: 'heard'; readonly text: string }
     | { readonly kind: 'said'; readonly text: string }
     | { readonly kind: 'status'; readonly text: string }

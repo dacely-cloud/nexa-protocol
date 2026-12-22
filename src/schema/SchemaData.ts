@@ -37458,6 +37458,12 @@ export const schema: Schema = {
                     $ref: '#/definitions/VoicePromptedEvent',
                 },
                 {
+                    $ref: '#/definitions/VoiceUnspokenEvent',
+                },
+                {
+                    $ref: '#/definitions/VoiceWaitingEvent',
+                },
+                {
                     $ref: '#/definitions/VoiceInterimEvent',
                 },
                 {
@@ -38029,7 +38035,7 @@ export const schema: Schema = {
             properties: {
                 actions: {
                     description:
-                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.',
+                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them.',
                     items: {
                         type: 'string',
                         maxLength: 64,
@@ -39091,6 +39097,77 @@ export const schema: Schema = {
                 },
             ],
             description: 'Something the companion asks the client to do in its interface.',
+        },
+        VoiceUnspokenEvent: {
+            description:
+                'A line the companion kept to itself, because the caller had stopped it. The client shows it as not\nspoken. The companion may still tell it at the start of its next reply, as an ordinary `said` line.',
+            properties: {
+                conversationId: {
+                    description: 'The chat whose work it is about.',
+                    type: 'string',
+                },
+                kind: {
+                    const: 'unspoken',
+                    type: 'string',
+                },
+                text: {
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'text'],
+            type: 'object',
+        },
+        VoiceWaiting: {
+            description: 'What some work waits for.',
+            properties: {
+                approvalId: {
+                    description: 'Answered with `approvals.resolve`.',
+                    type: 'string',
+                },
+                choices: {
+                    description:
+                        'Answers offered to press. The client may also take a written one.',
+                    items: {
+                        $ref: '#/definitions/ToolQuestionChoice',
+                    },
+                    type: 'array',
+                },
+                for: {
+                    description:
+                        "An approval is given only by the person's own press, never by voice.",
+                    enum: ['approval', 'question'],
+                    type: 'string',
+                },
+                question: {
+                    $ref: '#/definitions/ActiveQuestionTarget',
+                    description:
+                        'Where the answer goes: `agent.steer` with this target. Absent when the turn ended in order to ask,\nso that the answer is the next message of the chat.',
+                },
+                text: {
+                    description: 'The question, or what is to be approved.',
+                    type: 'string',
+                },
+            },
+            required: ['for', 'text'],
+            type: 'object',
+        },
+        VoiceWaitingEvent: {
+            description: 'Work of a chat began to wait for the person, or goes on.',
+            properties: {
+                conversationId: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'waiting',
+                    type: 'string',
+                },
+                waiting: {
+                    $ref: '#/definitions/VoiceWaiting',
+                    description: 'Absent once nothing waits there any more.',
+                },
+            },
+            required: ['conversationId', 'kind'],
+            type: 'object',
         },
         VoiceYouTubeVideo: {
             description: 'A video on YouTube.',

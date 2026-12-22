@@ -73,10 +73,31 @@ test('companion events carry a state, an action or a delegated prompt', () => {
             action: { kind: 'play', title: 'Song', path: `/v1/audio/${'a'.repeat(43)}` },
         },
         { kind: 'prompted', conversationId: 'chat', target: 'maestro', text: 'Build it.' },
+        { kind: 'unspoken', text: 'The site is ready.', conversationId: 'chat' },
+        {
+            kind: 'waiting',
+            conversationId: 'chat',
+            waiting: {
+                for: 'question',
+                text: 'Which colour?',
+                choices: [{ label: 'Blue' }],
+                question: { runId: 'run', questionId: 'question' },
+            },
+        },
+        {
+            kind: 'waiting',
+            conversationId: 'chat',
+            waiting: { for: 'approval', text: 'Run a command', approvalId: 'approval' },
+        },
+        { kind: 'waiting', conversationId: 'chat' },
     ]) {
         assert.equal(voice(event), true, JSON.stringify(event));
     }
     assert.equal(voice({ kind: 'state', state: 'sleeping' }), false);
+    assert.equal(
+        voice({ kind: 'waiting', conversationId: 'chat', waiting: { for: 'tea' } }),
+        false,
+    );
     assert.equal(voice({ kind: 'action', id: 'one', action: { kind: 'buy' } }), false);
     assert.equal(
         voice({ kind: 'action', id: 'one', action: { kind: 'media', command: 'seek', to: -1 } }),

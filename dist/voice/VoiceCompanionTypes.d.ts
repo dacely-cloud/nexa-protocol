@@ -1,3 +1,5 @@
+import type { ActiveQuestionTarget } from '../agent/SteeringTarget.js';
+import type { ToolQuestionChoice } from '../tools/Types.js';
 /** `call` fills the screen with the conversation; `watch` keeps the normal chat usable beside it. */
 export type VoiceCompanionMode = 'call' | 'watch';
 /** The application the companion speaks through. */
@@ -21,6 +23,9 @@ export interface VoiceCompanionView {
     /**
      * Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a
      * kind it does not know, so a client and a gateway of different releases can still talk.
+     *
+     * A client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or
+     * `waiting` here too. Clients refuse event kinds they do not know, so no others get them.
      */
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
@@ -451,4 +456,37 @@ export interface VoicePromptedEvent {
     readonly target: VoicePromptTarget;
     /** The exact message saved in the chat. */
     readonly text: string;
+}
+/**
+ * A line the companion kept to itself, because the caller had stopped it. The client shows it as not
+ * spoken. The companion may still tell it at the start of its next reply, as an ordinary `said` line.
+ */
+export interface VoiceUnspokenEvent {
+    readonly kind: 'unspoken';
+    readonly text: string;
+    /** The chat whose work it is about. */
+    readonly conversationId?: string;
+}
+/** What some work waits for. */
+export interface VoiceWaiting {
+    /** An approval is given only by the person's own press, never by voice. */
+    readonly for: 'question' | 'approval';
+    /** The question, or what is to be approved. */
+    readonly text: string;
+    /** Answers offered to press. The client may also take a written one. */
+    readonly choices?: readonly ToolQuestionChoice[];
+    /**
+     * Where the answer goes: `agent.steer` with this target. Absent when the turn ended in order to ask,
+     * so that the answer is the next message of the chat.
+     */
+    readonly question?: ActiveQuestionTarget;
+    /** Answered with `approvals.resolve`. */
+    readonly approvalId?: string;
+}
+/** Work of a chat began to wait for the person, or goes on. */
+export interface VoiceWaitingEvent {
+    readonly kind: 'waiting';
+    readonly conversationId: string;
+    /** Absent once nothing waits there any more. */
+    readonly waiting?: VoiceWaiting;
 }

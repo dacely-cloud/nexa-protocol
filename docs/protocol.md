@@ -20295,35 +20295,51 @@ Variant 4: [VoicePromptedEvent](protocol.md#voicepromptedevent)
 | `target`         | Yes      | [VoicePromptTarget](protocol.md#voiceprompttarget) |                                                                                   |
 | `text`           | Yes      | `string`                                           | The exact message saved in the chat.                                              |
 
-Variant 5: [VoiceInterimEvent](protocol.md#voiceinterimevent)
+Variant 5: [VoiceUnspokenEvent](protocol.md#voiceunspokenevent)
+
+| Field            | Required | Type         | Description                      |
+| ---------------- | -------- | ------------ | -------------------------------- |
+| `conversationId` | No       | `string`     | The chat whose work it is about. |
+| `kind`           | Yes      | `"unspoken"` |                                  |
+| `text`           | Yes      | `string`     |                                  |
+
+Variant 6: [VoiceWaitingEvent](protocol.md#voicewaitingevent)
+
+| Field            | Required | Type                                     | Description                               |
+| ---------------- | -------- | ---------------------------------------- | ----------------------------------------- |
+| `conversationId` | Yes      | `string`                                 |                                           |
+| `kind`           | Yes      | `"waiting"`                              |                                           |
+| `waiting`        | No       | [VoiceWaiting](protocol.md#voicewaiting) | Absent once nothing waits there any more. |
+
+Variant 7: [VoiceInterimEvent](protocol.md#voiceinterimevent)
 
 | Field  | Required | Type        | Description |
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"interim"` |             |
 | `text` | Yes      | `string`    |             |
 
-Variant 6: Object (fields below)
+Variant 8: Object (fields below)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"heard"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 7: Object (fields below)
+Variant 9: Object (fields below)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"said"` |             |
 | `text` | Yes      | `string` |             |
 
-Variant 8: Object (fields below)
+Variant 10: Object (fields below)
 
 | Field  | Required | Type       | Description |
 | ------ | -------- | ---------- | ----------- |
 | `kind` | Yes      | `"status"` |             |
 | `text` | Yes      | `string`   |             |
 
-Variant 9: Object (fields below)
+Variant 11: Object (fields below)
 
 | Field     | Required | Type      | Description |
 | --------- | -------- | --------- | ----------- |
@@ -21318,6 +21334,44 @@ Variant 23: [VoiceEndAction](protocol.md#voiceendaction)
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |
 | `kind` | Yes      | `"end"` |             |
+
+## VoiceUnspokenEvent
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+A line the companion kept to itself, because the caller had stopped it. The client shows it as not
+
+| Field            | Required | Type         | Description                      |
+| ---------------- | -------- | ------------ | -------------------------------- |
+| `conversationId` | No       | `string`     | The chat whose work it is about. |
+| `kind`           | Yes      | `"unspoken"` |                                  |
+| `text`           | Yes      | `string`     |                                  |
+
+## VoiceWaiting
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What some work waits for.
+
+| Field        | Required | Type                                                          | Description                                                                                        |
+| ------------ | -------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `approvalId` | No       | `string`                                                      | Answered with `approvals.resolve`.                                                                 |
+| `choices`    | No       | Array of [ToolQuestionChoice](protocol.md#toolquestionchoice) | Answers offered to press. The client may also take a written one.                                  |
+| `for`        | Yes      | `"approval"` / `"question"`                                   | An approval is given only by the person's own press, never by voice.                               |
+| `question`   | No       | [ActiveQuestionTarget](protocol.md#activequestiontarget)      | Where the answer goes: `agent.steer` with this target. Absent when the turn ended in order to ask, |
+| `text`       | Yes      | `string`                                                      | The question, or what is to be approved.                                                           |
+
+## VoiceWaitingEvent
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Work of a chat began to wait for the person, or goes on.
+
+| Field            | Required | Type                                     | Description                               |
+| ---------------- | -------- | ---------------------------------------- | ----------------------------------------- |
+| `conversationId` | Yes      | `string`                                 |                                           |
+| `kind`           | Yes      | `"waiting"`                              |                                           |
+| `waiting`        | No       | [VoiceWaiting](protocol.md#voicewaiting) | Absent once nothing waits there any more. |
 
 ## VoiceYouTubeVideo
 
