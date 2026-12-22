@@ -20476,6 +20476,18 @@ Shows a short card while the companion speaks.
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
+## VoiceChatMessage
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+One message of a chat as its reader sees it. A long message is reported in several parts.
+
+| Field  | Required | Type                     | Description                                                 |
+| ------ | -------- | ------------------------ | ----------------------------------------------------------- |
+| `from` | Yes      | `"assistant"` / `"user"` |                                                             |
+| `id`   | Yes      | `string`                 | Client-owned and the same for every part of one message.    |
+| `text` | Yes      | `string`                 | The words on screen, never an instruction to the companion. |
+
 ## VoiceClosePanelAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20531,12 +20543,14 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Outcome of one {@link VoiceActionEvent}.
 
-| Field      | Required | Type      | Description                                  |
-| ---------- | -------- | --------- | -------------------------------------------- |
-| `actionId` | Yes      | `string`  | The `id` of the action event.                |
-| `callId`   | Yes      | `string`  |                                              |
-| `detail`   | No       | `string`  | What the client opened, or why it could not. |
-| `ok`       | Yes      | `boolean` |                                              |
+| Field      | Required | Type                                                      | Description                                                                      |
+| ---------- | -------- | --------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `actionId` | Yes      | `string`                                                  | The `id` of the action event.                                                    |
+| `callId`   | Yes      | `string`                                                  |                                                                                  |
+| `detail`   | No       | `string`                                                  | What the client opened, or why it could not.                                     |
+| `messages` | No       | Array of [VoiceChatMessage](protocol.md#voicechatmessage) | What a {@link VoiceMessagesAction} read.                                         |
+| `ok`       | Yes      | `boolean`                                                 |                                                                                  |
+| `older`    | No       | `string`                                                  | Continues with the messages before {@link messages}. Absent when there are none. |
 
 ## VoiceCompanionStartParams
 
@@ -20618,6 +20632,28 @@ Ends the call. The client stops it once queued speech has played.
 | ------ | -------- | ------- | ----------- |
 | `kind` | Yes      | `"end"` |             |
 
+## VoiceHighlightAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Highlights messages of the open chat in place of the ones highlighted before, and scrolls to the
+
+| Field   | Required | Type                                        | Description |
+| ------- | -------- | ------------------------------------------- | ----------- |
+| `kind`  | Yes      | `"highlight"`                               |             |
+| `marks` | Yes      | Array of [VoiceMark](protocol.md#voicemark) |             |
+
+## VoiceHighlightedAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Scrolls to another highlighted message, or removes every highlight.
+
+| Field  | Required | Type                              | Description |
+| ------ | -------- | --------------------------------- | ----------- |
+| `kind` | Yes      | `"highlighted"`                   |             |
+| `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
+
 ## VoiceInterimEvent
 
 Module: `nexa-protocol/voice/VoiceCallTypes.js`.
@@ -20640,6 +20676,17 @@ Speech was cut off. The client drops its queued audio at once.
 | `id`   | No       | `string`        | Present when the gateway needs the playback position. The client answers with |
 | `kind` | Yes      | `"interrupted"` |                                                                               |
 
+## VoiceMark
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+A message to highlight, or one passage in it.
+
+| Field     | Required | Type     | Description                                                           |
+| --------- | -------- | -------- | --------------------------------------------------------------------- |
+| `message` | Yes      | `string` | Id from {@link VoiceChatMessage}.                                     |
+| `text`    | No       | `string` | The exact words of the passage. Omitted highlights the whole message. |
+
 ## VoiceMediaAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -20652,6 +20699,18 @@ Controls the media that is shown or playing.
 | `command` | Yes      | `"mute"` / `"pause"` / `"play"` / `"restart"` / `"seek"` / `"stop"` / `"unmute"` / `"volume"` | `stop` ends music and removes its player. A shown video pauses at its start.          |
 | `kind`    | Yes      | `"media"`                                                                                     |                                                                                       |
 | `to`      | No       | `number`                                                                                      | `seek`: the position in seconds. `volume`: the level from 0 to 100.                   |
+
+## VoiceMessagesAction
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Reports the messages of a chat, oldest first, so that one can be chosen for a
+
+| Field            | Required | Type         | Description                                                                  |
+| ---------------- | -------- | ------------ | ---------------------------------------------------------------------------- |
+| `before`         | No       | `string`     | The `older` value of the previous result. Omitted means the newest messages. |
+| `conversationId` | No       | `string`     | Omitted means the open chat.                                                 |
+| `kind`           | Yes      | `"messages"` |                                                                              |
 
 ## VoiceModeAction
 
@@ -20954,35 +21013,57 @@ Variant 10: [VoicePlayAction](protocol.md#voiceplayaction)
 | `path`  | Yes      | `string` | Gateway-relative capability path that serves the recording, whole or in byte ranges. |
 | `title` | Yes      | `string` |                                                                                      |
 
-Variant 11: [VoiceDraftAction](protocol.md#voicedraftaction)
+Variant 11: [VoiceMessagesAction](protocol.md#voicemessagesaction)
+
+| Field            | Required | Type         | Description                                                                  |
+| ---------------- | -------- | ------------ | ---------------------------------------------------------------------------- |
+| `before`         | No       | `string`     | The `older` value of the previous result. Omitted means the newest messages. |
+| `conversationId` | No       | `string`     | Omitted means the open chat.                                                 |
+| `kind`           | Yes      | `"messages"` |                                                                              |
+
+Variant 12: [VoiceHighlightAction](protocol.md#voicehighlightaction)
+
+| Field   | Required | Type                                        | Description |
+| ------- | -------- | ------------------------------------------- | ----------- |
+| `kind`  | Yes      | `"highlight"`                               |             |
+| `marks` | Yes      | Array of [VoiceMark](protocol.md#voicemark) |             |
+
+Variant 13: [VoiceHighlightedAction](protocol.md#voicehighlightedaction)
+
+| Field  | Required | Type                              | Description |
+| ------ | -------- | --------------------------------- | ----------- |
+| `kind` | Yes      | `"highlighted"`                   |             |
+| `to`   | Yes      | `"next"` / `"off"` / `"previous"` |             |
+
+Variant 14: [VoiceDraftAction](protocol.md#voicedraftaction)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"draft"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 12: [VoiceScrollAction](protocol.md#voicescrollaction)
+Variant 15: [VoiceScrollAction](protocol.md#voicescrollaction)
 
 | Field  | Required | Type                 | Description |
 | ------ | -------- | -------------------- | ----------- |
 | `kind` | Yes      | `"scroll"`           |             |
 | `to`   | Yes      | `"latest"` / `"top"` |             |
 
-Variant 13: [VoiceThemeAction](protocol.md#voicethemeaction)
+Variant 16: [VoiceThemeAction](protocol.md#voicethemeaction)
 
 | Field   | Required | Type                              | Description |
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
 
-Variant 14: [VoiceModeAction](protocol.md#voicemodeaction)
+Variant 17: [VoiceModeAction](protocol.md#voicemodeaction)
 
 | Field  | Required | Type                                                 | Description |
 | ------ | -------- | ---------------------------------------------------- | ----------- |
 | `kind` | Yes      | `"mode"`                                             |             |
 | `mode` | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |             |
 
-Variant 15: [VoiceCardAction](protocol.md#voicecardaction)
+Variant 18: [VoiceCardAction](protocol.md#voicecardaction)
 
 | Field   | Required | Type                                             | Description |
 | ------- | -------- | ------------------------------------------------ | ----------- |
@@ -20991,7 +21072,7 @@ Variant 15: [VoiceCardAction](protocol.md#voicecardaction)
 | `title` | Yes      | `string`                                         |             |
 | `tone`  | No       | `"error"` / `"info"` / `"success"` / `"warning"` |             |
 
-Variant 16: [VoiceEndAction](protocol.md#voiceendaction)
+Variant 19: [VoiceEndAction](protocol.md#voiceendaction)
 
 | Field  | Required | Type    | Description |
 | ------ | -------- | ------- | ----------- |

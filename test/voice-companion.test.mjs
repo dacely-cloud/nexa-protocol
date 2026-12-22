@@ -22,10 +22,12 @@ const view = {
 test('a companion call accepts one bounded client view', () => {
     assert.equal(voiceCompanionStartParams({ mode: 'call', view }), true);
     assert.equal(voiceCompanionViewParams({ callId: 'call', view, muted: true }), true);
+    const newer = { ...view, actions: [...view.actions, 'from-a-later-release'] };
+    assert.equal(voiceCompanionStartParams({ mode: 'call', view: newer }), true);
     for (const invalid of [
         { mode: 'other', view },
         { mode: 'call' },
-        { mode: 'call', view: { ...view, actions: ['buy'] } },
+        { mode: 'call', view: { ...view, actions: ['x'.repeat(65)] } },
         { mode: 'call', view: { ...view, form: 'watch' } },
         { mode: 'call', view: { ...view, extra: true } },
         { mode: 'call', view: { ...view, pages: Array(101).fill(view.pages[0]) } },
@@ -81,4 +83,27 @@ test('companion events carry a state, an action or a delegated prompt', () => {
         }),
         false,
     );
+});
+
+test('a chat reports its messages, and one or a passage of it is highlighted', () => {
+    const result = { callId: 'call', actionId: 'one', ok: true };
+    const message = { id: 'response:s1', from: 'assistant', text: 'It costs 12 dollars.' };
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: [message], older: 'input:1' }),
+        true,
+    );
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: Array(501).fill(message) }),
+        false,
+    );
+    assert.equal(
+        voiceCompanionResultParams({ ...result, messages: [{ ...message, html: '<b>' }] }),
+        false,
+    );
+    const act = (action) => voice({ kind: 'action', id: 'one', action });
+    assert.equal(act({ kind: 'messages', conversationId: 'chat', before: 'input:1' }), true);
+    assert.equal(act({ kind: 'highlight', marks: [{ message: 'response:s1', text: '12' }] }), true);
+    assert.equal(act({ kind: 'highlight', marks: [] }), false);
+    assert.equal(act({ kind: 'highlighted', to: 'next' }), true);
+    assert.equal(act({ kind: 'highlighted', to: 'all' }), false);
 });
