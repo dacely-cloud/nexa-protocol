@@ -6446,6 +6446,7 @@ Parameters: [VoiceCompanionStartParams](protocol.md#voicecompanionstartparams).
 | `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts. |
 | `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                         |
 | `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                |
+| `timeZone`       | No       | `string`                                             | The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday".     |
 | `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                         |
 
 Result: [VoiceStarted](protocol.md#voicestarted).
