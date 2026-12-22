@@ -22,10 +22,12 @@ const view = {
 test('a companion call accepts one bounded client view', () => {
     assert.equal(voiceCompanionStartParams({ mode: 'call', view }), true);
     assert.equal(voiceCompanionViewParams({ callId: 'call', view, muted: true }), true);
+    const newer = { ...view, actions: [...view.actions, 'from-a-later-release'] };
+    assert.equal(voiceCompanionStartParams({ mode: 'call', view: newer }), true);
     for (const invalid of [
         { mode: 'other', view },
         { mode: 'call' },
-        { mode: 'call', view: { ...view, actions: ['buy'] } },
+        { mode: 'call', view: { ...view, actions: ['x'.repeat(65)] } },
         { mode: 'call', view: { ...view, form: 'watch' } },
         { mode: 'call', view: { ...view, extra: true } },
         { mode: 'call', view: { ...view, pages: Array(101).fill(view.pages[0]) } },
