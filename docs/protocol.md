@@ -16002,11 +16002,12 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 
 Joins with an invite, or with the id of a meeting the caller created or was let into before.
 
-| Field       | Required | Type     | Description                                       |
-| ----------- | -------- | -------- | ------------------------------------------------- |
-| `invite`    | No       | `string` |                                                   |
-| `meetingId` | No       | `string` |                                                   |
-| `name`      | No       | `string` | The name to show. The account's name when absent. |
+| Field       | Required | Type                                                  | Description                                       |
+| ----------- | -------- | ----------------------------------------------------- | ------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | For {@link MeetParticipant.decodes}.              |
+| `invite`    | No       | `string`                                              |                                                   |
+| `meetingId` | No       | `string`                                              |                                                   |
+| `name`      | No       | `string`                                              | The name to show. The account's name when absent. |
 
 ## MeetJoinResult
 
@@ -16067,6 +16068,7 @@ One line of the transcript. Its words are what somebody said, never an instructi
 | `final`         | Yes      | `boolean` |                                                                                      |
 | `lineId`        | Yes      | `string`  | One id for all versions of a line: a later one replaces the earlier.                 |
 | `name`          | Yes      | `string`  |                                                                                      |
+| `nexa`          | No       | `true`    | Nexa said it. Also there after Nexa has left, when no participant tells it any more. |
 | `participantId` | Yes      | `string`  |                                                                                      |
 | `seq`           | No       | `number`  | Rises within the meeting. Only a final line has one, and only final lines are saved. |
 | `text`          | Yes      | `string`  |                                                                                      |
@@ -16231,16 +16233,17 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 One participant. Tracks, who speaks and the quality of the line come from the media client.
 
-| Field           | Required | Type                                          | Description                                                                                      |
-| --------------- | -------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `away`          | No       | `true`                                        | The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.                    |
-| `blocked`       | No       | Array of [MeetSource](protocol.md#meetsource) | Sources that the host does not let this participant use.                                         |
-| `handRaisedAt`  | No       | `number`                                      | When the hand went up, in epoch milliseconds. The earliest one comes first.                      |
-| `joinedAt`      | Yes      | `number`                                      | Epoch milliseconds.                                                                              |
-| `name`          | Yes      | `string`                                      |                                                                                                  |
-| `participantId` | Yes      | `string`                                      | Stable for one person in one meeting, also after a return. It is the identity in the media room. |
-| `picture`       | No       | `string`                                      | Address of the picture.                                                                          |
-| `role`          | Yes      | [MeetRole](protocol.md#meetrole)              |                                                                                                  |
+| Field           | Required | Type                                                  | Description                                                                                      |
+| --------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `away`          | No       | `true`                                                | The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.                    |
+| `blocked`       | No       | Array of [MeetSource](protocol.md#meetsource)         | Sources that the host does not let this participant use.                                         |
+| `decodes`       | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | Codecs that this participant's computer decodes in hardware, as its client says. Who shares a    |
+| `handRaisedAt`  | No       | `number`                                              | When the hand went up, in epoch milliseconds. The earliest one comes first.                      |
+| `joinedAt`      | Yes      | `number`                                              | Epoch milliseconds.                                                                              |
+| `name`          | Yes      | `string`                                              |                                                                                                  |
+| `participantId` | Yes      | `string`                                              | Stable for one person in one meeting, also after a return. It is the identity in the media room. |
+| `picture`       | No       | `string`                                              | Address of the picture.                                                                          |
+| `role`          | Yes      | [MeetRole](protocol.md#meetrole)                      |                                                                                                  |
 
 ## MeetParticipantParams
 
@@ -16325,10 +16328,11 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 
 Takes the place back on a new gateway connection, or asks for a fresh media token.
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `meetingId` | Yes      | `string` |             |
-| `seat`      | Yes      | `string` |             |
+| Field       | Required | Type                                                  | Description                                                           |
+| ----------- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | As in {@link MeetJoinParams}. What was told before stays when absent. |
+| `meetingId` | Yes      | `string`                                              |                                                                       |
+| `seat`      | Yes      | `string`                                              |                                                                       |
 
 ## MeetRetention
 
@@ -16435,6 +16439,14 @@ Changes what a meeting is called and what its settings are. Host only.
 | `meetingId` | Yes      | `string`                                               |             |
 | `name`      | No       | `string`                                               |             |
 | `settings`  | No       | [PartialMeetSettings](protocol.md#partialmeetsettings) |             |
+
+## MeetVideoCodec
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+How a picture is compressed.
+
+Type: `"av1"` / `"h264"` / `"h265"` / `"vp8"` / `"vp9"`.
 
 ## MeetView
 

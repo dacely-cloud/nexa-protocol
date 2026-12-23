@@ -10,6 +10,9 @@ export type MeetPermission = 'everyone' | 'host';
 /** What a participant can send. `screen` includes the sound of the share. */
 export type MeetSource = 'microphone' | 'camera' | 'screen';
 
+/** How a picture is compressed. */
+export type MeetVideoCodec = 'h264' | 'h265' | 'vp8' | 'vp9' | 'av1';
+
 /**
  * When Nexa speaks.
  *
@@ -51,6 +54,11 @@ export interface MeetParticipant {
     readonly handRaisedAt?: number;
     /** Sources that the host does not let this participant use. */
     readonly blocked?: readonly MeetSource[];
+    /**
+     * Codecs that this participant's computer decodes in hardware, as its client says. Who shares a
+     * screen chooses one that most of the others have. Absent when the client did not tell.
+     */
+    readonly decodes?: readonly MeetVideoCodec[];
 }
 
 /** Somebody who asks to come in. Only the host sees them. */
@@ -118,6 +126,8 @@ export interface MeetLine {
     readonly seq?: number;
     readonly participantId: string;
     readonly name: string;
+    /** Nexa said it. Also there after Nexa has left, when no participant tells it any more. */
+    readonly nexa?: true;
     readonly text: string;
     /** When the words began, in epoch milliseconds. */
     readonly at: number;

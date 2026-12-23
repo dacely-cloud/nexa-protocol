@@ -47,6 +47,7 @@
         },
         "MeetJoinParams": {
             "": { "additionalProperties": false },
+            "properties/decodes": { "maxItems": 5 },
             "properties/invite": {
                 "minLength": 22,
                 "maxLength": 22,
@@ -57,6 +58,7 @@
         },
         "MeetResumeParams": {
             "": { "additionalProperties": false },
+            "properties/decodes": { "maxItems": 5 },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },
             "properties/seat": { "minLength": 43, "maxLength": 43, "pattern": "^[A-Za-z0-9_-]+$" }
         },

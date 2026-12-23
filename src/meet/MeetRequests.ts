@@ -4,6 +4,7 @@
 import type {
     MeetEntry,
     MeetLine,
+    MeetVideoCodec,
     MeetMedia,
     MeetMessage,
     MeetNexaMode,
@@ -51,6 +52,8 @@ export interface MeetJoinParams {
     readonly meetingId?: string;
     /** The name to show. The account's name when absent. */
     readonly name?: string;
+    /** For {@link MeetParticipant.decodes}. */
+    readonly decodes?: readonly MeetVideoCodec[];
 }
 
 /** The caller is in. */
@@ -97,6 +100,8 @@ export type MeetJoinResult = MeetAdmitted | MeetHeld | MeetRefused;
 export interface MeetResumeParams {
     readonly meetingId: string;
     readonly seat: string;
+    /** As in {@link MeetJoinParams}. What was told before stays when absent. */
+    readonly decodes?: readonly MeetVideoCodec[];
 }
 
 /** Names a meeting the caller is in, or was in. */

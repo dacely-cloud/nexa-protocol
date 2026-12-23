@@ -4719,11 +4719,12 @@ const result: ResultOf<typeof Method.MeetJoin> = await client.call(Method.MeetJo
 
 Parameters: [MeetJoinParams](protocol.md#meetjoinparams).
 
-| Field       | Required | Type     | Description                                       |
-| ----------- | -------- | -------- | ------------------------------------------------- |
-| `invite`    | No       | `string` |                                                   |
-| `meetingId` | No       | `string` |                                                   |
-| `name`      | No       | `string` | The name to show. The account's name when absent. |
+| Field       | Required | Type                                                  | Description                                       |
+| ----------- | -------- | ----------------------------------------------------- | ------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | For {@link MeetParticipant.decodes}.              |
+| `invite`    | No       | `string`                                              |                                                   |
+| `meetingId` | No       | `string`                                              |                                                   |
+| `name`      | No       | `string`                                              | The name to show. The account's name when absent. |
 
 Result: [MeetJoinResult](protocol.md#meetjoinresult).
 
@@ -4914,10 +4915,11 @@ const result: ResultOf<typeof Method.MeetResume> = await client.call(Method.Meet
 
 Parameters: [MeetResumeParams](protocol.md#meetresumeparams).
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `meetingId` | Yes      | `string` |             |
-| `seat`      | Yes      | `string` |             |
+| Field       | Required | Type                                                  | Description                                                           |
+| ----------- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | As in {@link MeetJoinParams}. What was told before stays when absent. |
+| `meetingId` | Yes      | `string`                                              |                                                                       |
+| `seat`      | Yes      | `string`                                              |                                                                       |
 
 Result: [MeetJoinResult](protocol.md#meetjoinresult).
 

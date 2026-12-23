@@ -1,4 +1,4 @@
-import type { MeetEntry, MeetLine, MeetMedia, MeetMessage, MeetNexaMode, MeetSettings, MeetSource, MeetView } from './MeetTypes.js';
+import type { MeetEntry, MeetLine, MeetVideoCodec, MeetMedia, MeetMessage, MeetNexaMode, MeetSettings, MeetSource, MeetView } from './MeetTypes.js';
 /** Opens a meeting. The caller is its host and still has to join. */
 export interface MeetCreateParams {
     readonly name: string;
@@ -34,6 +34,8 @@ export interface MeetJoinParams {
     readonly meetingId?: string;
     /** The name to show. The account's name when absent. */
     readonly name?: string;
+    /** For {@link MeetParticipant.decodes}. */
+    readonly decodes?: readonly MeetVideoCodec[];
 }
 /** The caller is in. */
 export interface MeetAdmitted {
@@ -74,6 +76,8 @@ export type MeetJoinResult = MeetAdmitted | MeetHeld | MeetRefused;
 export interface MeetResumeParams {
     readonly meetingId: string;
     readonly seat: string;
+    /** As in {@link MeetJoinParams}. What was told before stays when absent. */
+    readonly decodes?: readonly MeetVideoCodec[];
 }
 /** Names a meeting the caller is in, or was in. */
 export interface MeetParams {

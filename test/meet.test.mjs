@@ -30,6 +30,9 @@ test('an invite has one exact form', () => {
     assert.equal(meetPreviewParams({ meetingId: '' }), false);
     assert.equal(meetJoinParams({ invite, name: 'Ana' }), true);
     assert.equal(meetJoinParams({ invite, role: 'host' }), false);
+    assert.equal(meetJoinParams({ invite, decodes: ['h264', 'av1'] }), true);
+    assert.equal(meetJoinParams({ invite, decodes: ['mpeg2'] }), false);
+    assert.equal(meetJoinParams({ invite, decodes: Array(6).fill('vp9') }), false);
 });
 
 test('messages, silencing and Nexa are bounded', () => {

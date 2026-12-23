@@ -28733,6 +28733,14 @@ export const schema: Schema = {
             description:
                 'Joins with an invite, or with the id of a meeting the caller created or was let into before.',
             properties: {
+                decodes: {
+                    description: 'For {@link MeetParticipant.decodes}.',
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                    maxItems: 5,
+                },
                 invite: {
                     type: 'string',
                     minLength: 22,
@@ -28801,6 +28809,12 @@ export const schema: Schema = {
                 },
                 name: {
                     type: 'string',
+                },
+                nexa: {
+                    const: true,
+                    description:
+                        'Nexa said it. Also there after Nexa has left, when no participant tells it any more.',
+                    type: 'boolean',
                 },
                 participantId: {
                     type: 'string',
@@ -29099,6 +29113,14 @@ export const schema: Schema = {
                     },
                     type: 'array',
                 },
+                decodes: {
+                    description:
+                        "Codecs that this participant's computer decodes in hardware, as its client says. Who shares a\nscreen chooses one that most of the others have. Absent when the client did not tell.",
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                },
                 handRaisedAt: {
                     description:
                         'When the hand went up, in epoch milliseconds. The earliest one comes first.',
@@ -29261,6 +29283,15 @@ export const schema: Schema = {
             description:
                 'Takes the place back on a new gateway connection, or asks for a fresh media token.',
             properties: {
+                decodes: {
+                    description:
+                        'As in {@link MeetJoinParams}. What was told before stays when absent.',
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                    maxItems: 5,
+                },
                 meetingId: {
                     type: 'string',
                     minLength: 1,
@@ -29427,6 +29458,11 @@ export const schema: Schema = {
             required: ['meetingId'],
             type: 'object',
             additionalProperties: false,
+        },
+        MeetVideoCodec: {
+            description: 'How a picture is compressed.',
+            enum: ['av1', 'h264', 'h265', 'vp8', 'vp9'],
+            type: 'string',
         },
         MeetView: {
             description: 'A meeting as its participants see it.',
