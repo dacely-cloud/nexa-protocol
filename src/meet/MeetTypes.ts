@@ -38,9 +38,9 @@ export interface MeetSettings {
     readonly retention: MeetRetention;
 }
 
-/** One participant. Tracks, who speaks and the quality of the line come from the media client. */
+/** One participant. Tracks come over the media sockets, and the client measures who speaks. */
 export interface MeetParticipant {
-    /** Stable for one person in one meeting, also after a return. It is the identity in the media room. */
+    /** Stable for one person in one meeting, also after a return. Tracks name it. */
     readonly participantId: string;
     readonly name: string;
     /** Address of the picture. */
@@ -205,12 +205,18 @@ export interface MeetPreview {
     readonly transcribing: boolean;
 }
 
-/** How the media client connects. */
+/** One key for each media socket. */
+export interface MeetMediaKeys {
+    readonly sound: string;
+    readonly picture: string;
+}
+
+/** How the media sockets connect. They are explained in `docs/meet.md`. */
 export interface MeetMedia {
-    /** WebSocket address of the media server. */
-    readonly url: string;
-    /** Opens this participant's place in this room and nothing else. Never store it. */
-    readonly token: string;
-    /** Epoch milliseconds. It must be used before then; a running connection is not affected. */
+    /** The path on the host of the gateway socket. */
+    readonly path: string;
+    /** Each opens one socket, once, for this participant. Never store them or put them in an address. */
+    readonly keys: MeetMediaKeys;
+    /** Epoch milliseconds. They must be used before then; a running socket is not affected. */
     readonly expiresAt: number;
 }

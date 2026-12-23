@@ -28960,24 +28960,37 @@ export const schema: Schema = {
             type: 'object',
         },
         MeetMedia: {
-            description: 'How the media client connects.',
+            description: 'How the media sockets connect. They are explained in `docs/meet.md`.',
             properties: {
                 expiresAt: {
                     description:
-                        'Epoch milliseconds. It must be used before then; a running connection is not affected.',
+                        'Epoch milliseconds. They must be used before then; a running socket is not affected.',
                     type: 'number',
                 },
-                token: {
+                keys: {
+                    $ref: '#/definitions/MeetMediaKeys',
                     description:
-                        "Opens this participant's place in this room and nothing else. Never store it.",
-                    type: 'string',
+                        'Each opens one socket, once, for this participant. Never store them or put them in an address.',
                 },
-                url: {
-                    description: 'WebSocket address of the media server.',
+                path: {
+                    description: 'The path on the host of the gateway socket.',
                     type: 'string',
                 },
             },
-            required: ['expiresAt', 'token', 'url'],
+            required: ['expiresAt', 'keys', 'path'],
+            type: 'object',
+        },
+        MeetMediaKeys: {
+            description: 'One key for each media socket.',
+            properties: {
+                picture: {
+                    type: 'string',
+                },
+                sound: {
+                    type: 'string',
+                },
+            },
+            required: ['picture', 'sound'],
             type: 'object',
         },
         MeetMessage: {
@@ -29155,7 +29168,7 @@ export const schema: Schema = {
         },
         MeetParticipant: {
             description:
-                'One participant. Tracks, who speaks and the quality of the line come from the media client.',
+                'One participant. Tracks come over the media sockets, and the client measures who speaks.',
             properties: {
                 away: {
                     const: true,
@@ -29192,7 +29205,7 @@ export const schema: Schema = {
                 },
                 participantId: {
                     description:
-                        'Stable for one person in one meeting, also after a return. It is the identity in the media room.',
+                        'Stable for one person in one meeting, also after a return. Tracks name it.',
                     type: 'string',
                 },
                 picture: {
@@ -29366,7 +29379,7 @@ export const schema: Schema = {
         },
         MeetResumeParams: {
             description:
-                'Takes the place back on a new gateway connection, or asks for a fresh media token.',
+                'Takes the place back on a new gateway connection, or asks for fresh media keys.',
             properties: {
                 decodes: {
                     description:

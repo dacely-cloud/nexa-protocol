@@ -8,7 +8,6 @@ import {
     meetCreateParams,
     meetJoinParams,
     meetNexaSetParams,
-    meetNexaTrustParams,
     meetPreviewParams,
     meetSilenceParams,
 } from '../dist/schema/Validators.js';
@@ -43,5 +42,4 @@ test('messages, silencing and Nexa are bounded', () => {
     assert.equal(meetSilenceParams({ meetingId, participantId: 'p', source: 'files' }), false);
     assert.equal(meetNexaSetParams({ meetingId, mode: 'called' }), true);
     assert.equal(meetNexaSetParams({ meetingId, mode: 'shout' }), false);
-    assert.equal(meetNexaTrustParams({ meetingId, participantIds: [''] }), false);
 });

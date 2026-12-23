@@ -108,7 +108,7 @@ export interface MeetLeaveParams {
 }
 
 /**
- * Takes the place back on a new gateway connection, or asks for a fresh media token.
+ * Takes the place back on a new gateway connection, or asks for fresh media keys.
  *
  * @remarks The answer is a complete state, so nothing is replayed: drop what was shown and show it.
  */

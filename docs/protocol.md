@@ -16152,13 +16152,24 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
 
-How the media client connects.
+How the media sockets connect. They are explained in `docs/meet.md`.
 
-| Field       | Required | Type     | Description                                                                            |
-| ----------- | -------- | -------- | -------------------------------------------------------------------------------------- |
-| `expiresAt` | Yes      | `number` | Epoch milliseconds. It must be used before then; a running connection is not affected. |
-| `token`     | Yes      | `string` | Opens this participant's place in this room and nothing else. Never store it.          |
-| `url`       | Yes      | `string` | WebSocket address of the media server.                                                 |
+| Field       | Required | Type                                       | Description                                                                                    |
+| ----------- | -------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `expiresAt` | Yes      | `number`                                   | Epoch milliseconds. They must be used before then; a running socket is not affected.           |
+| `keys`      | Yes      | [MeetMediaKeys](protocol.md#meetmediakeys) | Each opens one socket, once, for this participant. Never store them or put them in an address. |
+| `path`      | Yes      | `string`                                   | The path on the host of the gateway socket.                                                    |
+
+## MeetMediaKeys
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+One key for each media socket.
+
+| Field     | Required | Type     | Description |
+| --------- | -------- | -------- | ----------- |
+| `picture` | Yes      | `string` |             |
+| `sound`   | Yes      | `string` |             |
 
 ## MeetMessage
 
@@ -16266,19 +16277,19 @@ Names a meeting the caller is in, or was in.
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
 
-One participant. Tracks, who speaks and the quality of the line come from the media client.
+One participant. Tracks come over the media sockets, and the client measures who speaks.
 
-| Field           | Required | Type                                                  | Description                                                                                      |
-| --------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `away`          | No       | `true`                                                | The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.                    |
-| `blocked`       | No       | Array of [MeetSource](protocol.md#meetsource)         | Sources that the host does not let this participant use.                                         |
-| `decodes`       | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | Codecs that this participant's computer decodes in hardware, as its client says. Who shares a    |
-| `handRaisedAt`  | No       | `number`                                              | When the hand went up, in epoch milliseconds. The earliest one comes first.                      |
-| `joinedAt`      | Yes      | `number`                                              | Epoch milliseconds.                                                                              |
-| `name`          | Yes      | `string`                                              |                                                                                                  |
-| `participantId` | Yes      | `string`                                              | Stable for one person in one meeting, also after a return. It is the identity in the media room. |
-| `picture`       | No       | `string`                                              | Address of the picture.                                                                          |
-| `role`          | Yes      | [MeetRole](protocol.md#meetrole)                      |                                                                                                  |
+| Field           | Required | Type                                                  | Description                                                                                   |
+| --------------- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `away`          | No       | `true`                                                | The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.                 |
+| `blocked`       | No       | Array of [MeetSource](protocol.md#meetsource)         | Sources that the host does not let this participant use.                                      |
+| `decodes`       | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | Codecs that this participant's computer decodes in hardware, as its client says. Who shares a |
+| `handRaisedAt`  | No       | `number`                                              | When the hand went up, in epoch milliseconds. The earliest one comes first.                   |
+| `joinedAt`      | Yes      | `number`                                              | Epoch milliseconds.                                                                           |
+| `name`          | Yes      | `string`                                              |                                                                                               |
+| `participantId` | Yes      | `string`                                              | Stable for one person in one meeting, also after a return. Tracks name it.                    |
+| `picture`       | No       | `string`                                              | Address of the picture.                                                                       |
+| `role`          | Yes      | [MeetRole](protocol.md#meetrole)                      |                                                                                               |
 
 ## MeetParticipantParams
 
@@ -16376,7 +16387,7 @@ The host did not let the waiting caller in, or the meeting ended meanwhile.
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
 
-Takes the place back on a new gateway connection, or asks for a fresh media token.
+Takes the place back on a new gateway connection, or asks for fresh media keys.
 
 | Field       | Required | Type                                                  | Description                                                           |
 | ----------- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
