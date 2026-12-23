@@ -70,6 +70,13 @@ export interface MeetWaiting {
     readonly since: number;
 }
 
+/** Somebody who was in and is out now. Only the host sees them. */
+export interface MeetFormer {
+    readonly participantId: string;
+    readonly name: string;
+    readonly picture?: string;
+}
+
 /** A picture that Nexa shows to everybody, from the inviter's conversation. */
 export interface MeetPictureTile {
     readonly kind: 'picture';
@@ -134,8 +141,13 @@ export interface MeetView {
     readonly settings: MeetSettings;
     readonly participants: readonly MeetParticipant[];
     readonly nexa?: MeetNexa;
-    /** Only the host gets these two. An absent invite was revoked. */
+    /** Only the host gets these three. An absent invite was revoked. */
     readonly waiting?: readonly MeetWaiting[];
+    /**
+     * Who came in last and is out now, the latest first, at most {@link MEET_LIMITS.former}.
+     * `meet.remove` shuts them out, so that the invite does not bring them back.
+     */
+    readonly former?: readonly MeetFormer[];
     readonly invite?: string;
 }
 

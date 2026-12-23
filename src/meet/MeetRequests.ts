@@ -90,8 +90,11 @@ export interface MeetHeld {
     readonly hostName: string;
 }
 
-/** Why somebody cannot come in. */
-export type MeetRefusal = 'refused' | 'removed' | 'full' | 'locked' | 'ended';
+/**
+ * Why somebody cannot come in. `elsewhere`: the meeting runs on another gateway, so join it at the other
+ * address with the same invite or id.
+ */
+export type MeetRefusal = 'refused' | 'removed' | 'full' | 'locked' | 'ended' | 'elsewhere';
 
 export interface MeetRefused {
     readonly state: MeetRefusal;

@@ -6,6 +6,8 @@ export const MEET_LIMITS = {
     /** People in one meeting, without Nexa. A deployment may allow fewer. */
     participants: 50,
     waiting: 100,
+    /** People who are out again that the host sees. */
+    former: 20,
     /** Shares at the same time in one meeting. */
     shares: 4,
     /** How long the place of a lost connection is kept. */

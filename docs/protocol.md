@@ -15993,6 +15993,18 @@ The payload of the gateway event `meet.event`.
 | `meetingId` | Yes      | `string`                           |                                                                                                   |
 | `sequence`  | Yes      | `number`                           | Rises on one connection. Ignore an event that is not above {@link MeetAdmitted.sequence}. After a |
 
+## MeetFormer
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+Somebody who was in and is out now. Only the host sees them.
+
+| Field           | Required | Type     | Description |
+| --------------- | -------- | -------- | ----------- |
+| `name`          | Yes      | `string` |             |
+| `participantId` | Yes      | `string` |             |
+| `picture`       | No       | `string` |             |
+
 ## MeetHandParams
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
@@ -16360,9 +16372,9 @@ Looks at a meeting without joining, with an invite, or with the id of a meeting 
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
 
-Why somebody cannot come in.
+Why somebody cannot come in. `elsewhere`: the meeting runs on another gateway, so join it at the other
 
-Type: `"ended"` / `"full"` / `"locked"` / `"refused"` / `"removed"`.
+Type: `"elsewhere"` / `"ended"` / `"full"` / `"locked"` / `"refused"` / `"removed"`.
 
 ## MeetRefused
 
@@ -16590,19 +16602,20 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 A meeting as its participants see it.
 
-| Field          | Required | Type                                                    | Description                                                 |
-| -------------- | -------- | ------------------------------------------------------- | ----------------------------------------------------------- |
-| `createdAt`    | Yes      | `number`                                                | Epoch milliseconds.                                         |
-| `endedAt`      | No       | `number`                                                |                                                             |
-| `invite`       | No       | `string`                                                |                                                             |
-| `meetingId`    | Yes      | `string`                                                |                                                             |
-| `name`         | Yes      | `string`                                                |                                                             |
-| `nexa`         | No       | [MeetNexa](protocol.md#meetnexa)                        |                                                             |
-| `participants` | Yes      | Array of [MeetParticipant](protocol.md#meetparticipant) |                                                             |
-| `settings`     | Yes      | [MeetSettings](protocol.md#meetsettings)                |                                                             |
-| `startedAt`    | No       | `number`                                                | When the first person came in, in epoch milliseconds.       |
-| `state`        | Yes      | `"ended"` / `"open"`                                    |                                                             |
-| `waiting`      | No       | Array of [MeetWaiting](protocol.md#meetwaiting)         | Only the host gets these two. An absent invite was revoked. |
+| Field          | Required | Type                                                    | Description                                                                            |
+| -------------- | -------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `createdAt`    | Yes      | `number`                                                | Epoch milliseconds.                                                                    |
+| `endedAt`      | No       | `number`                                                |                                                                                        |
+| `former`       | No       | Array of [MeetFormer](protocol.md#meetformer)           | Who came in last and is out now, the latest first, at most {@link MEET_LIMITS.former}. |
+| `invite`       | No       | `string`                                                |                                                                                        |
+| `meetingId`    | Yes      | `string`                                                |                                                                                        |
+| `name`         | Yes      | `string`                                                |                                                                                        |
+| `nexa`         | No       | [MeetNexa](protocol.md#meetnexa)                        |                                                                                        |
+| `participants` | Yes      | Array of [MeetParticipant](protocol.md#meetparticipant) |                                                                                        |
+| `settings`     | Yes      | [MeetSettings](protocol.md#meetsettings)                |                                                                                        |
+| `startedAt`    | No       | `number`                                                | When the first person came in, in epoch milliseconds.                                  |
+| `state`        | Yes      | `"ended"` / `"open"`                                    |                                                                                        |
+| `waiting`      | No       | Array of [MeetWaiting](protocol.md#meetwaiting)         | Only the host gets these three. An absent invite was revoked.                          |
 
 ## MeetWaiting
 

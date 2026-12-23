@@ -13,7 +13,8 @@ Group calls. Types: `meet/MeetTypes.js` (what is shown), `meet/MeetRequests.js` 
 ## Course
 
 1. `meet.create` makes a meeting; the answer has its `invite`. `meet.preview` shows a meeting before joining.
-2. `meet.join` answers `in`, `waiting`, or why not. While waiting, `admitted` or `refused` arrives as an event.
+2. `meet.join` and `meet.resume` answer `in`, `waiting`, or why not. `elsewhere` means that the meeting runs on
+   the gateway behind the other address: offer to go there and join with the same invite or id. While waiting, `admitted` or `refused` arrives as an event.
 3. Open the media sockets at once with `media.keys`; the keys last one minute and work once.
 4. Listen for `meet.event` before joining. Keep events that arrive before the answer, then use those above its `sequence`.
    They carry changes. `meeting` replaces the whole view, so there is nothing to merge.

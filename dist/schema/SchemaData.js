@@ -27727,6 +27727,22 @@ export const schema = {
             required: ['event', 'meetingId', 'sequence'],
             type: 'object',
         },
+        MeetFormer: {
+            description: 'Somebody who was in and is out now. Only the host sees them.',
+            properties: {
+                name: {
+                    type: 'string',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                picture: {
+                    type: 'string',
+                },
+            },
+            required: ['name', 'participantId'],
+            type: 'object',
+        },
         MeetHandParams: {
             description: "Raises or lowers the caller's hand, or lowers somebody else's as the host.",
             properties: {
@@ -28322,8 +28338,8 @@ export const schema = {
             additionalProperties: false,
         },
         MeetRefusal: {
-            description: 'Why somebody cannot come in.',
-            enum: ['ended', 'full', 'locked', 'refused', 'removed'],
+            description: 'Why somebody cannot come in. `elsewhere`: the meeting runs on another gateway, so join it at the other\naddress with the same invite or id.',
+            enum: ['elsewhere', 'ended', 'full', 'locked', 'refused', 'removed'],
             type: 'string',
         },
         MeetRefused: {
@@ -28627,6 +28643,13 @@ export const schema = {
                 endedAt: {
                     type: 'number',
                 },
+                former: {
+                    description: 'Who came in last and is out now, the latest first, at most {@link MEET_LIMITS.former}.\n`meet.remove` shuts them out, so that the invite does not bring them back.',
+                    items: {
+                        $ref: '#/definitions/MeetFormer',
+                    },
+                    type: 'array',
+                },
                 invite: {
                     type: 'string',
                 },
@@ -28657,7 +28680,7 @@ export const schema = {
                     type: 'string',
                 },
                 waiting: {
-                    description: 'Only the host gets these two. An absent invite was revoked.',
+                    description: 'Only the host gets these three. An absent invite was revoked.',
                     items: {
                         $ref: '#/definitions/MeetWaiting',
                     },
