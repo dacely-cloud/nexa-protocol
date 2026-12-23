@@ -21230,11 +21230,12 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 One chunk of captured call audio.
 
-| Field    | Required | Type     | Description                                                                                  |
-| -------- | -------- | -------- | -------------------------------------------------------------------------------------------- |
-| `callId` | Yes      | `string` |                                                                                              |
-| `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same |
-| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                           |
+| Field    | Required | Type     | Description                                                                                      |
+| -------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `aside`  | No       | `string` | Up to four seconds from the same microphone but without echo cancelling, in the same format: one |
+| `callId` | Yes      | `string` |                                                                                                  |
+| `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same     |
+| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                               |
 
 ## VoiceCallDeleteParams
 
@@ -22223,12 +22224,13 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 A started voice call.
 
-| Field        | Required | Type     | Description                                                                                |
-| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------ |
-| `callId`     | Yes      | `string` |                                                                                            |
-| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.        |
-| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`. |
-| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.          |
+| Field        | Required | Type     | Description                                                                                 |
+| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
+| `aside`      | No       | `true`   | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. |
+| `callId`     | Yes      | `string` |                                                                                             |
+| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.         |
+| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.  |
+| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.           |
 
 ## VoiceStateEvent
 
