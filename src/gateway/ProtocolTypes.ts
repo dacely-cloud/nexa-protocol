@@ -448,6 +448,7 @@ import type {
     MeetParams,
     MeetParticipantParams,
     MeetPreviewParams,
+    MeetLeaveParams,
     MeetResumeParams,
     MeetShowParams,
     MeetSilenceParams,
@@ -1713,7 +1714,7 @@ export interface GatewayMethods {
     readonly 'meet.preview': { readonly params: MeetPreviewParams; readonly result: MeetPreview };
     readonly 'meet.join': { readonly params: MeetJoinParams; readonly result: MeetJoinResult };
     readonly 'meet.resume': { readonly params: MeetResumeParams; readonly result: MeetJoinResult };
-    readonly 'meet.leave': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.leave': { readonly params: MeetLeaveParams; readonly result: OkResult };
     readonly 'meet.update': { readonly params: MeetUpdateParams; readonly result: OkResult };
     readonly 'meet.end': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'meet.delete': { readonly params: MeetParams; readonly result: OkResult };

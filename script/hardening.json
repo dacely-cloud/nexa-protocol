@@ -62,6 +62,11 @@
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },
             "properties/seat": { "minLength": 43, "maxLength": 43, "pattern": "^[A-Za-z0-9_-]+$" }
         },
+        "MeetLeaveParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/seat": { "minLength": 43, "maxLength": 43, "pattern": "^[A-Za-z0-9_-]+$" }
+        },
         "MeetParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 }

@@ -22394,7 +22394,7 @@ export const schema: Schema = {
                 'meet.leave': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/MeetParams',
+                            $ref: '#/definitions/MeetLeaveParams',
                         },
                         result: {
                             $ref: '#/definitions/OkResult',
@@ -28835,6 +28835,27 @@ export const schema: Schema = {
                 },
             ],
             description: 'The outcome of joining or returning.',
+        },
+        MeetLeaveParams: {
+            description: 'Leaving on purpose.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                seat: {
+                    description:
+                        'The seat that `meet.join` gave to this window. It also counts after a lost connection.',
+                    type: 'string',
+                    minLength: 43,
+                    maxLength: 43,
+                    pattern: '^[A-Za-z0-9_-]+$',
+                },
+            },
+            required: ['meetingId', 'seat'],
+            type: 'object',
+            additionalProperties: false,
         },
         MeetLeftEvent: {
             description: 'The caller is no longer in the meeting.',

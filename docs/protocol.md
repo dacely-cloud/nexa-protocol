@@ -12651,10 +12651,10 @@ Every gateway method with its params and result; the method name is the key.
 
 **meet.leave**
 
-| Field    | Required | Type                                 | Description |
-| -------- | -------- | ------------------------------------ | ----------- |
-| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
-| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+| Field    | Required | Type                                           | Description |
+| -------- | -------- | ---------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetLeaveParams](protocol.md#meetleaveparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)               |             |
 
 **meet.list**
 
@@ -16079,6 +16079,17 @@ Variant 3: [MeetRefused](protocol.md#meetrefused)
 | Field   | Required | Type                                   | Description |
 | ------- | -------- | -------------------------------------- | ----------- |
 | `state` | Yes      | [MeetRefusal](protocol.md#meetrefusal) |             |
+
+## MeetLeaveParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Leaving on purpose.
+
+| Field       | Required | Type     | Description                                                                            |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------------- |
+| `meetingId` | Yes      | `string` |                                                                                        |
+| `seat`      | Yes      | `string` | The seat that `meet.join` gave to this window. It also counts after a lost connection. |
 
 ## MeetLeftEvent
 

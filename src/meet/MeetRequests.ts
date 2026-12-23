@@ -100,6 +100,13 @@ export interface MeetRefused {
 /** The outcome of joining or returning. */
 export type MeetJoinResult = MeetAdmitted | MeetHeld | MeetRefused;
 
+/** Leaving on purpose. */
+export interface MeetLeaveParams {
+    readonly meetingId: string;
+    /** The seat that `meet.join` gave to this window. It also counts after a lost connection. */
+    readonly seat: string;
+}
+
 /**
  * Takes the place back on a new gateway connection, or asks for a fresh media token.
  *

@@ -4740,15 +4740,17 @@ import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js'
 
 const params: ParamsOf<typeof Method.MeetLeave> = {
     meetingId: 'YOUR_MEETINGID',
+    seat: 'YOUR_SEAT',
 };
 const result: ResultOf<typeof Method.MeetLeave> = await client.call(Method.MeetLeave, params);
 ```
 
-Parameters: [MeetParams](protocol.md#meetparams).
+Parameters: [MeetLeaveParams](protocol.md#meetleaveparams).
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `meetingId` | Yes      | `string` |             |
+| Field       | Required | Type     | Description                                                                            |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------------- |
+| `meetingId` | Yes      | `string` |                                                                                        |
+| `seat`      | Yes      | `string` | The seat that `meet.join` gave to this window. It also counts after a lost connection. |
 
 Result: [OkResult](protocol.md#okresult).
 
