@@ -34788,7 +34788,7 @@ export const schema: Schema = {
         },
         RobloxPreviewAssetType: {
             description: 'Automatic requests can only retrieve passive dependencies.',
-            enum: [1, 13, 24, 3, 4, 63],
+            enum: [1, 13, 24, 3, 4, 63, 75],
             type: 'number',
         },
         RobloxPreviewImportResult: {
@@ -34816,7 +34816,7 @@ export const schema: Schema = {
         RobloxPreviewImportType: {
             description:
                 'A separate, user-selected dependency can also be a model containing scripts.',
-            enum: [1, 10, 13, 24, 3, 4, 63],
+            enum: [1, 10, 13, 24, 3, 4, 63, 75],
             type: 'number',
         },
         SafeguardFallback: {

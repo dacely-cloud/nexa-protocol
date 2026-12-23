@@ -12,6 +12,11 @@ export const RobloxPreviewAssetType = {
      * settings and the IDs of its colour, normal, metalness and roughness maps.
      */
     TexturePack: 63,
+    /**
+     * Which faces of a body or garment mesh layered clothing covers. The gateway returns a model
+     * rebuilt from the two data fields of its only instance, a HiddenSurfaceRemovalAsset.
+     */
+    HiddenSurfaceRemoval: 75,
 } as const;
 
 export type RobloxPreviewAssetType =
