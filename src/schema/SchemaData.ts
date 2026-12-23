@@ -37366,6 +37366,11 @@ export const schema: Schema = {
         VoiceAudioParams: {
             description: 'One chunk of captured call audio.',
             properties: {
+                aside: {
+                    description:
+                        'Up to three seconds in which somebody seems to have spoken over music, from the same microphone\nbut without echo cancelling, in the same format. The call only looks for a wish to stop in it,\nwhen `pcm` had none, because echo cancelling damages a voice over music. Only for a gateway\nwhose answer to the start named `aside`.',
+                    type: 'string',
+                },
                 callId: {
                     type: 'string',
                 },
@@ -39033,6 +39038,12 @@ export const schema: Schema = {
         VoiceStarted: {
             description: 'A started voice call.',
             properties: {
+                aside: {
+                    const: true,
+                    description:
+                        'The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`.',
+                    type: 'boolean',
+                },
                 callId: {
                     type: 'string',
                 },

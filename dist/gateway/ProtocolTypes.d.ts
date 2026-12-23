@@ -1851,6 +1851,8 @@ export interface VoiceStarted {
     readonly frameBytes: number;
     /** The gateway takes `output` in the view. Sent only to a client whose actions name `output`. */
     readonly output?: true;
+    /** The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. */
+    readonly aside?: true;
 }
 /** One chunk of captured call audio. */
 export interface VoiceAudioParams {
@@ -1863,6 +1865,13 @@ export interface VoiceAudioParams {
      * in the microphone is nobody speaking. Absent while no music plays.
      */
     readonly music?: string;
+    /**
+     * Up to three seconds in which somebody seems to have spoken over music, from the same microphone
+     * but without echo cancelling, in the same format. The call only looks for a wish to stop in it,
+     * when `pcm` had none, because echo cancelling damages a voice over music. Only for a gateway
+     * whose answer to the start named `aside`.
+     */
+    readonly aside?: string;
 }
 /** Ends a voice call. */
 export interface VoiceStopParams {
