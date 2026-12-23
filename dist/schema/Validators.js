@@ -1537,6 +1537,22 @@ export function meetListParams(value) {
 export function meetListResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.list/properties/result', value);
 }
+/** Validates the params of `meet.nexa.clear`. */
+export function meetNexaClearParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.clear/properties/params', value);
+}
+/** Validates the result of `meet.nexa.clear`. */
+export function meetNexaClearResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.clear/properties/result', value);
+}
+/** Validates the params of `meet.nexa.hush`. */
+export function meetNexaHushParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.hush/properties/params', value);
+}
+/** Validates the result of `meet.nexa.hush`. */
+export function meetNexaHushResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.hush/properties/result', value);
+}
 /** Validates the params of `meet.nexa.remove`. */
 export function meetNexaRemoveParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.remove/properties/params', value);
@@ -1553,13 +1569,13 @@ export function meetNexaSetParams(value) {
 export function meetNexaSetResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.set/properties/result', value);
 }
-/** Validates the params of `meet.nexa.trust`. */
-export function meetNexaTrustParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/params', value);
+/** Validates the params of `meet.nexa.tile`. */
+export function meetNexaTileParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/params', value);
 }
-/** Validates the result of `meet.nexa.trust`. */
-export function meetNexaTrustResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/result', value);
+/** Validates the result of `meet.nexa.tile`. */
+export function meetNexaTileResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/result', value);
 }
 /** Validates the params of `meet.preview`. */
 export function meetPreviewParams(value) {
@@ -2240,6 +2256,14 @@ export function voiceCallsReadParams(value) {
 /** Validates the result of `voice.calls.read`. */
 export function voiceCallsReadResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.calls.read/properties/result', value);
+}
+/** Validates the params of `voice.companion.confirm`. */
+export function voiceCompanionConfirmParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.confirm/properties/params', value);
+}
+/** Validates the result of `voice.companion.confirm`. */
+export function voiceCompanionConfirmResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/voice.companion.confirm/properties/result', value);
 }
 /** Validates the params of `voice.companion.interrupt`. */
 export function voiceCompanionInterruptParams(value) {

@@ -347,12 +347,16 @@ export var Method;
     Method["MeetLeave"] = "meet.leave";
     /** Calls `meet.list`. */
     Method["MeetList"] = "meet.list";
+    /** Calls `meet.nexa.clear`. */
+    Method["MeetNexaClear"] = "meet.nexa.clear";
+    /** Calls `meet.nexa.hush`. */
+    Method["MeetNexaHush"] = "meet.nexa.hush";
     /** Calls `meet.nexa.remove`. */
     Method["MeetNexaRemove"] = "meet.nexa.remove";
     /** Calls `meet.nexa.set`. */
     Method["MeetNexaSet"] = "meet.nexa.set";
-    /** Calls `meet.nexa.trust`. */
-    Method["MeetNexaTrust"] = "meet.nexa.trust";
+    /** Calls `meet.nexa.tile`. */
+    Method["MeetNexaTile"] = "meet.nexa.tile";
     /** Calls `meet.preview`. */
     Method["MeetPreview"] = "meet.preview";
     /** Calls `meet.refuse`. */
@@ -523,6 +527,8 @@ export var Method;
     Method["VoiceCallsList"] = "voice.calls.list";
     /** Calls `voice.calls.read`. */
     Method["VoiceCallsRead"] = "voice.calls.read";
+    /** Calls `voice.companion.confirm`. */
+    Method["VoiceCompanionConfirm"] = "voice.companion.confirm";
     /** Calls `voice.companion.interrupt`. */
     Method["VoiceCompanionInterrupt"] = "voice.companion.interrupt";
     /** Calls `voice.companion.queue`. */

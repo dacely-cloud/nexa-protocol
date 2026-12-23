@@ -11246,9 +11246,11 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.join`                           | Yes      | Object (fields below) |                                                                                                        |
 | `meet.leave`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.list`                           | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.clear`                     | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.hush`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.remove`                    | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.set`                       | Yes      | Object (fields below) |                                                                                                        |
-| `meet.nexa.trust`                     | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.tile`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.preview`                        | Yes      | Object (fields below) |                                                                                                        |
 | `meet.refuse`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.remove`                         | Yes      | Object (fields below) |                                                                                                        |
@@ -11334,6 +11336,7 @@ Every gateway method with its params and result; the method name is the key.
 | `voice.calls.export`                  | Yes      | Object (fields below) |                                                                                                        |
 | `voice.calls.list`                    | Yes      | Object (fields below) |                                                                                                        |
 | `voice.calls.read`                    | Yes      | Object (fields below) |                                                                                                        |
+| `voice.companion.confirm`             | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.interrupt`           | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.queue`               | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.result`              | Yes      | Object (fields below) |                                                                                                        |
@@ -12659,6 +12662,20 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MeetListParams](protocol.md#meetlistparams) |             |
 | `result` | Yes      | [MeetListResult](protocol.md#meetlistresult) |             |
 
+**meet.nexa.clear**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.nexa.hush**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
 **meet.nexa.remove**
 
 | Field    | Required | Type                                 | Description |
@@ -12673,12 +12690,12 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MeetNexaParams](protocol.md#meetnexaparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)             |             |
 
-**meet.nexa.trust**
+**meet.nexa.tile**
 
-| Field    | Required | Type                                                   | Description |
-| -------- | -------- | ------------------------------------------------------ | ----------- |
-| `params` | Yes      | [MeetNexaTrustParams](protocol.md#meetnexatrustparams) |             |
-| `result` | Yes      | [OkResult](protocol.md#okresult)                       |             |
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetTileParams](protocol.md#meettileparams) |             |
+| `result` | Yes      | [MeetTileFile](protocol.md#meettilefile)     |             |
 
 **meet.preview**
 
@@ -13274,6 +13291,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------------ | ----------- |
 | `params` | Yes      | [VoiceCallReadParams](protocol.md#voicecallreadparams) |             |
 | `result` | Yes      | [VoiceCallReadResult](protocol.md#voicecallreadresult) |             |
+
+**voice.companion.confirm**
+
+| Field    | Required | Type                                                                   | Description |
+| -------- | -------- | ---------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceCompanionConfirmParams](protocol.md#voicecompanionconfirmparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                                       |             |
 
 **voice.companion.interrupt**
 
@@ -16144,16 +16168,16 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 Nexa in a meeting, as everybody sees it, also who joins later.
 
-| Field           | Required | Type                                             | Description                                                                         |
-| --------------- | -------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                     |
-| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person changes who may use it. |
-| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.             |
-| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                     |
-| `participantId` | Yes      | `string`                                         |                                                                                     |
-| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                                 |
-| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                          |
-| `trusted`       | Yes      | Array of `string`                                | Participants besides the inviter who may let Nexa act in the inviter's account.     |
+| Field           | Required | Type                                             | Description                                                                      |
+| --------------- | -------- | ------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                  |
+| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person lets Nexa act in it. |
+| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.          |
+| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                  |
+| `participantId` | Yes      | `string`                                         |                                                                                  |
+| `tile`          | No       | [MeetTile](protocol.md#meettile)                 | What Nexa shows to everybody now.                                                |
+| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                              |
+| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                       |
 
 ## MeetNexaActivity
 
@@ -16193,17 +16217,6 @@ Brings Nexa in, or changes its mode. Host only.
 | ----------- | -------- | ---------------------------------------- | ----------- |
 | `meetingId` | Yes      | `string`                                 |             |
 | `mode`      | Yes      | [MeetNexaMode](protocol.md#meetnexamode) |             |
-
-## MeetNexaTrustParams
-
-Module: `nexa-protocol/meet/MeetRequests.js`.
-
-Everybody besides the inviter who may let Nexa act in the inviter's account. Inviter only.
-
-| Field            | Required | Type              | Description |
-| ---------------- | -------- | ----------------- | ----------- |
-| `meetingId`      | Yes      | `string`          |             |
-| `participantIds` | Yes      | Array of `string` |             |
 
 ## MeetPageParams
 
@@ -16263,6 +16276,21 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 Who may do something in a meeting. The host always may.
 
 Type: `"everyone"` / `"host"`.
+
+## MeetPictureTile
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+A picture that Nexa shows to everybody.
+
+| Field        | Required | Type        | Description                                                                        |
+| ------------ | -------- | ----------- | ---------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `number`    |                                                                                    |
+| `filename`   | Yes      | `string`    |                                                                                    |
+| `id`         | Yes      | `string`    | Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it. |
+| `kind`       | Yes      | `"picture"` |                                                                                    |
+| `mimeType`   | Yes      | `string`    |                                                                                    |
+| `title`      | Yes      | `string`    |                                                                                    |
 
 ## MeetPreview
 
@@ -16397,6 +16425,57 @@ What a participant can send. `screen` includes the sound of the share.
 
 Type: `"camera"` / `"microphone"` / `"screen"`.
 
+## MeetTile
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What Nexa shows to everybody in the meeting.
+
+Variant 1: [MeetPictureTile](protocol.md#meetpicturetile)
+
+| Field        | Required | Type        | Description                                                                        |
+| ------------ | -------- | ----------- | ---------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `number`    |                                                                                    |
+| `filename`   | Yes      | `string`    |                                                                                    |
+| `id`         | Yes      | `string`    | Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it. |
+| `kind`       | Yes      | `"picture"` |                                                                                    |
+| `mimeType`   | Yes      | `string`    |                                                                                    |
+| `title`      | Yes      | `string`    |                                                                                    |
+
+Variant 2: [MeetYouTubeTile](protocol.md#meetyoutubetile)
+
+| Field      | Required | Type        | Description                           |
+| ---------- | -------- | ----------- | ------------------------------------- |
+| `at`       | Yes      | `number`    | Epoch milliseconds.                   |
+| `id`       | Yes      | `string`    |                                       |
+| `kind`     | Yes      | `"youtube"` |                                       |
+| `playing`  | Yes      | `boolean`   |                                       |
+| `position` | Yes      | `number`    | Seconds into the video at {@link at}. |
+| `title`    | Yes      | `string`    |                                       |
+| `videoId`  | Yes      | `string`    |                                       |
+
+## MeetTileFile
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Where the bytes of a tile are for a short time.
+
+| Field       | Required | Type     | Description                                                                      |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------- |
+| `expiresAt` | Yes      | `number` | Epoch milliseconds.                                                              |
+| `path`      | Yes      | `string` | A path on this gateway that needs no other proof. Keep it out of logs and links. |
+
+## MeetTileParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The picture of a tile that is shown now. Anybody in the meeting.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `id`        | Yes      | `string` |             |
+| `meetingId` | Yes      | `string` |             |
+
 ## MeetTranscriptDeletedEvent
 
 Module: `nexa-protocol/meet/MeetEvents.js`.
@@ -16491,6 +16570,22 @@ People who wait. Host only.
 | ---------------- | -------- | ----------------- | ----------- |
 | `meetingId`      | Yes      | `string`          |             |
 | `participantIds` | Yes      | Array of `string` |             |
+
+## MeetYouTubeTile
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+A video or song that each client plays in YouTube's own player, at the same place.
+
+| Field      | Required | Type        | Description                           |
+| ---------- | -------- | ----------- | ------------------------------------- |
+| `at`       | Yes      | `number`    | Epoch milliseconds.                   |
+| `id`       | Yes      | `string`    |                                       |
+| `kind`     | Yes      | `"youtube"` |                                       |
+| `playing`  | Yes      | `boolean`   |                                       |
+| `position` | Yes      | `number`    | Seconds into the video at {@link at}. |
+| `title`    | Yes      | `string`    |                                       |
+| `videoId`  | Yes      | `string`    |                                       |
 
 ## MessageRole
 
@@ -21225,35 +21320,50 @@ Variant 6: [VoiceWaitingEvent](protocol.md#voicewaitingevent)
 | `kind`           | Yes      | `"waiting"`                              |                                           |
 | `waiting`        | No       | [VoiceWaiting](protocol.md#voicewaiting) | Absent once nothing waits there any more. |
 
-Variant 7: [VoiceInterimEvent](protocol.md#voiceinterimevent)
+Variant 7: [VoiceConfirmEvent](protocol.md#voiceconfirmevent)
+
+| Field          | Required | Type                                               | Description |
+| -------------- | -------- | -------------------------------------------------- | ----------- |
+| `confirmation` | Yes      | [VoiceConfirmation](protocol.md#voiceconfirmation) |             |
+| `kind`         | Yes      | `"confirm"`                                        |             |
+
+Variant 8: [VoiceConfirmedEvent](protocol.md#voiceconfirmedevent)
+
+| Field            | Required | Type                                       | Description                                                                             |
+| ---------------- | -------- | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `confirmationId` | Yes      | `string`                                   |                                                                                         |
+| `kind`           | Yes      | `"confirmed"`                              |                                                                                         |
+| `outcome`        | Yes      | `"approved"` / `"refused"` / `"withdrawn"` | `withdrawn`: nobody answered in time, or the action is not wanted any more. It is a no. |
+
+Variant 9: [VoiceInterimEvent](protocol.md#voiceinterimevent)
 
 | Field  | Required | Type        | Description |
 | ------ | -------- | ----------- | ----------- |
 | `kind` | Yes      | `"interim"` |             |
 | `text` | Yes      | `string`    |             |
 
-Variant 8: Object (fields below)
+Variant 10: Object (fields below)
 
 | Field  | Required | Type      | Description |
 | ------ | -------- | --------- | ----------- |
 | `kind` | Yes      | `"heard"` |             |
 | `text` | Yes      | `string`  |             |
 
-Variant 9: Object (fields below)
+Variant 11: Object (fields below)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `kind` | Yes      | `"said"` |             |
 | `text` | Yes      | `string` |             |
 
-Variant 10: Object (fields below)
+Variant 12: Object (fields below)
 
 | Field  | Required | Type       | Description |
 | ------ | -------- | ---------- | ----------- |
 | `kind` | Yes      | `"status"` |             |
 | `text` | Yes      | `string`   |             |
 
-Variant 11: Object (fields below)
+Variant 13: Object (fields below)
 
 | Field     | Required | Type      | Description |
 | --------- | -------- | --------- | ----------- |
@@ -21437,6 +21547,18 @@ Closes the open side panel.
 | ------ | -------- | --------------- | ----------- |
 | `kind` | Yes      | `"close-panel"` |             |
 
+## VoiceCompanionConfirmParams
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+The person's own press on a {@link VoiceConfirmation}.
+
+| Field            | Required | Type      | Description |
+| ---------------- | -------- | --------- | ----------- |
+| `approved`       | Yes      | `boolean` |             |
+| `callId`         | Yes      | `string`  |             |
+| `confirmationId` | Yes      | `string`  |             |
+
 ## VoiceCompanionForm
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -21515,13 +21637,14 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 Opens a voice companion call.
 
-| Field            | Required | Type                                                 | Description                                                                             |
-| ---------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts. |
-| `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                         |
-| `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                |
-| `timeZone`       | No       | `string`                                             | The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday".     |
-| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                         |
+| Field            | Required | Type                                                 | Description                                                                                       |
+| ---------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts.           |
+| `meetingId`      | No       | `string`                                             | Attaches to the companion that the caller invited into this meeting, instead of opening a call of |
+| `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                                   |
+| `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                          |
+| `timeZone`       | No       | `string`                                             | The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday".               |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                                   |
 
 ## VoiceCompanionState
 
@@ -21573,6 +21696,57 @@ Reports a changed page, open chat, mode or microphone. The call continues.
 | `muted`          | No       | `boolean`                                            | Whether the microphone is muted. Omitted leaves it unchanged.                                      |
 | `silent`         | No       | `boolean`                                            | Whether the user is being told that the microphone delivers no sound. Omitted leaves it unchanged. |
 | `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                                    |
+
+## VoiceConfirmEvent
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Asks before something is sent, deleted, bought or changed outside. The client answers with
+
+| Field          | Required | Type                                               | Description |
+| -------------- | -------- | -------------------------------------------------- | ----------- |
+| `confirmation` | Yes      | [VoiceConfirmation](protocol.md#voiceconfirmation) |             |
+| `kind`         | Yes      | `"confirm"`                                        |             |
+
+## VoiceConfirmation
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+Something that the companion wants to do outside a meeting, and that waits for the inviter's press.
+
+| Field            | Required | Type                                                                  | Description                                                          |
+| ---------------- | -------- | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `confirmationId` | Yes      | `string`                                                              |                                                                      |
+| `conversationId` | No       | `string`                                                              | The chat whose work wants to do it, when it is one of the caller's.  |
+| `destructive`    | Yes      | `boolean`                                                             | Whether something is lost that cannot be brought back.               |
+| `expiresAt`      | Yes      | `number`                                                              | Epoch milliseconds. Without an answer until then it is a no.         |
+| `requestedAt`    | Yes      | `number`                                                              | Epoch milliseconds.                                                  |
+| `summary`        | Yes      | `string`                                                              | What it does, in one line. The {@link values} decide, not this line. |
+| `tool`           | Yes      | `string`                                                              | The tool that carries it out.                                        |
+| `values`         | Yes      | Array of [VoiceConfirmationValue](protocol.md#voiceconfirmationvalue) | Everything that the action is given.                                 |
+
+## VoiceConfirmationValue
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+One value of an action, as it will be carried out.
+
+| Field   | Required | Type     | Description                                                                                       |
+| ------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `name`  | Yes      | `string` | Where it stands in the action, such as `to`, `items[0].amount` or `body`.                         |
+| `value` | Yes      | `string` | The complete value, never shortened. Characters that cannot be seen or that turn the direction of |
+
+## VoiceConfirmedEvent
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+A {@link VoiceConfirmEvent} is over. Take the question away.
+
+| Field            | Required | Type                                       | Description                                                                             |
+| ---------------- | -------- | ------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `confirmationId` | Yes      | `string`                                   |                                                                                         |
+| `kind`           | Yes      | `"confirmed"`                              |                                                                                         |
+| `outcome`        | Yes      | `"approved"` / `"refused"` / `"withdrawn"` | `withdrawn`: nobody answered in time, or the action is not wanted any more. It is a no. |
 
 ## VoiceDraftAction
 

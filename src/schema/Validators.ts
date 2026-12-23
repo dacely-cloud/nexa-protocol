@@ -3017,6 +3017,38 @@ export function meetListResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `meet.nexa.clear`. */
+export function meetNexaClearParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.clear/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.clear`. */
+export function meetNexaClearResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.clear/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.nexa.hush`. */
+export function meetNexaHushParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.hush/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.hush`. */
+export function meetNexaHushResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.hush/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `meet.nexa.remove`. */
 export function meetNexaRemoveParams(value: unknown): boolean {
     return validator.validate(
@@ -3049,18 +3081,18 @@ export function meetNexaSetResult(value: unknown): boolean {
     );
 }
 
-/** Validates the params of `meet.nexa.trust`. */
-export function meetNexaTrustParams(value: unknown): boolean {
+/** Validates the params of `meet.nexa.tile`. */
+export function meetNexaTileParams(value: unknown): boolean {
     return validator.validate(
-        '#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/params',
+        '#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/params',
         value,
     );
 }
 
-/** Validates the result of `meet.nexa.trust`. */
-export function meetNexaTrustResult(value: unknown): boolean {
+/** Validates the result of `meet.nexa.tile`. */
+export function meetNexaTileResult(value: unknown): boolean {
     return validator.validate(
-        '#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/result',
+        '#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/result',
         value,
     );
 }
@@ -4421,6 +4453,22 @@ export function voiceCallsReadParams(value: unknown): boolean {
 export function voiceCallsReadResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/voice.calls.read/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.companion.confirm`. */
+export function voiceCompanionConfirmParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.confirm/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.companion.confirm`. */
+export function voiceCompanionConfirmResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.companion.confirm/properties/result',
         value,
     );
 }

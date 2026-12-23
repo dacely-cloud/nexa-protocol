@@ -27,6 +27,8 @@ export interface VoiceCompanionView {
      * A client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or
      * `waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that
      * can tell about its sound names `output`, and sends {@link output} once the gateway takes it.
+     * One that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is
+     * a no.
      */
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
@@ -169,6 +171,14 @@ export interface VoiceCompanionStartParams {
     readonly muted?: boolean;
     /** The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday". */
     readonly timeZone?: string;
+    /**
+     * Attaches to the companion that the caller invited into this meeting, instead of opening a call of
+     * its own. The caller has to be in the meeting on this connection.
+     *
+     * @remarks The meeting carries microphones and speech, so the client sends and plays none. Stopping
+     * or losing this call leaves the companion in the meeting. Start again after a reconnect.
+     */
+    readonly meetingId?: string;
 }
 /** Reports a changed page, open chat, mode or microphone. The call continues. */
 export interface VoiceCompanionViewParams {
@@ -196,6 +206,17 @@ export interface VoiceCompanionInterruptParams {
     readonly playedMs?: number;
     /** The `id` of the interruption this position belongs to. */
     readonly interruptionId?: string;
+}
+/**
+ * The person's own press on a {@link VoiceConfirmation}.
+ *
+ * @remarks Only the connection that was asked can answer, and only once. One that is over answers with
+ * the error `not-found`.
+ */
+export interface VoiceCompanionConfirmParams {
+    readonly callId: string;
+    readonly confirmationId: string;
+    readonly approved: boolean;
 }
 /** Outcome of one {@link VoiceActionEvent}. */
 export interface VoiceCompanionResultParams {
@@ -528,4 +549,55 @@ export interface VoiceWaitingEvent {
     readonly conversationId: string;
     /** Absent once nothing waits there any more. */
     readonly waiting?: VoiceWaiting;
+}
+/** One value of an action, as it will be carried out. */
+export interface VoiceConfirmationValue {
+    /** Where it stands in the action, such as `to`, `items[0].amount` or `body`. */
+    readonly name: string;
+    /**
+     * The complete value, never shortened. Characters that cannot be seen or that turn the direction of
+     * writing are written as `\u{202e}`. Show it as plain text.
+     */
+    readonly value: string;
+}
+/**
+ * Something that the companion wants to do outside a meeting, and that waits for the inviter's press.
+ *
+ * @remarks The press counts for exactly these values and once. If anything changes, the gateway asks
+ * again under a new id. Spoken words never count.
+ */
+export interface VoiceConfirmation {
+    readonly confirmationId: string;
+    /** The tool that carries it out. */
+    readonly tool: string;
+    /** What it does, in one line. The {@link values} decide, not this line. */
+    readonly summary: string;
+    /** Everything that the action is given. */
+    readonly values: readonly VoiceConfirmationValue[];
+    /** Whether something is lost that cannot be brought back. */
+    readonly destructive: boolean;
+    /** The chat whose work wants to do it, when it is one of the caller's. */
+    readonly conversationId?: string;
+    /** Epoch milliseconds. */
+    readonly requestedAt: number;
+    /** Epoch milliseconds. Without an answer until then it is a no. */
+    readonly expiresAt: number;
+}
+/**
+ * Asks before something is sent, deleted, bought or changed outside. The client answers with
+ * `voice.companion.confirm`.
+ *
+ * @remarks When the call ends or its connection is lost, every open one is a no, and none is asked again
+ * after a return.
+ */
+export interface VoiceConfirmEvent {
+    readonly kind: 'confirm';
+    readonly confirmation: VoiceConfirmation;
+}
+/** A {@link VoiceConfirmEvent} is over. Take the question away. */
+export interface VoiceConfirmedEvent {
+    readonly kind: 'confirmed';
+    readonly confirmationId: string;
+    /** `withdrawn`: nobody answered in time, or the action is not wanted any more. It is a no. */
+    readonly outcome: 'approved' | 'refused' | 'withdrawn';
 }

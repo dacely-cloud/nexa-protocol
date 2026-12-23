@@ -789,6 +789,14 @@ export declare function meetLeaveResult(value: unknown): boolean;
 export declare function meetListParams(value: unknown): boolean;
 /** Validates the result of `meet.list`. */
 export declare function meetListResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.clear`. */
+export declare function meetNexaClearParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.clear`. */
+export declare function meetNexaClearResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.hush`. */
+export declare function meetNexaHushParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.hush`. */
+export declare function meetNexaHushResult(value: unknown): boolean;
 /** Validates the params of `meet.nexa.remove`. */
 export declare function meetNexaRemoveParams(value: unknown): boolean;
 /** Validates the result of `meet.nexa.remove`. */
@@ -797,10 +805,10 @@ export declare function meetNexaRemoveResult(value: unknown): boolean;
 export declare function meetNexaSetParams(value: unknown): boolean;
 /** Validates the result of `meet.nexa.set`. */
 export declare function meetNexaSetResult(value: unknown): boolean;
-/** Validates the params of `meet.nexa.trust`. */
-export declare function meetNexaTrustParams(value: unknown): boolean;
-/** Validates the result of `meet.nexa.trust`. */
-export declare function meetNexaTrustResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.tile`. */
+export declare function meetNexaTileParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.tile`. */
+export declare function meetNexaTileResult(value: unknown): boolean;
 /** Validates the params of `meet.preview`. */
 export declare function meetPreviewParams(value: unknown): boolean;
 /** Validates the result of `meet.preview`. */
@@ -1141,6 +1149,10 @@ export declare function voiceCallsListResult(value: unknown): boolean;
 export declare function voiceCallsReadParams(value: unknown): boolean;
 /** Validates the result of `voice.calls.read`. */
 export declare function voiceCallsReadResult(value: unknown): boolean;
+/** Validates the params of `voice.companion.confirm`. */
+export declare function voiceCompanionConfirmParams(value: unknown): boolean;
+/** Validates the result of `voice.companion.confirm`. */
+export declare function voiceCompanionConfirmResult(value: unknown): boolean;
 /** Validates the params of `voice.companion.interrupt`. */
 export declare function voiceCompanionInterruptParams(value: unknown): boolean;
 /** Validates the result of `voice.companion.interrupt`. */

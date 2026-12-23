@@ -22415,6 +22415,30 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.nexa.clear': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.nexa.hush': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'meet.nexa.remove': {
                     properties: {
                         params: {
@@ -22439,13 +22463,13 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'meet.nexa.trust': {
+                'meet.nexa.tile': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/MeetNexaTrustParams',
+                            $ref: '#/definitions/MeetTileParams',
                         },
                         result: {
-                            $ref: '#/definitions/OkResult',
+                            $ref: '#/definitions/MeetTileFile',
                         },
                     },
                     required: ['params', 'result'],
@@ -23539,6 +23563,18 @@ export const schema: Schema = {
                         },
                         result: {
                             $ref: '#/definitions/VoiceCallReadResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.companion.confirm': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceCompanionConfirmParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
                         },
                     },
                     required: ['params', 'result'],
@@ -24682,9 +24718,11 @@ export const schema: Schema = {
                 'meet.join',
                 'meet.leave',
                 'meet.list',
+                'meet.nexa.clear',
+                'meet.nexa.hush',
                 'meet.nexa.remove',
                 'meet.nexa.set',
-                'meet.nexa.trust',
+                'meet.nexa.tile',
                 'meet.preview',
                 'meet.refuse',
                 'meet.remove',
@@ -24770,6 +24808,7 @@ export const schema: Schema = {
                 'voice.calls.export',
                 'voice.calls.list',
                 'voice.calls.read',
+                'voice.companion.confirm',
                 'voice.companion.interrupt',
                 'voice.companion.queue',
                 'voice.companion.result',
@@ -28949,7 +28988,7 @@ export const schema: Schema = {
                 },
                 invitedBy: {
                     description:
-                        'Whose account Nexa works in and pays from. Only this person changes who may use it.',
+                        'Whose account Nexa works in and pays from. Only this person lets Nexa act in it.',
                     type: 'string',
                 },
                 listening: {
@@ -28963,6 +29002,10 @@ export const schema: Schema = {
                 participantId: {
                     type: 'string',
                 },
+                tile: {
+                    $ref: '#/definitions/MeetTile',
+                    description: 'What Nexa shows to everybody now.',
+                },
                 transcribing: {
                     description: 'Whether words are written down now.',
                     type: 'boolean',
@@ -28970,14 +29013,6 @@ export const schema: Schema = {
                 trouble: {
                     description: 'Nexa could not go on, in words for people.',
                     type: 'string',
-                },
-                trusted: {
-                    description:
-                        "Participants besides the inviter who may let Nexa act in the inviter's account.",
-                    items: {
-                        type: 'string',
-                    },
-                    type: 'array',
                 },
             },
             required: [
@@ -28987,7 +29022,6 @@ export const schema: Schema = {
                 'mode',
                 'participantId',
                 'transcribing',
-                'trusted',
             ],
             type: 'object',
         },
@@ -29034,29 +29068,6 @@ export const schema: Schema = {
                 },
             },
             required: ['meetingId', 'mode'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        MeetNexaTrustParams: {
-            description:
-                "Everybody besides the inviter who may let Nexa act in the inviter's account. Inviter only.",
-            properties: {
-                meetingId: {
-                    type: 'string',
-                    minLength: 1,
-                    maxLength: 128,
-                },
-                participantIds: {
-                    items: {
-                        type: 'string',
-                        minLength: 1,
-                        maxLength: 128,
-                    },
-                    type: 'array',
-                    maxItems: 50,
-                },
-            },
-            required: ['meetingId', 'participantIds'],
             type: 'object',
             additionalProperties: false,
         },
@@ -29171,6 +29182,34 @@ export const schema: Schema = {
             description: 'Who may do something in a meeting. The host always may.',
             enum: ['everyone', 'host'],
             type: 'string',
+        },
+        MeetPictureTile: {
+            description: 'A picture that Nexa shows to everybody.',
+            properties: {
+                byteLength: {
+                    type: 'number',
+                },
+                filename: {
+                    type: 'string',
+                },
+                id: {
+                    description:
+                        'Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it.',
+                    type: 'string',
+                },
+                kind: {
+                    const: 'picture',
+                    type: 'string',
+                },
+                mimeType: {
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                },
+            },
+            required: ['byteLength', 'filename', 'id', 'kind', 'mimeType', 'title'],
+            type: 'object',
         },
         MeetPreview: {
             description: 'What somebody sees before joining.',
@@ -29390,6 +29429,51 @@ export const schema: Schema = {
             enum: ['camera', 'microphone', 'screen'],
             type: 'string',
         },
+        MeetTile: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetPictureTile',
+                },
+                {
+                    $ref: '#/definitions/MeetYouTubeTile',
+                },
+            ],
+            description: 'What Nexa shows to everybody in the meeting.',
+        },
+        MeetTileFile: {
+            description: 'Where the bytes of a tile are for a short time.',
+            properties: {
+                expiresAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                path: {
+                    description:
+                        'A path on this gateway that needs no other proof. Keep it out of logs and links.',
+                    type: 'string',
+                },
+            },
+            required: ['expiresAt', 'path'],
+            type: 'object',
+        },
+        MeetTileParams: {
+            description: 'The picture of a tile that is shown now. Anybody in the meeting.',
+            properties: {
+                id: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['id', 'meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         MeetTranscriptDeletedEvent: {
             description: 'The transcript was deleted. Drop the lines.',
             properties: {
@@ -29556,6 +29640,38 @@ export const schema: Schema = {
             required: ['meetingId', 'participantIds'],
             type: 'object',
             additionalProperties: false,
+        },
+        MeetYouTubeTile: {
+            description:
+                "A video or song that each client plays in YouTube's own player, at the same place.",
+            properties: {
+                at: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                id: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'youtube',
+                    type: 'string',
+                },
+                playing: {
+                    type: 'boolean',
+                },
+                position: {
+                    description: 'Seconds into the video at {@link at}.',
+                    type: 'number',
+                },
+                title: {
+                    type: 'string',
+                },
+                videoId: {
+                    type: 'string',
+                },
+            },
+            required: ['at', 'id', 'kind', 'playing', 'position', 'title', 'videoId'],
+            type: 'object',
         },
         MessageRole: {
             description: 'Who authored a message.\nOne message role.',
@@ -38955,6 +39071,12 @@ export const schema: Schema = {
                     $ref: '#/definitions/VoiceWaitingEvent',
                 },
                 {
+                    $ref: '#/definitions/VoiceConfirmEvent',
+                },
+                {
+                    $ref: '#/definitions/VoiceConfirmedEvent',
+                },
+                {
                     $ref: '#/definitions/VoiceInterimEvent',
                 },
                 {
@@ -39325,6 +39447,27 @@ export const schema: Schema = {
             required: ['kind'],
             type: 'object',
         },
+        VoiceCompanionConfirmParams: {
+            description: "The person's own press on a {@link VoiceConfirmation}.",
+            properties: {
+                approved: {
+                    type: 'boolean',
+                },
+                callId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                confirmationId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['approved', 'callId', 'confirmationId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         VoiceCompanionForm: {
             description:
                 'Screen class of the client, used to choose which interface actions suit it.',
@@ -39488,6 +39631,13 @@ export const schema: Schema = {
                     minLength: 1,
                     maxLength: 512,
                 },
+                meetingId: {
+                    description:
+                        'Attaches to the companion that the caller invited into this meeting, instead of opening a call of\nits own. The caller has to be in the meeting on this connection.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
                 mode: {
                     $ref: '#/definitions/VoiceCompanionMode',
                 },
@@ -39526,7 +39676,7 @@ export const schema: Schema = {
             properties: {
                 actions: {
                     description:
-                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.',
+                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no.',
                     items: {
                         type: 'string',
                         maxLength: 64,
@@ -39632,6 +39782,110 @@ export const schema: Schema = {
             required: ['callId', 'view'],
             type: 'object',
             additionalProperties: false,
+        },
+        VoiceConfirmEvent: {
+            description:
+                'Asks before something is sent, deleted, bought or changed outside. The client answers with\n`voice.companion.confirm`.',
+            properties: {
+                confirmation: {
+                    $ref: '#/definitions/VoiceConfirmation',
+                },
+                kind: {
+                    const: 'confirm',
+                    type: 'string',
+                },
+            },
+            required: ['confirmation', 'kind'],
+            type: 'object',
+        },
+        VoiceConfirmation: {
+            description:
+                "Something that the companion wants to do outside a meeting, and that waits for the inviter's press.",
+            properties: {
+                confirmationId: {
+                    type: 'string',
+                },
+                conversationId: {
+                    description:
+                        "The chat whose work wants to do it, when it is one of the caller's.",
+                    type: 'string',
+                },
+                destructive: {
+                    description: 'Whether something is lost that cannot be brought back.',
+                    type: 'boolean',
+                },
+                expiresAt: {
+                    description: 'Epoch milliseconds. Without an answer until then it is a no.',
+                    type: 'number',
+                },
+                requestedAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                summary: {
+                    description:
+                        'What it does, in one line. The {@link values} decide, not this line.',
+                    type: 'string',
+                },
+                tool: {
+                    description: 'The tool that carries it out.',
+                    type: 'string',
+                },
+                values: {
+                    description: 'Everything that the action is given.',
+                    items: {
+                        $ref: '#/definitions/VoiceConfirmationValue',
+                    },
+                    type: 'array',
+                },
+            },
+            required: [
+                'confirmationId',
+                'destructive',
+                'expiresAt',
+                'requestedAt',
+                'summary',
+                'tool',
+                'values',
+            ],
+            type: 'object',
+        },
+        VoiceConfirmationValue: {
+            description: 'One value of an action, as it will be carried out.',
+            properties: {
+                name: {
+                    description:
+                        'Where it stands in the action, such as `to`, `items[0].amount` or `body`.',
+                    type: 'string',
+                },
+                value: {
+                    description:
+                        'The complete value, never shortened. Characters that cannot be seen or that turn the direction of\nwriting are written as `\\u{202e}`. Show it as plain text.',
+                    type: 'string',
+                },
+            },
+            required: ['name', 'value'],
+            type: 'object',
+        },
+        VoiceConfirmedEvent: {
+            description: 'A {@link VoiceConfirmEvent} is over. Take the question away.',
+            properties: {
+                confirmationId: {
+                    type: 'string',
+                },
+                kind: {
+                    const: 'confirmed',
+                    type: 'string',
+                },
+                outcome: {
+                    description:
+                        '`withdrawn`: nobody answered in time, or the action is not wanted any more. It is a no.',
+                    enum: ['approved', 'refused', 'withdrawn'],
+                    type: 'string',
+                },
+            },
+            required: ['confirmationId', 'kind', 'outcome'],
+            type: 'object',
         },
         VoiceDraftAction: {
             description: 'Puts text in the composer without sending it.',

@@ -103,8 +103,8 @@ import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewI
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
-import type { VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
-import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetNexaTrustParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetResumeParams, MeetSilenceParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
+import type { VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
+import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetResumeParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
 import type { VoiceCallDeleteParams, VoiceCallExportParams, VoiceCallExportResult, VoiceCallListParams, VoiceCallListResult, VoiceCallReadParams, VoiceCallReadResult } from '../voice/VoiceTranscriptTypes.js';
 /** The payload of a {@link GATEWAY_EVENTS.ConnectChallenge}. */
@@ -1435,9 +1435,17 @@ export interface GatewayMethods {
         readonly params: MeetNexaParams;
         readonly result: OkResult;
     };
-    readonly 'meet.nexa.trust': {
-        readonly params: MeetNexaTrustParams;
+    readonly 'meet.nexa.hush': {
+        readonly params: MeetParams;
         readonly result: OkResult;
+    };
+    readonly 'meet.nexa.clear': {
+        readonly params: MeetParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.nexa.tile': {
+        readonly params: MeetTileParams;
+        readonly result: MeetTileFile;
     };
     readonly 'meet.nexa.remove': {
         readonly params: MeetParams;
@@ -1449,6 +1457,10 @@ export interface GatewayMethods {
     };
     readonly 'voice.companion.view': {
         readonly params: VoiceCompanionViewParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.confirm': {
+        readonly params: VoiceCompanionConfirmParams;
         readonly result: OkResult;
     };
     readonly 'voice.companion.interrupt': {

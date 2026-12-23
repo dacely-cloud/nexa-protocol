@@ -70,6 +70,33 @@ export interface MeetWaiting {
     readonly since: number;
 }
 
+/** A picture that Nexa shows to everybody. */
+export interface MeetPictureTile {
+    readonly kind: 'picture';
+    /** Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it. */
+    readonly id: string;
+    readonly title: string;
+    readonly filename: string;
+    readonly mimeType: string;
+    readonly byteLength: number;
+}
+
+/** A video or song that each client plays in YouTube's own player, at the same place. */
+export interface MeetYouTubeTile {
+    readonly kind: 'youtube';
+    readonly id: string;
+    readonly title: string;
+    readonly videoId: string;
+    readonly playing: boolean;
+    /** Seconds into the video at {@link at}. */
+    readonly position: number;
+    /** Epoch milliseconds. */
+    readonly at: number;
+}
+
+/** What Nexa shows to everybody in the meeting. */
+export type MeetTile = MeetPictureTile | MeetYouTubeTile;
+
 /** Nexa in a meeting, as everybody sees it, also who joins later. */
 export interface MeetNexa {
     readonly participantId: string;
@@ -79,10 +106,10 @@ export interface MeetNexa {
     readonly listening: boolean;
     /** Whether words are written down now. */
     readonly transcribing: boolean;
-    /** Whose account Nexa works in and pays from. Only this person changes who may use it. */
+    /** Whose account Nexa works in and pays from. Only this person lets Nexa act in it. */
     readonly invitedBy: string;
-    /** Participants besides the inviter who may let Nexa act in the inviter's account. */
-    readonly trusted: readonly string[];
+    /** What Nexa shows to everybody now. */
+    readonly tile?: MeetTile;
     /** Nexa could not go on, in words for people. */
     readonly trouble?: string;
 }

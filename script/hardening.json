@@ -113,11 +113,10 @@
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 }
         },
-        "MeetNexaTrustParams": {
+        "MeetTileParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },
-            "properties/participantIds": { "maxItems": 50 },
-            "properties/participantIds/items": { "minLength": 1, "maxLength": 128 }
+            "properties/id": { "minLength": 1, "maxLength": 128 }
         },
         "VoiceCompanionPage": {
             "": { "additionalProperties": false },
@@ -138,7 +137,8 @@
         "VoiceCompanionStartParams": {
             "": { "additionalProperties": false },
             "properties/conversationId": { "minLength": 1, "maxLength": 512 },
-            "properties/timeZone": { "minLength": 1, "maxLength": 64 }
+            "properties/timeZone": { "minLength": 1, "maxLength": 64 },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
         },
         "VoiceCompanionViewParams": {
             "": { "additionalProperties": false },
@@ -150,6 +150,11 @@
             "properties/playedMs": { "minimum": 0, "maximum": 3600000 },
             "properties/interruptionId": { "minLength": 1, "maxLength": 128 },
             "properties/callId": { "minLength": 1, "maxLength": 128 }
+        },
+        "VoiceCompanionConfirmParams": {
+            "": { "additionalProperties": false },
+            "properties/callId": { "minLength": 1, "maxLength": 128 },
+            "properties/confirmationId": { "minLength": 1, "maxLength": 128 }
         },
         "VoiceCompanionQueueParams": {
             "": { "additionalProperties": false },

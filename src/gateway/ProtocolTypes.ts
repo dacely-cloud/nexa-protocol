@@ -426,6 +426,7 @@ import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './Roblox
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
 import type {
+    VoiceCompanionConfirmParams,
     VoiceCompanionInterruptParams,
     VoiceCompanionQueueParams,
     VoiceCompanionResultParams,
@@ -443,13 +444,14 @@ import type {
     MeetListParams,
     MeetListResult,
     MeetNexaParams,
-    MeetNexaTrustParams,
     MeetPageParams,
     MeetParams,
     MeetParticipantParams,
     MeetPreviewParams,
     MeetResumeParams,
     MeetSilenceParams,
+    MeetTileFile,
+    MeetTileParams,
     MeetTranscriptPage,
     MeetUnblockParams,
     MeetUpdateParams,
@@ -1736,7 +1738,9 @@ export interface GatewayMethods {
     };
     readonly 'meet.transcript.delete': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'meet.nexa.set': { readonly params: MeetNexaParams; readonly result: OkResult };
-    readonly 'meet.nexa.trust': { readonly params: MeetNexaTrustParams; readonly result: OkResult };
+    readonly 'meet.nexa.hush': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.nexa.clear': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.nexa.tile': { readonly params: MeetTileParams; readonly result: MeetTileFile };
     readonly 'meet.nexa.remove': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'voice.companion.start': {
         readonly params: VoiceCompanionStartParams;
@@ -1744,6 +1748,10 @@ export interface GatewayMethods {
     };
     readonly 'voice.companion.view': {
         readonly params: VoiceCompanionViewParams;
+        readonly result: OkResult;
+    };
+    readonly 'voice.companion.confirm': {
+        readonly params: VoiceCompanionConfirmParams;
         readonly result: OkResult;
     };
     readonly 'voice.companion.interrupt': {

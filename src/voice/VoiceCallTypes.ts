@@ -6,6 +6,8 @@ import type {
     VoiceInterruptedEvent,
     VoicePromptedEvent,
     VoiceStateEvent,
+    VoiceConfirmEvent,
+    VoiceConfirmedEvent,
     VoiceUnspokenEvent,
     VoiceWaitingEvent,
 } from './VoiceCompanionTypes.js';
@@ -25,6 +27,8 @@ export type VoiceCallEvent =
     | VoicePromptedEvent
     | VoiceUnspokenEvent
     | VoiceWaitingEvent
+    | VoiceConfirmEvent
+    | VoiceConfirmedEvent
     | { readonly kind: 'heard'; readonly text: string }
     | { readonly kind: 'said'; readonly text: string }
     | { readonly kind: 'status'; readonly text: string }

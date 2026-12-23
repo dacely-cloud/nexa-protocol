@@ -1,6 +1,6 @@
 # RPC reference
 
-All 336 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 335 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 339 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 338 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -173,9 +173,11 @@ All 336 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.join](#meetjoin)
 - [meet.leave](#meetleave)
 - [meet.list](#meetlist)
+- [meet.nexa.clear](#meetnexaclear)
+- [meet.nexa.hush](#meetnexahush)
 - [meet.nexa.remove](#meetnexaremove)
 - [meet.nexa.set](#meetnexaset)
-- [meet.nexa.trust](#meetnexatrust)
+- [meet.nexa.tile](#meetnexatile)
 - [meet.preview](#meetpreview)
 - [meet.refuse](#meetrefuse)
 - [meet.remove](#meetremove)
@@ -261,6 +263,7 @@ All 336 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [voice.calls.export](#voicecallsexport)
 - [voice.calls.list](#voicecallslist)
 - [voice.calls.read](#voicecallsread)
+- [voice.companion.confirm](#voicecompanionconfirm)
 - [voice.companion.interrupt](#voicecompanioninterrupt)
 - [voice.companion.queue](#voicecompanionqueue)
 - [voice.companion.result](#voicecompanionresult)
@@ -4767,6 +4770,49 @@ Parameters: [MeetListParams](protocol.md#meetlistparams).
 
 Result: [MeetListResult](protocol.md#meetlistresult).
 
+## meet.nexa.clear
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaClear> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetNexaClear> = await client.call(
+    Method.MeetNexaClear,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.nexa.hush
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaHush> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetNexaHush> = await client.call(Method.MeetNexaHush, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
 ## meet.nexa.remove
 
 ```ts
@@ -4812,30 +4858,27 @@ Parameters: [MeetNexaParams](protocol.md#meetnexaparams).
 
 Result: [OkResult](protocol.md#okresult).
 
-## meet.nexa.trust
+## meet.nexa.tile
 
 ```ts
 import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
-const params: ParamsOf<typeof Method.MeetNexaTrust> = {
+const params: ParamsOf<typeof Method.MeetNexaTile> = {
+    id: 'YOUR_ID',
     meetingId: 'YOUR_MEETINGID',
-    participantIds: [],
 };
-const result: ResultOf<typeof Method.MeetNexaTrust> = await client.call(
-    Method.MeetNexaTrust,
-    params,
-);
+const result: ResultOf<typeof Method.MeetNexaTile> = await client.call(Method.MeetNexaTile, params);
 ```
 
-Parameters: [MeetNexaTrustParams](protocol.md#meetnexatrustparams).
+Parameters: [MeetTileParams](protocol.md#meettileparams).
 
-| Field            | Required | Type              | Description |
-| ---------------- | -------- | ----------------- | ----------- |
-| `meetingId`      | Yes      | `string`          |             |
-| `participantIds` | Yes      | Array of `string` |             |
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `id`        | Yes      | `string` |             |
+| `meetingId` | Yes      | `string` |             |
 
-Result: [OkResult](protocol.md#okresult).
+Result: [MeetTileFile](protocol.md#meettilefile).
 
 ## meet.preview
 
@@ -6944,6 +6987,33 @@ Parameters: [VoiceCallReadParams](protocol.md#voicecallreadparams).
 
 Result: [VoiceCallReadResult](protocol.md#voicecallreadresult).
 
+## voice.companion.confirm
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceCompanionConfirm> = {
+    approved: false,
+    callId: 'YOUR_CALLID',
+    confirmationId: 'YOUR_CONFIRMATIONID',
+};
+const result: ResultOf<typeof Method.VoiceCompanionConfirm> = await client.call(
+    Method.VoiceCompanionConfirm,
+    params,
+);
+```
+
+Parameters: [VoiceCompanionConfirmParams](protocol.md#voicecompanionconfirmparams).
+
+| Field            | Required | Type      | Description |
+| ---------------- | -------- | --------- | ----------- |
+| `approved`       | Yes      | `boolean` |             |
+| `callId`         | Yes      | `string`  |             |
+| `confirmationId` | Yes      | `string`  |             |
+
+Result: [OkResult](protocol.md#okresult).
+
 ## voice.companion.interrupt
 
 ```ts
@@ -7055,13 +7125,14 @@ const result: ResultOf<typeof Method.VoiceCompanionStart> = await client.call(
 
 Parameters: [VoiceCompanionStartParams](protocol.md#voicecompanionstartparams).
 
-| Field            | Required | Type                                                 | Description                                                                             |
-| ---------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts. |
-| `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                         |
-| `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                |
-| `timeZone`       | No       | `string`                                             | The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday".     |
-| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                         |
+| Field            | Required | Type                                                 | Description                                                                                       |
+| ---------------- | -------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `conversationId` | No       | `string`                                             | The chat open on screen. Its running work is watched and it receives delegated prompts.           |
+| `meetingId`      | No       | `string`                                             | Attaches to the companion that the caller invited into this meeting, instead of opening a call of |
+| `mode`           | Yes      | [VoiceCompanionMode](protocol.md#voicecompanionmode) |                                                                                                   |
+| `muted`          | No       | `boolean`                                            | The microphone starts muted, so no audio follows until the user unmutes.                          |
+| `timeZone`       | No       | `string`                                             | The caller's IANA time zone, such as `America/Toronto`, for words like "yesterday".               |
+| `view`           | Yes      | [VoiceCompanionView](protocol.md#voicecompanionview) |                                                                                                   |
 
 Result: [VoiceStarted](protocol.md#voicestarted).
 

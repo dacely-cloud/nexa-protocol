@@ -167,7 +167,11 @@ export interface MeetChatSendParams {
     readonly clientId: string;
 }
 
-/** Reads backwards from the newest. */
+/**
+ * Reads backwards from the newest.
+ *
+ * @remarks Whoever left reads only what was said until then, and never what came while they were out.
+ */
 export interface MeetPageParams {
     readonly meetingId: string;
     /** Only what has a lower `seq`. */
@@ -198,8 +202,16 @@ export interface MeetNexaParams {
     readonly mode: MeetNexaMode;
 }
 
-/** Everybody besides the inviter who may let Nexa act in the inviter's account. Inviter only. */
-export interface MeetNexaTrustParams {
+/** The picture of a tile that is shown now. Anybody in the meeting. */
+export interface MeetTileParams {
     readonly meetingId: string;
-    readonly participantIds: readonly string[];
+    readonly id: string;
+}
+
+/** Where the bytes of a tile are for a short time. */
+export interface MeetTileFile {
+    /** A path on this gateway that needs no other proof. Keep it out of logs and links. */
+    readonly path: string;
+    /** Epoch milliseconds. */
+    readonly expiresAt: number;
 }

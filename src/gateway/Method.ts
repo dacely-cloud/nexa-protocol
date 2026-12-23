@@ -347,12 +347,16 @@ export enum Method {
     MeetLeave = 'meet.leave',
     /** Calls `meet.list`. */
     MeetList = 'meet.list',
+    /** Calls `meet.nexa.clear`. */
+    MeetNexaClear = 'meet.nexa.clear',
+    /** Calls `meet.nexa.hush`. */
+    MeetNexaHush = 'meet.nexa.hush',
     /** Calls `meet.nexa.remove`. */
     MeetNexaRemove = 'meet.nexa.remove',
     /** Calls `meet.nexa.set`. */
     MeetNexaSet = 'meet.nexa.set',
-    /** Calls `meet.nexa.trust`. */
-    MeetNexaTrust = 'meet.nexa.trust',
+    /** Calls `meet.nexa.tile`. */
+    MeetNexaTile = 'meet.nexa.tile',
     /** Calls `meet.preview`. */
     MeetPreview = 'meet.preview',
     /** Calls `meet.refuse`. */
@@ -523,6 +527,8 @@ export enum Method {
     VoiceCallsList = 'voice.calls.list',
     /** Calls `voice.calls.read`. */
     VoiceCallsRead = 'voice.calls.read',
+    /** Calls `voice.companion.confirm`. */
+    VoiceCompanionConfirm = 'voice.companion.confirm',
     /** Calls `voice.companion.interrupt`. */
     VoiceCompanionInterrupt = 'voice.companion.interrupt',
     /** Calls `voice.companion.queue`. */
