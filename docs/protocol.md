@@ -20221,12 +20221,12 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 One chunk of captured call audio.
 
-| Field    | Required | Type     | Description                                                                                     |
-| -------- | -------- | -------- | ----------------------------------------------------------------------------------------------- |
-| `aside`  | No       | `string` | Up to three seconds in which somebody seems to have spoken over music, from the same microphone |
-| `callId` | Yes      | `string` |                                                                                                 |
-| `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same    |
-| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                              |
+| Field    | Required | Type     | Description                                                                                      |
+| -------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `aside`  | No       | `string` | Up to four seconds from the same microphone but without echo cancelling, in the same format: one |
+| `callId` | Yes      | `string` |                                                                                                  |
+| `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same     |
+| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                               |
 
 ## VoiceCallDeleteParams
 

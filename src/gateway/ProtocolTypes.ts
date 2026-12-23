@@ -2152,10 +2152,11 @@ export interface VoiceAudioParams {
      */
     readonly music?: string;
     /**
-     * Up to three seconds in which somebody seems to have spoken over music, from the same microphone
-     * but without echo cancelling, in the same format. The call only looks for a wish to stop in it,
-     * when `pcm` had none, because echo cancelling damages a voice over music. Only for a gateway
-     * whose answer to the start named `aside`.
+     * Up to four seconds from the same microphone but without echo cancelling, in the same format: one
+     * second of what it heard before, then the stretch in which somebody seems to have spoken over
+     * the music that `music` carries. The call only looks for a wish to stop in it, when `pcm` had
+     * none, because echo cancelling damages a voice over music. It drops a clip that holds nothing
+     * but the music. Only for a gateway whose answer to the start named `aside`.
      */
     readonly aside?: string;
 }
