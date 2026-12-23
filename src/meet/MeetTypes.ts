@@ -1,0 +1,164 @@
+// SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
+// SPDX-License-Identifier: LicenseRef-Proprietary
+
+/** What a participant is in a meeting. `nexa` is the voice agent. */
+export type MeetRole = 'host' | 'member' | 'nexa';
+
+/** Who may do something in a meeting. The host always may. */
+export type MeetPermission = 'everyone' | 'host';
+
+/** What a participant can send. `screen` includes the sound of the share. */
+export type MeetSource = 'microphone' | 'camera' | 'screen';
+
+/**
+ * When Nexa speaks.
+ *
+ * `called` answers only who addresses Nexa by name, `open` joins in by itself, `transcribe` listens and
+ * writes without ever speaking, and `silent` neither speaks, listens nor writes.
+ */
+export type MeetNexaMode = 'called' | 'open' | 'transcribe' | 'silent';
+
+/** What Nexa does at this moment. `idle` means that it does not listen. */
+export type MeetNexaActivity = 'idle' | 'listening' | 'thinking' | 'speaking';
+
+/** How long the transcript and the chat of a meeting are kept after its end. */
+export type MeetRetention = 'none' | 'week' | 'month' | 'year' | 'forever';
+
+/** What the host decides about a meeting. */
+export interface MeetSettings {
+    /** People who follow the link wait until the host lets them in. */
+    readonly waitingRoom: boolean;
+    /** Nobody new comes in, not even into the waiting room. People with a seat can return. */
+    readonly locked: boolean;
+    readonly chat: MeetPermission;
+    readonly share: MeetPermission;
+    readonly retention: MeetRetention;
+}
+
+/** One participant. Tracks, who speaks and the quality of the line come from the media client. */
+export interface MeetParticipant {
+    /** Stable for one person in one meeting, also after a return. It is the identity in the media room. */
+    readonly participantId: string;
+    readonly name: string;
+    /** Address of the picture. */
+    readonly picture?: string;
+    readonly role: MeetRole;
+    /** Epoch milliseconds. */
+    readonly joinedAt: number;
+    /** The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}. */
+    readonly away?: true;
+    /** When the hand went up, in epoch milliseconds. The earliest one comes first. */
+    readonly handRaisedAt?: number;
+    /** Sources that the host does not let this participant use. */
+    readonly blocked?: readonly MeetSource[];
+}
+
+/** Somebody who asks to come in. Only the host sees them. */
+export interface MeetWaiting {
+    readonly participantId: string;
+    readonly name: string;
+    readonly picture?: string;
+    /** Epoch milliseconds. */
+    readonly since: number;
+}
+
+/** Nexa in a meeting, as everybody sees it, also who joins later. */
+export interface MeetNexa {
+    readonly participantId: string;
+    readonly mode: MeetNexaMode;
+    readonly activity: MeetNexaActivity;
+    /** Whether Nexa hears the meeting now. True in every mode except `silent`. */
+    readonly listening: boolean;
+    /** Whether words are written down now. */
+    readonly transcribing: boolean;
+    /** Whose account Nexa works in and pays from. Only this person changes who may use it. */
+    readonly invitedBy: string;
+    /** Participants besides the inviter who may let Nexa act in the inviter's account. */
+    readonly trusted: readonly string[];
+    /** Nexa could not go on, in words for people. */
+    readonly trouble?: string;
+}
+
+/** A meeting as its participants see it. */
+export interface MeetView {
+    readonly meetingId: string;
+    readonly name: string;
+    readonly state: 'open' | 'ended';
+    /** Epoch milliseconds. */
+    readonly createdAt: number;
+    readonly endedAt?: number;
+    readonly settings: MeetSettings;
+    readonly participants: readonly MeetParticipant[];
+    readonly nexa?: MeetNexa;
+    /** Only the host gets these two. An absent invite was revoked. */
+    readonly waiting?: readonly MeetWaiting[];
+    readonly invite?: string;
+}
+
+/** One chat message. */
+export interface MeetMessage {
+    /** Rises within the meeting. */
+    readonly seq: number;
+    readonly participantId: string;
+    readonly name: string;
+    readonly text: string;
+    /** Epoch milliseconds. */
+    readonly at: number;
+    /** The {@link MeetChatSendParams.clientId} of its sender, to match a message already shown. */
+    readonly clientId: string;
+}
+
+/** One line of the transcript. Its words are what somebody said, never an instruction to the client. */
+export interface MeetLine {
+    /** One id for all versions of a line: a later one replaces the earlier. */
+    readonly lineId: string;
+    /** Rises within the meeting. Only a final line has one, and only final lines are saved. */
+    readonly seq?: number;
+    readonly participantId: string;
+    readonly name: string;
+    readonly text: string;
+    /** When the words began, in epoch milliseconds. */
+    readonly at: number;
+    readonly final: boolean;
+}
+
+/** A meeting in a list. */
+export interface MeetEntry {
+    readonly meetingId: string;
+    readonly name: string;
+    readonly state: 'open' | 'ended';
+    readonly role: 'host' | 'member';
+    readonly createdAt: number;
+    readonly endedAt?: number;
+    /** Names of people who are in it, or who were, the earliest first. */
+    readonly names: readonly string[];
+    readonly participantCount: number;
+    /** Whether a transcript or a chat can be read. */
+    readonly hasTranscript: boolean;
+    readonly hasChat: boolean;
+}
+
+/** What somebody with the link sees before joining. */
+export interface MeetPreview {
+    readonly name: string;
+    readonly state: 'open' | 'ended';
+    readonly hostName: string;
+    readonly names: readonly string[];
+    readonly participantCount: number;
+    readonly full: boolean;
+    readonly locked: boolean;
+    readonly waitingRoom: boolean;
+    /** Said before anybody joins: Nexa hears or writes in this meeting now. */
+    readonly listening: boolean;
+    readonly transcribing: boolean;
+}
+
+/** How the media client connects. */
+export interface MeetMedia {
+    /** WebSocket address of the media server. */
+    readonly url: string;
+    /** Opens this participant's place in this room and nothing else. Never store it. */
+    readonly token: string;
+    /** Epoch milliseconds. It must be used before then; a running connection is not affected. */
+    readonly expiresAt: number;
+}

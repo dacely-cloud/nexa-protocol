@@ -24,6 +24,94 @@
             "": { "additionalProperties": false },
             "properties/callId": { "minLength": 1, "maxLength": 128 }
         },
+        "Partial<MeetSettings>": {
+            "": { "additionalProperties": false }
+        },
+        "MeetCreateParams": {
+            "": { "additionalProperties": false },
+            "properties/name": { "minLength": 1, "maxLength": 120 }
+        },
+        "MeetListParams": {
+            "": { "additionalProperties": false },
+            "properties/after": { "minLength": 1, "maxLength": 128 },
+            "properties/limit": { "type": "integer", "minimum": 1, "maximum": 100 }
+        },
+        "MeetPreviewParams": {
+            "": { "additionalProperties": false },
+            "properties/invite": { "minLength": 22, "maxLength": 22, "pattern": "^[A-Za-z0-9_-]+$" }
+        },
+        "MeetJoinParams": {
+            "": { "additionalProperties": false },
+            "properties/invite": {
+                "minLength": 22,
+                "maxLength": 22,
+                "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/name": { "minLength": 1, "maxLength": 60 }
+        },
+        "MeetResumeParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/seat": { "minLength": 43, "maxLength": 43, "pattern": "^[A-Za-z0-9_-]+$" }
+        },
+        "MeetParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetUpdateParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/name": { "minLength": 1, "maxLength": 120 }
+        },
+        "MeetWaitingParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantIds": { "minItems": 1, "maxItems": 100 },
+            "properties/participantIds/items": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetParticipantParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetSilenceParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetUnblockParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetHandParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetChatSendParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/text": { "minLength": 1, "maxLength": 4000 },
+            "properties/clientId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetPageParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/before": { "type": "integer", "minimum": 0 },
+            "properties/limit": { "type": "integer", "minimum": 1, "maximum": 200 }
+        },
+        "MeetNexaParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetNexaTrustParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/participantIds": { "maxItems": 50 },
+            "properties/participantIds/items": { "minLength": 1, "maxLength": 128 }
+        },
         "VoiceCompanionPage": {
             "": { "additionalProperties": false },
             "properties/id": { "minLength": 1, "maxLength": 128 },

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 311 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 310 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 336 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 335 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -160,6 +160,31 @@ All 311 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [maestro.policy.get](#maestropolicyget)
 - [maestro.policy.set](#maestropolicyset)
 - [media.acknowledge](#mediaacknowledge)
+- [meet.admit](#meetadmit)
+- [meet.chat.read](#meetchatread)
+- [meet.chat.send](#meetchatsend)
+- [meet.create](#meetcreate)
+- [meet.delete](#meetdelete)
+- [meet.end](#meetend)
+- [meet.get](#meetget)
+- [meet.hand](#meethand)
+- [meet.invite.renew](#meetinviterenew)
+- [meet.invite.revoke](#meetinviterevoke)
+- [meet.join](#meetjoin)
+- [meet.leave](#meetleave)
+- [meet.list](#meetlist)
+- [meet.nexa.remove](#meetnexaremove)
+- [meet.nexa.set](#meetnexaset)
+- [meet.nexa.trust](#meetnexatrust)
+- [meet.preview](#meetpreview)
+- [meet.refuse](#meetrefuse)
+- [meet.remove](#meetremove)
+- [meet.resume](#meetresume)
+- [meet.silence](#meetsilence)
+- [meet.transcript.delete](#meettranscriptdelete)
+- [meet.transcript.read](#meettranscriptread)
+- [meet.unblock](#meetunblock)
+- [meet.update](#meetupdate)
 - [processes.input](#processesinput)
 - [processes.list](#processeslist)
 - [processes.log](#processeslog)
@@ -4461,6 +4486,558 @@ Parameters: [MediaAcknowledgeParams](protocol.md#mediaacknowledgeparams).
 | ---------- | -------- | --------- | ----------- |
 | `id`       | Yes      | `string`  |             |
 | `received` | Yes      | `boolean` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.admit
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetAdmit> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantIds: [],
+};
+const result: ResultOf<typeof Method.MeetAdmit> = await client.call(Method.MeetAdmit, params);
+```
+
+Parameters: [MeetWaitingParams](protocol.md#meetwaitingparams).
+
+| Field            | Required | Type              | Description |
+| ---------------- | -------- | ----------------- | ----------- |
+| `meetingId`      | Yes      | `string`          |             |
+| `participantIds` | Yes      | Array of `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.chat.read
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetChatRead> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetChatRead> = await client.call(Method.MeetChatRead, params);
+```
+
+Parameters: [MeetPageParams](protocol.md#meetpageparams).
+
+| Field       | Required | Type      | Description                  |
+| ----------- | -------- | --------- | ---------------------------- |
+| `before`    | No       | `integer` | Only what has a lower `seq`. |
+| `limit`     | No       | `integer` |                              |
+| `meetingId` | Yes      | `string`  |                              |
+
+Result: [MeetChatPage](protocol.md#meetchatpage).
+
+## meet.chat.send
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetChatSend> = {
+    clientId: 'YOUR_CLIENTID',
+    meetingId: 'YOUR_MEETINGID',
+    text: 'YOUR_TEXT',
+};
+const result: ResultOf<typeof Method.MeetChatSend> = await client.call(Method.MeetChatSend, params);
+```
+
+Parameters: [MeetChatSendParams](protocol.md#meetchatsendparams).
+
+| Field       | Required | Type     | Description                                                                                  |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------------------- |
+| `clientId`  | Yes      | `string` | Made by the client. Sending the same one again changes nothing and returns the same message. |
+| `meetingId` | Yes      | `string` |                                                                                              |
+| `text`      | Yes      | `string` |                                                                                              |
+
+Result: [MeetMessage](protocol.md#meetmessage).
+
+## meet.create
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetCreate> = {
+    name: 'YOUR_NAME',
+};
+const result: ResultOf<typeof Method.MeetCreate> = await client.call(Method.MeetCreate, params);
+```
+
+Parameters: [MeetCreateParams](protocol.md#meetcreateparams).
+
+| Field      | Required | Type                                                   | Description |
+| ---------- | -------- | ------------------------------------------------------ | ----------- |
+| `name`     | Yes      | `string`                                               |             |
+| `settings` | No       | [PartialMeetSettings](protocol.md#partialmeetsettings) |             |
+
+Result: [MeetView](protocol.md#meetview).
+
+## meet.delete
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetDelete> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetDelete> = await client.call(Method.MeetDelete, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.end
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetEnd> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetEnd> = await client.call(Method.MeetEnd, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.get
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetGet> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetGet> = await client.call(Method.MeetGet, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [MeetView](protocol.md#meetview).
+
+## meet.hand
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetHand> = {
+    meetingId: 'YOUR_MEETINGID',
+    raised: false,
+};
+const result: ResultOf<typeof Method.MeetHand> = await client.call(Method.MeetHand, params);
+```
+
+Parameters: [MeetHandParams](protocol.md#meethandparams).
+
+| Field           | Required | Type      | Description |
+| --------------- | -------- | --------- | ----------- |
+| `meetingId`     | Yes      | `string`  |             |
+| `participantId` | No       | `string`  |             |
+| `raised`        | Yes      | `boolean` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.invite.renew
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetInviteRenew> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetInviteRenew> = await client.call(
+    Method.MeetInviteRenew,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [MeetInviteResult](protocol.md#meetinviteresult).
+
+## meet.invite.revoke
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetInviteRevoke> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetInviteRevoke> = await client.call(
+    Method.MeetInviteRevoke,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.join
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetJoin> = {};
+const result: ResultOf<typeof Method.MeetJoin> = await client.call(Method.MeetJoin, params);
+```
+
+Parameters: [MeetJoinParams](protocol.md#meetjoinparams).
+
+| Field       | Required | Type     | Description                                       |
+| ----------- | -------- | -------- | ------------------------------------------------- |
+| `invite`    | No       | `string` |                                                   |
+| `meetingId` | No       | `string` |                                                   |
+| `name`      | No       | `string` | The name to show. The account's name when absent. |
+
+Result: [MeetJoinResult](protocol.md#meetjoinresult).
+
+## meet.leave
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetLeave> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetLeave> = await client.call(Method.MeetLeave, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.list
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetList> = {};
+const result: ResultOf<typeof Method.MeetList> = await client.call(Method.MeetList, params);
+```
+
+Parameters: [MeetListParams](protocol.md#meetlistparams).
+
+| Field   | Required | Type      | Description                    |
+| ------- | -------- | --------- | ------------------------------ |
+| `after` | No       | `string`  | The `next` of the page before. |
+| `limit` | No       | `integer` |                                |
+
+Result: [MeetListResult](protocol.md#meetlistresult).
+
+## meet.nexa.remove
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaRemove> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetNexaRemove> = await client.call(
+    Method.MeetNexaRemove,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.nexa.set
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaSet> = {
+    meetingId: 'YOUR_MEETINGID',
+    mode: 'called',
+};
+const result: ResultOf<typeof Method.MeetNexaSet> = await client.call(Method.MeetNexaSet, params);
+```
+
+Parameters: [MeetNexaParams](protocol.md#meetnexaparams).
+
+| Field       | Required | Type                                     | Description |
+| ----------- | -------- | ---------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                 |             |
+| `mode`      | Yes      | [MeetNexaMode](protocol.md#meetnexamode) |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.nexa.trust
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaTrust> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantIds: [],
+};
+const result: ResultOf<typeof Method.MeetNexaTrust> = await client.call(
+    Method.MeetNexaTrust,
+    params,
+);
+```
+
+Parameters: [MeetNexaTrustParams](protocol.md#meetnexatrustparams).
+
+| Field            | Required | Type              | Description |
+| ---------------- | -------- | ----------------- | ----------- |
+| `meetingId`      | Yes      | `string`          |             |
+| `participantIds` | Yes      | Array of `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.preview
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPreview> = {
+    invite: 'YOUR_INVITE',
+};
+const result: ResultOf<typeof Method.MeetPreview> = await client.call(Method.MeetPreview, params);
+```
+
+Parameters: [MeetPreviewParams](protocol.md#meetpreviewparams).
+
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `invite` | Yes      | `string` |             |
+
+Result: [MeetPreview](protocol.md#meetpreview).
+
+## meet.refuse
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetRefuse> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantIds: [],
+};
+const result: ResultOf<typeof Method.MeetRefuse> = await client.call(Method.MeetRefuse, params);
+```
+
+Parameters: [MeetWaitingParams](protocol.md#meetwaitingparams).
+
+| Field            | Required | Type              | Description |
+| ---------------- | -------- | ----------------- | ----------- |
+| `meetingId`      | Yes      | `string`          |             |
+| `participantIds` | Yes      | Array of `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.remove
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetRemove> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantId: 'YOUR_PARTICIPANTID',
+};
+const result: ResultOf<typeof Method.MeetRemove> = await client.call(Method.MeetRemove, params);
+```
+
+Parameters: [MeetParticipantParams](protocol.md#meetparticipantparams).
+
+| Field           | Required | Type     | Description |
+| --------------- | -------- | -------- | ----------- |
+| `meetingId`     | Yes      | `string` |             |
+| `participantId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.resume
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetResume> = {
+    meetingId: 'YOUR_MEETINGID',
+    seat: 'YOUR_SEAT',
+};
+const result: ResultOf<typeof Method.MeetResume> = await client.call(Method.MeetResume, params);
+```
+
+Parameters: [MeetResumeParams](protocol.md#meetresumeparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+| `seat`      | Yes      | `string` |             |
+
+Result: [MeetJoinResult](protocol.md#meetjoinresult).
+
+## meet.silence
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetSilence> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantId: 'YOUR_PARTICIPANTID',
+    source: 'camera',
+};
+const result: ResultOf<typeof Method.MeetSilence> = await client.call(Method.MeetSilence, params);
+```
+
+Parameters: [MeetSilenceParams](protocol.md#meetsilenceparams).
+
+| Field           | Required | Type                                 | Description |
+| --------------- | -------- | ------------------------------------ | ----------- |
+| `block`         | No       | `boolean`                            |             |
+| `meetingId`     | Yes      | `string`                             |             |
+| `participantId` | Yes      | `string`                             |             |
+| `source`        | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.transcript.delete
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetTranscriptDelete> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetTranscriptDelete> = await client.call(
+    Method.MeetTranscriptDelete,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.transcript.read
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetTranscriptRead> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetTranscriptRead> = await client.call(
+    Method.MeetTranscriptRead,
+    params,
+);
+```
+
+Parameters: [MeetPageParams](protocol.md#meetpageparams).
+
+| Field       | Required | Type      | Description                  |
+| ----------- | -------- | --------- | ---------------------------- |
+| `before`    | No       | `integer` | Only what has a lower `seq`. |
+| `limit`     | No       | `integer` |                              |
+| `meetingId` | Yes      | `string`  |                              |
+
+Result: [MeetTranscriptPage](protocol.md#meettranscriptpage).
+
+## meet.unblock
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetUnblock> = {
+    meetingId: 'YOUR_MEETINGID',
+    participantId: 'YOUR_PARTICIPANTID',
+    source: 'camera',
+};
+const result: ResultOf<typeof Method.MeetUnblock> = await client.call(Method.MeetUnblock, params);
+```
+
+Parameters: [MeetUnblockParams](protocol.md#meetunblockparams).
+
+| Field           | Required | Type                                 | Description |
+| --------------- | -------- | ------------------------------------ | ----------- |
+| `meetingId`     | Yes      | `string`                             |             |
+| `participantId` | Yes      | `string`                             |             |
+| `source`        | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.update
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetUpdate> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetUpdate> = await client.call(Method.MeetUpdate, params);
+```
+
+Parameters: [MeetUpdateParams](protocol.md#meetupdateparams).
+
+| Field       | Required | Type                                                   | Description |
+| ----------- | -------- | ------------------------------------------------------ | ----------- |
+| `meetingId` | Yes      | `string`                                               |             |
+| `name`      | No       | `string`                                               |             |
+| `settings`  | No       | [PartialMeetSettings](protocol.md#partialmeetsettings) |             |
 
 Result: [OkResult](protocol.md#okresult).
 

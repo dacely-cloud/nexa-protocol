@@ -31,6 +31,7 @@ import type {
     ConnectChallengeData,
     GatewayMethods,
 } from '../gateway/ProtocolTypes.js';
+import type { MeetEventData } from '../meet/MeetEvents.js';
 import type { NcapDelta } from '../ncap/DeltaTypes.js';
 import type { ReverseCatalogPage, ReverseEvidencePage } from '../reverse/ArchiveTypes.js';
 import type { ReverseBrowserPage } from '../reverse/BrowserCaptureTypes.js';
@@ -103,6 +104,11 @@ export function error(value: unknown): value is WireError {
 /** Validates a historyRecord payload and narrows it to its declared type. */
 export function historyRecord(value: unknown): value is SessionHistoryRecord {
     return validator.validate('#/definitions/SessionHistoryRecord', value);
+}
+
+/** Validates a meet payload and narrows it to its declared type. */
+export function meet(value: unknown): value is MeetEventData {
+    return validator.validate('#/definitions/MeetEventData', value);
 }
 
 /** Validates a methods payload and narrows it to its declared type. */
@@ -2799,6 +2805,406 @@ export function mediaAcknowledgeParams(value: unknown): boolean {
 export function mediaAcknowledgeResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/media.acknowledge/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.admit`. */
+export function meetAdmitParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.admit/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.admit`. */
+export function meetAdmitResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.admit/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.chat.read`. */
+export function meetChatReadParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.chat.read/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.chat.read`. */
+export function meetChatReadResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.chat.read/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.chat.send`. */
+export function meetChatSendParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.chat.send/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.chat.send`. */
+export function meetChatSendResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.chat.send/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.create`. */
+export function meetCreateParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.create/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.create`. */
+export function meetCreateResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.create/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.delete`. */
+export function meetDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.delete`. */
+export function meetDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.delete/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.end`. */
+export function meetEndParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.end/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.end`. */
+export function meetEndResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.end/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.get`. */
+export function meetGetParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.get/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.get`. */
+export function meetGetResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.get/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.hand`. */
+export function meetHandParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.hand/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.hand`. */
+export function meetHandResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.hand/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.invite.renew`. */
+export function meetInviteRenewParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.invite.renew/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.invite.renew`. */
+export function meetInviteRenewResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.invite.renew/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.invite.revoke`. */
+export function meetInviteRevokeParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.invite.revoke/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.invite.revoke`. */
+export function meetInviteRevokeResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.invite.revoke/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.join`. */
+export function meetJoinParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.join/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.join`. */
+export function meetJoinResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.join/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.leave`. */
+export function meetLeaveParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.leave/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.leave`. */
+export function meetLeaveResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.leave/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.list`. */
+export function meetListParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.list/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.list`. */
+export function meetListResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.list/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.nexa.remove`. */
+export function meetNexaRemoveParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.remove/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.remove`. */
+export function meetNexaRemoveResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.remove/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.nexa.set`. */
+export function meetNexaSetParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.set/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.set`. */
+export function meetNexaSetResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.set/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.nexa.trust`. */
+export function meetNexaTrustParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.trust`. */
+export function meetNexaTrustResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.trust/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.preview`. */
+export function meetPreviewParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.preview/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.preview`. */
+export function meetPreviewResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.preview/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.refuse`. */
+export function meetRefuseParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.refuse/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.refuse`. */
+export function meetRefuseResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.refuse/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.remove`. */
+export function meetRemoveParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.remove/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.remove`. */
+export function meetRemoveResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.remove/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.resume`. */
+export function meetResumeParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.resume/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.resume`. */
+export function meetResumeResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.resume/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.silence`. */
+export function meetSilenceParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.silence/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.silence`. */
+export function meetSilenceResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.silence/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.transcript.delete`. */
+export function meetTranscriptDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.transcript.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.transcript.delete`. */
+export function meetTranscriptDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.transcript.delete/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.transcript.read`. */
+export function meetTranscriptReadParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.transcript.read/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.transcript.read`. */
+export function meetTranscriptReadResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.transcript.read/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.unblock`. */
+export function meetUnblockParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.unblock/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.unblock`. */
+export function meetUnblockResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.unblock/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `meet.update`. */
+export function meetUpdateParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.update/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.update`. */
+export function meetUpdateResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.update/properties/result',
         value,
     );
 }

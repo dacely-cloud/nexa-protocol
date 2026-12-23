@@ -321,6 +321,56 @@ export enum Method {
     MaestroPolicySet = 'maestro.policy.set',
     /** Calls `media.acknowledge`. */
     MediaAcknowledge = 'media.acknowledge',
+    /** Calls `meet.admit`. */
+    MeetAdmit = 'meet.admit',
+    /** Calls `meet.chat.read`. */
+    MeetChatRead = 'meet.chat.read',
+    /** Calls `meet.chat.send`. */
+    MeetChatSend = 'meet.chat.send',
+    /** Calls `meet.create`. */
+    MeetCreate = 'meet.create',
+    /** Calls `meet.delete`. */
+    MeetDelete = 'meet.delete',
+    /** Calls `meet.end`. */
+    MeetEnd = 'meet.end',
+    /** Calls `meet.get`. */
+    MeetGet = 'meet.get',
+    /** Calls `meet.hand`. */
+    MeetHand = 'meet.hand',
+    /** Calls `meet.invite.renew`. */
+    MeetInviteRenew = 'meet.invite.renew',
+    /** Calls `meet.invite.revoke`. */
+    MeetInviteRevoke = 'meet.invite.revoke',
+    /** Calls `meet.join`. */
+    MeetJoin = 'meet.join',
+    /** Calls `meet.leave`. */
+    MeetLeave = 'meet.leave',
+    /** Calls `meet.list`. */
+    MeetList = 'meet.list',
+    /** Calls `meet.nexa.remove`. */
+    MeetNexaRemove = 'meet.nexa.remove',
+    /** Calls `meet.nexa.set`. */
+    MeetNexaSet = 'meet.nexa.set',
+    /** Calls `meet.nexa.trust`. */
+    MeetNexaTrust = 'meet.nexa.trust',
+    /** Calls `meet.preview`. */
+    MeetPreview = 'meet.preview',
+    /** Calls `meet.refuse`. */
+    MeetRefuse = 'meet.refuse',
+    /** Calls `meet.remove`. */
+    MeetRemove = 'meet.remove',
+    /** Calls `meet.resume`. */
+    MeetResume = 'meet.resume',
+    /** Calls `meet.silence`. */
+    MeetSilence = 'meet.silence',
+    /** Calls `meet.transcript.delete`. */
+    MeetTranscriptDelete = 'meet.transcript.delete',
+    /** Calls `meet.transcript.read`. */
+    MeetTranscriptRead = 'meet.transcript.read',
+    /** Calls `meet.unblock`. */
+    MeetUnblock = 'meet.unblock',
+    /** Calls `meet.update`. */
+    MeetUpdate = 'meet.update',
     /** Calls `processes.input`. */
     ProcessesInput = 'processes.input',
     /** Calls `processes.list`. */

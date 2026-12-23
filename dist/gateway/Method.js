@@ -321,6 +321,56 @@ export var Method;
     Method["MaestroPolicySet"] = "maestro.policy.set";
     /** Calls `media.acknowledge`. */
     Method["MediaAcknowledge"] = "media.acknowledge";
+    /** Calls `meet.admit`. */
+    Method["MeetAdmit"] = "meet.admit";
+    /** Calls `meet.chat.read`. */
+    Method["MeetChatRead"] = "meet.chat.read";
+    /** Calls `meet.chat.send`. */
+    Method["MeetChatSend"] = "meet.chat.send";
+    /** Calls `meet.create`. */
+    Method["MeetCreate"] = "meet.create";
+    /** Calls `meet.delete`. */
+    Method["MeetDelete"] = "meet.delete";
+    /** Calls `meet.end`. */
+    Method["MeetEnd"] = "meet.end";
+    /** Calls `meet.get`. */
+    Method["MeetGet"] = "meet.get";
+    /** Calls `meet.hand`. */
+    Method["MeetHand"] = "meet.hand";
+    /** Calls `meet.invite.renew`. */
+    Method["MeetInviteRenew"] = "meet.invite.renew";
+    /** Calls `meet.invite.revoke`. */
+    Method["MeetInviteRevoke"] = "meet.invite.revoke";
+    /** Calls `meet.join`. */
+    Method["MeetJoin"] = "meet.join";
+    /** Calls `meet.leave`. */
+    Method["MeetLeave"] = "meet.leave";
+    /** Calls `meet.list`. */
+    Method["MeetList"] = "meet.list";
+    /** Calls `meet.nexa.remove`. */
+    Method["MeetNexaRemove"] = "meet.nexa.remove";
+    /** Calls `meet.nexa.set`. */
+    Method["MeetNexaSet"] = "meet.nexa.set";
+    /** Calls `meet.nexa.trust`. */
+    Method["MeetNexaTrust"] = "meet.nexa.trust";
+    /** Calls `meet.preview`. */
+    Method["MeetPreview"] = "meet.preview";
+    /** Calls `meet.refuse`. */
+    Method["MeetRefuse"] = "meet.refuse";
+    /** Calls `meet.remove`. */
+    Method["MeetRemove"] = "meet.remove";
+    /** Calls `meet.resume`. */
+    Method["MeetResume"] = "meet.resume";
+    /** Calls `meet.silence`. */
+    Method["MeetSilence"] = "meet.silence";
+    /** Calls `meet.transcript.delete`. */
+    Method["MeetTranscriptDelete"] = "meet.transcript.delete";
+    /** Calls `meet.transcript.read`. */
+    Method["MeetTranscriptRead"] = "meet.transcript.read";
+    /** Calls `meet.unblock`. */
+    Method["MeetUnblock"] = "meet.unblock";
+    /** Calls `meet.update`. */
+    Method["MeetUpdate"] = "meet.update";
     /** Calls `processes.input`. */
     Method["ProcessesInput"] = "processes.input";
     /** Calls `processes.list`. */
