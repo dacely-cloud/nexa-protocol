@@ -10,6 +10,11 @@ export declare const RobloxPreviewAssetType: {
      * settings and the IDs of its colour, normal, metalness and roughness maps.
      */
     readonly TexturePack: 63;
+    /**
+     * Which faces of a body or garment mesh layered clothing covers. The gateway returns a model
+     * rebuilt from the two data fields of its only instance, a HiddenSurfaceRemovalAsset.
+     */
+    readonly HiddenSurfaceRemoval: 75;
 };
 export type RobloxPreviewAssetType = (typeof RobloxPreviewAssetType)[keyof typeof RobloxPreviewAssetType];
 /**
@@ -44,6 +49,11 @@ export declare const RobloxPreviewImportType: {
      * settings and the IDs of its colour, normal, metalness and roughness maps.
      */
     readonly TexturePack: 63;
+    /**
+     * Which faces of a body or garment mesh layered clothing covers. The gateway returns a model
+     * rebuilt from the two data fields of its only instance, a HiddenSurfaceRemovalAsset.
+     */
+    readonly HiddenSurfaceRemoval: 75;
     readonly Model: 10;
 };
 export type RobloxPreviewImportType = (typeof RobloxPreviewImportType)[keyof typeof RobloxPreviewImportType];
