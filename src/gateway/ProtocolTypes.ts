@@ -433,6 +433,30 @@ import type {
     VoiceCompanionViewParams,
 } from '../voice/VoiceCompanionTypes.js';
 import type {
+    MeetChatPage,
+    MeetChatSendParams,
+    MeetCreateParams,
+    MeetHandParams,
+    MeetInviteResult,
+    MeetJoinParams,
+    MeetJoinResult,
+    MeetListParams,
+    MeetListResult,
+    MeetNexaParams,
+    MeetNexaTrustParams,
+    MeetPageParams,
+    MeetParams,
+    MeetParticipantParams,
+    MeetPreviewParams,
+    MeetResumeParams,
+    MeetSilenceParams,
+    MeetTranscriptPage,
+    MeetUnblockParams,
+    MeetUpdateParams,
+    MeetWaitingParams,
+} from '../meet/MeetRequests.js';
+import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
+import type {
     VoiceCallDeleteParams,
     VoiceCallExportParams,
     VoiceCallExportResult,
@@ -513,6 +537,8 @@ export interface GatewayFeatures {
     readonly voiceCompanion?: true;
     /** The account's past voice calls can be listed, searched, read, downloaded and deleted. */
     readonly voiceCalls?: true;
+    /** Group calls with camera, screen share and Nexa. Absent without a media server. */
+    readonly meet?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
@@ -1678,6 +1704,40 @@ export interface GatewayMethods {
         readonly params: Record<string, never>;
         readonly result: VoiceStarted;
     };
+    readonly 'meet.create': { readonly params: MeetCreateParams; readonly result: MeetView };
+    readonly 'meet.list': { readonly params: MeetListParams; readonly result: MeetListResult };
+    readonly 'meet.get': { readonly params: MeetParams; readonly result: MeetView };
+    readonly 'meet.preview': { readonly params: MeetPreviewParams; readonly result: MeetPreview };
+    readonly 'meet.join': { readonly params: MeetJoinParams; readonly result: MeetJoinResult };
+    readonly 'meet.resume': { readonly params: MeetResumeParams; readonly result: MeetJoinResult };
+    readonly 'meet.leave': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.update': { readonly params: MeetUpdateParams; readonly result: OkResult };
+    readonly 'meet.end': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.delete': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.invite.renew': {
+        readonly params: MeetParams;
+        readonly result: MeetInviteResult;
+    };
+    readonly 'meet.invite.revoke': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.admit': { readonly params: MeetWaitingParams; readonly result: OkResult };
+    readonly 'meet.refuse': { readonly params: MeetWaitingParams; readonly result: OkResult };
+    readonly 'meet.remove': { readonly params: MeetParticipantParams; readonly result: OkResult };
+    readonly 'meet.silence': { readonly params: MeetSilenceParams; readonly result: OkResult };
+    readonly 'meet.unblock': { readonly params: MeetUnblockParams; readonly result: OkResult };
+    readonly 'meet.hand': { readonly params: MeetHandParams; readonly result: OkResult };
+    readonly 'meet.chat.send': {
+        readonly params: MeetChatSendParams;
+        readonly result: MeetMessage;
+    };
+    readonly 'meet.chat.read': { readonly params: MeetPageParams; readonly result: MeetChatPage };
+    readonly 'meet.transcript.read': {
+        readonly params: MeetPageParams;
+        readonly result: MeetTranscriptPage;
+    };
+    readonly 'meet.transcript.delete': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.nexa.set': { readonly params: MeetNexaParams; readonly result: OkResult };
+    readonly 'meet.nexa.trust': { readonly params: MeetNexaTrustParams; readonly result: OkResult };
+    readonly 'meet.nexa.remove': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'voice.companion.start': {
         readonly params: VoiceCompanionStartParams;
         readonly result: VoiceStarted;

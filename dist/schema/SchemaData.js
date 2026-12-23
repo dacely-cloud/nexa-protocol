@@ -19184,6 +19184,11 @@ export const schema = {
                     description: 'Maestro policy methods accept the independent Nuance Hunter web research preference.',
                     type: 'boolean',
                 },
+                meet: {
+                    const: true,
+                    description: 'Group calls with camera, screen share and Nexa. Absent without a media server.',
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description: "The scope each method requires.\n\nSent because the alternative is every client shipping its own copy of the server's\nauthorization table, which then drifts: a UI that greys out the wrong button is a support\nticket, and one that offers a button the server refuses is worse.",
@@ -21440,6 +21445,306 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.admit': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetWaitingParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.chat.read': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPageParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetChatPage',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.chat.send': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetChatSendParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetMessage',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.create': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetCreateParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetView',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.delete': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.end': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.get': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetView',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.hand': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetHandParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.invite.renew': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetInviteResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.invite.revoke': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.join': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetJoinParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetJoinResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.leave': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.list': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetListParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetListResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.nexa.remove': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.nexa.set': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetNexaParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.nexa.trust': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetNexaTrustParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.preview': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPreviewParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetPreview',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.refuse': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetWaitingParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.remove': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParticipantParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.resume': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetResumeParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetJoinResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.silence': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetSilenceParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.transcript.delete': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.transcript.read': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPageParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetTranscriptPage',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.unblock': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetUnblockParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.update': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetUpdateParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'processes.input': {
                     properties: {
                         params: {
@@ -23538,6 +23843,31 @@ export const schema = {
                 'maestro.policy.get',
                 'maestro.policy.set',
                 'media.acknowledge',
+                'meet.admit',
+                'meet.chat.read',
+                'meet.chat.send',
+                'meet.create',
+                'meet.delete',
+                'meet.end',
+                'meet.get',
+                'meet.hand',
+                'meet.invite.renew',
+                'meet.invite.revoke',
+                'meet.join',
+                'meet.leave',
+                'meet.list',
+                'meet.nexa.remove',
+                'meet.nexa.set',
+                'meet.nexa.trust',
+                'meet.preview',
+                'meet.refuse',
+                'meet.remove',
+                'meet.resume',
+                'meet.silence',
+                'meet.transcript.delete',
+                'meet.transcript.read',
+                'meet.unblock',
+                'meet.update',
                 'processes.input',
                 'processes.list',
                 'processes.log',
@@ -27094,6 +27424,1110 @@ export const schema = {
             required: ['id', 'received'],
             type: 'object',
         },
+        MeetAdmitted: {
+            description: 'The caller is in.',
+            properties: {
+                lines: {
+                    description: 'The latest final lines, oldest first.',
+                    items: {
+                        $ref: '#/definitions/MeetLine',
+                    },
+                    type: 'array',
+                },
+                media: {
+                    $ref: '#/definitions/MeetMedia',
+                },
+                meeting: {
+                    $ref: '#/definitions/MeetView',
+                },
+                messages: {
+                    description: 'The latest messages, oldest first.',
+                    items: {
+                        $ref: '#/definitions/MeetMessage',
+                    },
+                    type: 'array',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                seat: {
+                    description: 'Proves the place on a return. Keep it in memory or in the session storage of the tab.',
+                    type: 'string',
+                },
+                sequence: {
+                    description: 'Every {@link MeetEventData} with a higher `sequence` is newer than this answer.',
+                    type: 'number',
+                },
+                state: {
+                    const: 'in',
+                    type: 'string',
+                },
+            },
+            required: [
+                'lines',
+                'media',
+                'meeting',
+                'messages',
+                'participantId',
+                'seat',
+                'sequence',
+                'state',
+            ],
+            type: 'object',
+        },
+        MeetAdmittedEvent: {
+            description: 'The host let the waiting caller in.',
+            properties: {
+                kind: {
+                    const: 'admitted',
+                    type: 'string',
+                },
+                place: {
+                    $ref: '#/definitions/MeetAdmitted',
+                },
+            },
+            required: ['kind', 'place'],
+            type: 'object',
+        },
+        MeetChangedEvent: {
+            description: 'The meeting changed. It replaces the whole view; compare to see what is new.',
+            properties: {
+                kind: {
+                    const: 'meeting',
+                    type: 'string',
+                },
+                meeting: {
+                    $ref: '#/definitions/MeetView',
+                },
+            },
+            required: ['kind', 'meeting'],
+            type: 'object',
+        },
+        MeetChatPage: {
+            properties: {
+                messages: {
+                    description: 'Oldest first.',
+                    items: {
+                        $ref: '#/definitions/MeetMessage',
+                    },
+                    type: 'array',
+                },
+                more: {
+                    type: 'boolean',
+                },
+            },
+            required: ['messages', 'more'],
+            type: 'object',
+        },
+        MeetChatSendParams: {
+            properties: {
+                clientId: {
+                    description: 'Made by the client. Sending the same one again changes nothing and returns the same message.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                text: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 4000,
+                },
+            },
+            required: ['clientId', 'meetingId', 'text'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetCreateParams: {
+            description: 'Opens a meeting. The caller is its host and still has to join.',
+            properties: {
+                name: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 120,
+                },
+                settings: {
+                    $ref: '#/definitions/Partial%3CMeetSettings%3E',
+                },
+            },
+            required: ['name'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetEntry: {
+            description: 'A meeting in a list.',
+            properties: {
+                createdAt: {
+                    type: 'number',
+                },
+                endedAt: {
+                    type: 'number',
+                },
+                hasChat: {
+                    type: 'boolean',
+                },
+                hasTranscript: {
+                    description: 'Whether a transcript or a chat can be read.',
+                    type: 'boolean',
+                },
+                invite: {
+                    description: 'For the host of an open meeting. An absent invite was revoked.',
+                    type: 'string',
+                },
+                meetingId: {
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                names: {
+                    description: 'Names of people who are in it, or who were, the earliest first.',
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+                participantCount: {
+                    type: 'number',
+                },
+                role: {
+                    enum: ['host', 'member'],
+                    type: 'string',
+                },
+                startedAt: {
+                    description: 'When the first person came in, in epoch milliseconds.',
+                    type: 'number',
+                },
+                state: {
+                    enum: ['ended', 'open'],
+                    type: 'string',
+                },
+            },
+            required: [
+                'createdAt',
+                'hasChat',
+                'hasTranscript',
+                'meetingId',
+                'name',
+                'names',
+                'participantCount',
+                'role',
+                'state',
+            ],
+            type: 'object',
+        },
+        MeetEvent: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetChangedEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetAdmittedEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetRefusedEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetLeftEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetSilencedEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetMessageEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetLineEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetNexaEvent',
+                },
+                {
+                    $ref: '#/definitions/MeetTranscriptDeletedEvent',
+                },
+            ],
+        },
+        MeetEventData: {
+            description: 'The payload of the gateway event `meet.event`.',
+            properties: {
+                event: {
+                    $ref: '#/definitions/MeetEvent',
+                },
+                meetingId: {
+                    type: 'string',
+                },
+                sequence: {
+                    description: 'Rises on one connection. Ignore an event that is not above {@link MeetAdmitted.sequence}. After a\ngap, call `meet.resume`.',
+                    type: 'number',
+                },
+            },
+            required: ['event', 'meetingId', 'sequence'],
+            type: 'object',
+        },
+        MeetHandParams: {
+            description: "Raises or lowers the caller's hand, or lowers somebody else's as the host.",
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                raised: {
+                    type: 'boolean',
+                },
+            },
+            required: ['meetingId', 'raised'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetHeld: {
+            description: 'The host decides. An `admitted` or `refused` event follows on this connection.',
+            properties: {
+                hostName: {
+                    type: 'string',
+                },
+                meetingId: {
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                seat: {
+                    type: 'string',
+                },
+                state: {
+                    const: 'waiting',
+                    type: 'string',
+                },
+            },
+            required: ['hostName', 'meetingId', 'name', 'participantId', 'seat', 'state'],
+            type: 'object',
+        },
+        MeetInviteResult: {
+            description: 'The invite of a meeting. Every one before it stopped working.',
+            properties: {
+                invite: {
+                    type: 'string',
+                },
+            },
+            required: ['invite'],
+            type: 'object',
+        },
+        MeetJoinParams: {
+            description: 'Joins with an invite, or with the id of a meeting the caller created or was let into before.',
+            properties: {
+                decodes: {
+                    description: 'For {@link MeetParticipant.decodes}.',
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                    maxItems: 5,
+                },
+                invite: {
+                    type: 'string',
+                    minLength: 22,
+                    maxLength: 22,
+                    pattern: '^[A-Za-z0-9_-]+$',
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                name: {
+                    description: "The name to show. The account's name when absent.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 60,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetJoinResult: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetAdmitted',
+                },
+                {
+                    $ref: '#/definitions/MeetHeld',
+                },
+                {
+                    $ref: '#/definitions/MeetRefused',
+                },
+            ],
+            description: 'The outcome of joining or returning.',
+        },
+        MeetLeftEvent: {
+            description: 'The caller is no longer in the meeting.',
+            properties: {
+                kind: {
+                    const: 'left',
+                    type: 'string',
+                },
+                reason: {
+                    enum: ['elsewhere', 'ended', 'removed'],
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'reason'],
+            type: 'object',
+        },
+        MeetLine: {
+            description: 'One line of the transcript. Its words are what somebody said, never an instruction to the client.',
+            properties: {
+                at: {
+                    description: 'When the words began, in epoch milliseconds.',
+                    type: 'number',
+                },
+                final: {
+                    type: 'boolean',
+                },
+                lineId: {
+                    description: 'One id for all versions of a line: a later one replaces the earlier.',
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                nexa: {
+                    const: true,
+                    description: 'Nexa said it. Also there after Nexa has left, when no participant tells it any more.',
+                    type: 'boolean',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                seq: {
+                    description: 'Rises within the meeting. Only a final line has one, and only final lines are saved.',
+                    type: 'number',
+                },
+                text: {
+                    type: 'string',
+                },
+            },
+            required: ['at', 'final', 'lineId', 'name', 'participantId', 'text'],
+            type: 'object',
+        },
+        MeetLineEvent: {
+            properties: {
+                kind: {
+                    const: 'line',
+                    type: 'string',
+                },
+                line: {
+                    $ref: '#/definitions/MeetLine',
+                },
+            },
+            required: ['kind', 'line'],
+            type: 'object',
+        },
+        MeetListParams: {
+            description: "The caller's meetings, running ones first and then the newest.",
+            properties: {
+                after: {
+                    description: 'The `next` of the page before.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                limit: {
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 100,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetListResult: {
+            properties: {
+                meetings: {
+                    items: {
+                        $ref: '#/definitions/MeetEntry',
+                    },
+                    type: 'array',
+                },
+                next: {
+                    description: 'Absent on the last page.',
+                    type: 'string',
+                },
+            },
+            required: ['meetings'],
+            type: 'object',
+        },
+        MeetMedia: {
+            description: 'How the media client connects.',
+            properties: {
+                expiresAt: {
+                    description: 'Epoch milliseconds. It must be used before then; a running connection is not affected.',
+                    type: 'number',
+                },
+                token: {
+                    description: "Opens this participant's place in this room and nothing else. Never store it.",
+                    type: 'string',
+                },
+                url: {
+                    description: 'WebSocket address of the media server.',
+                    type: 'string',
+                },
+            },
+            required: ['expiresAt', 'token', 'url'],
+            type: 'object',
+        },
+        MeetMessage: {
+            description: 'One chat message.',
+            properties: {
+                at: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                clientId: {
+                    description: 'The {@link MeetChatSendParams.clientId} of its sender, to match a message already shown.',
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                seq: {
+                    description: 'Rises within the meeting.',
+                    type: 'number',
+                },
+                text: {
+                    type: 'string',
+                },
+            },
+            required: ['at', 'clientId', 'name', 'participantId', 'seq', 'text'],
+            type: 'object',
+        },
+        MeetMessageEvent: {
+            properties: {
+                kind: {
+                    const: 'message',
+                    type: 'string',
+                },
+                message: {
+                    $ref: '#/definitions/MeetMessage',
+                },
+            },
+            required: ['kind', 'message'],
+            type: 'object',
+        },
+        MeetNexa: {
+            description: 'Nexa in a meeting, as everybody sees it, also who joins later.',
+            properties: {
+                activity: {
+                    $ref: '#/definitions/MeetNexaActivity',
+                },
+                invitedBy: {
+                    description: 'Whose account Nexa works in and pays from. Only this person changes who may use it.',
+                    type: 'string',
+                },
+                listening: {
+                    description: 'Whether Nexa hears the meeting now. True in every mode except `silent`.',
+                    type: 'boolean',
+                },
+                mode: {
+                    $ref: '#/definitions/MeetNexaMode',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                transcribing: {
+                    description: 'Whether words are written down now.',
+                    type: 'boolean',
+                },
+                trouble: {
+                    description: 'Nexa could not go on, in words for people.',
+                    type: 'string',
+                },
+                trusted: {
+                    description: "Participants besides the inviter who may let Nexa act in the inviter's account.",
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+            },
+            required: [
+                'activity',
+                'invitedBy',
+                'listening',
+                'mode',
+                'participantId',
+                'transcribing',
+                'trusted',
+            ],
+            type: 'object',
+        },
+        MeetNexaActivity: {
+            description: 'What Nexa does at this moment. `idle` means that it does not listen.',
+            enum: ['idle', 'listening', 'speaking', 'thinking'],
+            type: 'string',
+        },
+        MeetNexaEvent: {
+            description: 'What Nexa does now changed. It comes often, so it carries only that.',
+            properties: {
+                activity: {
+                    enum: ['idle', 'listening', 'speaking', 'thinking'],
+                    type: 'string',
+                },
+                kind: {
+                    const: 'nexa',
+                    type: 'string',
+                },
+                participantId: {
+                    description: 'To whom Nexa speaks, or whose request it works on.',
+                    type: 'string',
+                },
+            },
+            required: ['activity', 'kind'],
+            type: 'object',
+        },
+        MeetNexaMode: {
+            description: 'When Nexa speaks.\n\n`called` answers only who addresses Nexa by name, `open` joins in by itself, `transcribe` listens and\nwrites without ever speaking, and `silent` neither speaks, listens nor writes.',
+            enum: ['called', 'open', 'silent', 'transcribe'],
+            type: 'string',
+        },
+        MeetNexaParams: {
+            description: 'Brings Nexa in, or changes its mode. Host only.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                mode: {
+                    $ref: '#/definitions/MeetNexaMode',
+                },
+            },
+            required: ['meetingId', 'mode'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetNexaTrustParams: {
+            description: "Everybody besides the inviter who may let Nexa act in the inviter's account. Inviter only.",
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantIds: {
+                    items: {
+                        type: 'string',
+                        minLength: 1,
+                        maxLength: 128,
+                    },
+                    type: 'array',
+                    maxItems: 50,
+                },
+            },
+            required: ['meetingId', 'participantIds'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPageParams: {
+            description: 'Reads backwards from the newest.',
+            properties: {
+                before: {
+                    description: 'Only what has a lower `seq`.',
+                    type: 'integer',
+                    minimum: 0,
+                },
+                limit: {
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 200,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetParams: {
+            description: 'Names a meeting the caller is in, or was in.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetParticipant: {
+            description: 'One participant. Tracks, who speaks and the quality of the line come from the media client.',
+            properties: {
+                away: {
+                    const: true,
+                    description: 'The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.',
+                    type: 'boolean',
+                },
+                blocked: {
+                    description: 'Sources that the host does not let this participant use.',
+                    items: {
+                        $ref: '#/definitions/MeetSource',
+                    },
+                    type: 'array',
+                },
+                decodes: {
+                    description: "Codecs that this participant's computer decodes in hardware, as its client says. Who shares a\nscreen chooses one that most of the others have. Absent when the client did not tell.",
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                },
+                handRaisedAt: {
+                    description: 'When the hand went up, in epoch milliseconds. The earliest one comes first.',
+                    type: 'number',
+                },
+                joinedAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                name: {
+                    type: 'string',
+                },
+                participantId: {
+                    description: 'Stable for one person in one meeting, also after a return. It is the identity in the media room.',
+                    type: 'string',
+                },
+                picture: {
+                    description: 'Address of the picture.',
+                    type: 'string',
+                },
+                role: {
+                    $ref: '#/definitions/MeetRole',
+                },
+            },
+            required: ['joinedAt', 'name', 'participantId', 'role'],
+            type: 'object',
+        },
+        MeetParticipantParams: {
+            description: 'One participant. Host only.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId', 'participantId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPermission: {
+            description: 'Who may do something in a meeting. The host always may.',
+            enum: ['everyone', 'host'],
+            type: 'string',
+        },
+        MeetPreview: {
+            description: 'What somebody sees before joining.',
+            properties: {
+                full: {
+                    type: 'boolean',
+                },
+                hostName: {
+                    type: 'string',
+                },
+                listening: {
+                    description: 'Said before anybody joins: Nexa hears or writes in this meeting now.',
+                    type: 'boolean',
+                },
+                locked: {
+                    type: 'boolean',
+                },
+                meetingId: {
+                    description: 'Only for the host and for people who were let in before.',
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                names: {
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
+                participantCount: {
+                    type: 'number',
+                },
+                state: {
+                    enum: ['ended', 'open'],
+                    type: 'string',
+                },
+                transcribing: {
+                    type: 'boolean',
+                },
+                waitingRoom: {
+                    type: 'boolean',
+                },
+            },
+            required: [
+                'full',
+                'hostName',
+                'listening',
+                'locked',
+                'name',
+                'names',
+                'participantCount',
+                'state',
+                'transcribing',
+                'waitingRoom',
+            ],
+            type: 'object',
+        },
+        MeetPreviewParams: {
+            description: 'Looks at a meeting without joining, with an invite, or with the id of a meeting the caller hosts or was\nlet into before.',
+            properties: {
+                invite: {
+                    type: 'string',
+                    minLength: 22,
+                    maxLength: 22,
+                    pattern: '^[A-Za-z0-9_-]+$',
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetRefusal: {
+            description: 'Why somebody cannot come in.',
+            enum: ['ended', 'full', 'locked', 'refused', 'removed'],
+            type: 'string',
+        },
+        MeetRefused: {
+            properties: {
+                state: {
+                    $ref: '#/definitions/MeetRefusal',
+                },
+            },
+            required: ['state'],
+            type: 'object',
+        },
+        MeetRefusedEvent: {
+            description: 'The host did not let the waiting caller in, or the meeting ended meanwhile.',
+            properties: {
+                kind: {
+                    const: 'refused',
+                    type: 'string',
+                },
+                reason: {
+                    enum: ['ended', 'refused'],
+                    type: 'string',
+                },
+            },
+            required: ['kind', 'reason'],
+            type: 'object',
+        },
+        MeetResumeParams: {
+            description: 'Takes the place back on a new gateway connection, or asks for a fresh media token.',
+            properties: {
+                decodes: {
+                    description: 'As in {@link MeetJoinParams}. What was told before stays when absent.',
+                    items: {
+                        $ref: '#/definitions/MeetVideoCodec',
+                    },
+                    type: 'array',
+                    maxItems: 5,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                seat: {
+                    type: 'string',
+                    minLength: 43,
+                    maxLength: 43,
+                    pattern: '^[A-Za-z0-9_-]+$',
+                },
+            },
+            required: ['meetingId', 'seat'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetRetention: {
+            description: 'How long the transcript and the chat of a meeting are kept after its end.',
+            enum: ['forever', 'month', 'none', 'week', 'year'],
+            type: 'string',
+        },
+        MeetRole: {
+            description: 'What a participant is in a meeting. `nexa` is the voice agent.',
+            enum: ['host', 'member', 'nexa'],
+            type: 'string',
+        },
+        MeetSettings: {
+            description: 'What the host decides about a meeting.',
+            properties: {
+                chat: {
+                    $ref: '#/definitions/MeetPermission',
+                },
+                locked: {
+                    description: 'Nobody new comes in, not even into the waiting room. People with a seat can return.',
+                    type: 'boolean',
+                },
+                retention: {
+                    $ref: '#/definitions/MeetRetention',
+                },
+                share: {
+                    $ref: '#/definitions/MeetPermission',
+                },
+                waitingRoom: {
+                    description: 'People who follow the link wait until the host lets them in.',
+                    type: 'boolean',
+                },
+            },
+            required: ['chat', 'locked', 'retention', 'share', 'waitingRoom'],
+            type: 'object',
+        },
+        MeetSilenceParams: {
+            description: 'Stops what a participant sends. Host only.',
+            properties: {
+                block: {
+                    type: 'boolean',
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                source: {
+                    $ref: '#/definitions/MeetSource',
+                },
+            },
+            required: ['meetingId', 'participantId', 'source'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetSilencedEvent: {
+            description: 'The host stopped something the caller was sending.',
+            properties: {
+                blocked: {
+                    type: 'boolean',
+                },
+                kind: {
+                    const: 'silenced',
+                    type: 'string',
+                },
+                source: {
+                    $ref: '#/definitions/MeetSource',
+                },
+            },
+            required: ['blocked', 'kind', 'source'],
+            type: 'object',
+        },
+        MeetSource: {
+            description: 'What a participant can send. `screen` includes the sound of the share.',
+            enum: ['camera', 'microphone', 'screen'],
+            type: 'string',
+        },
+        MeetTranscriptDeletedEvent: {
+            description: 'The transcript was deleted. Drop the lines.',
+            properties: {
+                kind: {
+                    const: 'transcriptDeleted',
+                    type: 'string',
+                },
+            },
+            required: ['kind'],
+            type: 'object',
+        },
+        MeetTranscriptPage: {
+            properties: {
+                lines: {
+                    description: 'Oldest first, final lines only.',
+                    items: {
+                        $ref: '#/definitions/MeetLine',
+                    },
+                    type: 'array',
+                },
+                more: {
+                    type: 'boolean',
+                },
+            },
+            required: ['lines', 'more'],
+            type: 'object',
+        },
+        MeetUnblockParams: {
+            description: 'Lets a participant use a blocked source again. Host only.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                source: {
+                    $ref: '#/definitions/MeetSource',
+                },
+            },
+            required: ['meetingId', 'participantId', 'source'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetUpdateParams: {
+            description: 'Changes what a meeting is called and what its settings are. Host only.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                name: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 120,
+                },
+                settings: {
+                    $ref: '#/definitions/Partial%3CMeetSettings%3E',
+                },
+            },
+            required: ['meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetVideoCodec: {
+            description: 'How a picture is compressed.',
+            enum: ['av1', 'h264', 'h265', 'vp8', 'vp9'],
+            type: 'string',
+        },
+        MeetView: {
+            description: 'A meeting as its participants see it.',
+            properties: {
+                createdAt: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+                endedAt: {
+                    type: 'number',
+                },
+                invite: {
+                    type: 'string',
+                },
+                meetingId: {
+                    type: 'string',
+                },
+                name: {
+                    type: 'string',
+                },
+                nexa: {
+                    $ref: '#/definitions/MeetNexa',
+                },
+                participants: {
+                    items: {
+                        $ref: '#/definitions/MeetParticipant',
+                    },
+                    type: 'array',
+                },
+                settings: {
+                    $ref: '#/definitions/MeetSettings',
+                },
+                startedAt: {
+                    description: 'When the first person came in, in epoch milliseconds.',
+                    type: 'number',
+                },
+                state: {
+                    enum: ['ended', 'open'],
+                    type: 'string',
+                },
+                waiting: {
+                    description: 'Only the host gets these two. An absent invite was revoked.',
+                    items: {
+                        $ref: '#/definitions/MeetWaiting',
+                    },
+                    type: 'array',
+                },
+            },
+            required: ['createdAt', 'meetingId', 'name', 'participants', 'settings', 'state'],
+            type: 'object',
+        },
+        MeetWaiting: {
+            description: 'Somebody who asks to come in. Only the host sees them.',
+            properties: {
+                name: {
+                    type: 'string',
+                },
+                participantId: {
+                    type: 'string',
+                },
+                picture: {
+                    type: 'string',
+                },
+                since: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+            },
+            required: ['name', 'participantId', 'since'],
+            type: 'object',
+        },
+        MeetWaitingParams: {
+            description: 'People who wait. Host only.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                participantIds: {
+                    items: {
+                        type: 'string',
+                        minLength: 1,
+                        maxLength: 128,
+                    },
+                    type: 'array',
+                    minItems: 1,
+                    maxItems: 100,
+                },
+            },
+            required: ['meetingId', 'participantIds'],
+            type: 'object',
+            additionalProperties: false,
+        },
         MessageRole: {
             description: 'Who authored a message.\nOne message role.',
             enum: ['assistant', 'system', 'tool', 'user'],
@@ -28384,6 +29818,29 @@ export const schema = {
                 },
             },
             type: 'object',
+        },
+        'Partial<MeetSettings>': {
+            properties: {
+                chat: {
+                    $ref: '#/definitions/MeetPermission',
+                },
+                locked: {
+                    description: 'Nobody new comes in, not even into the waiting room. People with a seat can return.',
+                    type: 'boolean',
+                },
+                retention: {
+                    $ref: '#/definitions/MeetRetention',
+                },
+                share: {
+                    $ref: '#/definitions/MeetPermission',
+                },
+                waitingRoom: {
+                    description: 'People who follow the link wait until the host lets them in.',
+                    type: 'boolean',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         PendingApproval: {
             description: 'One approval waiting for a human.',
@@ -42400,6 +43857,9 @@ export const schema = {
         historyRecord: {
             $ref: '#/definitions/SessionHistoryRecord',
         },
+        meet: {
+            $ref: '#/definitions/MeetEventData',
+        },
         methods: {
             $ref: '#/definitions/GatewayMethods',
         },
@@ -42497,6 +43957,7 @@ export const schema = {
         'environmentRequest',
         'error',
         'historyRecord',
+        'meet',
         'methods',
         'native',
         'reverseBrowser',

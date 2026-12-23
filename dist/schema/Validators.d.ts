@@ -7,6 +7,7 @@ import type { AttachedEnvironmentRequestData } from '../environments/AttachedEnv
 import type { SessionHistoryData, SessionHistoryRecord } from '../gateway/HistoryTypes.js';
 import type { ApprovalRequestedData, ApprovalResolvedData, SessionMessageData, ToolSitesData, TurnEndData, TurnEventData, WireError } from '../gateway/ProtocolEventTypes.js';
 import type { ChangedData, ConnectChallengeData, GatewayMethods } from '../gateway/ProtocolTypes.js';
+import type { MeetEventData } from '../meet/MeetEvents.js';
 import type { NcapDelta } from '../ncap/DeltaTypes.js';
 import type { ReverseCatalogPage, ReverseEvidencePage } from '../reverse/ArchiveTypes.js';
 import type { ReverseBrowserPage } from '../reverse/BrowserCaptureTypes.js';
@@ -46,6 +47,8 @@ export declare function environmentRequest(value: unknown): value is AttachedEnv
 export declare function error(value: unknown): value is WireError;
 /** Validates a historyRecord payload and narrows it to its declared type. */
 export declare function historyRecord(value: unknown): value is SessionHistoryRecord;
+/** Validates a meet payload and narrows it to its declared type. */
+export declare function meet(value: unknown): value is MeetEventData;
 /** Validates a methods payload and narrows it to its declared type. */
 export declare function methods(value: unknown): value is GatewayMethods;
 /** Validates a native payload and narrows it to its declared type. */
@@ -734,6 +737,106 @@ export declare function maestroPolicySetResult(value: unknown): boolean;
 export declare function mediaAcknowledgeParams(value: unknown): boolean;
 /** Validates the result of `media.acknowledge`. */
 export declare function mediaAcknowledgeResult(value: unknown): boolean;
+/** Validates the params of `meet.admit`. */
+export declare function meetAdmitParams(value: unknown): boolean;
+/** Validates the result of `meet.admit`. */
+export declare function meetAdmitResult(value: unknown): boolean;
+/** Validates the params of `meet.chat.read`. */
+export declare function meetChatReadParams(value: unknown): boolean;
+/** Validates the result of `meet.chat.read`. */
+export declare function meetChatReadResult(value: unknown): boolean;
+/** Validates the params of `meet.chat.send`. */
+export declare function meetChatSendParams(value: unknown): boolean;
+/** Validates the result of `meet.chat.send`. */
+export declare function meetChatSendResult(value: unknown): boolean;
+/** Validates the params of `meet.create`. */
+export declare function meetCreateParams(value: unknown): boolean;
+/** Validates the result of `meet.create`. */
+export declare function meetCreateResult(value: unknown): boolean;
+/** Validates the params of `meet.delete`. */
+export declare function meetDeleteParams(value: unknown): boolean;
+/** Validates the result of `meet.delete`. */
+export declare function meetDeleteResult(value: unknown): boolean;
+/** Validates the params of `meet.end`. */
+export declare function meetEndParams(value: unknown): boolean;
+/** Validates the result of `meet.end`. */
+export declare function meetEndResult(value: unknown): boolean;
+/** Validates the params of `meet.get`. */
+export declare function meetGetParams(value: unknown): boolean;
+/** Validates the result of `meet.get`. */
+export declare function meetGetResult(value: unknown): boolean;
+/** Validates the params of `meet.hand`. */
+export declare function meetHandParams(value: unknown): boolean;
+/** Validates the result of `meet.hand`. */
+export declare function meetHandResult(value: unknown): boolean;
+/** Validates the params of `meet.invite.renew`. */
+export declare function meetInviteRenewParams(value: unknown): boolean;
+/** Validates the result of `meet.invite.renew`. */
+export declare function meetInviteRenewResult(value: unknown): boolean;
+/** Validates the params of `meet.invite.revoke`. */
+export declare function meetInviteRevokeParams(value: unknown): boolean;
+/** Validates the result of `meet.invite.revoke`. */
+export declare function meetInviteRevokeResult(value: unknown): boolean;
+/** Validates the params of `meet.join`. */
+export declare function meetJoinParams(value: unknown): boolean;
+/** Validates the result of `meet.join`. */
+export declare function meetJoinResult(value: unknown): boolean;
+/** Validates the params of `meet.leave`. */
+export declare function meetLeaveParams(value: unknown): boolean;
+/** Validates the result of `meet.leave`. */
+export declare function meetLeaveResult(value: unknown): boolean;
+/** Validates the params of `meet.list`. */
+export declare function meetListParams(value: unknown): boolean;
+/** Validates the result of `meet.list`. */
+export declare function meetListResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.remove`. */
+export declare function meetNexaRemoveParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.remove`. */
+export declare function meetNexaRemoveResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.set`. */
+export declare function meetNexaSetParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.set`. */
+export declare function meetNexaSetResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.trust`. */
+export declare function meetNexaTrustParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.trust`. */
+export declare function meetNexaTrustResult(value: unknown): boolean;
+/** Validates the params of `meet.preview`. */
+export declare function meetPreviewParams(value: unknown): boolean;
+/** Validates the result of `meet.preview`. */
+export declare function meetPreviewResult(value: unknown): boolean;
+/** Validates the params of `meet.refuse`. */
+export declare function meetRefuseParams(value: unknown): boolean;
+/** Validates the result of `meet.refuse`. */
+export declare function meetRefuseResult(value: unknown): boolean;
+/** Validates the params of `meet.remove`. */
+export declare function meetRemoveParams(value: unknown): boolean;
+/** Validates the result of `meet.remove`. */
+export declare function meetRemoveResult(value: unknown): boolean;
+/** Validates the params of `meet.resume`. */
+export declare function meetResumeParams(value: unknown): boolean;
+/** Validates the result of `meet.resume`. */
+export declare function meetResumeResult(value: unknown): boolean;
+/** Validates the params of `meet.silence`. */
+export declare function meetSilenceParams(value: unknown): boolean;
+/** Validates the result of `meet.silence`. */
+export declare function meetSilenceResult(value: unknown): boolean;
+/** Validates the params of `meet.transcript.delete`. */
+export declare function meetTranscriptDeleteParams(value: unknown): boolean;
+/** Validates the result of `meet.transcript.delete`. */
+export declare function meetTranscriptDeleteResult(value: unknown): boolean;
+/** Validates the params of `meet.transcript.read`. */
+export declare function meetTranscriptReadParams(value: unknown): boolean;
+/** Validates the result of `meet.transcript.read`. */
+export declare function meetTranscriptReadResult(value: unknown): boolean;
+/** Validates the params of `meet.unblock`. */
+export declare function meetUnblockParams(value: unknown): boolean;
+/** Validates the result of `meet.unblock`. */
+export declare function meetUnblockResult(value: unknown): boolean;
+/** Validates the params of `meet.update`. */
+export declare function meetUpdateParams(value: unknown): boolean;
+/** Validates the result of `meet.update`. */
+export declare function meetUpdateResult(value: unknown): boolean;
 /** Validates the params of `processes.input`. */
 export declare function processesInputParams(value: unknown): boolean;
 /** Validates the result of `processes.input`. */

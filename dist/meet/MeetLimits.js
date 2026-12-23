@@ -1,0 +1,21 @@
+// SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
+// SPDX-License-Identifier: LicenseRef-Proprietary
+/** Bounds that both sides of a meeting keep to. */
+export const MEET_LIMITS = {
+    /** People in one meeting, without Nexa. A deployment may allow fewer. */
+    participants: 50,
+    waiting: 100,
+    /** Shares at the same time in one meeting. */
+    shares: 4,
+    /** How long the place of a lost connection is kept. */
+    seatMs: 120_000,
+    /** How long a meeting without people stays open. */
+    emptyMs: 300_000,
+    nameCharacters: 60,
+    meetingNameCharacters: 120,
+    messageCharacters: 4_000,
+    lineCharacters: 4_000,
+    pageSize: 200,
+    /** Messages and lines that come with a place in the meeting. */
+    joinedItems: 100,
+};

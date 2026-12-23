@@ -11027,6 +11027,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
 | `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.           |
+| `meet`                         | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                 |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
 | `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                          |
@@ -11232,6 +11233,31 @@ Every gateway method with its params and result; the method name is the key.
 | `maestro.policy.get`                  | Yes      | Object (fields below) | `maestro.policy.get` contract.                                                                         |
 | `maestro.policy.set`                  | Yes      | Object (fields below) | `maestro.policy.set` contract.                                                                         |
 | `media.acknowledge`                   | Yes      | Object (fields below) |                                                                                                        |
+| `meet.admit`                          | Yes      | Object (fields below) |                                                                                                        |
+| `meet.chat.read`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.chat.send`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.create`                         | Yes      | Object (fields below) |                                                                                                        |
+| `meet.delete`                         | Yes      | Object (fields below) |                                                                                                        |
+| `meet.end`                            | Yes      | Object (fields below) |                                                                                                        |
+| `meet.get`                            | Yes      | Object (fields below) |                                                                                                        |
+| `meet.hand`                           | Yes      | Object (fields below) |                                                                                                        |
+| `meet.invite.renew`                   | Yes      | Object (fields below) |                                                                                                        |
+| `meet.invite.revoke`                  | Yes      | Object (fields below) |                                                                                                        |
+| `meet.join`                           | Yes      | Object (fields below) |                                                                                                        |
+| `meet.leave`                          | Yes      | Object (fields below) |                                                                                                        |
+| `meet.list`                           | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.remove`                    | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.set`                       | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.trust`                     | Yes      | Object (fields below) |                                                                                                        |
+| `meet.preview`                        | Yes      | Object (fields below) |                                                                                                        |
+| `meet.refuse`                         | Yes      | Object (fields below) |                                                                                                        |
+| `meet.remove`                         | Yes      | Object (fields below) |                                                                                                        |
+| `meet.resume`                         | Yes      | Object (fields below) |                                                                                                        |
+| `meet.silence`                        | Yes      | Object (fields below) |                                                                                                        |
+| `meet.transcript.delete`              | Yes      | Object (fields below) |                                                                                                        |
+| `meet.transcript.read`                | Yes      | Object (fields below) |                                                                                                        |
+| `meet.unblock`                        | Yes      | Object (fields below) |                                                                                                        |
+| `meet.update`                         | Yes      | Object (fields below) |                                                                                                        |
 | `processes.input`                     | Yes      | Object (fields below) |                                                                                                        |
 | `processes.list`                      | Yes      | Object (fields below) |                                                                                                        |
 | `processes.log`                       | Yes      | Object (fields below) |                                                                                                        |
@@ -12541,6 +12567,181 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [MediaAcknowledgeParams](protocol.md#mediaacknowledgeparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                             |             |
+
+**meet.admit**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetWaitingParams](protocol.md#meetwaitingparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**meet.chat.read**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPageParams](protocol.md#meetpageparams) |             |
+| `result` | Yes      | [MeetChatPage](protocol.md#meetchatpage)     |             |
+
+**meet.chat.send**
+
+| Field    | Required | Type                                                 | Description |
+| -------- | -------- | ---------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetChatSendParams](protocol.md#meetchatsendparams) |             |
+| `result` | Yes      | [MeetMessage](protocol.md#meetmessage)               |             |
+
+**meet.create**
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetCreateParams](protocol.md#meetcreateparams) |             |
+| `result` | Yes      | [MeetView](protocol.md#meetview)                 |             |
+
+**meet.delete**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.end**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.get**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [MeetView](protocol.md#meetview)     |             |
+
+**meet.hand**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetHandParams](protocol.md#meethandparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)             |             |
+
+**meet.invite.renew**
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams)             |             |
+| `result` | Yes      | [MeetInviteResult](protocol.md#meetinviteresult) |             |
+
+**meet.invite.revoke**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.join**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetJoinParams](protocol.md#meetjoinparams) |             |
+| `result` | Yes      | [MeetJoinResult](protocol.md#meetjoinresult) |             |
+
+**meet.leave**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.list**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetListParams](protocol.md#meetlistparams) |             |
+| `result` | Yes      | [MeetListResult](protocol.md#meetlistresult) |             |
+
+**meet.nexa.remove**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.nexa.set**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetNexaParams](protocol.md#meetnexaparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)             |             |
+
+**meet.nexa.trust**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetNexaTrustParams](protocol.md#meetnexatrustparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                       |             |
+
+**meet.preview**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPreviewParams](protocol.md#meetpreviewparams) |             |
+| `result` | Yes      | [MeetPreview](protocol.md#meetpreview)             |             |
+
+**meet.refuse**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetWaitingParams](protocol.md#meetwaitingparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**meet.remove**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetParticipantParams](protocol.md#meetparticipantparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                           |             |
+
+**meet.resume**
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetResumeParams](protocol.md#meetresumeparams) |             |
+| `result` | Yes      | [MeetJoinResult](protocol.md#meetjoinresult)     |             |
+
+**meet.silence**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetSilenceParams](protocol.md#meetsilenceparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**meet.transcript.delete**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
+
+**meet.transcript.read**
+
+| Field    | Required | Type                                                 | Description |
+| -------- | -------- | ---------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPageParams](protocol.md#meetpageparams)         |             |
+| `result` | Yes      | [MeetTranscriptPage](protocol.md#meettranscriptpage) |             |
+
+**meet.unblock**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetUnblockParams](protocol.md#meetunblockparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**meet.update**
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetUpdateParams](protocol.md#meetupdateparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                 |             |
 
 **processes.input**
 
@@ -15588,6 +15789,709 @@ Client attachment handler outcome; receipt does not assert that a human viewed i
 | `id`       | Yes      | `string`  |             |
 | `received` | Yes      | `boolean` |             |
 
+## MeetAdmitted
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The caller is in.
+
+| Field           | Required | Type                                            | Description                                                                           |
+| --------------- | -------- | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `lines`         | Yes      | Array of [MeetLine](protocol.md#meetline)       | The latest final lines, oldest first.                                                 |
+| `media`         | Yes      | [MeetMedia](protocol.md#meetmedia)              |                                                                                       |
+| `meeting`       | Yes      | [MeetView](protocol.md#meetview)                |                                                                                       |
+| `messages`      | Yes      | Array of [MeetMessage](protocol.md#meetmessage) | The latest messages, oldest first.                                                    |
+| `participantId` | Yes      | `string`                                        |                                                                                       |
+| `seat`          | Yes      | `string`                                        | Proves the place on a return. Keep it in memory or in the session storage of the tab. |
+| `sequence`      | Yes      | `number`                                        | Every {@link MeetEventData} with a higher `sequence` is newer than this answer.       |
+| `state`         | Yes      | `"in"`                                          |                                                                                       |
+
+## MeetAdmittedEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The host let the waiting caller in.
+
+| Field   | Required | Type                                     | Description |
+| ------- | -------- | ---------------------------------------- | ----------- |
+| `kind`  | Yes      | `"admitted"`                             |             |
+| `place` | Yes      | [MeetAdmitted](protocol.md#meetadmitted) |             |
+
+## MeetChangedEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The meeting changed. It replaces the whole view; compare to see what is new.
+
+| Field     | Required | Type                             | Description |
+| --------- | -------- | -------------------------------- | ----------- |
+| `kind`    | Yes      | `"meeting"`                      |             |
+| `meeting` | Yes      | [MeetView](protocol.md#meetview) |             |
+
+## MeetChatPage
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+| Field      | Required | Type                                            | Description   |
+| ---------- | -------- | ----------------------------------------------- | ------------- |
+| `messages` | Yes      | Array of [MeetMessage](protocol.md#meetmessage) | Oldest first. |
+| `more`     | Yes      | `boolean`                                       |               |
+
+## MeetChatSendParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+| Field       | Required | Type     | Description                                                                                  |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------------------- |
+| `clientId`  | Yes      | `string` | Made by the client. Sending the same one again changes nothing and returns the same message. |
+| `meetingId` | Yes      | `string` |                                                                                              |
+| `text`      | Yes      | `string` |                                                                                              |
+
+## MeetCreateParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Opens a meeting. The caller is its host and still has to join.
+
+| Field      | Required | Type                                                   | Description |
+| ---------- | -------- | ------------------------------------------------------ | ----------- |
+| `name`     | Yes      | `string`                                               |             |
+| `settings` | No       | [PartialMeetSettings](protocol.md#partialmeetsettings) |             |
+
+## MeetEntry
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+A meeting in a list.
+
+| Field              | Required | Type                  | Description                                                     |
+| ------------------ | -------- | --------------------- | --------------------------------------------------------------- |
+| `createdAt`        | Yes      | `number`              |                                                                 |
+| `endedAt`          | No       | `number`              |                                                                 |
+| `hasChat`          | Yes      | `boolean`             |                                                                 |
+| `hasTranscript`    | Yes      | `boolean`             | Whether a transcript or a chat can be read.                     |
+| `invite`           | No       | `string`              | For the host of an open meeting. An absent invite was revoked.  |
+| `meetingId`        | Yes      | `string`              |                                                                 |
+| `name`             | Yes      | `string`              |                                                                 |
+| `names`            | Yes      | Array of `string`     | Names of people who are in it, or who were, the earliest first. |
+| `participantCount` | Yes      | `number`              |                                                                 |
+| `role`             | Yes      | `"host"` / `"member"` |                                                                 |
+| `startedAt`        | No       | `number`              | When the first person came in, in epoch milliseconds.           |
+| `state`            | Yes      | `"ended"` / `"open"`  |                                                                 |
+
+## MeetEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+Variant 1: [MeetChangedEvent](protocol.md#meetchangedevent)
+
+| Field     | Required | Type                             | Description |
+| --------- | -------- | -------------------------------- | ----------- |
+| `kind`    | Yes      | `"meeting"`                      |             |
+| `meeting` | Yes      | [MeetView](protocol.md#meetview) |             |
+
+Variant 2: [MeetAdmittedEvent](protocol.md#meetadmittedevent)
+
+| Field   | Required | Type                                     | Description |
+| ------- | -------- | ---------------------------------------- | ----------- |
+| `kind`  | Yes      | `"admitted"`                             |             |
+| `place` | Yes      | [MeetAdmitted](protocol.md#meetadmitted) |             |
+
+Variant 3: [MeetRefusedEvent](protocol.md#meetrefusedevent)
+
+| Field    | Required | Type                    | Description |
+| -------- | -------- | ----------------------- | ----------- |
+| `kind`   | Yes      | `"refused"`             |             |
+| `reason` | Yes      | `"ended"` / `"refused"` |             |
+
+Variant 4: [MeetLeftEvent](protocol.md#meetleftevent)
+
+| Field    | Required | Type                                    | Description |
+| -------- | -------- | --------------------------------------- | ----------- |
+| `kind`   | Yes      | `"left"`                                |             |
+| `reason` | Yes      | `"elsewhere"` / `"ended"` / `"removed"` |             |
+
+Variant 5: [MeetSilencedEvent](protocol.md#meetsilencedevent)
+
+| Field     | Required | Type                                 | Description |
+| --------- | -------- | ------------------------------------ | ----------- |
+| `blocked` | Yes      | `boolean`                            |             |
+| `kind`    | Yes      | `"silenced"`                         |             |
+| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+Variant 6: [MeetMessageEvent](protocol.md#meetmessageevent)
+
+| Field     | Required | Type                                   | Description |
+| --------- | -------- | -------------------------------------- | ----------- |
+| `kind`    | Yes      | `"message"`                            |             |
+| `message` | Yes      | [MeetMessage](protocol.md#meetmessage) |             |
+
+Variant 7: [MeetLineEvent](protocol.md#meetlineevent)
+
+| Field  | Required | Type                             | Description |
+| ------ | -------- | -------------------------------- | ----------- |
+| `kind` | Yes      | `"line"`                         |             |
+| `line` | Yes      | [MeetLine](protocol.md#meetline) |             |
+
+Variant 8: [MeetNexaEvent](protocol.md#meetnexaevent)
+
+| Field           | Required | Type                                                   | Description                                        |
+| --------------- | -------- | ------------------------------------------------------ | -------------------------------------------------- |
+| `activity`      | Yes      | `"idle"` / `"listening"` / `"speaking"` / `"thinking"` |                                                    |
+| `kind`          | Yes      | `"nexa"`                                               |                                                    |
+| `participantId` | No       | `string`                                               | To whom Nexa speaks, or whose request it works on. |
+
+Variant 9: [MeetTranscriptDeletedEvent](protocol.md#meettranscriptdeletedevent)
+
+| Field  | Required | Type                  | Description |
+| ------ | -------- | --------------------- | ----------- |
+| `kind` | Yes      | `"transcriptDeleted"` |             |
+
+## MeetEventData
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The payload of the gateway event `meet.event`.
+
+| Field       | Required | Type                               | Description                                                                                       |
+| ----------- | -------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `event`     | Yes      | [MeetEvent](protocol.md#meetevent) |                                                                                                   |
+| `meetingId` | Yes      | `string`                           |                                                                                                   |
+| `sequence`  | Yes      | `number`                           | Rises on one connection. Ignore an event that is not above {@link MeetAdmitted.sequence}. After a |
+
+## MeetHandParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Raises or lowers the caller's hand, or lowers somebody else's as the host.
+
+| Field           | Required | Type      | Description |
+| --------------- | -------- | --------- | ----------- |
+| `meetingId`     | Yes      | `string`  |             |
+| `participantId` | No       | `string`  |             |
+| `raised`        | Yes      | `boolean` |             |
+
+## MeetHeld
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The host decides. An `admitted` or `refused` event follows on this connection.
+
+| Field           | Required | Type        | Description |
+| --------------- | -------- | ----------- | ----------- |
+| `hostName`      | Yes      | `string`    |             |
+| `meetingId`     | Yes      | `string`    |             |
+| `name`          | Yes      | `string`    |             |
+| `participantId` | Yes      | `string`    |             |
+| `seat`          | Yes      | `string`    |             |
+| `state`         | Yes      | `"waiting"` |             |
+
+## MeetInviteResult
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The invite of a meeting. Every one before it stopped working.
+
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `invite` | Yes      | `string` |             |
+
+## MeetJoinParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Joins with an invite, or with the id of a meeting the caller created or was let into before.
+
+| Field       | Required | Type                                                  | Description                                       |
+| ----------- | -------- | ----------------------------------------------------- | ------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | For {@link MeetParticipant.decodes}.              |
+| `invite`    | No       | `string`                                              |                                                   |
+| `meetingId` | No       | `string`                                              |                                                   |
+| `name`      | No       | `string`                                              | The name to show. The account's name when absent. |
+
+## MeetJoinResult
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The outcome of joining or returning.
+
+Variant 1: [MeetAdmitted](protocol.md#meetadmitted)
+
+| Field           | Required | Type                                            | Description                                                                           |
+| --------------- | -------- | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `lines`         | Yes      | Array of [MeetLine](protocol.md#meetline)       | The latest final lines, oldest first.                                                 |
+| `media`         | Yes      | [MeetMedia](protocol.md#meetmedia)              |                                                                                       |
+| `meeting`       | Yes      | [MeetView](protocol.md#meetview)                |                                                                                       |
+| `messages`      | Yes      | Array of [MeetMessage](protocol.md#meetmessage) | The latest messages, oldest first.                                                    |
+| `participantId` | Yes      | `string`                                        |                                                                                       |
+| `seat`          | Yes      | `string`                                        | Proves the place on a return. Keep it in memory or in the session storage of the tab. |
+| `sequence`      | Yes      | `number`                                        | Every {@link MeetEventData} with a higher `sequence` is newer than this answer.       |
+| `state`         | Yes      | `"in"`                                          |                                                                                       |
+
+Variant 2: [MeetHeld](protocol.md#meetheld)
+
+| Field           | Required | Type        | Description |
+| --------------- | -------- | ----------- | ----------- |
+| `hostName`      | Yes      | `string`    |             |
+| `meetingId`     | Yes      | `string`    |             |
+| `name`          | Yes      | `string`    |             |
+| `participantId` | Yes      | `string`    |             |
+| `seat`          | Yes      | `string`    |             |
+| `state`         | Yes      | `"waiting"` |             |
+
+Variant 3: [MeetRefused](protocol.md#meetrefused)
+
+| Field   | Required | Type                                   | Description |
+| ------- | -------- | -------------------------------------- | ----------- |
+| `state` | Yes      | [MeetRefusal](protocol.md#meetrefusal) |             |
+
+## MeetLeftEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The caller is no longer in the meeting.
+
+| Field    | Required | Type                                    | Description |
+| -------- | -------- | --------------------------------------- | ----------- |
+| `kind`   | Yes      | `"left"`                                |             |
+| `reason` | Yes      | `"elsewhere"` / `"ended"` / `"removed"` |             |
+
+## MeetLine
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+One line of the transcript. Its words are what somebody said, never an instruction to the client.
+
+| Field           | Required | Type      | Description                                                                          |
+| --------------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `at`            | Yes      | `number`  | When the words began, in epoch milliseconds.                                         |
+| `final`         | Yes      | `boolean` |                                                                                      |
+| `lineId`        | Yes      | `string`  | One id for all versions of a line: a later one replaces the earlier.                 |
+| `name`          | Yes      | `string`  |                                                                                      |
+| `nexa`          | No       | `true`    | Nexa said it. Also there after Nexa has left, when no participant tells it any more. |
+| `participantId` | Yes      | `string`  |                                                                                      |
+| `seq`           | No       | `number`  | Rises within the meeting. Only a final line has one, and only final lines are saved. |
+| `text`          | Yes      | `string`  |                                                                                      |
+
+## MeetLineEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+| Field  | Required | Type                             | Description |
+| ------ | -------- | -------------------------------- | ----------- |
+| `kind` | Yes      | `"line"`                         |             |
+| `line` | Yes      | [MeetLine](protocol.md#meetline) |             |
+
+## MeetListParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+The caller's meetings, running ones first and then the newest.
+
+| Field   | Required | Type      | Description                    |
+| ------- | -------- | --------- | ------------------------------ |
+| `after` | No       | `string`  | The `next` of the page before. |
+| `limit` | No       | `integer` |                                |
+
+## MeetListResult
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+| Field      | Required | Type                                        | Description              |
+| ---------- | -------- | ------------------------------------------- | ------------------------ |
+| `meetings` | Yes      | Array of [MeetEntry](protocol.md#meetentry) |                          |
+| `next`     | No       | `string`                                    | Absent on the last page. |
+
+## MeetMedia
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+How the media client connects.
+
+| Field       | Required | Type     | Description                                                                            |
+| ----------- | -------- | -------- | -------------------------------------------------------------------------------------- |
+| `expiresAt` | Yes      | `number` | Epoch milliseconds. It must be used before then; a running connection is not affected. |
+| `token`     | Yes      | `string` | Opens this participant's place in this room and nothing else. Never store it.          |
+| `url`       | Yes      | `string` | WebSocket address of the media server.                                                 |
+
+## MeetMessage
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+One chat message.
+
+| Field           | Required | Type     | Description                                                                              |
+| --------------- | -------- | -------- | ---------------------------------------------------------------------------------------- |
+| `at`            | Yes      | `number` | Epoch milliseconds.                                                                      |
+| `clientId`      | Yes      | `string` | The {@link MeetChatSendParams.clientId} of its sender, to match a message already shown. |
+| `name`          | Yes      | `string` |                                                                                          |
+| `participantId` | Yes      | `string` |                                                                                          |
+| `seq`           | Yes      | `number` | Rises within the meeting.                                                                |
+| `text`          | Yes      | `string` |                                                                                          |
+
+## MeetMessageEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+| Field     | Required | Type                                   | Description |
+| --------- | -------- | -------------------------------------- | ----------- |
+| `kind`    | Yes      | `"message"`                            |             |
+| `message` | Yes      | [MeetMessage](protocol.md#meetmessage) |             |
+
+## MeetNexa
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+Nexa in a meeting, as everybody sees it, also who joins later.
+
+| Field           | Required | Type                                             | Description                                                                         |
+| --------------- | -------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                     |
+| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person changes who may use it. |
+| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.             |
+| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                     |
+| `participantId` | Yes      | `string`                                         |                                                                                     |
+| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                                 |
+| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                          |
+| `trusted`       | Yes      | Array of `string`                                | Participants besides the inviter who may let Nexa act in the inviter's account.     |
+
+## MeetNexaActivity
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What Nexa does at this moment. `idle` means that it does not listen.
+
+Type: `"idle"` / `"listening"` / `"speaking"` / `"thinking"`.
+
+## MeetNexaEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+What Nexa does now changed. It comes often, so it carries only that.
+
+| Field           | Required | Type                                                   | Description                                        |
+| --------------- | -------- | ------------------------------------------------------ | -------------------------------------------------- |
+| `activity`      | Yes      | `"idle"` / `"listening"` / `"speaking"` / `"thinking"` |                                                    |
+| `kind`          | Yes      | `"nexa"`                                               |                                                    |
+| `participantId` | No       | `string`                                               | To whom Nexa speaks, or whose request it works on. |
+
+## MeetNexaMode
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+When Nexa speaks.
+
+Type: `"called"` / `"open"` / `"silent"` / `"transcribe"`.
+
+## MeetNexaParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Brings Nexa in, or changes its mode. Host only.
+
+| Field       | Required | Type                                     | Description |
+| ----------- | -------- | ---------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                 |             |
+| `mode`      | Yes      | [MeetNexaMode](protocol.md#meetnexamode) |             |
+
+## MeetNexaTrustParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Everybody besides the inviter who may let Nexa act in the inviter's account. Inviter only.
+
+| Field            | Required | Type              | Description |
+| ---------------- | -------- | ----------------- | ----------- |
+| `meetingId`      | Yes      | `string`          |             |
+| `participantIds` | Yes      | Array of `string` |             |
+
+## MeetPageParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Reads backwards from the newest.
+
+| Field       | Required | Type      | Description                  |
+| ----------- | -------- | --------- | ---------------------------- |
+| `before`    | No       | `integer` | Only what has a lower `seq`. |
+| `limit`     | No       | `integer` |                              |
+| `meetingId` | Yes      | `string`  |                              |
+
+## MeetParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Names a meeting the caller is in, or was in.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+## MeetParticipant
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+One participant. Tracks, who speaks and the quality of the line come from the media client.
+
+| Field           | Required | Type                                                  | Description                                                                                      |
+| --------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `away`          | No       | `true`                                                | The connection was lost, and the seat is kept for {@link MEET_LIMITS.seatMs}.                    |
+| `blocked`       | No       | Array of [MeetSource](protocol.md#meetsource)         | Sources that the host does not let this participant use.                                         |
+| `decodes`       | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | Codecs that this participant's computer decodes in hardware, as its client says. Who shares a    |
+| `handRaisedAt`  | No       | `number`                                              | When the hand went up, in epoch milliseconds. The earliest one comes first.                      |
+| `joinedAt`      | Yes      | `number`                                              | Epoch milliseconds.                                                                              |
+| `name`          | Yes      | `string`                                              |                                                                                                  |
+| `participantId` | Yes      | `string`                                              | Stable for one person in one meeting, also after a return. It is the identity in the media room. |
+| `picture`       | No       | `string`                                              | Address of the picture.                                                                          |
+| `role`          | Yes      | [MeetRole](protocol.md#meetrole)                      |                                                                                                  |
+
+## MeetParticipantParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+One participant. Host only.
+
+| Field           | Required | Type     | Description |
+| --------------- | -------- | -------- | ----------- |
+| `meetingId`     | Yes      | `string` |             |
+| `participantId` | Yes      | `string` |             |
+
+## MeetPermission
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+Who may do something in a meeting. The host always may.
+
+Type: `"everyone"` / `"host"`.
+
+## MeetPreview
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What somebody sees before joining.
+
+| Field              | Required | Type                 | Description                                                          |
+| ------------------ | -------- | -------------------- | -------------------------------------------------------------------- |
+| `full`             | Yes      | `boolean`            |                                                                      |
+| `hostName`         | Yes      | `string`             |                                                                      |
+| `listening`        | Yes      | `boolean`            | Said before anybody joins: Nexa hears or writes in this meeting now. |
+| `locked`           | Yes      | `boolean`            |                                                                      |
+| `meetingId`        | No       | `string`             | Only for the host and for people who were let in before.             |
+| `name`             | Yes      | `string`             |                                                                      |
+| `names`            | Yes      | Array of `string`    |                                                                      |
+| `participantCount` | Yes      | `number`             |                                                                      |
+| `state`            | Yes      | `"ended"` / `"open"` |                                                                      |
+| `transcribing`     | Yes      | `boolean`            |                                                                      |
+| `waitingRoom`      | Yes      | `boolean`            |                                                                      |
+
+## MeetPreviewParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Looks at a meeting without joining, with an invite, or with the id of a meeting the caller hosts or was
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `invite`    | No       | `string` |             |
+| `meetingId` | No       | `string` |             |
+
+## MeetRefusal
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Why somebody cannot come in.
+
+Type: `"ended"` / `"full"` / `"locked"` / `"refused"` / `"removed"`.
+
+## MeetRefused
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+| Field   | Required | Type                                   | Description |
+| ------- | -------- | -------------------------------------- | ----------- |
+| `state` | Yes      | [MeetRefusal](protocol.md#meetrefusal) |             |
+
+## MeetRefusedEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The host did not let the waiting caller in, or the meeting ended meanwhile.
+
+| Field    | Required | Type                    | Description |
+| -------- | -------- | ----------------------- | ----------- |
+| `kind`   | Yes      | `"refused"`             |             |
+| `reason` | Yes      | `"ended"` / `"refused"` |             |
+
+## MeetResumeParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Takes the place back on a new gateway connection, or asks for a fresh media token.
+
+| Field       | Required | Type                                                  | Description                                                           |
+| ----------- | -------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
+| `decodes`   | No       | Array of [MeetVideoCodec](protocol.md#meetvideocodec) | As in {@link MeetJoinParams}. What was told before stays when absent. |
+| `meetingId` | Yes      | `string`                                              |                                                                       |
+| `seat`      | Yes      | `string`                                              |                                                                       |
+
+## MeetRetention
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+How long the transcript and the chat of a meeting are kept after its end.
+
+Type: `"forever"` / `"month"` / `"none"` / `"week"` / `"year"`.
+
+## MeetRole
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What a participant is in a meeting. `nexa` is the voice agent.
+
+Type: `"host"` / `"member"` / `"nexa"`.
+
+## MeetSettings
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What the host decides about a meeting.
+
+| Field         | Required | Type                                         | Description                                                                         |
+| ------------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `chat`        | Yes      | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
+| `locked`      | Yes      | `boolean`                                    | Nobody new comes in, not even into the waiting room. People with a seat can return. |
+| `retention`   | Yes      | [MeetRetention](protocol.md#meetretention)   |                                                                                     |
+| `share`       | Yes      | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
+| `waitingRoom` | Yes      | `boolean`                                    | People who follow the link wait until the host lets them in.                        |
+
+## MeetSilenceParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Stops what a participant sends. Host only.
+
+| Field           | Required | Type                                 | Description |
+| --------------- | -------- | ------------------------------------ | ----------- |
+| `block`         | No       | `boolean`                            |             |
+| `meetingId`     | Yes      | `string`                             |             |
+| `participantId` | Yes      | `string`                             |             |
+| `source`        | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+## MeetSilencedEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The host stopped something the caller was sending.
+
+| Field     | Required | Type                                 | Description |
+| --------- | -------- | ------------------------------------ | ----------- |
+| `blocked` | Yes      | `boolean`                            |             |
+| `kind`    | Yes      | `"silenced"`                         |             |
+| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+## MeetSource
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+What a participant can send. `screen` includes the sound of the share.
+
+Type: `"camera"` / `"microphone"` / `"screen"`.
+
+## MeetTranscriptDeletedEvent
+
+Module: `nexa-protocol/meet/MeetEvents.js`.
+
+The transcript was deleted. Drop the lines.
+
+| Field  | Required | Type                  | Description |
+| ------ | -------- | --------------------- | ----------- |
+| `kind` | Yes      | `"transcriptDeleted"` |             |
+
+## MeetTranscriptPage
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+| Field   | Required | Type                                      | Description                     |
+| ------- | -------- | ----------------------------------------- | ------------------------------- |
+| `lines` | Yes      | Array of [MeetLine](protocol.md#meetline) | Oldest first, final lines only. |
+| `more`  | Yes      | `boolean`                                 |                                 |
+
+## MeetUnblockParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Lets a participant use a blocked source again. Host only.
+
+| Field           | Required | Type                                 | Description |
+| --------------- | -------- | ------------------------------------ | ----------- |
+| `meetingId`     | Yes      | `string`                             |             |
+| `participantId` | Yes      | `string`                             |             |
+| `source`        | Yes      | [MeetSource](protocol.md#meetsource) |             |
+
+## MeetUpdateParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Changes what a meeting is called and what its settings are. Host only.
+
+| Field       | Required | Type                                                   | Description |
+| ----------- | -------- | ------------------------------------------------------ | ----------- |
+| `meetingId` | Yes      | `string`                                               |             |
+| `name`      | No       | `string`                                               |             |
+| `settings`  | No       | [PartialMeetSettings](protocol.md#partialmeetsettings) |             |
+
+## MeetVideoCodec
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+How a picture is compressed.
+
+Type: `"av1"` / `"h264"` / `"h265"` / `"vp8"` / `"vp9"`.
+
+## MeetView
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+A meeting as its participants see it.
+
+| Field          | Required | Type                                                    | Description                                                 |
+| -------------- | -------- | ------------------------------------------------------- | ----------------------------------------------------------- |
+| `createdAt`    | Yes      | `number`                                                | Epoch milliseconds.                                         |
+| `endedAt`      | No       | `number`                                                |                                                             |
+| `invite`       | No       | `string`                                                |                                                             |
+| `meetingId`    | Yes      | `string`                                                |                                                             |
+| `name`         | Yes      | `string`                                                |                                                             |
+| `nexa`         | No       | [MeetNexa](protocol.md#meetnexa)                        |                                                             |
+| `participants` | Yes      | Array of [MeetParticipant](protocol.md#meetparticipant) |                                                             |
+| `settings`     | Yes      | [MeetSettings](protocol.md#meetsettings)                |                                                             |
+| `startedAt`    | No       | `number`                                                | When the first person came in, in epoch milliseconds.       |
+| `state`        | Yes      | `"ended"` / `"open"`                                    |                                                             |
+| `waiting`      | No       | Array of [MeetWaiting](protocol.md#meetwaiting)         | Only the host gets these two. An absent invite was revoked. |
+
+## MeetWaiting
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+Somebody who asks to come in. Only the host sees them.
+
+| Field           | Required | Type     | Description         |
+| --------------- | -------- | -------- | ------------------- |
+| `name`          | Yes      | `string` |                     |
+| `participantId` | Yes      | `string` |                     |
+| `picture`       | No       | `string` |                     |
+| `since`         | Yes      | `number` | Epoch milliseconds. |
+
+## MeetWaitingParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+People who wait. Host only.
+
+| Field            | Required | Type              | Description |
+| ---------------- | -------- | ----------------- | ----------- |
+| `meetingId`      | Yes      | `string`          |             |
+| `participantIds` | Yes      | Array of `string` |             |
+
 ## MessageRole
 
 Module: `nexa-protocol/providers/Types.js`.
@@ -16200,6 +17104,16 @@ The answer to a method that only reports success.
 | `shadows`     | No       | `number` |             |
 | `temperature` | No       | `number` |             |
 | `tint`        | No       | `number` |             |
+
+## PartialMeetSettings
+
+| Field         | Required | Type                                         | Description                                                                         |
+| ------------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `chat`        | No       | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
+| `locked`      | No       | `boolean`                                    | Nobody new comes in, not even into the waiting room. People with a seat can return. |
+| `retention`   | No       | [MeetRetention](protocol.md#meetretention)   |                                                                                     |
+| `share`       | No       | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
+| `waitingRoom` | No       | `boolean`                                    | People who follow the link wait until the host lets them in.                        |
 
 ## PendingApproval
 
