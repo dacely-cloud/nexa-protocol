@@ -355,6 +355,8 @@ export var Method;
     Method["MeetNexaRemove"] = "meet.nexa.remove";
     /** Calls `meet.nexa.set`. */
     Method["MeetNexaSet"] = "meet.nexa.set";
+    /** Calls `meet.nexa.show`. */
+    Method["MeetNexaShow"] = "meet.nexa.show";
     /** Calls `meet.nexa.tile`. */
     Method["MeetNexaTile"] = "meet.nexa.tile";
     /** Calls `meet.preview`. */

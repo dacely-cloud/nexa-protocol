@@ -70,7 +70,7 @@ export interface MeetWaiting {
     readonly since: number;
 }
 
-/** A picture that Nexa shows to everybody. */
+/** A picture that Nexa shows to everybody, from the inviter's conversation. */
 export interface MeetPictureTile {
     readonly kind: 'picture';
     /** Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it. */
@@ -108,10 +108,17 @@ export interface MeetNexa {
     readonly transcribing: boolean;
     /** Whose account Nexa works in and pays from. Only this person lets Nexa act in it. */
     readonly invitedBy: string;
-    /** What Nexa shows to everybody now. */
-    readonly tile?: MeetTile;
+    /** What Nexa shows to everybody now, at most one of each kind. Absent when it shows nothing. */
+    readonly tiles?: readonly MeetTile[];
     /** Nexa could not go on, in words for people. */
     readonly trouble?: string;
+}
+
+/** The host muted something that somebody was sending. Its owner may start it again afterwards. */
+export interface MeetSilence {
+    readonly source: MeetSource;
+    /** When, in epoch milliseconds of the server. It rises with every mute of the same source. */
+    readonly at: number;
 }
 
 /** A meeting as its participants see it. */

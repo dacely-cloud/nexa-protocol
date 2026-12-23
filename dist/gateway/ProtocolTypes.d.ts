@@ -104,7 +104,7 @@ import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './Roblox
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
 import type { VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
-import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetResumeParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
+import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetResumeParams, MeetShowParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
 import type { VoiceCallDeleteParams, VoiceCallExportParams, VoiceCallExportResult, VoiceCallListParams, VoiceCallListResult, VoiceCallReadParams, VoiceCallReadResult } from '../voice/VoiceTranscriptTypes.js';
 /** The payload of a {@link GATEWAY_EVENTS.ConnectChallenge}. */
@@ -1441,6 +1441,10 @@ export interface GatewayMethods {
     };
     readonly 'meet.nexa.clear': {
         readonly params: MeetParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.nexa.show': {
+        readonly params: MeetShowParams;
         readonly result: OkResult;
     };
     readonly 'meet.nexa.tile': {

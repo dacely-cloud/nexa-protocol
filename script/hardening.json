@@ -113,6 +113,12 @@
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 }
         },
+        "MeetShowParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/conversationId": { "minLength": 1, "maxLength": 512 },
+            "properties/file": { "minLength": 1, "maxLength": 128 }
+        },
         "MeetTileParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },

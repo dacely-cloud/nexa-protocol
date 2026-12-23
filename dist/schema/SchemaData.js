@@ -21649,6 +21649,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.nexa.show': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetShowParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'meet.nexa.tile': {
                     properties: {
                         params: {
@@ -23896,6 +23908,7 @@ export const schema = {
                 'meet.nexa.hush',
                 'meet.nexa.remove',
                 'meet.nexa.set',
+                'meet.nexa.show',
                 'meet.nexa.tile',
                 'meet.preview',
                 'meet.refuse',
@@ -27497,6 +27510,13 @@ export const schema = {
                     description: 'Every {@link MeetEventData} with a higher `sequence` is newer than this answer.',
                     type: 'number',
                 },
+                silences: {
+                    description: 'What the host muted since the caller came in, the latest mute of each source.',
+                    items: {
+                        $ref: '#/definitions/MeetSilence',
+                    },
+                    type: 'array',
+                },
                 state: {
                     const: 'in',
                     type: 'string',
@@ -27988,9 +28008,12 @@ export const schema = {
                 participantId: {
                     type: 'string',
                 },
-                tile: {
-                    $ref: '#/definitions/MeetTile',
-                    description: 'What Nexa shows to everybody now.',
+                tiles: {
+                    description: 'What Nexa shows to everybody now, at most one of each kind. Absent when it shows nothing.',
+                    items: {
+                        $ref: '#/definitions/MeetTile',
+                    },
+                    type: 'array',
                 },
                 transcribing: {
                     description: 'Whether words are written down now.',
@@ -28164,7 +28187,7 @@ export const schema = {
             type: 'string',
         },
         MeetPictureTile: {
-            description: 'A picture that Nexa shows to everybody.',
+            description: "A picture that Nexa shows to everybody, from the inviter's conversation.",
             properties: {
                 byteLength: {
                     type: 'number',
@@ -28355,6 +28378,44 @@ export const schema = {
             required: ['chat', 'locked', 'retention', 'share', 'waitingRoom'],
             type: 'object',
         },
+        MeetShowParams: {
+            description: "Shows a picture from the caller's own conversation to everybody.",
+            properties: {
+                conversationId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                file: {
+                    description: 'The id of the delivered file.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['conversationId', 'file', 'meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetSilence: {
+            description: 'The host muted something that somebody was sending. Its owner may start it again afterwards.',
+            properties: {
+                at: {
+                    description: 'When, in epoch milliseconds of the server. It rises with every mute of the same source.',
+                    type: 'number',
+                },
+                source: {
+                    $ref: '#/definitions/MeetSource',
+                },
+            },
+            required: ['at', 'source'],
+            type: 'object',
+        },
         MeetSilenceParams: {
             description: 'Stops what a participant sends. Host only.',
             properties: {
@@ -28382,6 +28443,10 @@ export const schema = {
         MeetSilencedEvent: {
             description: 'The host stopped something the caller was sending.',
             properties: {
+                at: {
+                    description: 'As {@link MeetSilence.at}.',
+                    type: 'number',
+                },
                 blocked: {
                     type: 'boolean',
                 },
@@ -28393,7 +28458,7 @@ export const schema = {
                     $ref: '#/definitions/MeetSource',
                 },
             },
-            required: ['blocked', 'kind', 'source'],
+            required: ['at', 'blocked', 'kind', 'source'],
             type: 'object',
         },
         MeetSource: {

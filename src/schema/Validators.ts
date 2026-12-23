@@ -3081,6 +3081,22 @@ export function meetNexaSetResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `meet.nexa.show`. */
+export function meetNexaShowParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.show/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.nexa.show`. */
+export function meetNexaShowResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.nexa.show/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `meet.nexa.tile`. */
 export function meetNexaTileParams(value: unknown): boolean {
     return validator.validate(

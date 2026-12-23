@@ -1569,6 +1569,14 @@ export function meetNexaSetParams(value) {
 export function meetNexaSetResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.set/properties/result', value);
 }
+/** Validates the params of `meet.nexa.show`. */
+export function meetNexaShowParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.show/properties/params', value);
+}
+/** Validates the result of `meet.nexa.show`. */
+export function meetNexaShowResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.show/properties/result', value);
+}
 /** Validates the params of `meet.nexa.tile`. */
 export function meetNexaTileParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/params', value);

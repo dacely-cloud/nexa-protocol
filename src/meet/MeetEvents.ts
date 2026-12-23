@@ -32,6 +32,8 @@ export interface MeetLeftEvent {
 export interface MeetSilencedEvent {
     readonly kind: 'silenced';
     readonly source: MeetSource;
+    /** As {@link MeetSilence.at}. */
+    readonly at: number;
     readonly blocked: boolean;
 }
 

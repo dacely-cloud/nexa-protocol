@@ -352,6 +352,8 @@ export declare enum Method {
     MeetNexaRemove = "meet.nexa.remove",
     /** Calls `meet.nexa.set`. */
     MeetNexaSet = "meet.nexa.set",
+    /** Calls `meet.nexa.show`. */
+    MeetNexaShow = "meet.nexa.show",
     /** Calls `meet.nexa.tile`. */
     MeetNexaTile = "meet.nexa.tile",
     /** Calls `meet.preview`. */

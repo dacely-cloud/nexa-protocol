@@ -805,6 +805,10 @@ export declare function meetNexaRemoveResult(value: unknown): boolean;
 export declare function meetNexaSetParams(value: unknown): boolean;
 /** Validates the result of `meet.nexa.set`. */
 export declare function meetNexaSetResult(value: unknown): boolean;
+/** Validates the params of `meet.nexa.show`. */
+export declare function meetNexaShowParams(value: unknown): boolean;
+/** Validates the result of `meet.nexa.show`. */
+export declare function meetNexaShowResult(value: unknown): boolean;
 /** Validates the params of `meet.nexa.tile`. */
 export declare function meetNexaTileParams(value: unknown): boolean;
 /** Validates the result of `meet.nexa.tile`. */

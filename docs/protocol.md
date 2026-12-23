@@ -11250,6 +11250,7 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.nexa.hush`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.remove`                    | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.set`                       | Yes      | Object (fields below) |                                                                                                        |
+| `meet.nexa.show`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.tile`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.preview`                        | Yes      | Object (fields below) |                                                                                                        |
 | `meet.refuse`                         | Yes      | Object (fields below) |                                                                                                        |
@@ -12688,6 +12689,13 @@ Every gateway method with its params and result; the method name is the key.
 | Field    | Required | Type                                         | Description |
 | -------- | -------- | -------------------------------------------- | ----------- |
 | `params` | Yes      | [MeetNexaParams](protocol.md#meetnexaparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)             |             |
+
+**meet.nexa.show**
+
+| Field    | Required | Type                                         | Description |
+| -------- | -------- | -------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetShowParams](protocol.md#meetshowparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)             |             |
 
 **meet.nexa.tile**
@@ -15828,6 +15836,7 @@ The caller is in.
 | `participantId` | Yes      | `string`                                        |                                                                                       |
 | `seat`          | Yes      | `string`                                        | Proves the place on a return. Keep it in memory or in the session storage of the tab. |
 | `sequence`      | Yes      | `number`                                        | Every {@link MeetEventData} with a higher `sequence` is newer than this answer.       |
+| `silences`      | No       | Array of [MeetSilence](protocol.md#meetsilence) | What the host muted since the caller came in, the latest mute of each source.         |
 | `state`         | Yes      | `"in"`                                          |                                                                                       |
 
 ## MeetAdmittedEvent
@@ -15937,11 +15946,12 @@ Variant 4: [MeetLeftEvent](protocol.md#meetleftevent)
 
 Variant 5: [MeetSilencedEvent](protocol.md#meetsilencedevent)
 
-| Field     | Required | Type                                 | Description |
-| --------- | -------- | ------------------------------------ | ----------- |
-| `blocked` | Yes      | `boolean`                            |             |
-| `kind`    | Yes      | `"silenced"`                         |             |
-| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |             |
+| Field     | Required | Type                                 | Description                |
+| --------- | -------- | ------------------------------------ | -------------------------- |
+| `at`      | Yes      | `number`                             | As {@link MeetSilence.at}. |
+| `blocked` | Yes      | `boolean`                            |                            |
+| `kind`    | Yes      | `"silenced"`                         |                            |
+| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |                            |
 
 Variant 6: [MeetMessageEvent](protocol.md#meetmessageevent)
 
@@ -16050,6 +16060,7 @@ Variant 1: [MeetAdmitted](protocol.md#meetadmitted)
 | `participantId` | Yes      | `string`                                        |                                                                                       |
 | `seat`          | Yes      | `string`                                        | Proves the place on a return. Keep it in memory or in the session storage of the tab. |
 | `sequence`      | Yes      | `number`                                        | Every {@link MeetEventData} with a higher `sequence` is newer than this answer.       |
+| `silences`      | No       | Array of [MeetSilence](protocol.md#meetsilence) | What the host muted since the caller came in, the latest mute of each source.         |
 | `state`         | Yes      | `"in"`                                          |                                                                                       |
 
 Variant 2: [MeetHeld](protocol.md#meetheld)
@@ -16168,16 +16179,16 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 Nexa in a meeting, as everybody sees it, also who joins later.
 
-| Field           | Required | Type                                             | Description                                                                      |
-| --------------- | -------- | ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                  |
-| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person lets Nexa act in it. |
-| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.          |
-| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                  |
-| `participantId` | Yes      | `string`                                         |                                                                                  |
-| `tile`          | No       | [MeetTile](protocol.md#meettile)                 | What Nexa shows to everybody now.                                                |
-| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                              |
-| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                       |
+| Field           | Required | Type                                             | Description                                                                               |
+| --------------- | -------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                           |
+| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person lets Nexa act in it.          |
+| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.                   |
+| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                           |
+| `participantId` | Yes      | `string`                                         |                                                                                           |
+| `tiles`         | No       | Array of [MeetTile](protocol.md#meettile)        | What Nexa shows to everybody now, at most one of each kind. Absent when it shows nothing. |
+| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                                       |
+| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                                |
 
 ## MeetNexaActivity
 
@@ -16281,7 +16292,7 @@ Type: `"everyone"` / `"host"`.
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
 
-A picture that Nexa shows to everybody.
+A picture that Nexa shows to everybody, from the inviter's conversation.
 
 | Field        | Required | Type        | Description                                                                        |
 | ------------ | -------- | ----------- | ---------------------------------------------------------------------------------- |
@@ -16392,6 +16403,29 @@ What the host decides about a meeting.
 | `share`       | Yes      | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
 | `waitingRoom` | Yes      | `boolean`                                    | People who follow the link wait until the host lets them in.                        |
 
+## MeetShowParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Shows a picture from the caller's own conversation to everybody.
+
+| Field            | Required | Type     | Description                   |
+| ---------------- | -------- | -------- | ----------------------------- |
+| `conversationId` | Yes      | `string` |                               |
+| `file`           | Yes      | `string` | The id of the delivered file. |
+| `meetingId`      | Yes      | `string` |                               |
+
+## MeetSilence
+
+Module: `nexa-protocol/meet/MeetTypes.js`.
+
+The host muted something that somebody was sending. Its owner may start it again afterwards.
+
+| Field    | Required | Type                                 | Description                                                                             |
+| -------- | -------- | ------------------------------------ | --------------------------------------------------------------------------------------- |
+| `at`     | Yes      | `number`                             | When, in epoch milliseconds of the server. It rises with every mute of the same source. |
+| `source` | Yes      | [MeetSource](protocol.md#meetsource) |                                                                                         |
+
 ## MeetSilenceParams
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
@@ -16411,11 +16445,12 @@ Module: `nexa-protocol/meet/MeetEvents.js`.
 
 The host stopped something the caller was sending.
 
-| Field     | Required | Type                                 | Description |
-| --------- | -------- | ------------------------------------ | ----------- |
-| `blocked` | Yes      | `boolean`                            |             |
-| `kind`    | Yes      | `"silenced"`                         |             |
-| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |             |
+| Field     | Required | Type                                 | Description                |
+| --------- | -------- | ------------------------------------ | -------------------------- |
+| `at`      | Yes      | `number`                             | As {@link MeetSilence.at}. |
+| `blocked` | Yes      | `boolean`                            |                            |
+| `kind`    | Yes      | `"silenced"`                         |                            |
+| `source`  | Yes      | [MeetSource](protocol.md#meetsource) |                            |
 
 ## MeetSource
 

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 339 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 338 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 340 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 339 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -177,6 +177,7 @@ All 339 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.nexa.hush](#meetnexahush)
 - [meet.nexa.remove](#meetnexaremove)
 - [meet.nexa.set](#meetnexaset)
+- [meet.nexa.show](#meetnexashow)
 - [meet.nexa.tile](#meetnexatile)
 - [meet.preview](#meetpreview)
 - [meet.refuse](#meetrefuse)
@@ -4855,6 +4856,30 @@ Parameters: [MeetNexaParams](protocol.md#meetnexaparams).
 | ----------- | -------- | ---------------------------------------- | ----------- |
 | `meetingId` | Yes      | `string`                                 |             |
 | `mode`      | Yes      | [MeetNexaMode](protocol.md#meetnexamode) |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.nexa.show
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetNexaShow> = {
+    conversationId: 'YOUR_CONVERSATIONID',
+    file: 'YOUR_FILE',
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetNexaShow> = await client.call(Method.MeetNexaShow, params);
+```
+
+Parameters: [MeetShowParams](protocol.md#meetshowparams).
+
+| Field            | Required | Type     | Description                   |
+| ---------------- | -------- | -------- | ----------------------------- |
+| `conversationId` | Yes      | `string` |                               |
+| `file`           | Yes      | `string` | The id of the delivered file. |
+| `meetingId`      | Yes      | `string` |                               |
 
 Result: [OkResult](protocol.md#okresult).
 

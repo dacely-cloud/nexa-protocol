@@ -1,4 +1,4 @@
-import type { MeetEntry, MeetLine, MeetVideoCodec, MeetMedia, MeetMessage, MeetNexaMode, MeetSettings, MeetSource, MeetView } from './MeetTypes.js';
+import type { MeetEntry, MeetLine, MeetVideoCodec, MeetMedia, MeetMessage, MeetNexaMode, MeetSettings, MeetSilence, MeetSource, MeetView } from './MeetTypes.js';
 /** Opens a meeting. The caller is its host and still has to join. */
 export interface MeetCreateParams {
     readonly name: string;
@@ -45,6 +45,13 @@ export interface MeetAdmitted {
     readonly seat: string;
     readonly media: MeetMedia;
     readonly meeting: MeetView;
+    /**
+     * What the host muted since the caller came in, the latest mute of each source.
+     *
+     * @remarks Stop a source whose mute is newer than the last one known here, because its `silenced`
+     * event was lost with the connection. Absent when there is none, and always after a new join.
+     */
+    readonly silences?: readonly MeetSilence[];
     /** The latest messages, oldest first. */
     readonly messages: readonly MeetMessage[];
     /** The latest final lines, oldest first. */
@@ -163,6 +170,18 @@ export interface MeetTranscriptPage {
 export interface MeetNexaParams {
     readonly meetingId: string;
     readonly mode: MeetNexaMode;
+}
+/**
+ * Shows a picture from the caller's own conversation to everybody.
+ *
+ * @remarks Only for whoever invited Nexa, on the connection that holds their place. It replaces the
+ * picture before. `meet.nexa.clear` takes it away again.
+ */
+export interface MeetShowParams {
+    readonly meetingId: string;
+    readonly conversationId: string;
+    /** The id of the delivered file. */
+    readonly file: string;
 }
 /** The picture of a tile that is shown now. Anybody in the meeting. */
 export interface MeetTileParams {

@@ -449,6 +449,7 @@ import type {
     MeetParticipantParams,
     MeetPreviewParams,
     MeetResumeParams,
+    MeetShowParams,
     MeetSilenceParams,
     MeetTileFile,
     MeetTileParams,
@@ -1740,6 +1741,7 @@ export interface GatewayMethods {
     readonly 'meet.nexa.set': { readonly params: MeetNexaParams; readonly result: OkResult };
     readonly 'meet.nexa.hush': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'meet.nexa.clear': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.nexa.show': { readonly params: MeetShowParams; readonly result: OkResult };
     readonly 'meet.nexa.tile': { readonly params: MeetTileParams; readonly result: MeetTileFile };
     readonly 'meet.nexa.remove': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'voice.companion.start': {
