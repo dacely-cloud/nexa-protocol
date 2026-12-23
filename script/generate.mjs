@@ -11,7 +11,9 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSchema } from './SchemaBuild.mjs';
 import { Documents } from './Documents.mjs';
+import { checkEventDecisions } from './EventFingerprints.mjs';
 import { ValidatorSources } from './ValidatorSources.mjs';
+import { EventRevision } from '../src/gateway/EventRevision.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.slice(2).includes('--check');
@@ -20,6 +22,11 @@ if (process.argv.slice(2).some((value) => value !== '--check')) {
 }
 
 const schema = buildSchema(root);
+checkEventDecisions(
+    schema,
+    JSON.parse(readFileSync(join(root, 'script/event-revisions.json'), 'utf8')),
+    EventRevision.Current,
+);
 const outputs = new Map([
     ['src/schema/SchemaData.ts', ValidatorSources.schemaData(schema)],
     ['src/schema/Validators.ts', ValidatorSources.validators(schema)],
