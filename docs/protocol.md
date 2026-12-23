@@ -15870,11 +15870,13 @@ A meeting in a list.
 | `endedAt`          | No       | `number`              |                                                                 |
 | `hasChat`          | Yes      | `boolean`             |                                                                 |
 | `hasTranscript`    | Yes      | `boolean`             | Whether a transcript or a chat can be read.                     |
+| `invite`           | No       | `string`              | For the host of an open meeting. An absent invite was revoked.  |
 | `meetingId`        | Yes      | `string`              |                                                                 |
 | `name`             | Yes      | `string`              |                                                                 |
 | `names`            | Yes      | Array of `string`     | Names of people who are in it, or who were, the earliest first. |
 | `participantCount` | Yes      | `number`              |                                                                 |
 | `role`             | Yes      | `"host"` / `"member"` |                                                                 |
+| `startedAt`        | No       | `number`              | When the first person came in, in epoch milliseconds.           |
 | `state`            | Yes      | `"ended"` / `"open"`  |                                                                 |
 
 ## MeetEvent
@@ -16263,7 +16265,7 @@ Type: `"everyone"` / `"host"`.
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
 
-What somebody with the link sees before joining.
+What somebody sees before joining.
 
 | Field              | Required | Type                 | Description                                                          |
 | ------------------ | -------- | -------------------- | -------------------------------------------------------------------- |
@@ -16271,6 +16273,7 @@ What somebody with the link sees before joining.
 | `hostName`         | Yes      | `string`             |                                                                      |
 | `listening`        | Yes      | `boolean`            | Said before anybody joins: Nexa hears or writes in this meeting now. |
 | `locked`           | Yes      | `boolean`            |                                                                      |
+| `meetingId`        | No       | `string`             | Only for the host and for people who were let in before.             |
 | `name`             | Yes      | `string`             |                                                                      |
 | `names`            | Yes      | Array of `string`    |                                                                      |
 | `participantCount` | Yes      | `number`             |                                                                      |
@@ -16282,11 +16285,12 @@ What somebody with the link sees before joining.
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
 
-Looks at a meeting by its link, without joining.
+Looks at a meeting without joining, with an invite, or with the id of a meeting the caller hosts or was
 
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `invite` | Yes      | `string` |             |
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `invite`    | No       | `string` |             |
+| `meetingId` | No       | `string` |             |
 
 ## MeetRefusal
 
@@ -16448,6 +16452,7 @@ A meeting as its participants see it.
 | `nexa`         | No       | [MeetNexa](protocol.md#meetnexa)                        |                                                             |
 | `participants` | Yes      | Array of [MeetParticipant](protocol.md#meetparticipant) |                                                             |
 | `settings`     | Yes      | [MeetSettings](protocol.md#meetsettings)                |                                                             |
+| `startedAt`    | No       | `number`                                                | When the first person came in, in epoch milliseconds.       |
 | `state`        | Yes      | `"ended"` / `"open"`                                    |                                                             |
 | `waiting`      | No       | Array of [MeetWaiting](protocol.md#meetwaiting)         | Only the host gets these two. An absent invite was revoked. |
 

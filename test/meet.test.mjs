@@ -26,6 +26,8 @@ test('a meeting is created with known settings only', () => {
 test('an invite has one exact form', () => {
     assert.equal(meetPreviewParams({ invite }), true);
     assert.equal(meetPreviewParams({ invite: 'short' }), false);
+    assert.equal(meetPreviewParams({ meetingId: 'm' }), true);
+    assert.equal(meetPreviewParams({ meetingId: '' }), false);
     assert.equal(meetJoinParams({ invite, name: 'Ana' }), true);
     assert.equal(meetJoinParams({ invite, role: 'host' }), false);
 });

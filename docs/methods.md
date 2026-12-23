@@ -4842,17 +4842,16 @@ Result: [OkResult](protocol.md#okresult).
 import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
-const params: ParamsOf<typeof Method.MeetPreview> = {
-    invite: 'YOUR_INVITE',
-};
+const params: ParamsOf<typeof Method.MeetPreview> = {};
 const result: ResultOf<typeof Method.MeetPreview> = await client.call(Method.MeetPreview, params);
 ```
 
 Parameters: [MeetPreviewParams](protocol.md#meetpreviewparams).
 
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `invite` | Yes      | `string` |             |
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `invite`    | No       | `string` |             |
+| `meetingId` | No       | `string` |             |
 
 Result: [MeetPreview](protocol.md#meetpreview).
 

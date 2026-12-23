@@ -16,7 +16,8 @@ Group calls. Types: `meet/MeetTypes.js` (what is shown), `meet/MeetRequests.js` 
 2. `meet.join` answers `in`, `waiting`, or why not. While waiting, `admitted` or `refused` arrives as an event.
 3. Connect the media client with `media.url` and `media.token` at once; the token lasts one minute.
    LiveKit renews it for a running connection.
-4. Gateway event `meet.event` carries changes. `meeting` replaces the whole view, so there is nothing to merge.
+4. Listen for `meet.event` before joining. Keep events that arrive before the answer, then use those above its `sequence`.
+   They carry changes. `meeting` replaces the whole view, so there is nothing to merge.
 5. Lost gateway socket: `meet.resume` with the `seat`. Lost media only: LiveKit returns by itself; when it gives up,
    `meet.resume` gives a new token. The place is kept for two minutes.
 6. `meet.leave` leaves. The host leaving does not end the meeting; `meet.end` does. A meeting without people ends
@@ -29,6 +30,8 @@ An account is needed to join. Participants never see account ids, so people with
 Everything it does in an account happens in the account of `nexa.invitedBy`, and only for what that person or a
 `trusted` participant says, known by whose microphone it was. For anybody else it talks and looks up public things.
 `listening` and `transcribing` must be visible to everybody all the time, in the preview as well.
+
+Its voice is a track of the participant `nexa.participantId` with the source `microphone`.
 
 ## Errors
 

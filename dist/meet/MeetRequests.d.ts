@@ -15,9 +15,13 @@ export interface MeetListResult {
     /** Absent on the last page. */
     readonly next?: string;
 }
-/** Looks at a meeting by its link, without joining. */
+/**
+ * Looks at a meeting without joining, with an invite, or with the id of a meeting the caller hosts or was
+ * let into before.
+ */
 export interface MeetPreviewParams {
-    readonly invite: string;
+    readonly invite?: string;
+    readonly meetingId?: string;
 }
 /**
  * Joins with an invite, or with the id of a meeting the caller created or was let into before.

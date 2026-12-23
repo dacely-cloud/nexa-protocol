@@ -73,6 +73,8 @@ export interface MeetView {
     readonly state: 'open' | 'ended';
     /** Epoch milliseconds. */
     readonly createdAt: number;
+    /** When the first person came in, in epoch milliseconds. */
+    readonly startedAt?: number;
     readonly endedAt?: number;
     readonly settings: MeetSettings;
     readonly participants: readonly MeetParticipant[];
@@ -113,6 +115,8 @@ export interface MeetEntry {
     readonly state: 'open' | 'ended';
     readonly role: 'host' | 'member';
     readonly createdAt: number;
+    /** When the first person came in, in epoch milliseconds. */
+    readonly startedAt?: number;
     readonly endedAt?: number;
     /** Names of people who are in it, or who were, the earliest first. */
     readonly names: readonly string[];
@@ -120,9 +124,13 @@ export interface MeetEntry {
     /** Whether a transcript or a chat can be read. */
     readonly hasTranscript: boolean;
     readonly hasChat: boolean;
+    /** For the host of an open meeting. An absent invite was revoked. */
+    readonly invite?: string;
 }
-/** What somebody with the link sees before joining. */
+/** What somebody sees before joining. */
 export interface MeetPreview {
+    /** Only for the host and for people who were let in before. */
+    readonly meetingId?: string;
     readonly name: string;
     readonly state: 'open' | 'ended';
     readonly hostName: string;

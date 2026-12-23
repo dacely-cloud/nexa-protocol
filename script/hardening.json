@@ -38,7 +38,12 @@
         },
         "MeetPreviewParams": {
             "": { "additionalProperties": false },
-            "properties/invite": { "minLength": 22, "maxLength": 22, "pattern": "^[A-Za-z0-9_-]+$" }
+            "properties/invite": {
+                "minLength": 22,
+                "maxLength": 22,
+                "pattern": "^[A-Za-z0-9_-]+$"
+            },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
         },
         "MeetJoinParams": {
             "": { "additionalProperties": false },

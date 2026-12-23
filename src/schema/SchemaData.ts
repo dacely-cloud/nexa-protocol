@@ -28575,6 +28575,10 @@ export const schema: Schema = {
                     description: 'Whether a transcript or a chat can be read.',
                     type: 'boolean',
                 },
+                invite: {
+                    description: 'For the host of an open meeting. An absent invite was revoked.',
+                    type: 'string',
+                },
                 meetingId: {
                     type: 'string',
                 },
@@ -28594,6 +28598,10 @@ export const schema: Schema = {
                 role: {
                     enum: ['host', 'member'],
                     type: 'string',
+                },
+                startedAt: {
+                    description: 'When the first person came in, in epoch milliseconds.',
+                    type: 'number',
                 },
                 state: {
                     enum: ['ended', 'open'],
@@ -29143,7 +29151,7 @@ export const schema: Schema = {
             type: 'string',
         },
         MeetPreview: {
-            description: 'What somebody with the link sees before joining.',
+            description: 'What somebody sees before joining.',
             properties: {
                 full: {
                     type: 'boolean',
@@ -29158,6 +29166,10 @@ export const schema: Schema = {
                 },
                 locked: {
                     type: 'boolean',
+                },
+                meetingId: {
+                    description: 'Only for the host and for people who were let in before.',
+                    type: 'string',
                 },
                 name: {
                     type: 'string',
@@ -29197,7 +29209,8 @@ export const schema: Schema = {
             type: 'object',
         },
         MeetPreviewParams: {
-            description: 'Looks at a meeting by its link, without joining.',
+            description:
+                'Looks at a meeting without joining, with an invite, or with the id of a meeting the caller hosts or was\nlet into before.',
             properties: {
                 invite: {
                     type: 'string',
@@ -29205,8 +29218,12 @@ export const schema: Schema = {
                     maxLength: 22,
                     pattern: '^[A-Za-z0-9_-]+$',
                 },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
             },
-            required: ['invite'],
             type: 'object',
             additionalProperties: false,
         },
@@ -29441,6 +29458,10 @@ export const schema: Schema = {
                 },
                 settings: {
                     $ref: '#/definitions/MeetSettings',
+                },
+                startedAt: {
+                    description: 'When the first person came in, in epoch milliseconds.',
+                    type: 'number',
                 },
                 state: {
                     enum: ['ended', 'open'],
