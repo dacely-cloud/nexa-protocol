@@ -499,6 +499,15 @@ export interface ConnectClientInfo {
     readonly workspace?: boolean;
     /** Whether this client receives sent files; false states their paths instead, absent tries one send. */
     readonly acceptsAttachments?: boolean;
+    /**
+     * The newest event revision this client reads (`EventRevision.Current` of the nexa-protocol it was built with).
+     *
+     * @remarks
+     * Absent means revision 1. The gateway sends an event kind only to a client that can read it.
+     * @minimum 1
+     * @TJS-type integer
+     */
+    readonly eventRevision?: number;
 }
 
 /** The `connect` frame's params. */

@@ -7649,6 +7649,12 @@ export const schema: Schema = {
                         'Whether this client receives sent files; false states their paths instead, absent tries one send.',
                     type: 'boolean',
                 },
+                eventRevision: {
+                    description:
+                        'The newest event revision this client reads (`EventRevision.Current` of the nexa-protocol it was built with).',
+                    minimum: 1,
+                    type: 'integer',
+                },
                 id: {
                     description: 'Stable per install, so a reconnect is recognisable in the logs.',
                     type: 'string',
