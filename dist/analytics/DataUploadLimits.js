@@ -10,4 +10,6 @@ export const DATA_UPLOAD = {
     partBytes: 16 * 1024 * 1024,
     /** The requests of one file a client sends at the same time. */
     parallelParts: 4,
+    /** The most uploaded files one message may name, and the most attachment blocks it may have. */
+    messageFiles: 1000,
 };

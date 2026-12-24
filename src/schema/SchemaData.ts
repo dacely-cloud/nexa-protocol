@@ -2151,7 +2151,7 @@ export const schema: Schema = {
                             '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
                     },
                     type: 'array',
-                    maxItems: 32,
+                    maxItems: 1000,
                 },
                 userId: {
                     description: 'The principal the turn is billed and authorized as.',
@@ -36745,7 +36745,7 @@ export const schema: Schema = {
                             '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
                     },
                     type: 'array',
-                    maxItems: 32,
+                    maxItems: 1000,
                 },
                 userId: {
                     description: 'The principal the turn is billed and authorized as.',
