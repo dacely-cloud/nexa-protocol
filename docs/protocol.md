@@ -10988,64 +10988,65 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 Methods, events, and additive capabilities supported by this gateway.
 
-| Field                          | Required | Type                                               | Description                                                                                    |
-| ------------------------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `addressedSteering`            | No       | `true`                                             | Agent-specific steering and correlated live question replies.                                  |
-| `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,    |
-| `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.              |
-| `attachedExcelText`            | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                |
-| `attachedMcp`                  | No       | `true`                                             | An attachment owner may expose named MCP servers for tool discovery and calls.                 |
-| `attachedPdfPage`              | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                   |
-| `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                |
-| `attachedReplicaReservations`  | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.        |
-| `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,    |
-| `attachedRobloxStudio`         | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Roblox editor.                             |
-| `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.     |
-| `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.          |
-| `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                               |
-| `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                            |
-| `binaryMedia`                  | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                 |
-| `conversationRetryModel`       | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.      |
-| `designComponentRepeat`        | No       | `true`                                             | Component commands can place editable linked grids without copying source artwork.             |
-| `designExtendedGradients`      | No       | `true`                                             | Angular and diamond gradient paints, geometry and compact edits.                               |
-| `designImageAdjustments`       | No       | `true`                                             | Non-destructive color controls are shared by image layers, fills, strokes and exports.         |
-| `designImageTiles`             | No       | `true`                                             | Repeat cells retain independent image content transforms and original source crops.            |
-| `designImageTransforms`        | No       | `true`                                             | Native image framing supports rotation, reflection, affine placement and repeated image tiles. |
-| `designLayerCompositing`       | No       | `true`                                             | Native layer blending and explicit group isolation preserve editable appearance.               |
-| `designResizeAnchors`          | No       | `true`                                             | Native Resize commands preserve normalized anchors through one-axis sizing and content reflow. |
-| `designSignedGaps`             | No       | `true`                                             | Layout gaps accept signed values and use occupied bounds for overlapping flow and grid tracks. |
-| `designStrokeDashOffset`       | No       | `true`                                             | Stroke phase is editable and preserved by SVG, glyph windows and Boolean silhouettes.          |
-| `designTextDirection`          | No       | `true`                                             | Native typography supports paragraph direction and shared Unicode ordering.                    |
-| `designTextInheritedPaint`     | No       | `true`                                             | Rich typography can inherit the layer's gradient, image or solid fill stack.                   |
-| `designTextPaintClipping`      | No       | `true`                                             | Native glyph windows can preserve shared shaping with bounded paint clips.                     |
-| `designTextRangeFills`         | No       | `true`                                             | UTF-16 rich ranges can replace layer fills with their own editable paint stacks.               |
-| `designTidy`                   | No       | `true`                                             | Compact tidy commands arrange free selections without replacing their source bodies.           |
-| `designTidyPreview`            | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.             |
-| `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                  |
-| `events`                       | Yes      | Array of `string`                                  |                                                                                                |
-| `httpDataUploads`              | No       | `true`                                             | Started conversation uploads may carry a direct HTTP transfer for their bytes.                 |
-| `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                     |
-| `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.           |
-| `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                      |
-| `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.           |
-| `meet`                         | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                 |
-| `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                |
-| `methods`                      | Yes      | Array of `string`                                  |                                                                                                |
-| `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                          |
-| `sessionHistory`               | No       | `true`                                             | Durable complete presentation history and binary restoration.                                  |
-| `sessionHistoryUpdates`        | No       | `true`                                             | Session subscriptions notify exact journal ranges for live catch-up.                           |
-| `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                     |
-| `transcriptBlocks`             | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                   |
-| `userRegion`                   | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                      |
-| `voiceCalls`                   | No       | `true`                                             | The account's past voice calls can be listed, searched, read, downloaded and deleted.          |
-| `voiceCompanion`               | No       | `true`                                             | Spoken calls with the voice companion, which prompts, watches and navigates for the user.      |
-| `webPolicy`                    | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including |
-| `workflowDraftsVersion`        | No       | `1`                                                |                                                                                                |
-| `workflowGraphVersion`         | No       | `1`                                                | Exact component catalog and structural validation of pinned drafts.                            |
-| `workflowGroupsVersion`        | No       | `1`                                                | Saved parent-local groups, published aliases and paginated immutable group records.            |
-| `workflowPlanningVersion`      | No       | `1`                                                | Owner-scoped draft storage with bounded reads and revision-safe direct patches.                |
-| `workflowRunsVersion`          | No       | `1`                                                | Durable core workflow test runs and bounded output inspection.                                 |
-| `workspaceFilesChunksInFlight` | No       | `number`                                           | Concurrent workspace upload chunks per upload, each acknowledged with its own end offset.      |
+| Field                          | Required | Type                                               | Description                                                                                         |
+| ------------------------------ | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `addressedSteering`            | No       | `true`                                             | Agent-specific steering and correlated live question replies.                                       |
+| `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,         |
+| `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.                   |
+| `attachedExcelText`            | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                     |
+| `attachedMcp`                  | No       | `true`                                             | An attachment owner may expose named MCP servers for tool discovery and calls.                      |
+| `attachedPdfPage`              | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                        |
+| `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                     |
+| `attachedReplicaReservations`  | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.             |
+| `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,         |
+| `attachedRobloxStudio`         | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Roblox editor.                                  |
+| `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.          |
+| `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.               |
+| `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                                    |
+| `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                                 |
+| `binaryMedia`                  | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                      |
+| `conversationRetryModel`       | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.           |
+| `designComponentRepeat`        | No       | `true`                                             | Component commands can place editable linked grids without copying source artwork.                  |
+| `designExtendedGradients`      | No       | `true`                                             | Angular and diamond gradient paints, geometry and compact edits.                                    |
+| `designImageAdjustments`       | No       | `true`                                             | Non-destructive color controls are shared by image layers, fills, strokes and exports.              |
+| `designImageTiles`             | No       | `true`                                             | Repeat cells retain independent image content transforms and original source crops.                 |
+| `designImageTransforms`        | No       | `true`                                             | Native image framing supports rotation, reflection, affine placement and repeated image tiles.      |
+| `designLayerCompositing`       | No       | `true`                                             | Native layer blending and explicit group isolation preserve editable appearance.                    |
+| `designResizeAnchors`          | No       | `true`                                             | Native Resize commands preserve normalized anchors through one-axis sizing and content reflow.      |
+| `designSignedGaps`             | No       | `true`                                             | Layout gaps accept signed values and use occupied bounds for overlapping flow and grid tracks.      |
+| `designStrokeDashOffset`       | No       | `true`                                             | Stroke phase is editable and preserved by SVG, glyph windows and Boolean silhouettes.               |
+| `designTextDirection`          | No       | `true`                                             | Native typography supports paragraph direction and shared Unicode ordering.                         |
+| `designTextInheritedPaint`     | No       | `true`                                             | Rich typography can inherit the layer's gradient, image or solid fill stack.                        |
+| `designTextPaintClipping`      | No       | `true`                                             | Native glyph windows can preserve shared shaping with bounded paint clips.                          |
+| `designTextRangeFills`         | No       | `true`                                             | UTF-16 rich ranges can replace layer fills with their own editable paint stacks.                    |
+| `designTidy`                   | No       | `true`                                             | Compact tidy commands arrange free selections without replacing their source bodies.                |
+| `designTidyPreview`            | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.                  |
+| `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                       |
+| `events`                       | Yes      | Array of `string`                                  |                                                                                                     |
+| `httpDataUploads`              | No       | `true`                                             | Started conversation uploads may carry a direct HTTP transfer for their bytes.                      |
+| `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                          |
+| `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.                |
+| `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                           |
+| `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.                |
+| `meet`                         | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                      |
+| `meetPlayer`                   | No       | `true`                                             | A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. |
+| `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                     |
+| `methods`                      | Yes      | Array of `string`                                  |                                                                                                     |
+| `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                               |
+| `sessionHistory`               | No       | `true`                                             | Durable complete presentation history and binary restoration.                                       |
+| `sessionHistoryUpdates`        | No       | `true`                                             | Session subscriptions notify exact journal ranges for live catch-up.                                |
+| `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                          |
+| `transcriptBlocks`             | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                        |
+| `userRegion`                   | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                           |
+| `voiceCalls`                   | No       | `true`                                             | The account's past voice calls can be listed, searched, read, downloaded and deleted.               |
+| `voiceCompanion`               | No       | `true`                                             | Spoken calls with the voice companion, which prompts, watches and navigates for the user.           |
+| `webPolicy`                    | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including      |
+| `workflowDraftsVersion`        | No       | `1`                                                |                                                                                                     |
+| `workflowGraphVersion`         | No       | `1`                                                | Exact component catalog and structural validation of pinned drafts.                                 |
+| `workflowGroupsVersion`        | No       | `1`                                                | Saved parent-local groups, published aliases and paginated immutable group records.                 |
+| `workflowPlanningVersion`      | No       | `1`                                                | Owner-scoped draft storage with bounded reads and revision-safe direct patches.                     |
+| `workflowRunsVersion`          | No       | `1`                                                | Durable core workflow test runs and bounded output inspection.                                      |
+| `workspaceFilesChunksInFlight` | No       | `number`                                           | Concurrent workspace upload chunks per upload, each acknowledged with its own end offset.           |
 
 ## GatewayLimits
 
@@ -11237,6 +11238,7 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.admit`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.read`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.send`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.clock`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.create`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.delete`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.end`                            | Yes      | Object (fields below) |                                                                                                        |
@@ -11253,6 +11255,13 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.nexa.set`                       | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.show`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.nexa.tile`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.add`                     | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.go`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.move`                    | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.remove`                  | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.report`                  | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.set`                     | Yes      | Object (fields below) |                                                                                                        |
+| `meet.player.stop`                    | Yes      | Object (fields below) |                                                                                                        |
 | `meet.preview`                        | Yes      | Object (fields below) |                                                                                                        |
 | `meet.refuse`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.remove`                         | Yes      | Object (fields below) |                                                                                                        |
@@ -12595,6 +12604,13 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MeetChatSendParams](protocol.md#meetchatsendparams) |             |
 | `result` | Yes      | [MeetMessage](protocol.md#meetmessage)               |             |
 
+**meet.clock**
+
+| Field    | Required | Type                                           | Description |
+| -------- | -------- | ---------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams)           |             |
+| `result` | Yes      | [MeetClockResult](protocol.md#meetclockresult) |             |
+
 **meet.create**
 
 | Field    | Required | Type                                             | Description |
@@ -12706,6 +12722,55 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------- | ----------- |
 | `params` | Yes      | [MeetTileParams](protocol.md#meettileparams) |             |
 | `result` | Yes      | [MeetTileFile](protocol.md#meettilefile)     |             |
+
+**meet.player.add**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetPlayerAddParams](protocol.md#meetplayeraddparams) |             |
+| `result` | Yes      | [MeetPlayerAdded](protocol.md#meetplayeradded)         |             |
+
+**meet.player.go**
+
+| Field    | Required | Type                                                 | Description |
+| -------- | -------- | ---------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPlayerGoParams](protocol.md#meetplayergoparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                     |             |
+
+**meet.player.move**
+
+| Field    | Required | Type                                                     | Description |
+| -------- | -------- | -------------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPlayerMoveParams](protocol.md#meetplayermoveparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                         |             |
+
+**meet.player.remove**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetPlayerTrackParams](protocol.md#meetplayertrackparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                           |             |
+
+**meet.player.report**
+
+| Field    | Required | Type                                                         | Description |
+| -------- | -------- | ------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetPlayerReportParams](protocol.md#meetplayerreportparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                             |             |
+
+**meet.player.set**
+
+| Field    | Required | Type                                                   | Description |
+| -------- | -------- | ------------------------------------------------------ | ----------- |
+| `params` | Yes      | [MeetPlayerSetParams](protocol.md#meetplayersetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                       |             |
+
+**meet.player.stop**
+
+| Field    | Required | Type                                 | Description |
+| -------- | -------- | ------------------------------------ | ----------- |
+| `params` | Yes      | [MeetParams](protocol.md#meetparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)     |             |
 
 **meet.preview**
 
@@ -15889,6 +15954,16 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 | `meetingId` | Yes      | `string` |                                                                                              |
 | `text`      | Yes      | `string` |                                                                                              |
 
+## MeetClockResult
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+The clock of the server, to play at the same place as the others.
+
+| Field | Required | Type     | Description         |
+| ----- | -------- | -------- | ------------------- |
+| `now` | Yes      | `number` | Epoch milliseconds. |
+
 ## MeetCreateParams
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
@@ -16001,6 +16076,35 @@ The payload of the gateway event `meet.event`.
 | `event`     | Yes      | [MeetEvent](protocol.md#meetevent) |                                                                                                   |
 | `meetingId` | Yes      | `string`                           |                                                                                                   |
 | `sequence`  | Yes      | `number`                           | Rises on one connection. Ignore an event that is not above {@link MeetAdmitted.sequence}. After a |
+
+## MeetFileSource
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+A file that the caller's client plays and sends itself.
+
+| Field      | Required | Type                  | Description |
+| ---------- | -------- | --------------------- | ----------- |
+| `duration` | Yes      | `number`              | Seconds.    |
+| `kind`     | Yes      | `"file"`              |             |
+| `media`    | Yes      | `"audio"` / `"video"` |             |
+| `title`    | Yes      | `string`              |             |
+
+## MeetFileTrack
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+A file on the device of whoever added it.
+
+| Field         | Required | Type                  | Description                                                     |
+| ------------- | -------- | --------------------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
+| `duration`    | Yes      | `number`              | Seconds.                                                        |
+| `kind`        | Yes      | `"file"`              |                                                                 |
+| `media`       | Yes      | `"audio"` / `"video"` |                                                                 |
+| `title`       | Yes      | `string`              | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`              |                                                                 |
 
 ## MeetFormer
 
@@ -16346,6 +16450,133 @@ A picture that Nexa shows to everybody, from the inviter's conversation.
 | `mimeType`   | Yes      | `string`    |                                                                                    |
 | `title`      | Yes      | `string`    |                                                                                    |
 
+## MeetPlayControl
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+Who has a say over what plays for everybody.
+
+Type: `"everyone"` / `"host"` / `"own"`.
+
+## MeetPlaySource
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+What somebody adds to the queue.
+
+Variant 1: [MeetYouTubeSource](protocol.md#meetyoutubesource)
+
+| Field     | Required | Type        | Description                      |
+| --------- | -------- | ----------- | -------------------------------- |
+| `kind`    | Yes      | `"youtube"` |                                  |
+| `start`   | No       | `number`    | Seconds into it where it begins. |
+| `videoId` | Yes      | `string`    |                                  |
+
+Variant 2: [MeetFileSource](protocol.md#meetfilesource)
+
+| Field      | Required | Type                  | Description |
+| ---------- | -------- | --------------------- | ----------- |
+| `duration` | Yes      | `number`              | Seconds.    |
+| `kind`     | Yes      | `"file"`              |             |
+| `media`    | Yes      | `"audio"` / `"video"` |             |
+| `title`    | Yes      | `string`              |             |
+
+## MeetPlayer
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+The one player of a meeting, the same for everybody, also for who joins later.
+
+| Field      | Required | Type                                        | Description                                                                                             |
+| ---------- | -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `at`       | Yes      | `number`                                    | Epoch milliseconds of the server, another value after every order. While {@link playing}, the place now |
+| `current`  | Yes      | `string`                                    | The `trackId` of what plays now.                                                                        |
+| `playing`  | Yes      | `boolean`                                   |                                                                                                         |
+| `position` | Yes      | `number`                                    | Seconds into the track at {@link at}.                                                                   |
+| `tracks`   | Yes      | Array of [MeetTrack](protocol.md#meettrack) | What played, what plays and what comes, in this order.                                                  |
+
+## MeetPlayerAddParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+Adds a track to the end of the queue. It plays at once when nothing else does.
+
+| Field       | Required | Type                                         | Description |
+| ----------- | -------- | -------------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                     |             |
+| `source`    | Yes      | [MeetPlaySource](protocol.md#meetplaysource) |             |
+
+## MeetPlayerAdded
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+The new track. The `meeting` event with it can come first.
+
+| Field     | Required | Type     | Description |
+| --------- | -------- | -------- | ----------- |
+| `trackId` | Yes      | `string` |             |
+
+## MeetPlayerGoParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+Goes to another track, for everybody. Nothing happens when another track plays by now.
+
+| Field       | Required | Type     | Description                                                                 |
+| ----------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `from`      | Yes      | `string` | The track that the caller sees playing, so that two people do not skip two. |
+| `meetingId` | Yes      | `string` |                                                                             |
+| `to`        | No       | `string` | Where to go. The next track when absent, and the end when there is none.    |
+
+## MeetPlayerMoveParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+Puts a track before another one, or at the end.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `before`    | No       | `string` |             |
+| `meetingId` | Yes      | `string` |             |
+| `trackId`   | Yes      | `string` |             |
+
+## MeetPlayerReportParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+Says how the track ended on the caller's device.
+
+| Field       | Required | Type                      | Description                                      |
+| ----------- | -------- | ------------------------- | ------------------------------------------------ |
+| `at`        | Yes      | `integer`                 | The `at` of the player that the report is about. |
+| `meetingId` | Yes      | `string`                  |                                                  |
+| `outcome`   | Yes      | `"failed"` / `"finished"` |                                                  |
+| `trackId`   | Yes      | `string`                  |                                                  |
+
+## MeetPlayerSetParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+Pauses, goes on or jumps, for everybody. Nothing happens when another track plays by now.
+
+| Field       | Required | Type      | Description                                                   |
+| ----------- | -------- | --------- | ------------------------------------------------------------- |
+| `meetingId` | Yes      | `string`  |                                                               |
+| `playing`   | No       | `boolean` |                                                               |
+| `position`  | No       | `number`  | Seconds into the track. Without it, the place stays as it is. |
+| `trackId`   | Yes      | `string`  | The track that the caller sees playing.                       |
+
+## MeetPlayerTrackParams
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+One track of the queue.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+| `trackId`   | Yes      | `string` |             |
+
 ## MeetPreview
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
@@ -16438,13 +16669,14 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 What the host decides about a meeting.
 
-| Field         | Required | Type                                         | Description                                                                         |
-| ------------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `chat`        | Yes      | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
-| `locked`      | Yes      | `boolean`                                    | Nobody new comes in, not even into the waiting room. People with a seat can return. |
-| `retention`   | Yes      | [MeetRetention](protocol.md#meetretention)   |                                                                                     |
-| `share`       | Yes      | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
-| `waitingRoom` | Yes      | `boolean`                                    | People who follow the link wait until the host lets them in.                        |
+| Field         | Required | Type                                           | Description                                                                         |
+| ------------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `chat`        | Yes      | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
+| `locked`      | Yes      | `boolean`                                      | Nobody new comes in, not even into the waiting room. People with a seat can return. |
+| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `own`.                          |
+| `retention`   | Yes      | [MeetRetention](protocol.md#meetretention)     |                                                                                     |
+| `share`       | Yes      | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
+| `waitingRoom` | Yes      | `boolean`                                      | People who follow the link wait until the host lets them in.                        |
 
 ## MeetShowParams
 
@@ -16554,6 +16786,35 @@ The picture of a tile that is shown now. Anybody in the meeting.
 | `id`        | Yes      | `string` |             |
 | `meetingId` | Yes      | `string` |             |
 
+## MeetTrack
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+Something that plays for everybody, or will.
+
+Variant 1: [MeetYouTubeTrack](protocol.md#meetyoutubetrack)
+
+| Field         | Required | Type        | Description                                                     |
+| ------------- | -------- | ----------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`    | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`    | Their name, also after they left.                               |
+| `kind`        | Yes      | `"youtube"` |                                                                 |
+| `title`       | Yes      | `string`    | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`    |                                                                 |
+| `videoId`     | Yes      | `string`    |                                                                 |
+
+Variant 2: [MeetFileTrack](protocol.md#meetfiletrack)
+
+| Field         | Required | Type                  | Description                                                     |
+| ------------- | -------- | --------------------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
+| `duration`    | Yes      | `number`              | Seconds.                                                        |
+| `kind`        | Yes      | `"file"`              |                                                                 |
+| `media`       | Yes      | `"audio"` / `"video"` |                                                                 |
+| `title`       | Yes      | `string`              | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`              |                                                                 |
+
 ## MeetTranscriptDeletedEvent
 
 Module: `nexa-protocol/meet/MeetEvents.js`.
@@ -16621,6 +16882,7 @@ A meeting as its participants see it.
 | `name`         | Yes      | `string`                                                |                                                                                        |
 | `nexa`         | No       | [MeetNexa](protocol.md#meetnexa)                        |                                                                                        |
 | `participants` | Yes      | Array of [MeetParticipant](protocol.md#meetparticipant) |                                                                                        |
+| `player`       | No       | [MeetPlayer](protocol.md#meetplayer)                    | What plays for everybody. Absent when nothing does.                                    |
 | `settings`     | Yes      | [MeetSettings](protocol.md#meetsettings)                |                                                                                        |
 | `startedAt`    | No       | `number`                                                | When the first person came in, in epoch milliseconds.                                  |
 | `state`        | Yes      | `"ended"` / `"open"`                                    |                                                                                        |
@@ -16650,6 +16912,18 @@ People who wait. Host only.
 | `meetingId`      | Yes      | `string`          |             |
 | `participantIds` | Yes      | Array of `string` |             |
 
+## MeetYouTubeSource
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+A video on YouTube, by its id alone.
+
+| Field     | Required | Type        | Description                      |
+| --------- | -------- | ----------- | -------------------------------- |
+| `kind`    | Yes      | `"youtube"` |                                  |
+| `start`   | No       | `number`    | Seconds into it where it begins. |
+| `videoId` | Yes      | `string`    |                                  |
+
 ## MeetYouTubeTile
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
@@ -16665,6 +16939,21 @@ A video or song that each client plays in YouTube's own player, at the same plac
 | `position` | Yes      | `number`    | Seconds into the video at {@link at}. |
 | `title`    | Yes      | `string`    |                                       |
 | `videoId`  | Yes      | `string`    |                                       |
+
+## MeetYouTubeTrack
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+A video or song that each client plays in YouTube's own player, visible and with nothing over it.
+
+| Field         | Required | Type        | Description                                                     |
+| ------------- | -------- | ----------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`    | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`    | Their name, also after they left.                               |
+| `kind`        | Yes      | `"youtube"` |                                                                 |
+| `title`       | Yes      | `string`    | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`    |                                                                 |
+| `videoId`     | Yes      | `string`    |                                                                 |
 
 ## MessageRole
 
@@ -17281,13 +17570,14 @@ The answer to a method that only reports success.
 
 ## PartialMeetSettings
 
-| Field         | Required | Type                                         | Description                                                                         |
-| ------------- | -------- | -------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `chat`        | No       | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
-| `locked`      | No       | `boolean`                                    | Nobody new comes in, not even into the waiting room. People with a seat can return. |
-| `retention`   | No       | [MeetRetention](protocol.md#meetretention)   |                                                                                     |
-| `share`       | No       | [MeetPermission](protocol.md#meetpermission) |                                                                                     |
-| `waitingRoom` | No       | `boolean`                                    | People who follow the link wait until the host lets them in.                        |
+| Field         | Required | Type                                           | Description                                                                         |
+| ------------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `chat`        | No       | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
+| `locked`      | No       | `boolean`                                      | Nobody new comes in, not even into the waiting room. People with a seat can return. |
+| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `own`.                          |
+| `retention`   | No       | [MeetRetention](protocol.md#meetretention)     |                                                                                     |
+| `share`       | No       | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
+| `waitingRoom` | No       | `boolean`                                      | People who follow the link wait until the host lets them in.                        |
 
 ## PendingApproval
 

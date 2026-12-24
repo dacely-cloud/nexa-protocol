@@ -459,6 +459,16 @@ import type {
     MeetUpdateParams,
     MeetWaitingParams,
 } from '../meet/MeetRequests.js';
+import type {
+    MeetClockResult,
+    MeetPlayerAdded,
+    MeetPlayerAddParams,
+    MeetPlayerGoParams,
+    MeetPlayerMoveParams,
+    MeetPlayerReportParams,
+    MeetPlayerSetParams,
+    MeetPlayerTrackParams,
+} from '../meet/MeetPlayerRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
 import type {
     VoiceCallDeleteParams,
@@ -552,6 +562,8 @@ export interface GatewayFeatures {
     readonly voiceCalls?: true;
     /** Group calls with camera, screen share and Nexa. Absent without a media server. */
     readonly meet?: true;
+    /** A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. */
+    readonly meetPlayer?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
@@ -1775,6 +1787,29 @@ export interface GatewayMethods {
         readonly result: MeetTranscriptPage;
     };
     readonly 'meet.transcript.delete': { readonly params: MeetParams; readonly result: OkResult };
+    readonly 'meet.clock': { readonly params: MeetParams; readonly result: MeetClockResult };
+    readonly 'meet.player.add': {
+        readonly params: MeetPlayerAddParams;
+        readonly result: MeetPlayerAdded;
+    };
+    readonly 'meet.player.set': {
+        readonly params: MeetPlayerSetParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.player.go': { readonly params: MeetPlayerGoParams; readonly result: OkResult };
+    readonly 'meet.player.move': {
+        readonly params: MeetPlayerMoveParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.player.remove': {
+        readonly params: MeetPlayerTrackParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.player.report': {
+        readonly params: MeetPlayerReportParams;
+        readonly result: OkResult;
+    };
+    readonly 'meet.player.stop': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'meet.nexa.set': { readonly params: MeetNexaParams; readonly result: OkResult };
     readonly 'meet.nexa.hush': { readonly params: MeetParams; readonly result: OkResult };
     readonly 'meet.nexa.clear': { readonly params: MeetParams; readonly result: OkResult };

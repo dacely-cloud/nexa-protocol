@@ -19194,6 +19194,11 @@ export const schema = {
                     description: 'Group calls with camera, screen share and Nexa. Absent without a media server.',
                     type: 'boolean',
                 },
+                meetPlayer: {
+                    const: true,
+                    description: 'A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}.',
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description: "The scope each method requires.\n\nSent because the alternative is every client shipping its own copy of the server's\nauthorization table, which then drifts: a UI that greys out the wrong button is a support\nticket, and one that offers a button the server refuses is worse.",
@@ -21486,6 +21491,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.clock': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetClockResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'meet.create': {
                     properties: {
                         params: {
@@ -21673,6 +21690,90 @@ export const schema = {
                         },
                         result: {
                             $ref: '#/definitions/MeetTileFile',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.add': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerAddParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetPlayerAdded',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.go': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerGoParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.move': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerMoveParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.remove': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerTrackParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.report': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerReportParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.set': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetPlayerSetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'meet.player.stop': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/OkResult',
                         },
                     },
                     required: ['params', 'result'],
@@ -23912,6 +24013,7 @@ export const schema = {
                 'meet.admit',
                 'meet.chat.read',
                 'meet.chat.send',
+                'meet.clock',
                 'meet.create',
                 'meet.delete',
                 'meet.end',
@@ -23928,6 +24030,13 @@ export const schema = {
                 'meet.nexa.set',
                 'meet.nexa.show',
                 'meet.nexa.tile',
+                'meet.player.add',
+                'meet.player.go',
+                'meet.player.move',
+                'meet.player.remove',
+                'meet.player.report',
+                'meet.player.set',
+                'meet.player.stop',
                 'meet.preview',
                 'meet.refuse',
                 'meet.remove',
@@ -27620,6 +27729,17 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MeetClockResult: {
+            description: 'The clock of the server, to play at the same place as the others.',
+            properties: {
+                now: {
+                    description: 'Epoch milliseconds.',
+                    type: 'number',
+                },
+            },
+            required: ['now'],
+            type: 'object',
+        },
         MeetCreateParams: {
             description: 'Opens a meeting. The caller is its host and still has to join.',
             properties: {
@@ -27744,6 +27864,67 @@ export const schema = {
                 },
             },
             required: ['event', 'meetingId', 'sequence'],
+            type: 'object',
+        },
+        MeetFileSource: {
+            description: "A file that the caller's client plays and sends itself.",
+            properties: {
+                duration: {
+                    description: 'Seconds.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 86400,
+                },
+                kind: {
+                    const: 'file',
+                    type: 'string',
+                },
+                media: {
+                    enum: ['audio', 'video'],
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 200,
+                },
+            },
+            required: ['duration', 'kind', 'media', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetFileTrack: {
+            description: 'A file on the device of whoever added it.',
+            properties: {
+                addedBy: {
+                    description: 'The participant who added it.',
+                    type: 'string',
+                },
+                addedByName: {
+                    description: 'Their name, also after they left.',
+                    type: 'string',
+                },
+                duration: {
+                    description: 'Seconds.',
+                    type: 'number',
+                },
+                kind: {
+                    const: 'file',
+                    type: 'string',
+                },
+                media: {
+                    enum: ['audio', 'video'],
+                    type: 'string',
+                },
+                title: {
+                    description: 'Text from outside. Show it, and never read it as anything else.',
+                    type: 'string',
+                },
+                trackId: {
+                    type: 'string',
+                },
+            },
+            required: ['addedBy', 'addedByName', 'duration', 'kind', 'media', 'title', 'trackId'],
             type: 'object',
         },
         MeetFormer: {
@@ -28281,6 +28462,198 @@ export const schema = {
             required: ['byteLength', 'filename', 'id', 'kind', 'mimeType', 'title'],
             type: 'object',
         },
+        MeetPlayControl: {
+            description: 'Who has a say over what plays for everybody.\n\n`everyone` lets every participant control everything, `own` lets each control what they added\nthemselves, and `host` leaves adding and controlling to the host. The host always may.',
+            enum: ['everyone', 'host', 'own'],
+            type: 'string',
+        },
+        MeetPlaySource: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetYouTubeSource',
+                },
+                {
+                    $ref: '#/definitions/MeetFileSource',
+                },
+            ],
+            description: 'What somebody adds to the queue.',
+        },
+        MeetPlayer: {
+            description: 'The one player of a meeting, the same for everybody, also for who joins later.',
+            properties: {
+                at: {
+                    description: 'Epoch milliseconds of the server, another value after every order. While {@link playing}, the place now\nis `position + (now - at) / 1000`. A new track begins a moment ahead, so that everybody can load it.',
+                    type: 'number',
+                },
+                current: {
+                    description: 'The `trackId` of what plays now.',
+                    type: 'string',
+                },
+                playing: {
+                    type: 'boolean',
+                },
+                position: {
+                    description: 'Seconds into the track at {@link at}.',
+                    type: 'number',
+                },
+                tracks: {
+                    description: 'What played, what plays and what comes, in this order.',
+                    items: {
+                        $ref: '#/definitions/MeetTrack',
+                    },
+                    type: 'array',
+                },
+            },
+            required: ['at', 'current', 'playing', 'position', 'tracks'],
+            type: 'object',
+        },
+        MeetPlayerAddParams: {
+            description: 'Adds a track to the end of the queue. It plays at once when nothing else does.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                source: {
+                    $ref: '#/definitions/MeetPlaySource',
+                },
+            },
+            required: ['meetingId', 'source'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPlayerAdded: {
+            description: 'The new track. The `meeting` event with it can come first.',
+            properties: {
+                trackId: {
+                    type: 'string',
+                },
+            },
+            required: ['trackId'],
+            type: 'object',
+        },
+        MeetPlayerGoParams: {
+            description: 'Goes to another track, for everybody. Nothing happens when another track plays by now.',
+            properties: {
+                from: {
+                    description: 'The track that the caller sees playing, so that two people do not skip two.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                to: {
+                    description: 'Where to go. The next track when absent, and the end when there is none.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['from', 'meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPlayerMoveParams: {
+            description: 'Puts a track before another one, or at the end.',
+            properties: {
+                before: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                trackId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId', 'trackId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPlayerReportParams: {
+            description: "Says how the track ended on the caller's device.",
+            properties: {
+                at: {
+                    description: 'The `at` of the player that the report is about.',
+                    type: 'integer',
+                    minimum: 0,
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                outcome: {
+                    enum: ['failed', 'finished'],
+                    type: 'string',
+                },
+                trackId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['at', 'meetingId', 'outcome', 'trackId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPlayerSetParams: {
+            description: 'Pauses, goes on or jumps, for everybody. Nothing happens when another track plays by now.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                playing: {
+                    type: 'boolean',
+                },
+                position: {
+                    description: 'Seconds into the track. Without it, the place stays as it is.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 86400,
+                },
+                trackId: {
+                    description: 'The track that the caller sees playing.',
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId', 'trackId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetPlayerTrackParams: {
+            description: 'One track of the queue.',
+            properties: {
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+                trackId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['meetingId', 'trackId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         MeetPreview: {
             description: 'What somebody sees before joining.',
             properties: {
@@ -28432,6 +28805,10 @@ export const schema = {
                     description: 'Nobody new comes in, not even into the waiting room. People with a seat can return.',
                     type: 'boolean',
                 },
+                play: {
+                    $ref: '#/definitions/MeetPlayControl',
+                    description: 'Who controls what plays for everybody. Absent means `own`.',
+                },
                 retention: {
                     $ref: '#/definitions/MeetRetention',
                 },
@@ -28578,6 +28955,17 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MeetTrack: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetYouTubeTrack',
+                },
+                {
+                    $ref: '#/definitions/MeetFileTrack',
+                },
+            ],
+            description: 'Something that plays for everybody, or will.',
+        },
         MeetTranscriptDeletedEvent: {
             description: 'The transcript was deleted. Drop the lines.',
             properties: {
@@ -28687,6 +29075,10 @@ export const schema = {
                     },
                     type: 'array',
                 },
+                player: {
+                    $ref: '#/definitions/MeetPlayer',
+                    description: 'What plays for everybody. Absent when nothing does.',
+                },
                 settings: {
                     $ref: '#/definitions/MeetSettings',
                 },
@@ -28752,6 +29144,30 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        MeetYouTubeSource: {
+            description: 'A video on YouTube, by its id alone.',
+            properties: {
+                kind: {
+                    const: 'youtube',
+                    type: 'string',
+                },
+                start: {
+                    description: 'Seconds into it where it begins.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 86400,
+                },
+                videoId: {
+                    type: 'string',
+                    minLength: 11,
+                    maxLength: 11,
+                    pattern: '^[A-Za-z0-9_-]+$',
+                },
+            },
+            required: ['kind', 'videoId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         MeetYouTubeTile: {
             description: "A video or song that each client plays in YouTube's own player, at the same place.",
             properties: {
@@ -28781,6 +29197,35 @@ export const schema = {
                 },
             },
             required: ['at', 'id', 'kind', 'playing', 'position', 'title', 'videoId'],
+            type: 'object',
+        },
+        MeetYouTubeTrack: {
+            description: "A video or song that each client plays in YouTube's own player, visible and with nothing over it.",
+            properties: {
+                addedBy: {
+                    description: 'The participant who added it.',
+                    type: 'string',
+                },
+                addedByName: {
+                    description: 'Their name, also after they left.',
+                    type: 'string',
+                },
+                kind: {
+                    const: 'youtube',
+                    type: 'string',
+                },
+                title: {
+                    description: 'Text from outside. Show it, and never read it as anything else.',
+                    type: 'string',
+                },
+                trackId: {
+                    type: 'string',
+                },
+                videoId: {
+                    type: 'string',
+                },
+            },
+            required: ['addedBy', 'addedByName', 'kind', 'title', 'trackId', 'videoId'],
             type: 'object',
         },
         MessageRole: {
@@ -30082,6 +30527,10 @@ export const schema = {
                 locked: {
                     description: 'Nobody new comes in, not even into the waiting room. People with a seat can return.',
                     type: 'boolean',
+                },
+                play: {
+                    $ref: '#/definitions/MeetPlayControl',
+                    description: 'Who controls what plays for everybody. Absent means `own`.',
                 },
                 retention: {
                     $ref: '#/definitions/MeetRetention',

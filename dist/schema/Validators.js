@@ -1457,6 +1457,14 @@ export function meetChatSendParams(value) {
 export function meetChatSendResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.chat.send/properties/result', value);
 }
+/** Validates the params of `meet.clock`. */
+export function meetClockParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.clock/properties/params', value);
+}
+/** Validates the result of `meet.clock`. */
+export function meetClockResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.clock/properties/result', value);
+}
 /** Validates the params of `meet.create`. */
 export function meetCreateParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.create/properties/params', value);
@@ -1584,6 +1592,62 @@ export function meetNexaTileParams(value) {
 /** Validates the result of `meet.nexa.tile`. */
 export function meetNexaTileResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.nexa.tile/properties/result', value);
+}
+/** Validates the params of `meet.player.add`. */
+export function meetPlayerAddParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.add/properties/params', value);
+}
+/** Validates the result of `meet.player.add`. */
+export function meetPlayerAddResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.add/properties/result', value);
+}
+/** Validates the params of `meet.player.go`. */
+export function meetPlayerGoParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.go/properties/params', value);
+}
+/** Validates the result of `meet.player.go`. */
+export function meetPlayerGoResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.go/properties/result', value);
+}
+/** Validates the params of `meet.player.move`. */
+export function meetPlayerMoveParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.move/properties/params', value);
+}
+/** Validates the result of `meet.player.move`. */
+export function meetPlayerMoveResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.move/properties/result', value);
+}
+/** Validates the params of `meet.player.remove`. */
+export function meetPlayerRemoveParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.remove/properties/params', value);
+}
+/** Validates the result of `meet.player.remove`. */
+export function meetPlayerRemoveResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.remove/properties/result', value);
+}
+/** Validates the params of `meet.player.report`. */
+export function meetPlayerReportParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.report/properties/params', value);
+}
+/** Validates the result of `meet.player.report`. */
+export function meetPlayerReportResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.report/properties/result', value);
+}
+/** Validates the params of `meet.player.set`. */
+export function meetPlayerSetParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.set/properties/params', value);
+}
+/** Validates the result of `meet.player.set`. */
+export function meetPlayerSetResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.set/properties/result', value);
+}
+/** Validates the params of `meet.player.stop`. */
+export function meetPlayerStopParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.stop/properties/params', value);
+}
+/** Validates the result of `meet.player.stop`. */
+export function meetPlayerStopResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.player.stop/properties/result', value);
 }
 /** Validates the params of `meet.preview`. */
 export function meetPreviewParams(value) {

@@ -16,6 +16,13 @@ export declare const MEET_LIMITS: {
     readonly messageCharacters: 4000;
     readonly lineCharacters: 4000;
     readonly pageSize: 200;
+    /** Tracks in the queue of a meeting, with those that played. */
+    readonly tracks: 100;
+    /** Tracks of one person that are still to come. */
+    readonly ownTracks: 25;
+    readonly trackTitleCharacters: 200;
+    /** The longest track, in seconds. */
+    readonly trackSeconds: 86400;
     /** Messages and lines that come with a place in the meeting. */
     readonly joinedItems: 100;
 };

@@ -327,6 +327,8 @@ export var Method;
     Method["MeetChatRead"] = "meet.chat.read";
     /** Calls `meet.chat.send`. */
     Method["MeetChatSend"] = "meet.chat.send";
+    /** Calls `meet.clock`. */
+    Method["MeetClock"] = "meet.clock";
     /** Calls `meet.create`. */
     Method["MeetCreate"] = "meet.create";
     /** Calls `meet.delete`. */
@@ -359,6 +361,20 @@ export var Method;
     Method["MeetNexaShow"] = "meet.nexa.show";
     /** Calls `meet.nexa.tile`. */
     Method["MeetNexaTile"] = "meet.nexa.tile";
+    /** Calls `meet.player.add`. */
+    Method["MeetPlayerAdd"] = "meet.player.add";
+    /** Calls `meet.player.go`. */
+    Method["MeetPlayerGo"] = "meet.player.go";
+    /** Calls `meet.player.move`. */
+    Method["MeetPlayerMove"] = "meet.player.move";
+    /** Calls `meet.player.remove`. */
+    Method["MeetPlayerRemove"] = "meet.player.remove";
+    /** Calls `meet.player.report`. */
+    Method["MeetPlayerReport"] = "meet.player.report";
+    /** Calls `meet.player.set`. */
+    Method["MeetPlayerSet"] = "meet.player.set";
+    /** Calls `meet.player.stop`. */
+    Method["MeetPlayerStop"] = "meet.player.stop";
     /** Calls `meet.preview`. */
     Method["MeetPreview"] = "meet.preview";
     /** Calls `meet.refuse`. */

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 341 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 340 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 349 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 348 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -163,6 +163,7 @@ All 341 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.admit](#meetadmit)
 - [meet.chat.read](#meetchatread)
 - [meet.chat.send](#meetchatsend)
+- [meet.clock](#meetclock)
 - [meet.create](#meetcreate)
 - [meet.delete](#meetdelete)
 - [meet.end](#meetend)
@@ -179,6 +180,13 @@ All 341 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.nexa.set](#meetnexaset)
 - [meet.nexa.show](#meetnexashow)
 - [meet.nexa.tile](#meetnexatile)
+- [meet.player.add](#meetplayeradd)
+- [meet.player.go](#meetplayergo)
+- [meet.player.move](#meetplayermove)
+- [meet.player.remove](#meetplayerremove)
+- [meet.player.report](#meetplayerreport)
+- [meet.player.set](#meetplayerset)
+- [meet.player.stop](#meetplayerstop)
 - [meet.preview](#meetpreview)
 - [meet.refuse](#meetrefuse)
 - [meet.remove](#meetremove)
@@ -4562,6 +4570,26 @@ Parameters: [MeetChatSendParams](protocol.md#meetchatsendparams).
 
 Result: [MeetMessage](protocol.md#meetmessage).
 
+## meet.clock
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetClock> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetClock> = await client.call(Method.MeetClock, params);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [MeetClockResult](protocol.md#meetclockresult).
+
 ## meet.create
 
 ```ts
@@ -4907,6 +4935,187 @@ Parameters: [MeetTileParams](protocol.md#meettileparams).
 | `meetingId` | Yes      | `string` |             |
 
 Result: [MeetTileFile](protocol.md#meettilefile).
+
+## meet.player.add
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerAdd> = {
+    meetingId: 'YOUR_MEETINGID',
+    source: {
+        kind: 'youtube',
+        videoId: 'YOUR_VIDEOID',
+    },
+};
+const result: ResultOf<typeof Method.MeetPlayerAdd> = await client.call(
+    Method.MeetPlayerAdd,
+    params,
+);
+```
+
+Parameters: [MeetPlayerAddParams](protocol.md#meetplayeraddparams).
+
+| Field       | Required | Type                                         | Description |
+| ----------- | -------- | -------------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                     |             |
+| `source`    | Yes      | [MeetPlaySource](protocol.md#meetplaysource) |             |
+
+Result: [MeetPlayerAdded](protocol.md#meetplayeradded).
+
+## meet.player.go
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerGo> = {
+    from: 'YOUR_FROM',
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetPlayerGo> = await client.call(Method.MeetPlayerGo, params);
+```
+
+Parameters: [MeetPlayerGoParams](protocol.md#meetplayergoparams).
+
+| Field       | Required | Type     | Description                                                                 |
+| ----------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `from`      | Yes      | `string` | The track that the caller sees playing, so that two people do not skip two. |
+| `meetingId` | Yes      | `string` |                                                                             |
+| `to`        | No       | `string` | Where to go. The next track when absent, and the end when there is none.    |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.player.move
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerMove> = {
+    meetingId: 'YOUR_MEETINGID',
+    trackId: 'YOUR_TRACKID',
+};
+const result: ResultOf<typeof Method.MeetPlayerMove> = await client.call(
+    Method.MeetPlayerMove,
+    params,
+);
+```
+
+Parameters: [MeetPlayerMoveParams](protocol.md#meetplayermoveparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `before`    | No       | `string` |             |
+| `meetingId` | Yes      | `string` |             |
+| `trackId`   | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.player.remove
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerRemove> = {
+    meetingId: 'YOUR_MEETINGID',
+    trackId: 'YOUR_TRACKID',
+};
+const result: ResultOf<typeof Method.MeetPlayerRemove> = await client.call(
+    Method.MeetPlayerRemove,
+    params,
+);
+```
+
+Parameters: [MeetPlayerTrackParams](protocol.md#meetplayertrackparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+| `trackId`   | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.player.report
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerReport> = {
+    at: 1,
+    meetingId: 'YOUR_MEETINGID',
+    outcome: 'failed',
+    trackId: 'YOUR_TRACKID',
+};
+const result: ResultOf<typeof Method.MeetPlayerReport> = await client.call(
+    Method.MeetPlayerReport,
+    params,
+);
+```
+
+Parameters: [MeetPlayerReportParams](protocol.md#meetplayerreportparams).
+
+| Field       | Required | Type                      | Description                                      |
+| ----------- | -------- | ------------------------- | ------------------------------------------------ |
+| `at`        | Yes      | `integer`                 | The `at` of the player that the report is about. |
+| `meetingId` | Yes      | `string`                  |                                                  |
+| `outcome`   | Yes      | `"failed"` / `"finished"` |                                                  |
+| `trackId`   | Yes      | `string`                  |                                                  |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.player.set
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerSet> = {
+    meetingId: 'YOUR_MEETINGID',
+    trackId: 'YOUR_TRACKID',
+};
+const result: ResultOf<typeof Method.MeetPlayerSet> = await client.call(
+    Method.MeetPlayerSet,
+    params,
+);
+```
+
+Parameters: [MeetPlayerSetParams](protocol.md#meetplayersetparams).
+
+| Field       | Required | Type      | Description                                                   |
+| ----------- | -------- | --------- | ------------------------------------------------------------- |
+| `meetingId` | Yes      | `string`  |                                                               |
+| `playing`   | No       | `boolean` |                                                               |
+| `position`  | No       | `number`  | Seconds into the track. Without it, the place stays as it is. |
+| `trackId`   | Yes      | `string`  | The track that the caller sees playing.                       |
+
+Result: [OkResult](protocol.md#okresult).
+
+## meet.player.stop
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetPlayerStop> = {
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetPlayerStop> = await client.call(
+    Method.MeetPlayerStop,
+    params,
+);
+```
+
+Parameters: [MeetParams](protocol.md#meetparams).
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `meetingId` | Yes      | `string` |             |
+
+Result: [OkResult](protocol.md#okresult).
 
 ## meet.preview
 

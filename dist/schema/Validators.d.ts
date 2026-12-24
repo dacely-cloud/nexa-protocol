@@ -749,6 +749,10 @@ export declare function meetChatReadResult(value: unknown): boolean;
 export declare function meetChatSendParams(value: unknown): boolean;
 /** Validates the result of `meet.chat.send`. */
 export declare function meetChatSendResult(value: unknown): boolean;
+/** Validates the params of `meet.clock`. */
+export declare function meetClockParams(value: unknown): boolean;
+/** Validates the result of `meet.clock`. */
+export declare function meetClockResult(value: unknown): boolean;
 /** Validates the params of `meet.create`. */
 export declare function meetCreateParams(value: unknown): boolean;
 /** Validates the result of `meet.create`. */
@@ -813,6 +817,34 @@ export declare function meetNexaShowResult(value: unknown): boolean;
 export declare function meetNexaTileParams(value: unknown): boolean;
 /** Validates the result of `meet.nexa.tile`. */
 export declare function meetNexaTileResult(value: unknown): boolean;
+/** Validates the params of `meet.player.add`. */
+export declare function meetPlayerAddParams(value: unknown): boolean;
+/** Validates the result of `meet.player.add`. */
+export declare function meetPlayerAddResult(value: unknown): boolean;
+/** Validates the params of `meet.player.go`. */
+export declare function meetPlayerGoParams(value: unknown): boolean;
+/** Validates the result of `meet.player.go`. */
+export declare function meetPlayerGoResult(value: unknown): boolean;
+/** Validates the params of `meet.player.move`. */
+export declare function meetPlayerMoveParams(value: unknown): boolean;
+/** Validates the result of `meet.player.move`. */
+export declare function meetPlayerMoveResult(value: unknown): boolean;
+/** Validates the params of `meet.player.remove`. */
+export declare function meetPlayerRemoveParams(value: unknown): boolean;
+/** Validates the result of `meet.player.remove`. */
+export declare function meetPlayerRemoveResult(value: unknown): boolean;
+/** Validates the params of `meet.player.report`. */
+export declare function meetPlayerReportParams(value: unknown): boolean;
+/** Validates the result of `meet.player.report`. */
+export declare function meetPlayerReportResult(value: unknown): boolean;
+/** Validates the params of `meet.player.set`. */
+export declare function meetPlayerSetParams(value: unknown): boolean;
+/** Validates the result of `meet.player.set`. */
+export declare function meetPlayerSetResult(value: unknown): boolean;
+/** Validates the params of `meet.player.stop`. */
+export declare function meetPlayerStopParams(value: unknown): boolean;
+/** Validates the result of `meet.player.stop`. */
+export declare function meetPlayerStopResult(value: unknown): boolean;
 /** Validates the params of `meet.preview`. */
 export declare function meetPreviewParams(value: unknown): boolean;
 /** Validates the result of `meet.preview`. */

@@ -327,6 +327,8 @@ export enum Method {
     MeetChatRead = 'meet.chat.read',
     /** Calls `meet.chat.send`. */
     MeetChatSend = 'meet.chat.send',
+    /** Calls `meet.clock`. */
+    MeetClock = 'meet.clock',
     /** Calls `meet.create`. */
     MeetCreate = 'meet.create',
     /** Calls `meet.delete`. */
@@ -359,6 +361,20 @@ export enum Method {
     MeetNexaShow = 'meet.nexa.show',
     /** Calls `meet.nexa.tile`. */
     MeetNexaTile = 'meet.nexa.tile',
+    /** Calls `meet.player.add`. */
+    MeetPlayerAdd = 'meet.player.add',
+    /** Calls `meet.player.go`. */
+    MeetPlayerGo = 'meet.player.go',
+    /** Calls `meet.player.move`. */
+    MeetPlayerMove = 'meet.player.move',
+    /** Calls `meet.player.remove`. */
+    MeetPlayerRemove = 'meet.player.remove',
+    /** Calls `meet.player.report`. */
+    MeetPlayerReport = 'meet.player.report',
+    /** Calls `meet.player.set`. */
+    MeetPlayerSet = 'meet.player.set',
+    /** Calls `meet.player.stop`. */
+    MeetPlayerStop = 'meet.player.stop',
     /** Calls `meet.preview`. */
     MeetPreview = 'meet.preview',
     /** Calls `meet.refuse`. */

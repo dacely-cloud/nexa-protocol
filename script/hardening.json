@@ -114,6 +114,49 @@
             "properties/before": { "type": "integer", "minimum": 0 },
             "properties/limit": { "type": "integer", "minimum": 1, "maximum": 200 }
         },
+        "MeetYouTubeSource": {
+            "": { "additionalProperties": false },
+            "properties/videoId": { "minLength": 11, "maxLength": 11, "pattern": "^[A-Za-z0-9_-]+$" },
+            "properties/start": { "minimum": 0, "maximum": 86400 }
+        },
+        "MeetFileSource": {
+            "": { "additionalProperties": false },
+            "properties/title": { "minLength": 1, "maxLength": 200 },
+            "properties/duration": { "minimum": 0, "maximum": 86400 }
+        },
+        "MeetPlayerAddParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetPlayerSetParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/trackId": { "minLength": 1, "maxLength": 128 },
+            "properties/position": { "minimum": 0, "maximum": 86400 }
+        },
+        "MeetPlayerGoParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/from": { "minLength": 1, "maxLength": 128 },
+            "properties/to": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetPlayerTrackParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/trackId": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetPlayerMoveParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/trackId": { "minLength": 1, "maxLength": 128 },
+            "properties/before": { "minLength": 1, "maxLength": 128 }
+        },
+        "MeetPlayerReportParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 },
+            "properties/trackId": { "minLength": 1, "maxLength": 128 },
+            "properties/at": { "type": "integer", "minimum": 0 }
+        },
         "MeetNexaParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 }

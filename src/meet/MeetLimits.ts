@@ -19,6 +19,13 @@ export const MEET_LIMITS = {
     messageCharacters: 4_000,
     lineCharacters: 4_000,
     pageSize: 200,
+    /** Tracks in the queue of a meeting, with those that played. */
+    tracks: 100,
+    /** Tracks of one person that are still to come. */
+    ownTracks: 25,
+    trackTitleCharacters: 200,
+    /** The longest track, in seconds. */
+    trackSeconds: 86_400,
     /** Messages and lines that come with a place in the meeting. */
     joinedItems: 100,
 } as const;

@@ -1,7 +1,8 @@
 # Nerva Meet
 
 Group calls. Types: `meet/MeetTypes.js` (what is shown), `meet/MeetRequests.js` (what is asked), `meet/MeetEvents.js`
-(what is told), `meet/MeetLimits.js` (bounds and share choices). Methods are listed in [methods.md](methods.md).
+(what is told), `meet/MeetPlayerTypes.js` and `meet/MeetPlayerRequests.js` (what plays for everybody),
+`meet/MeetLimits.js` (bounds and share choices). Methods are listed in [methods.md](methods.md).
 
 ## Connections
 
@@ -32,6 +33,23 @@ says, known by whose microphone it was. For anybody else it talks and looks up p
 `listening` and `transcribing` must be visible to everybody all the time, in the preview as well.
 
 Its voice is a track of the participant `nexa.participantId` with the source `microphone`.
+
+## Player
+
+A meeting has one player with one queue, `player` in the view (feature `meetPlayer`). The gateway keeps what plays
+and where it is, and every client plays along. Nothing that plays ever passes through the gateway's storage.
+
+- The place now is `position + (now - at) / 1000` while `playing`, by the clock of the gateway. Ask `meet.clock` a few
+  times, take the answer with the shortest way, and ask again now and then. A new track has its `at` a moment ahead.
+- `youtube`: play `videoId` in YouTube's own player, visible, with nothing over it.
+- `file`: whoever added it sends it as a `screen` source over the media sockets while it plays. The others only show
+  it. It leaves the queue with its owner.
+- At the end of a track send `meet.player.report`. Who may control the track sends it at once, everybody else a few
+  seconds later, and only when it is still the same track with the same `at`.
+
+`settings.play` decides who controls. Without a say over a track, an order is `forbidden`. A track can only be moved
+past tracks that the caller controls as well, and `meet.player.stop` needs a say over everything that is still to come.
+Who may not share a screen cannot add anything.
 
 ## Errors
 

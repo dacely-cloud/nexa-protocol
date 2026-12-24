@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import type { MeetPlayControl, MeetPlayer } from './MeetPlayerTypes.js';
+
 /** What a participant is in a meeting. `nexa` is the voice agent. */
 export type MeetRole = 'host' | 'member' | 'nexa';
 
@@ -35,6 +37,8 @@ export interface MeetSettings {
     readonly locked: boolean;
     readonly chat: MeetPermission;
     readonly share: MeetPermission;
+    /** Who controls what plays for everybody. Absent means `own`. */
+    readonly play?: MeetPlayControl;
     readonly retention: MeetRetention;
 }
 
@@ -141,6 +145,8 @@ export interface MeetView {
     readonly settings: MeetSettings;
     readonly participants: readonly MeetParticipant[];
     readonly nexa?: MeetNexa;
+    /** What plays for everybody. Absent when nothing does. */
+    readonly player?: MeetPlayer;
     /** Only the host gets these three. An absent invite was revoked. */
     readonly waiting?: readonly MeetWaiting[];
     /**

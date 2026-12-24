@@ -1,3 +1,4 @@
+import type { MeetPlayControl, MeetPlayer } from './MeetPlayerTypes.js';
 /** What a participant is in a meeting. `nexa` is the voice agent. */
 export type MeetRole = 'host' | 'member' | 'nexa';
 /** Who may do something in a meeting. The host always may. */
@@ -25,6 +26,8 @@ export interface MeetSettings {
     readonly locked: boolean;
     readonly chat: MeetPermission;
     readonly share: MeetPermission;
+    /** Who controls what plays for everybody. Absent means `own`. */
+    readonly play?: MeetPlayControl;
     readonly retention: MeetRetention;
 }
 /** One participant. Tracks come over the media sockets, and the client measures who speaks. */
@@ -122,6 +125,8 @@ export interface MeetView {
     readonly settings: MeetSettings;
     readonly participants: readonly MeetParticipant[];
     readonly nexa?: MeetNexa;
+    /** What plays for everybody. Absent when nothing does. */
+    readonly player?: MeetPlayer;
     /** Only the host gets these three. An absent invite was revoked. */
     readonly waiting?: readonly MeetWaiting[];
     /**
