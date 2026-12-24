@@ -426,6 +426,7 @@ import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './Roblox
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
 import type {
+    VoiceCleaning,
     VoiceCompanionConfirmParams,
     VoiceCompanionInterruptParams,
     VoiceCompanionQueueParams,
@@ -2284,6 +2285,11 @@ export interface VoiceStarted {
     readonly output?: true;
     /** The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. */
     readonly aside?: true;
+    /**
+     * What the gateway can do to the sound of the microphone, and takes as `cleaning` in the view.
+     * Sent only to a client whose actions name `cleaning`, and only where something can be done.
+     */
+    readonly cleaning?: VoiceCleaning;
 }
 
 /** One chunk of captured call audio. */

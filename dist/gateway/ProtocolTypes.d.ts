@@ -103,7 +103,7 @@ import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewI
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
-import type { VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
+import type { VoiceCleaning, VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
 import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetLeaveParams, MeetResumeParams, MeetShowParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
 import type { MeetClockResult, MeetPlayerAdded, MeetPlayerAddParams, MeetPlayerGoParams, MeetPlayerMoveParams, MeetPlayerReportParams, MeetPlayerSetParams, MeetPlayerTrackParams } from '../meet/MeetPlayerRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
@@ -2042,6 +2042,11 @@ export interface VoiceStarted {
     readonly output?: true;
     /** The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. */
     readonly aside?: true;
+    /**
+     * What the gateway can do to the sound of the microphone, and takes as `cleaning` in the view.
+     * Sent only to a client whose actions name `cleaning`, and only where something can be done.
+     */
+    readonly cleaning?: VoiceCleaning;
 }
 /** One chunk of captured call audio. */
 export interface VoiceAudioParams {

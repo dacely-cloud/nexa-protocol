@@ -40074,6 +40074,21 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        VoiceCleaning: {
+            description: 'What is done to the sound of a microphone before it is written down.',
+            properties: {
+                noise: {
+                    description: 'Removes noise and keeps voices.',
+                    type: 'boolean',
+                },
+                others: {
+                    description: 'Keeps only the voice of the person who called.',
+                    type: 'boolean',
+                },
+            },
+            required: ['noise', 'others'],
+            type: 'object',
+        },
         VoiceClosePanelAction: {
             description: 'Closes the open side panel.',
             properties: {
@@ -40314,13 +40329,18 @@ export const schema: Schema = {
             properties: {
                 actions: {
                     description:
-                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no.',
+                        'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no. One that offers to have the microphone cleaned names `cleaning`.',
                     items: {
                         type: 'string',
                         maxLength: 64,
                     },
                     type: 'array',
                     maxItems: 32,
+                },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description:
+                        'How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the\nstart. Without it nothing is cleaned.',
                 },
                 form: {
                     $ref: '#/definitions/VoiceCompanionForm',
@@ -41424,6 +41444,11 @@ export const schema: Schema = {
                 },
                 callId: {
                     type: 'string',
+                },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description:
+                        'What the gateway can do to the sound of the microphone, and takes as `cleaning` in the view.\nSent only to a client whose actions name `cleaning`, and only where something can be done.',
                 },
                 frameBytes: {
                     description:

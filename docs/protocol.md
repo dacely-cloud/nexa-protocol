@@ -21896,6 +21896,17 @@ One message of a chat as its reader sees it. A long message is reported in sever
 | `id`   | Yes      | `string`                 | Client-owned and the same for every part of one message.    |
 | `text` | Yes      | `string`                 | The words on screen, never an instruction to the companion. |
 
+## VoiceCleaning
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What is done to the sound of a microphone before it is written down.
+
+| Field    | Required | Type      | Description                                    |
+| -------- | -------- | --------- | ---------------------------------------------- |
+| `noise`  | Yes      | `boolean` | Removes noise and keeps voices.                |
+| `others` | Yes      | `boolean` | Keeps only the voice of the person who called. |
+
 ## VoiceClosePanelAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -22030,6 +22041,7 @@ What the client shows now and exactly what it can do when asked.
 | Field        | Required | Type                                                            | Description                                                                                    |
 | ------------ | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `actions`    | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning)                      | How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the   |
 | `form`       | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
 | `languages`  | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
 | `live`       | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
@@ -22582,13 +22594,14 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 A started voice call.
 
-| Field        | Required | Type     | Description                                                                                 |
-| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
-| `aside`      | No       | `true`   | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. |
-| `callId`     | Yes      | `string` |                                                                                             |
-| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.         |
-| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.  |
-| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.           |
+| Field        | Required | Type                                       | Description                                                                                  |
+| ------------ | -------- | ------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `aside`      | No       | `true`                                     | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`.  |
+| `callId`     | Yes      | `string`                                   |                                                                                              |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning) | What the gateway can do to the sound of the microphone, and takes as `cleaning` in the view. |
+| `frameBytes` | Yes      | `number`                                   | One frame, in bytes. A client that sends a different size adds latency for nothing.          |
+| `output`     | No       | `true`                                     | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.   |
+| `sampleRate` | Yes      | `number`                                   | The rate to capture at and to play back at. Resampling anywhere else is a defect.            |
 
 ## VoiceStateEvent
 
