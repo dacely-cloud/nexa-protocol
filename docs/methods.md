@@ -4576,17 +4576,13 @@ Result: [MeetMessage](protocol.md#meetmessage).
 import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
-const params: ParamsOf<typeof Method.MeetClock> = {
-    meetingId: 'YOUR_MEETINGID',
-};
+const params: ParamsOf<typeof Method.MeetClock> = {};
 const result: ResultOf<typeof Method.MeetClock> = await client.call(Method.MeetClock, params);
 ```
 
-Parameters: [MeetParams](protocol.md#meetparams).
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `meetingId` | Yes      | `string` |             |
+Type: Dictionary.
 
 Result: [MeetClockResult](protocol.md#meetclockresult).
 

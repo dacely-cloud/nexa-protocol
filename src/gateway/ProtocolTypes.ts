@@ -1787,7 +1787,10 @@ export interface GatewayMethods {
         readonly result: MeetTranscriptPage;
     };
     readonly 'meet.transcript.delete': { readonly params: MeetParams; readonly result: OkResult };
-    readonly 'meet.clock': { readonly params: MeetParams; readonly result: MeetClockResult };
+    readonly 'meet.clock': {
+        readonly params: Record<string, never>;
+        readonly result: MeetClockResult;
+    };
     readonly 'meet.player.add': {
         readonly params: MeetPlayerAddParams;
         readonly result: MeetPlayerAdded;

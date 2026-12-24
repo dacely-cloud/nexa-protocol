@@ -44,7 +44,7 @@ and where it is, and every client plays along. Nothing that plays ever passes th
 - `youtube`: play `videoId` in YouTube's own player, visible, with nothing over it.
 - `file`: whoever added it sends it as a `screen` source over the media sockets while it plays. The others only show
   it. It leaves the queue with its owner.
-- At the end of a track send `meet.player.report`. Who may control the track sends it at once, everybody else a few
+- At the end of a track, or when its owner does not let it play here, send `meet.player.report`. Who may control the track sends it at once, everybody else a few
   seconds later, and only when it is still the same track with the same `at`.
 
 `settings.play` decides who controls. Without a say over a track, an order is `forbidden`. A track can only be moved

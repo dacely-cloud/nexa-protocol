@@ -22310,7 +22310,7 @@ export const schema: Schema = {
                 'meet.clock': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/MeetParams',
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
                         },
                         result: {
                             $ref: '#/definitions/MeetClockResult',

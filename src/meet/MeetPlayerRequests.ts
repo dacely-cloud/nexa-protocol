@@ -65,8 +65,9 @@ export interface MeetPlayerMoveParams extends MeetPlayerTrackParams {
 /**
  * Says how the track ended on the caller's device.
  *
- * @remarks Who may control the track moves everybody on with it at once. Of the others, more than half of
- * the people have to say it. A report about anything else than what plays now is ignored.
+ * @remarks When it finished, who may control the track moves everybody on at once. When it failed, only who
+ * added it does, because a video can be barred in one country alone. Of the others, more than half of the
+ * people have to say so. A report about anything else than what plays now is ignored.
  */
 export interface MeetPlayerReportParams extends MeetPlayerTrackParams {
     /** The `at` of the player that the report is about. */

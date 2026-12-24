@@ -1468,7 +1468,7 @@ export interface GatewayMethods {
         readonly result: OkResult;
     };
     readonly 'meet.clock': {
-        readonly params: MeetParams;
+        readonly params: Record<string, never>;
         readonly result: MeetClockResult;
     };
     readonly 'meet.player.add': {

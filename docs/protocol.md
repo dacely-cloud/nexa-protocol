@@ -12606,10 +12606,10 @@ Every gateway method with its params and result; the method name is the key.
 
 **meet.clock**
 
-| Field    | Required | Type                                           | Description |
-| -------- | -------- | ---------------------------------------------- | ----------- |
-| `params` | Yes      | [MeetParams](protocol.md#meetparams)           |             |
-| `result` | Yes      | [MeetClockResult](protocol.md#meetclockresult) |             |
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
+| `result` | Yes      | [MeetClockResult](protocol.md#meetclockresult)     |             |
 
 **meet.create**
 
