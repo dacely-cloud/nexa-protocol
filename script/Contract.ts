@@ -42,7 +42,10 @@ import type { ReverseNetworkDirectoryPage } from '../src/reverse/NetworkDirector
 import type { ReverseRunSnapshot } from '../src/reverse/ProgressTypes.js';
 import type { ArtifactShareDescriptor } from '../src/artifacts/ArtifactShareTypes.js';
 import type { ConversationShareDescriptor } from '../src/session/ConversationShareTypes.js';
-import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadTypes.js';
+import type {
+    DataUploadAnswer,
+    DataUploadHead,
+} from '../src/analytics/ConversationUploadRequests.js';
 
 /**
  * Every wire contract the generated schema validates: the gateway methods, the events and the
@@ -51,7 +54,8 @@ import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadT
 export interface Contract {
     readonly artifactShareDescriptor: ArtifactShareDescriptor;
     readonly conversationShareDescriptor: ConversationShareDescriptor;
-    readonly dataUploadPartReceipt: DataUploadPartReceipt;
+    readonly dataUploadAnswer: DataUploadAnswer;
+    readonly dataUploadHead: DataUploadHead;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
     readonly workspacePreferenceSet: WorkspacePreferenceSetParams;

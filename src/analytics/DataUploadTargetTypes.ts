@@ -112,8 +112,3 @@ export interface DataUploadSelectionResult {
     readonly receipt: ConnectorWorkspaceSelectionView;
     readonly target: DataUploadTarget;
 }
-
-/** Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes. */
-export interface DataUploadCreateParams {
-    readonly requestId: string;
-}

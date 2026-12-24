@@ -7,7 +7,7 @@ import { ConnectorInstructionsChecks } from './ConnectorInstructionsChecks.js';
 import { SchemaValidator } from './Schema.js';
 import { schema } from './SchemaData.js';
 import type { AgileChanged } from '../agile/interface/AgileView.js';
-import type { DataUploadPartReceipt } from '../analytics/ConversationUploadTypes.js';
+import type { DataUploadAnswer, DataUploadHead } from '../analytics/ConversationUploadRequests.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type {
@@ -86,9 +86,14 @@ export function conversationShareDescriptor(value: unknown): value is Conversati
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
 }
 
-/** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
-export function dataUploadPartReceipt(value: unknown): value is DataUploadPartReceipt {
-    return validator.validate('#/definitions/DataUploadPartReceipt', value);
+/** Validates a dataUploadAnswer payload and narrows it to its declared type. */
+export function dataUploadAnswer(value: unknown): value is DataUploadAnswer {
+    return validator.validate('#/definitions/DataUploadAnswer', value);
+}
+
+/** Validates a dataUploadHead payload and narrows it to its declared type. */
+export function dataUploadHead(value: unknown): value is DataUploadHead {
+    return validator.validate('#/definitions/DataUploadHead', value);
 }
 
 /** Validates a environmentRequest payload and narrows it to its declared type. */
@@ -1561,34 +1566,18 @@ export function dataUploadCancelResult(value: unknown): boolean {
     );
 }
 
-/** Validates the params of `data.upload.create`. */
-export function dataUploadCreateParams(value: unknown): boolean {
+/** Validates the params of `data.upload.pass`. */
+export function dataUploadPassParams(value: unknown): boolean {
     return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.create/properties/params',
+        '#/definitions/GatewayMethods/properties/data.upload.pass/properties/params',
         value,
     );
 }
 
-/** Validates the result of `data.upload.create`. */
-export function dataUploadCreateResult(value: unknown): boolean {
+/** Validates the result of `data.upload.pass`. */
+export function dataUploadPassResult(value: unknown): boolean {
     return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.create/properties/result',
-        value,
-    );
-}
-
-/** Validates the params of `data.upload.finish`. */
-export function dataUploadFinishParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.finish/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `data.upload.finish`. */
-export function dataUploadFinishResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.finish/properties/result',
+        '#/definitions/GatewayMethods/properties/data.upload.pass/properties/result',
         value,
     );
 }
@@ -1605,22 +1594,6 @@ export function dataUploadSelectParams(value: unknown): boolean {
 export function dataUploadSelectResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/data.upload.select/properties/result',
-        value,
-    );
-}
-
-/** Validates the params of `data.upload.start`. */
-export function dataUploadStartParams(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.start/properties/params',
-        value,
-    );
-}
-
-/** Validates the result of `data.upload.start`. */
-export function dataUploadStartResult(value: unknown): boolean {
-    return validator.validate(
-        '#/definitions/GatewayMethods/properties/data.upload.start/properties/result',
         value,
     );
 }
