@@ -5,7 +5,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DataUploadFrame } from '../dist/analytics/DataUploadFrame.js';
 import { DATA_UPLOAD } from '../dist/analytics/DataUploadLimits.js';
-import { dataUploadAnswer, dataUploadHead } from '../dist/schema/Validators.js';
+import {
+    dataUploadAnswer,
+    dataUploadCancel,
+    dataUploadHead,
+    workspaceDownloadLink,
+    workspaceDownloadRequest,
+} from '../dist/schema/Validators.js';
 
 const context = {
     sessionId: 'chat',
@@ -68,8 +74,8 @@ test('bytes that are not a head are refused', () => {
 });
 
 test('a head larger than a request may have is not sent', () => {
-    const sessionId = '\u0001'.repeat(1024);
-    const large = head({ target: { context: { ...context, sessionId: sessionId + sessionId } } });
+    const sessionId = '\u0001'.repeat(DATA_UPLOAD.headBytes / 4);
+    const large = head({ target: { context: { ...context, sessionId } } });
     assert.equal(dataUploadHead(large), false);
     assert.throws(() => DataUploadFrame.begin(large), RangeError);
 });
@@ -96,4 +102,43 @@ test('an answer says that bytes are missing, that the file is there, or that a c
         false,
     );
     assert.equal(dataUploadAnswer({ state: 'receiving', offset: '0', file }), false);
+});
+
+const place = {
+    path: 'Documents/Grüße.txt',
+    location: 'vm',
+    assignment: 'c'.repeat(64),
+    extractZip: false,
+};
+
+test('an upload into Files names its place, and is withdrawn by the same place', () => {
+    const target = { file: place };
+    const frame = DataUploadFrame.begin(head({ target }));
+    assert.deepEqual(DataUploadFrame.head(frame.subarray(4)), head({ target }));
+    const { extractZip, ...unsaid } = place;
+    assert.equal(extractZip, false);
+    assert.equal(dataUploadHead(head({ target: { file: unsaid } })), false);
+    assert.equal(dataUploadHead(head({ target: { file: place, create: 'chat-1' } })), false);
+    assert.ok(dataUploadAnswer({ state: 'stored' }));
+    assert.equal(dataUploadAnswer({ state: 'stored', offset: '3' }), false);
+    assert.ok(dataUploadCancel({ requestId: 'file-1' }));
+    assert.ok(dataUploadCancel({ requestId: 'file-1', file: place }));
+    assert.equal(dataUploadCancel({ requestId: 'file-1', file: unsaid }), false);
+});
+
+test('a download is asked for as bytes or as a link, and goes on only with the version it began with', () => {
+    const { extractZip, ...file } = place;
+    assert.equal(extractZip, false);
+    const request = { pass: 'p'.repeat(64), file, way: 'bytes' };
+    assert.ok(workspaceDownloadRequest(request));
+    assert.ok(workspaceDownloadRequest({ ...request, way: 'link' }));
+    assert.ok(workspaceDownloadRequest({ ...request, resume: { offset: '3', revision: 'v1' } }));
+    assert.equal(workspaceDownloadRequest({ ...request, resume: { offset: '3' } }), false);
+    assert.equal(workspaceDownloadRequest({ ...request, way: 'inline' }), false);
+    assert.equal(workspaceDownloadRequest({ ...request, pass: undefined }), false);
+    assert.ok(workspaceDownloadLink({ id: 'l'.repeat(65), byteLength: '3', revision: 'v1' }));
+    assert.equal(
+        workspaceDownloadLink({ id: 'l'.repeat(65), byteLength: 3, revision: 'v1' }),
+        false,
+    );
 });
