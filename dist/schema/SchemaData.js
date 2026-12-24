@@ -40331,8 +40331,31 @@ export const schema = {
                 title: {
                     type: 'string',
                 },
+                update: {
+                    $ref: '#/definitions/WorkflowApplicationUpdate',
+                    description: 'Present while a program the person installed themselves is older than its newest release.',
+                },
             },
             required: ['application', 'status', 'title'],
+            type: 'object',
+        },
+        WorkflowApplicationUpdate: {
+            description: 'A newer release of a program the person installed on their VM themselves, which Nexa never replaces.',
+            properties: {
+                command: {
+                    description: "The program's own update command, to be run in a terminal on the VM.",
+                    type: 'string',
+                },
+                installed: {
+                    description: 'The version found on the VM.',
+                    type: 'string',
+                },
+                newest: {
+                    description: "The publisher's newest release.",
+                    type: 'string',
+                },
+            },
+            required: ['command', 'installed', 'newest'],
             type: 'object',
         },
         WorkflowApprovalChoice: {

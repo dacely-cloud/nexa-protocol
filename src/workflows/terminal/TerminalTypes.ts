@@ -7,10 +7,21 @@ export const ApplicationConnection = {
 } as const;
 export type ApplicationConnection =
     (typeof ApplicationConnection)[keyof typeof ApplicationConnection];
+/** A newer release of a program the person installed on their VM themselves, which Nexa never replaces. */
+export interface WorkflowApplicationUpdate {
+    /** The version found on the VM. */
+    readonly installed: string;
+    /** The publisher's newest release. */
+    readonly newest: string;
+    /** The program's own update command, to be run in a terminal on the VM. */
+    readonly command: string;
+}
 export interface WorkflowApplicationStatus {
     readonly application: WorkflowApplication;
     readonly title: string;
     readonly status: ApplicationConnection;
+    /** Present while a program the person installed themselves is older than its newest release. */
+    readonly update?: WorkflowApplicationUpdate;
 }
 export interface WorkflowTerminalRequest {
     readonly sessionId: string;

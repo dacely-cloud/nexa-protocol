@@ -22994,11 +22994,24 @@ Type: `"antigravity"` / `"claude-code"` / `"codex"` / `"grok-build"` / `"mistral
 
 Module: `nexa-protocol/workflows/terminal/TerminalTypes.js`.
 
-| Field         | Required | Type                                                       | Description |
-| ------------- | -------- | ---------------------------------------------------------- | ----------- |
-| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication)     |             |
-| `status`      | Yes      | [ApplicationConnection](protocol.md#applicationconnection) |             |
-| `title`       | Yes      | `string`                                                   |             |
+| Field         | Required | Type                                                               | Description                                                                               |
+| ------------- | -------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `application` | Yes      | [WorkflowApplication](protocol.md#workflowapplication)             |                                                                                           |
+| `status`      | Yes      | [ApplicationConnection](protocol.md#applicationconnection)         |                                                                                           |
+| `title`       | Yes      | `string`                                                           |                                                                                           |
+| `update`      | No       | [WorkflowApplicationUpdate](protocol.md#workflowapplicationupdate) | Present while a program the person installed themselves is older than its newest release. |
+
+## WorkflowApplicationUpdate
+
+Module: `nexa-protocol/workflows/terminal/TerminalTypes.js`.
+
+A newer release of a program the person installed on their VM themselves, which Nexa never replaces.
+
+| Field       | Required | Type     | Description                                                          |
+| ----------- | -------- | -------- | -------------------------------------------------------------------- |
+| `command`   | Yes      | `string` | The program's own update command, to be run in a terminal on the VM. |
+| `installed` | Yes      | `string` | The version found on the VM.                                         |
+| `newest`    | Yes      | `string` | The publisher's newest release.                                      |
 
 ## WorkflowApprovalChoice
 
