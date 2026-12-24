@@ -7,7 +7,11 @@ import { ConnectorInstructionsChecks } from './ConnectorInstructionsChecks.js';
 import { SchemaValidator } from './Schema.js';
 import { schema } from './SchemaData.js';
 import type { AgileChanged } from '../agile/interface/AgileView.js';
-import type { DataUploadAnswer, DataUploadHead } from '../analytics/ConversationUploadRequests.js';
+import type {
+    DataUploadAnswer,
+    DataUploadCancelParams,
+    DataUploadHead,
+} from '../analytics/ConversationUploadRequests.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type {
@@ -93,6 +97,11 @@ export function conversationShareDescriptor(value: unknown): value is Conversati
 /** Validates a dataUploadAnswer payload and narrows it to its declared type. */
 export function dataUploadAnswer(value: unknown): value is DataUploadAnswer {
     return validator.validate('#/definitions/DataUploadAnswer', value);
+}
+
+/** Validates a dataUploadCancel payload and narrows it to its declared type. */
+export function dataUploadCancel(value: unknown): value is DataUploadCancelParams {
+    return validator.validate('#/definitions/DataUploadCancelParams', value);
 }
 
 /** Validates a dataUploadHead payload and narrows it to its declared type. */

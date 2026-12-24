@@ -44,6 +44,7 @@ import type { ArtifactShareDescriptor } from '../src/artifacts/ArtifactShareType
 import type { ConversationShareDescriptor } from '../src/session/ConversationShareTypes.js';
 import type {
     DataUploadAnswer,
+    DataUploadCancelParams,
     DataUploadHead,
 } from '../src/analytics/ConversationUploadRequests.js';
 import type {
@@ -60,6 +61,7 @@ export interface Contract {
     readonly conversationShareDescriptor: ConversationShareDescriptor;
     readonly dataUploadAnswer: DataUploadAnswer;
     readonly dataUploadHead: DataUploadHead;
+    readonly dataUploadCancel: DataUploadCancelParams;
     readonly workspaceDownloadRequest: WorkspaceDownloadRequest;
     readonly workspaceDownloadLink: WorkspaceDownloadLink;
     readonly sessionPlanning: AgileChanged;

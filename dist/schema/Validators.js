@@ -35,6 +35,10 @@ export function conversationShareDescriptor(value) {
 export function dataUploadAnswer(value) {
     return validator.validate('#/definitions/DataUploadAnswer', value);
 }
+/** Validates a dataUploadCancel payload and narrows it to its declared type. */
+export function dataUploadCancel(value) {
+    return validator.validate('#/definitions/DataUploadCancelParams', value);
+}
 /** Validates a dataUploadHead payload and narrows it to its declared type. */
 export function dataUploadHead(value) {
     return validator.validate('#/definitions/DataUploadHead', value);
