@@ -1,5 +1,5 @@
 import type { AgileChanged } from '../agile/interface/AgileView.js';
-import type { DataUploadAnswer, DataUploadHead } from '../analytics/ConversationUploadRequests.js';
+import type { DataUploadAnswer, DataUploadCancelParams, DataUploadHead } from '../analytics/ConversationUploadRequests.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type { WorkspacePreferenceGetParams, WorkspacePreferenceSetParams, WorkspacePreferenceView } from '../dataplane/WorkspacePreferenceTypes.js';
@@ -42,6 +42,8 @@ export declare function changed(value: unknown): value is ChangedData;
 export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
 /** Validates a dataUploadAnswer payload and narrows it to its declared type. */
 export declare function dataUploadAnswer(value: unknown): value is DataUploadAnswer;
+/** Validates a dataUploadCancel payload and narrows it to its declared type. */
+export declare function dataUploadCancel(value: unknown): value is DataUploadCancelParams;
 /** Validates a dataUploadHead payload and narrows it to its declared type. */
 export declare function dataUploadHead(value: unknown): value is DataUploadHead;
 /** Validates a environmentRequest payload and narrows it to its declared type. */

@@ -46479,6 +46479,9 @@ export const schema: Schema = {
         dataUploadAnswer: {
             $ref: '#/definitions/DataUploadAnswer',
         },
+        dataUploadCancel: {
+            $ref: '#/definitions/DataUploadCancelParams',
+        },
         dataUploadHead: {
             $ref: '#/definitions/DataUploadHead',
         },
@@ -46594,6 +46597,7 @@ export const schema: Schema = {
         'changed',
         'conversationShareDescriptor',
         'dataUploadAnswer',
+        'dataUploadCancel',
         'dataUploadHead',
         'environmentRequest',
         'error',
