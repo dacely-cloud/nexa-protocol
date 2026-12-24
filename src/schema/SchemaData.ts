@@ -39614,6 +39614,13 @@ export const schema: Schema = {
                 callId: {
                     type: 'string',
                 },
+                gain: {
+                    description:
+                        'How many decibels the client added to `pcm`, negative when it took some away. Whoever is far\nfrom the microphone is told from the caller by how loud they really were. Absent when the\nclient does not know, because the browser or the device levels the sound by itself. Only for a\ngateway whose answer to the start named `gain`.',
+                    maximum: 60,
+                    minimum: -60,
+                    type: 'number',
+                },
                 music: {
                     description:
                         "What the client's music player sent to the loudspeaker while `pcm` was captured, in the same\nformat, of the same length and as loud as it was played. The call uses it to know that music\nin the microphone is nobody speaking. Absent while no music plays.",
@@ -41429,6 +41436,12 @@ export const schema: Schema = {
                     description:
                         'One frame, in bytes. A client that sends a different size adds latency for nothing.',
                     type: 'number',
+                },
+                gain: {
+                    const: true,
+                    description:
+                        'The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`.',
+                    type: 'boolean',
                 },
                 output: {
                     const: true,
