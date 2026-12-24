@@ -1,6 +1,6 @@
 # RPC reference
 
-All 349 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 348 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 347 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 346 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -82,10 +82,8 @@ All 349 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [credit.wallet](#creditwallet)
 - [credit.walletHistory](#creditwallethistory)
 - [data.upload.cancel](#datauploadcancel)
-- [data.upload.create](#datauploadcreate)
-- [data.upload.finish](#datauploadfinish)
+- [data.upload.pass](#datauploadpass)
 - [data.upload.select](#datauploadselect)
-- [data.upload.start](#datauploadstart)
 - [data.upload.target](#datauploadtarget)
 - [decision.run](#decisionrun)
 - [design.arrange](#designarrange)
@@ -2293,7 +2291,7 @@ import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
 const params: ParamsOf<typeof Method.DataUploadCancel> = {
-    id: 'YOUR_ID',
+    requestId: 'YOUR_REQUESTID',
 };
 const result: ResultOf<typeof Method.DataUploadCancel> = await client.call(
     Method.DataUploadCancel,
@@ -2301,59 +2299,32 @@ const result: ResultOf<typeof Method.DataUploadCancel> = await client.call(
 );
 ```
 
-Parameters: [DataUploadIdParams](protocol.md#datauploadidparams).
-
-| Field | Required | Type     | Description |
-| ----- | -------- | -------- | ----------- |
-| `id`  | Yes      | `string` |             |
-
-Result: [OkResult](protocol.md#okresult).
-
-## data.upload.create
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.DataUploadCreate> = {
-    requestId: 'YOUR_REQUESTID',
-};
-const result: ResultOf<typeof Method.DataUploadCreate> = await client.call(
-    Method.DataUploadCreate,
-    params,
-);
-```
-
-Parameters: [DataUploadCreateParams](protocol.md#datauploadcreateparams).
+Parameters: [DataUploadCancelParams](protocol.md#datauploadcancelparams).
 
 | Field       | Required | Type     | Description |
 | ----------- | -------- | -------- | ----------- |
 | `requestId` | Yes      | `string` |             |
 
-Result: [DataUploadTarget](protocol.md#datauploadtarget).
+Result: [OkResult](protocol.md#okresult).
 
-## data.upload.finish
+## data.upload.pass
 
 ```ts
 import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
-const params: ParamsOf<typeof Method.DataUploadFinish> = {
-    id: 'YOUR_ID',
-};
-const result: ResultOf<typeof Method.DataUploadFinish> = await client.call(
-    Method.DataUploadFinish,
+const params: ParamsOf<typeof Method.DataUploadPass> = {};
+const result: ResultOf<typeof Method.DataUploadPass> = await client.call(
+    Method.DataUploadPass,
     params,
 );
 ```
 
-Parameters: [DataUploadIdParams](protocol.md#datauploadidparams).
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
 
-| Field | Required | Type     | Description |
-| ----- | -------- | -------- | ----------- |
-| `id`  | Yes      | `string` |             |
+Type: Dictionary.
 
-Result: [ConversationDataFile](protocol.md#conversationdatafile).
+Result: [DataUploadPass](protocol.md#datauploadpass).
 
 ## data.upload.select
 
@@ -2387,39 +2358,6 @@ Parameters: [DataUploadSelectParams](protocol.md#datauploadselectparams).
 | `requestId` | Yes      | `string`                                           |             |
 
 Result: [DataUploadSelectionResult](protocol.md#datauploadselectionresult).
-
-## data.upload.start
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.DataUploadStart> = {
-    byteLength: 'YOUR_BYTELENGTH',
-    context: {
-        ownerSha256: 'YOUR_OWNERSHA256',
-        selectionRevision: 'YOUR_SELECTIONREVISION',
-        sessionId: 'YOUR_SESSIONID',
-    },
-    filename: 'YOUR_FILENAME',
-    requestId: 'YOUR_REQUESTID',
-};
-const result: ResultOf<typeof Method.DataUploadStart> = await client.call(
-    Method.DataUploadStart,
-    params,
-);
-```
-
-Parameters: [DataUploadStartParams](protocol.md#datauploadstartparams).
-
-| Field        | Required | Type                                               | Description |
-| ------------ | -------- | -------------------------------------------------- | ----------- |
-| `byteLength` | Yes      | `string`                                           |             |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
-| `filename`   | Yes      | `string`                                           |             |
-| `requestId`  | Yes      | `string`                                           |             |
-
-Result: [ConversationDataUpload](protocol.md#conversationdataupload).
 
 ## data.upload.target
 

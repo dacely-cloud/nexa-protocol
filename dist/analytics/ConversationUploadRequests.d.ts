@@ -1,12 +1,80 @@
-import type { DataUploadContext } from './DataUploadTargetTypes.js';
-/** Starts an upload without embedding source bytes in an agent request. */
-export interface DataUploadStartParams {
-    readonly context: DataUploadContext;
-    readonly requestId: string;
-    readonly filename: string;
-    readonly byteLength: string;
+import type { ConversationDataFile } from './ConversationUploadTypes.js';
+import type { DataUploadContext, DataUploadTarget } from './DataUploadTargetTypes.js';
+/**
+ * The credential a signed-in connection sends with its uploads.
+ *
+ * @remarks
+ * It opens uploads of this account only, while this connection's sign-in is valid; the account is
+ * checked again for every request. It travels in the {@link DataUploadHead} and never in an
+ * address, a cookie or a log.
+ */
+export interface DataUploadPass {
+    readonly pass: string;
+    /** When the pass stops being accepted, in decimal milliseconds since the Unix epoch. */
+    readonly expiresAtMs: string;
 }
-/** Addresses an upload owned by the authenticated principal. */
-export interface DataUploadIdParams {
-    readonly id: string;
+/** Uploads into an existing conversation, at the destination the client last saw for it. */
+export interface DataUploadIntoConversation {
+    readonly context: DataUploadContext;
+}
+/**
+ * Uploads into a new conversation.
+ *
+ * @remarks
+ * Uploads of one account that name the same creation land in the same conversation, whichever
+ * arrives first.
+ */
+export interface DataUploadIntoNew {
+    readonly create: string;
+}
+/** Where an upload belongs. */
+export type DataUploadDestination = DataUploadIntoConversation | DataUploadIntoNew;
+/**
+ * What one upload request says before its bytes; see `DataUploadFrame` for the body around it.
+ *
+ * @remarks
+ * A file larger than one request is sent as several, which differ only in `offset` and may run in
+ * parallel; whichever arrives first starts the upload. A request may be repeated: it writes the
+ * same positions again, and a published file is answered again without writing.
+ */
+export interface DataUploadHead {
+    readonly pass: string;
+    /** The identity of this file, unique within the account and the same for every repeat. */
+    readonly requestId: string;
+    readonly target: DataUploadDestination;
+    readonly filename: string;
+    /** The size of the whole file, as a decimal byte count. */
+    readonly byteLength: string;
+    /** The position in the file of the bytes that follow, as a decimal byte count. */
+    readonly offset: string;
+}
+/** How far an upload is after one accepted request. */
+export declare const DataUploadAnswerState: {
+    readonly Receiving: 'receiving';
+    readonly Ready: 'ready';
+    readonly ChooseTarget: 'choose-target';
+};
+/** How far an upload is after one accepted request. */
+export type DataUploadAnswerState = (typeof DataUploadAnswerState)[keyof typeof DataUploadAnswerState];
+/** The bytes are stored; the upload still misses others. */
+export interface DataUploadReceiving {
+    readonly state: typeof DataUploadAnswerState.Receiving;
+    /** The stored prefix without a gap, which can end before the bytes of this request. */
+    readonly offset: string;
+}
+/** The whole file is stored under its final name and can be used in a message. */
+export interface DataUploadReady {
+    readonly state: typeof DataUploadAnswerState.Ready;
+    readonly file: ConversationDataFile;
+}
+/** Nothing was stored: the person chooses a destination, then the client sends the file again. */
+export interface DataUploadChooseTarget {
+    readonly state: typeof DataUploadAnswerState.ChooseTarget;
+    readonly target: DataUploadTarget;
+}
+/** The answer to one accepted upload request; a refused one is answered with a `WireError`. */
+export type DataUploadAnswer = DataUploadReceiving | DataUploadReady | DataUploadChooseTarget;
+/** Withdraws an upload of this account by its request, also before any answer named it. */
+export interface DataUploadCancelParams {
+    readonly requestId: string;
 }

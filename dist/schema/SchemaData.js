@@ -10676,10 +10676,6 @@ export const schema = {
                     const: 'complete',
                     type: 'string',
                 },
-                transfer: {
-                    $ref: '#/definitions/DataUploadTransfer',
-                    description: 'Present while bytes are still accepted and the gateway serves direct HTTP parts.',
-                },
             },
             required: [
                 'byteLength',
@@ -10693,46 +10689,6 @@ export const schema = {
             ],
             type: 'object',
             additionalProperties: false,
-        },
-        ConversationDataUpload: {
-            description: 'Upload byte admission always returns its exact conversation placement comparison.',
-            properties: {
-                byteLength: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-                context: {
-                    $ref: '#/definitions/DataUploadContext',
-                },
-                filename: {
-                    type: 'string',
-                    minLength: 1,
-                    maxLength: 120,
-                },
-                id: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
-                },
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-                state: {
-                    $ref: '#/definitions/ConversationDataUploadState',
-                },
-                transfer: {
-                    $ref: '#/definitions/DataUploadTransfer',
-                    description: 'Present while bytes are still accepted and the gateway serves direct HTTP parts.',
-                },
-            },
-            required: ['byteLength', 'context', 'filename', 'id', 'offset', 'state'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        ConversationDataUploadState: {
-            description: 'Observation state controls recovery; a completed or uncertain original never restarts receiving bytes.\nNo absence/error is interpreted as an empty new upload.',
-            enum: ['canceled', 'complete', 'publishing', 'receiving', 'unconfirmed'],
-            type: 'string',
         },
         ConversationInput: {
             description: 'Only editable text and a media count cross the wire when opening the message editor.',
@@ -11144,6 +11100,32 @@ export const schema = {
             },
             type: 'object',
         },
+        DataUploadAnswer: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/DataUploadReceiving',
+                },
+                {
+                    $ref: '#/definitions/DataUploadReady',
+                },
+                {
+                    $ref: '#/definitions/DataUploadChooseTarget',
+                },
+            ],
+            description: 'The answer to one accepted upload request; a refused one is answered with a `WireError`.',
+        },
+        DataUploadCancelParams: {
+            description: 'Withdraws an upload of this account by its request, also before any answer named it.',
+            properties: {
+                requestId: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                },
+            },
+            required: ['requestId'],
+            type: 'object',
+            additionalProperties: false,
+        },
         DataUploadChoice: {
             anyOf: [
                 {
@@ -11154,6 +11136,21 @@ export const schema = {
                 },
             ],
             description: 'Both choices require the same original context and immutable CAS request identity.',
+        },
+        DataUploadChooseTarget: {
+            description: 'Nothing was stored: the person chooses a destination, then the client sends the file again.',
+            properties: {
+                state: {
+                    const: 'choose-target',
+                    type: 'string',
+                },
+                target: {
+                    $ref: '#/definitions/DataUploadTarget',
+                },
+            },
+            required: ['state', 'target'],
+            type: 'object',
+            additionalProperties: false,
         },
         DataUploadContext: {
             description: 'A client supplies a comparison context, never a machine address or private owner generation.',
@@ -11176,15 +11173,49 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
-        DataUploadCreateParams: {
-            description: 'Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes.',
+        DataUploadDestination: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/DataUploadIntoConversation',
+                },
+                {
+                    $ref: '#/definitions/DataUploadIntoNew',
+                },
+            ],
+            description: 'Where an upload belongs.',
+        },
+        DataUploadHead: {
+            description: 'What one upload request says before its bytes; see `DataUploadFrame` for the body around it.',
             properties: {
+                byteLength: {
+                    description: 'The size of the whole file, as a decimal byte count.',
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,11})$',
+                },
+                filename: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 120,
+                },
+                offset: {
+                    description: 'The position in the file of the bytes that follow, as a decimal byte count.',
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,11})$',
+                },
+                pass: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{32,1024}$',
+                },
                 requestId: {
+                    description: 'The identity of this file, unique within the account and the same for every repeat.',
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
                 },
+                target: {
+                    $ref: '#/definitions/DataUploadDestination',
+                },
             },
-            required: ['requestId'],
+            required: ['byteLength', 'filename', 'offset', 'pass', 'requestId', 'target'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11193,34 +11224,75 @@ export const schema = {
             enum: ['authorized', 'disabled', 'missing-tools', 'offline'],
             type: 'string',
         },
-        DataUploadIdParams: {
-            description: 'Addresses an upload owned by the authenticated principal.',
+        DataUploadIntoConversation: {
+            description: 'Uploads into an existing conversation, at the destination the client last saw for it.',
             properties: {
-                id: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
+                context: {
+                    $ref: '#/definitions/DataUploadContext',
                 },
             },
-            required: ['id'],
+            required: ['context'],
             type: 'object',
             additionalProperties: false,
         },
-        DataUploadPartReceipt: {
-            description: 'Answer to one direct HTTP part: the durable offset, and the published file once that part\ncompleted the upload.',
+        DataUploadIntoNew: {
+            description: 'Uploads into a new conversation.',
+            properties: {
+                create: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
+                },
+            },
+            required: ['create'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadPass: {
+            description: 'The credential a signed-in connection sends with its uploads.',
+            properties: {
+                expiresAtMs: {
+                    description: 'When the pass stops being accepted, in decimal milliseconds since the Unix epoch.',
+                    type: 'string',
+                    pattern: '^[1-9][0-9]{0,15}$',
+                },
+                pass: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{32,1024}$',
+                },
+            },
+            required: ['expiresAtMs', 'pass'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadReady: {
+            description: 'The whole file is stored under its final name and can be used in a message.',
             properties: {
                 file: {
                     $ref: '#/definitions/ConversationDataFile',
                 },
-                id: {
+                state: {
+                    const: 'ready',
                     type: 'string',
-                    pattern: '^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
                 },
+            },
+            required: ['file', 'state'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadReceiving: {
+            description: 'The bytes are stored; the upload still misses others.',
+            properties: {
                 offset: {
+                    description: 'The stored prefix without a gap, which can end before the bytes of this request.',
                     type: 'string',
                     pattern: '^(0|[1-9][0-9]{0,11})$',
                 },
+                state: {
+                    const: 'receiving',
+                    type: 'string',
+                },
             },
-            required: ['id', 'offset'],
+            required: ['offset', 'state'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11286,30 +11358,6 @@ export const schema = {
                 },
             },
             required: ['receipt', 'target'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        DataUploadStartParams: {
-            description: 'Starts an upload without embedding source bytes in an agent request.',
-            properties: {
-                byteLength: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,11})$',
-                },
-                context: {
-                    $ref: '#/definitions/DataUploadContext',
-                },
-                filename: {
-                    type: 'string',
-                    minLength: 1,
-                    maxLength: 120,
-                },
-                requestId: {
-                    type: 'string',
-                    pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
-                },
-            },
-            required: ['byteLength', 'context', 'filename', 'requestId'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11436,40 +11484,6 @@ export const schema = {
                 },
             },
             required: ['context', 'kind'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        DataUploadTransfer: {
-            description: "Direct HTTP transfer of one upload's bytes, authorized by a short-lived capability.",
-            properties: {
-                capability: {
-                    description: 'Opaque credential bound to this upload, its account and its byte count.',
-                    type: 'string',
-                    pattern: '^[A-Za-z0-9_-]{32,1024}$',
-                },
-                expiresAtMs: {
-                    description: 'When the capability stops being accepted, in decimal milliseconds since the Unix epoch.',
-                    type: 'string',
-                    pattern: '^[1-9][0-9]{0,15}$',
-                },
-                parallelParts: {
-                    description: 'Parts a client may send at the same time.',
-                    type: 'integer',
-                    minimum: 1,
-                    maximum: 16,
-                },
-                partBytes: {
-                    description: 'Largest part body the gateway accepts, as a decimal byte count.',
-                    type: 'string',
-                    pattern: '^[1-9][0-9]{0,11}$',
-                },
-                path: {
-                    description: "Gateway path of the upload's part endpoint, without its offset segment.",
-                    type: 'string',
-                    pattern: '^/v1/uploads/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$',
-                },
-            },
-            required: ['capability', 'expiresAtMs', 'parallelParts', 'partBytes', 'path'],
             type: 'object',
             additionalProperties: false,
         },
@@ -19163,11 +19177,6 @@ export const schema = {
                     },
                     type: 'array',
                 },
-                httpDataUploads: {
-                    const: true,
-                    description: 'Started conversation uploads may carry a direct HTTP transfer for their bytes.',
-                    type: 'boolean',
-                },
                 jsonReplies: {
                     const: true,
                     description: 'Host validation of JSON final answers while native tools remain available.',
@@ -20458,7 +20467,7 @@ export const schema = {
                 'data.upload.cancel': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/DataUploadIdParams',
+                            $ref: '#/definitions/DataUploadCancelParams',
                         },
                         result: {
                             $ref: '#/definitions/OkResult',
@@ -20467,25 +20476,13 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'data.upload.create': {
+                'data.upload.pass': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/DataUploadCreateParams',
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
                         },
                         result: {
-                            $ref: '#/definitions/DataUploadTarget',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'data.upload.finish': {
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/DataUploadIdParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/ConversationDataFile',
+                            $ref: '#/definitions/DataUploadPass',
                         },
                     },
                     required: ['params', 'result'],
@@ -20498,18 +20495,6 @@ export const schema = {
                         },
                         result: {
                             $ref: '#/definitions/DataUploadSelectionResult',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'data.upload.start': {
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/DataUploadStartParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/ConversationDataUpload',
                         },
                     },
                     required: ['params', 'result'],
@@ -23936,10 +23921,8 @@ export const schema = {
                 'credit.wallet',
                 'credit.walletHistory',
                 'data.upload.cancel',
-                'data.upload.create',
-                'data.upload.finish',
+                'data.upload.pass',
                 'data.upload.select',
-                'data.upload.start',
                 'data.upload.target',
                 'decision.run',
                 'design.arrange',
@@ -44760,8 +44743,11 @@ export const schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
-        dataUploadPartReceipt: {
-            $ref: '#/definitions/DataUploadPartReceipt',
+        dataUploadAnswer: {
+            $ref: '#/definitions/DataUploadAnswer',
+        },
+        dataUploadHead: {
+            $ref: '#/definitions/DataUploadHead',
         },
         environmentRequest: {
             $ref: '#/definitions/AttachedEnvironmentRequestData',
@@ -44868,7 +44854,8 @@ export const schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
-        'dataUploadPartReceipt',
+        'dataUploadAnswer',
+        'dataUploadHead',
         'environmentRequest',
         'error',
         'historyRecord',

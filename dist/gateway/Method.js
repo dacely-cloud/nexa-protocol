@@ -165,14 +165,10 @@ export var Method;
     Method["CreditWalletHistory"] = "credit.walletHistory";
     /** Calls `data.upload.cancel`. */
     Method["DataUploadCancel"] = "data.upload.cancel";
-    /** Calls `data.upload.create`. */
-    Method["DataUploadCreate"] = "data.upload.create";
-    /** Calls `data.upload.finish`. */
-    Method["DataUploadFinish"] = "data.upload.finish";
+    /** Calls `data.upload.pass`. */
+    Method["DataUploadPass"] = "data.upload.pass";
     /** Calls `data.upload.select`. */
     Method["DataUploadSelect"] = "data.upload.select";
-    /** Calls `data.upload.start`. */
-    Method["DataUploadStart"] = "data.upload.start";
     /** Calls `data.upload.target`. */
     Method["DataUploadTarget"] = "data.upload.target";
     /** Calls `decision.run`. */

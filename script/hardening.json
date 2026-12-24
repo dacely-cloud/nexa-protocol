@@ -1395,60 +1395,75 @@
                 "maxLength": 1024
             }
         },
-        "DataUploadIdParams": {
+        "DataUploadCancelParams": {
             "": {
                 "additionalProperties": false
             },
-            "properties/id": {
-                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+            "properties/requestId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
             }
         },
-        "DataUploadPartReceipt": {
+        "DataUploadPass": {
             "": {
                 "additionalProperties": false
             },
-            "properties/id": {
-                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
-            },
-            "properties/offset": {
-                "pattern": "^(0|[1-9][0-9]{0,11})$"
-            }
-        },
-        "DataUploadTransfer": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/path": {
-                "pattern": "^/v1/uploads/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
-            },
-            "properties/capability": {
+            "properties/pass": {
                 "pattern": "^[A-Za-z0-9_-]{32,1024}$"
-            },
-            "properties/partBytes": {
-                "pattern": "^[1-9][0-9]{0,11}$"
-            },
-            "properties/parallelParts": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 16
             },
             "properties/expiresAtMs": {
                 "pattern": "^[1-9][0-9]{0,15}$"
             }
         },
-        "DataUploadStartParams": {
+        "DataUploadIntoConversation": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "DataUploadIntoNew": {
             "": {
                 "additionalProperties": false
             },
-            "properties/byteLength": {
-                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            "properties/create": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+        },
+        "DataUploadHead": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/pass": {
+                "pattern": "^[A-Za-z0-9_-]{32,1024}$"
+            },
+            "properties/requestId": {
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
             },
             "properties/filename": {
                 "minLength": 1,
                 "maxLength": 120
             },
-            "properties/requestId": {
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            "properties/byteLength": {
+                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            },
+            "properties/offset": {
+                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            }
+        },
+        "DataUploadReceiving": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/offset": {
+                "pattern": "^(0|[1-9][0-9]{0,11})$"
+            }
+        },
+        "DataUploadReady": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "DataUploadChooseTarget": {
+            "": {
+                "additionalProperties": false
             }
         },
         "DesignNode": {
@@ -1836,24 +1851,6 @@
                 "maxLength": 16384
             }
         },
-        "ConversationDataUpload": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/byteLength": {
-                "pattern": "^(0|[1-9][0-9]{0,11})$"
-            },
-            "properties/filename": {
-                "minLength": 1,
-                "maxLength": 120
-            },
-            "properties/id": {
-                "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
-            },
-            "properties/offset": {
-                "pattern": "^(0|[1-9][0-9]{0,11})$"
-            }
-        },
         "DataUploadContext": {
             "": {
                 "additionalProperties": false
@@ -1867,14 +1864,6 @@
             "properties/sessionId": {
                 "minLength": 1,
                 "maxLength": 1024
-            }
-        },
-        "DataUploadCreateParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/requestId": {
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
             }
         },
         "DataUploadSelectHost": {

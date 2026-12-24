@@ -31,9 +31,13 @@ export function changed(value) {
 export function conversationShareDescriptor(value) {
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
 }
-/** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
-export function dataUploadPartReceipt(value) {
-    return validator.validate('#/definitions/DataUploadPartReceipt', value);
+/** Validates a dataUploadAnswer payload and narrows it to its declared type. */
+export function dataUploadAnswer(value) {
+    return validator.validate('#/definitions/DataUploadAnswer', value);
+}
+/** Validates a dataUploadHead payload and narrows it to its declared type. */
+export function dataUploadHead(value) {
+    return validator.validate('#/definitions/DataUploadHead', value);
 }
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export function environmentRequest(value) {
@@ -809,21 +813,13 @@ export function dataUploadCancelParams(value) {
 export function dataUploadCancelResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/data.upload.cancel/properties/result', value);
 }
-/** Validates the params of `data.upload.create`. */
-export function dataUploadCreateParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.create/properties/params', value);
+/** Validates the params of `data.upload.pass`. */
+export function dataUploadPassParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.pass/properties/params', value);
 }
-/** Validates the result of `data.upload.create`. */
-export function dataUploadCreateResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.create/properties/result', value);
-}
-/** Validates the params of `data.upload.finish`. */
-export function dataUploadFinishParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.finish/properties/params', value);
-}
-/** Validates the result of `data.upload.finish`. */
-export function dataUploadFinishResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.finish/properties/result', value);
+/** Validates the result of `data.upload.pass`. */
+export function dataUploadPassResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.pass/properties/result', value);
 }
 /** Validates the params of `data.upload.select`. */
 export function dataUploadSelectParams(value) {
@@ -832,14 +828,6 @@ export function dataUploadSelectParams(value) {
 /** Validates the result of `data.upload.select`. */
 export function dataUploadSelectResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/data.upload.select/properties/result', value);
-}
-/** Validates the params of `data.upload.start`. */
-export function dataUploadStartParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.start/properties/params', value);
-}
-/** Validates the result of `data.upload.start`. */
-export function dataUploadStartResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/data.upload.start/properties/result', value);
 }
 /** Validates the params of `data.upload.target`. */
 export function dataUploadTargetParams(value) {

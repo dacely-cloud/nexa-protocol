@@ -14,15 +14,10 @@ import type {
 import type { AgileSessionCommand, AgileView } from '../agile/interface/AgileView.js';
 import type { AgileMaestroSteerParams } from '../agile/interface/AgileMaestro.js';
 import type {
-    DataUploadIdParams,
-    DataUploadStartParams,
+    DataUploadCancelParams,
+    DataUploadPass,
 } from '../analytics/ConversationUploadRequests.js';
 import type {
-    ConversationDataFile,
-    ConversationDataUpload,
-} from '../analytics/ConversationUploadTypes.js';
-import type {
-    DataUploadCreateParams,
     DataUploadSelectParams,
     DataUploadSelectionResult,
     DataUploadTarget,
@@ -654,8 +649,6 @@ export interface GatewayFeatures {
     readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
-    /** Started conversation uploads may carry a direct HTTP transfer for their bytes. */
-    readonly httpDataUploads?: true;
     /** Concurrent workspace upload chunks per upload, each acknowledged with its own end offset. */
     readonly workspaceFilesChunksInFlight?: number;
     readonly methods: readonly string[];
@@ -1473,9 +1466,9 @@ export interface GatewayMethods {
     readonly 'processes.stop': { readonly params: BackgroundProcessRef; readonly result: OkResult };
     readonly 'processes.input': { readonly params: ProcessInput; readonly result: OkResult };
     readonly 'processes.resize': { readonly params: ProcessResize; readonly result: OkResult };
-    readonly 'data.upload.create': {
-        readonly params: DataUploadCreateParams;
-        readonly result: DataUploadTarget;
+    readonly 'data.upload.pass': {
+        readonly params: Record<string, never>;
+        readonly result: DataUploadPass;
     };
     readonly 'data.upload.target': {
         readonly params: DataUploadTargetParams;
@@ -1485,16 +1478,8 @@ export interface GatewayMethods {
         readonly params: DataUploadSelectParams;
         readonly result: DataUploadSelectionResult;
     };
-    readonly 'data.upload.start': {
-        readonly params: DataUploadStartParams;
-        readonly result: ConversationDataUpload;
-    };
-    readonly 'data.upload.finish': {
-        readonly params: DataUploadIdParams;
-        readonly result: ConversationDataFile;
-    };
     readonly 'data.upload.cancel': {
-        readonly params: DataUploadIdParams;
+        readonly params: DataUploadCancelParams;
         readonly result: OkResult;
     };
     readonly 'luau.editor.start': {

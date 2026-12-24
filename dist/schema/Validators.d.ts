@@ -1,5 +1,5 @@
 import type { AgileChanged } from '../agile/interface/AgileView.js';
-import type { DataUploadPartReceipt } from '../analytics/ConversationUploadTypes.js';
+import type { DataUploadAnswer, DataUploadHead } from '../analytics/ConversationUploadRequests.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type { WorkspacePreferenceGetParams, WorkspacePreferenceSetParams, WorkspacePreferenceView } from '../dataplane/WorkspacePreferenceTypes.js';
@@ -39,8 +39,10 @@ export declare function challenge(value: unknown): value is ConnectChallengeData
 export declare function changed(value: unknown): value is ChangedData;
 /** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
 export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
-/** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
-export declare function dataUploadPartReceipt(value: unknown): value is DataUploadPartReceipt;
+/** Validates a dataUploadAnswer payload and narrows it to its declared type. */
+export declare function dataUploadAnswer(value: unknown): value is DataUploadAnswer;
+/** Validates a dataUploadHead payload and narrows it to its declared type. */
+export declare function dataUploadHead(value: unknown): value is DataUploadHead;
 /** Validates a environmentRequest payload and narrows it to its declared type. */
 export declare function environmentRequest(value: unknown): value is AttachedEnvironmentRequestData;
 /** Validates a error payload and narrows it to its declared type. */
@@ -425,22 +427,14 @@ export declare function creditWalletHistoryResult(value: unknown): boolean;
 export declare function dataUploadCancelParams(value: unknown): boolean;
 /** Validates the result of `data.upload.cancel`. */
 export declare function dataUploadCancelResult(value: unknown): boolean;
-/** Validates the params of `data.upload.create`. */
-export declare function dataUploadCreateParams(value: unknown): boolean;
-/** Validates the result of `data.upload.create`. */
-export declare function dataUploadCreateResult(value: unknown): boolean;
-/** Validates the params of `data.upload.finish`. */
-export declare function dataUploadFinishParams(value: unknown): boolean;
-/** Validates the result of `data.upload.finish`. */
-export declare function dataUploadFinishResult(value: unknown): boolean;
+/** Validates the params of `data.upload.pass`. */
+export declare function dataUploadPassParams(value: unknown): boolean;
+/** Validates the result of `data.upload.pass`. */
+export declare function dataUploadPassResult(value: unknown): boolean;
 /** Validates the params of `data.upload.select`. */
 export declare function dataUploadSelectParams(value: unknown): boolean;
 /** Validates the result of `data.upload.select`. */
 export declare function dataUploadSelectResult(value: unknown): boolean;
-/** Validates the params of `data.upload.start`. */
-export declare function dataUploadStartParams(value: unknown): boolean;
-/** Validates the result of `data.upload.start`. */
-export declare function dataUploadStartResult(value: unknown): boolean;
 /** Validates the params of `data.upload.target`. */
 export declare function dataUploadTargetParams(value: unknown): boolean;
 /** Validates the result of `data.upload.target`. */

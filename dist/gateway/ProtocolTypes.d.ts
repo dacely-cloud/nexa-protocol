@@ -4,9 +4,8 @@ import type { SteeringImage } from './AttachmentTypes.js';
 import type { AgentProfileCreateParams, AgentProfileDeleteParams, AgentProfileUpdateParams, AgentProfileUpgradeParams, AgentProfilesResult } from '../agent/ProfileTypes.js';
 import type { AgileSessionCommand, AgileView } from '../agile/interface/AgileView.js';
 import type { AgileMaestroSteerParams } from '../agile/interface/AgileMaestro.js';
-import type { DataUploadIdParams, DataUploadStartParams } from '../analytics/ConversationUploadRequests.js';
-import type { ConversationDataFile, ConversationDataUpload } from '../analytics/ConversationUploadTypes.js';
-import type { DataUploadCreateParams, DataUploadSelectParams, DataUploadSelectionResult, DataUploadTarget, DataUploadTargetParams } from '../analytics/DataUploadTargetTypes.js';
+import type { DataUploadCancelParams, DataUploadPass } from '../analytics/ConversationUploadRequests.js';
+import type { DataUploadSelectParams, DataUploadSelectionResult, DataUploadTarget, DataUploadTargetParams } from '../analytics/DataUploadTargetTypes.js';
 import type { DeadLetter } from '../channels/DeadLetterTypes.js';
 import type { ConnectionApplicationsCheckMethod, ConnectionApplicationsActivityMethod, ConnectionApplicationsStopMethod, ConnectionApplicationsLogoutMethod, ConnectionApplicationsSetupMethod, ConnectionHealthMethod, ConnectionModelsListMethod, ConnectionToolsInstallMethod, ConnectionToolsRemoveMethod, ConnectionToolsStatusMethod } from '../connections/ConnectionTypes.js';
 import type { Budget, BudgetEnforcement, BudgetPeriod, CreditScope, CreditSummary } from '../credit/Types.js';
@@ -279,8 +278,6 @@ export interface GatewayFeatures {
     readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
-    /** Started conversation uploads may carry a direct HTTP transfer for their bytes. */
-    readonly httpDataUploads?: true;
     /** Concurrent workspace upload chunks per upload, each acknowledged with its own end offset. */
     readonly workspaceFilesChunksInFlight?: number;
     readonly methods: readonly string[];
@@ -1067,9 +1064,9 @@ export interface GatewayMethods {
         readonly params: ProcessResize;
         readonly result: OkResult;
     };
-    readonly 'data.upload.create': {
-        readonly params: DataUploadCreateParams;
-        readonly result: DataUploadTarget;
+    readonly 'data.upload.pass': {
+        readonly params: Record<string, never>;
+        readonly result: DataUploadPass;
     };
     readonly 'data.upload.target': {
         readonly params: DataUploadTargetParams;
@@ -1079,16 +1076,8 @@ export interface GatewayMethods {
         readonly params: DataUploadSelectParams;
         readonly result: DataUploadSelectionResult;
     };
-    readonly 'data.upload.start': {
-        readonly params: DataUploadStartParams;
-        readonly result: ConversationDataUpload;
-    };
-    readonly 'data.upload.finish': {
-        readonly params: DataUploadIdParams;
-        readonly result: ConversationDataFile;
-    };
     readonly 'data.upload.cancel': {
-        readonly params: DataUploadIdParams;
+        readonly params: DataUploadCancelParams;
         readonly result: OkResult;
     };
     readonly 'luau.editor.start': {

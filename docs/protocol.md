@@ -5824,41 +5824,16 @@ Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
 
 Completed files remain opaque source references, with a display path only after verified delivery.
 
-| Field        | Required | Type                                                 | Description                                                                      |
-| ------------ | -------- | ---------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                             |                                                                                  |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)   |                                                                                  |
-| `filename`   | Yes      | `string`                                             |                                                                                  |
-| `id`         | Yes      | `string`                                             |                                                                                  |
-| `offset`     | Yes      | `string`                                             |                                                                                  |
-| `path`       | Yes      | `string`                                             |                                                                                  |
-| `sha256`     | Yes      | `null,string`                                        |                                                                                  |
-| `state`      | Yes      | `"complete"`                                         |                                                                                  |
-| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer) | Present while bytes are still accepted and the gateway serves direct HTTP parts. |
-
-## ConversationDataUpload
-
-Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
-
-Upload byte admission always returns its exact conversation placement comparison.
-
-| Field        | Required | Type                                                                   | Description                                                                      |
-| ------------ | -------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                                               |                                                                                  |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext)                     |                                                                                  |
-| `filename`   | Yes      | `string`                                                               |                                                                                  |
-| `id`         | Yes      | `string`                                                               |                                                                                  |
-| `offset`     | Yes      | `string`                                                               |                                                                                  |
-| `state`      | Yes      | [ConversationDataUploadState](protocol.md#conversationdatauploadstate) |                                                                                  |
-| `transfer`   | No       | [DataUploadTransfer](protocol.md#datauploadtransfer)                   | Present while bytes are still accepted and the gateway serves direct HTTP parts. |
-
-## ConversationDataUploadState
-
-Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
-
-Observation state controls recovery; a completed or uncertain original never restarts receiving bytes.
-
-Type: `"canceled"` / `"complete"` / `"publishing"` / `"receiving"` / `"unconfirmed"`.
+| Field        | Required | Type                                               | Description |
+| ------------ | -------- | -------------------------------------------------- | ----------- |
+| `byteLength` | Yes      | `string`                                           |             |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+| `filename`   | Yes      | `string`                                           |             |
+| `id`         | Yes      | `string`                                           |             |
+| `offset`     | Yes      | `string`                                           |             |
+| `path`       | Yes      | `string`                                           |             |
+| `sha256`     | Yes      | `null,string`                                      |             |
+| `state`      | Yes      | `"complete"`                                       |             |
 
 ## ConversationInput
 
@@ -6117,6 +6092,43 @@ A spend query.
 | `scopeId` | No       | `string`                               |             |
 | `to`      | No       | `number`                               |             |
 
+## DataUploadAnswer
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+The answer to one accepted upload request; a refused one is answered with a `WireError`.
+
+Variant 1: [DataUploadReceiving](protocol.md#datauploadreceiving)
+
+| Field    | Required | Type          | Description                                                                      |
+| -------- | -------- | ------------- | -------------------------------------------------------------------------------- |
+| `offset` | Yes      | `string`      | The stored prefix without a gap, which can end before the bytes of this request. |
+| `state`  | Yes      | `"receiving"` |                                                                                  |
+
+Variant 2: [DataUploadReady](protocol.md#datauploadready)
+
+| Field   | Required | Type                                                     | Description |
+| ------- | -------- | -------------------------------------------------------- | ----------- |
+| `file`  | Yes      | [ConversationDataFile](protocol.md#conversationdatafile) |             |
+| `state` | Yes      | `"ready"`                                                |             |
+
+Variant 3: [DataUploadChooseTarget](protocol.md#datauploadchoosetarget)
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `state`  | Yes      | `"choose-target"`                                |             |
+| `target` | Yes      | [DataUploadTarget](protocol.md#datauploadtarget) |             |
+
+## DataUploadCancelParams
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+Withdraws an upload of this account by its request, also before any answer named it.
+
+| Field       | Required | Type     | Description |
+| ----------- | -------- | -------- | ----------- |
+| `requestId` | Yes      | `string` |             |
+
 ## DataUploadChoice
 
 Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
@@ -6138,6 +6150,17 @@ Variant 2: [DataUploadSelectHost](protocol.md#datauploadselecthost)
 | `grantRevision` | Yes      | `string` |             |
 | `kind`          | Yes      | `"host"` |             |
 
+## DataUploadChooseTarget
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+Nothing was stored: the person chooses a destination, then the client sends the file again.
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `state`  | Yes      | `"choose-target"`                                |             |
+| `target` | Yes      | [DataUploadTarget](protocol.md#datauploadtarget) |             |
+
 ## DataUploadContext
 
 Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
@@ -6150,15 +6173,38 @@ A client supplies a comparison context, never a machine address or private owner
 | `selectionRevision` | Yes      | `string` |             |
 | `sessionId`         | Yes      | `string` |             |
 
-## DataUploadCreateParams
+## DataUploadDestination
 
-Module: `nexa-protocol/analytics/DataUploadTargetTypes.js`.
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-Reuses the existing idempotent empty-conversation creator; this accepts no user text or file bytes.
+Where an upload belongs.
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `requestId` | Yes      | `string` |             |
+Variant 1: [DataUploadIntoConversation](protocol.md#datauploadintoconversation)
+
+| Field     | Required | Type                                               | Description |
+| --------- | -------- | -------------------------------------------------- | ----------- |
+| `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+
+Variant 2: [DataUploadIntoNew](protocol.md#datauploadintonew)
+
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `create` | Yes      | `string` |             |
+
+## DataUploadHead
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+What one upload request says before its bytes; see `DataUploadFrame` for the body around it.
+
+| Field        | Required | Type                                                       | Description                                                                         |
+| ------------ | -------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                                   | The size of the whole file, as a decimal byte count.                                |
+| `filename`   | Yes      | `string`                                                   |                                                                                     |
+| `offset`     | Yes      | `string`                                                   | The position in the file of the bytes that follow, as a decimal byte count.         |
+| `pass`       | Yes      | `string`                                                   |                                                                                     |
+| `requestId`  | Yes      | `string`                                                   | The identity of this file, unique within the account and the same for every repeat. |
+| `target`     | Yes      | [DataUploadDestination](protocol.md#datauploaddestination) |                                                                                     |
 
 ## DataUploadHostState
 
@@ -6168,27 +6214,58 @@ Published approval is checked before source admission; native operations still v
 
 Type: `"authorized"` / `"disabled"` / `"missing-tools"` / `"offline"`.
 
-## DataUploadIdParams
+## DataUploadIntoConversation
 
 Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-Addresses an upload owned by the authenticated principal.
+Uploads into an existing conversation, at the destination the client last saw for it.
 
-| Field | Required | Type     | Description |
-| ----- | -------- | -------- | ----------- |
-| `id`  | Yes      | `string` |             |
+| Field     | Required | Type                                               | Description |
+| --------- | -------- | -------------------------------------------------- | ----------- |
+| `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
 
-## DataUploadPartReceipt
+## DataUploadIntoNew
 
-Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-Answer to one direct HTTP part: the durable offset, and the published file once that part
+Uploads into a new conversation.
 
-| Field    | Required | Type                                                     | Description |
-| -------- | -------- | -------------------------------------------------------- | ----------- |
-| `file`   | No       | [ConversationDataFile](protocol.md#conversationdatafile) |             |
-| `id`     | Yes      | `string`                                                 |             |
-| `offset` | Yes      | `string`                                                 |             |
+| Field    | Required | Type     | Description |
+| -------- | -------- | -------- | ----------- |
+| `create` | Yes      | `string` |             |
+
+## DataUploadPass
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+The credential a signed-in connection sends with its uploads.
+
+| Field         | Required | Type     | Description                                                                       |
+| ------------- | -------- | -------- | --------------------------------------------------------------------------------- |
+| `expiresAtMs` | Yes      | `string` | When the pass stops being accepted, in decimal milliseconds since the Unix epoch. |
+| `pass`        | Yes      | `string` |                                                                                   |
+
+## DataUploadReady
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+The whole file is stored under its final name and can be used in a message.
+
+| Field   | Required | Type                                                     | Description |
+| ------- | -------- | -------------------------------------------------------- | ----------- |
+| `file`  | Yes      | [ConversationDataFile](protocol.md#conversationdatafile) |             |
+| `state` | Yes      | `"ready"`                                                |             |
+
+## DataUploadReceiving
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+The bytes are stored; the upload still misses others.
+
+| Field    | Required | Type          | Description                                                                      |
+| -------- | -------- | ------------- | -------------------------------------------------------------------------------- |
+| `offset` | Yes      | `string`      | The stored prefix without a gap, which can end before the bytes of this request. |
+| `state`  | Yes      | `"receiving"` |                                                                                  |
 
 ## DataUploadSelectHost
 
@@ -6235,19 +6312,6 @@ Immutable original acceptance is separate from current placement, which may alre
 | --------- | -------- | ------------------------------------------------------------------------------ | ----------- |
 | `receipt` | Yes      | [ConnectorWorkspaceSelectionView](protocol.md#connectorworkspaceselectionview) |             |
 | `target`  | Yes      | [DataUploadTarget](protocol.md#datauploadtarget)                               |             |
-
-## DataUploadStartParams
-
-Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
-
-Starts an upload without embedding source bytes in an agent request.
-
-| Field        | Required | Type                                               | Description |
-| ------------ | -------- | -------------------------------------------------- | ----------- |
-| `byteLength` | Yes      | `string`                                           |             |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
-| `filename`   | Yes      | `string`                                           |             |
-| `requestId`  | Yes      | `string`                                           |             |
 
 ## DataUploadTarget
 
@@ -6364,20 +6428,6 @@ A restricted workspace remains selected until the user explicitly chooses a supp
 | --------- | -------- | -------------------------------------------------- | ----------- |
 | `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
 | `kind`    | Yes      | `"unsupported"`                                    |             |
-
-## DataUploadTransfer
-
-Module: `nexa-protocol/analytics/DataUploadTypes.js`.
-
-Direct HTTP transfer of one upload's bytes, authorized by a short-lived capability.
-
-| Field           | Required | Type      | Description                                                                             |
-| --------------- | -------- | --------- | --------------------------------------------------------------------------------------- |
-| `capability`    | Yes      | `string`  | Opaque credential bound to this upload, its account and its byte count.                 |
-| `expiresAtMs`   | Yes      | `string`  | When the capability stops being accepted, in decimal milliseconds since the Unix epoch. |
-| `parallelParts` | Yes      | `integer` | Parts a client may send at the same time.                                               |
-| `partBytes`     | Yes      | `string`  | Largest part body the gateway accepts, as a decimal byte count.                         |
-| `path`          | Yes      | `string`  | Gateway path of the upload's part endpoint, without its offset segment.                 |
 
 ## DeadLetter
 
@@ -11023,7 +11073,6 @@ Methods, events, and additive capabilities supported by this gateway.
 | `designTidyPreview`            | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.                  |
 | `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                       |
 | `events`                       | Yes      | Array of `string`                                  |                                                                                                     |
-| `httpDataUploads`              | No       | `true`                                             | Started conversation uploads may carry a direct HTTP transfer for their bytes.                      |
 | `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                          |
 | `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.                |
 | `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                           |
@@ -11158,10 +11207,8 @@ Every gateway method with its params and result; the method name is the key.
 | `credit.wallet`                       | Yes      | Object (fields below) |                                                                                                        |
 | `credit.walletHistory`                | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.cancel`                  | Yes      | Object (fields below) |                                                                                                        |
-| `data.upload.create`                  | Yes      | Object (fields below) |                                                                                                        |
-| `data.upload.finish`                  | Yes      | Object (fields below) |                                                                                                        |
+| `data.upload.pass`                    | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.select`                  | Yes      | Object (fields below) |                                                                                                        |
-| `data.upload.start`                   | Yes      | Object (fields below) |                                                                                                        |
 | `data.upload.target`                  | Yes      | Object (fields below) |                                                                                                        |
 | `decision.run`                        | Yes      | Object (fields below) | The stateless `decision.run` method.                                                                   |
 | `design.arrange`                      | Yes      | Object (fields below) | Workspace-native arrangement avoids uploading or hydrating selected layer bodies.                      |
@@ -12033,24 +12080,17 @@ Every gateway method with its params and result; the method name is the key.
 
 **data.upload.cancel**
 
-| Field    | Required | Type                                                 | Description |
-| -------- | -------- | ---------------------------------------------------- | ----------- |
-| `params` | Yes      | [DataUploadIdParams](protocol.md#datauploadidparams) |             |
-| `result` | Yes      | [OkResult](protocol.md#okresult)                     |             |
-
-**data.upload.create**
-
 | Field    | Required | Type                                                         | Description |
 | -------- | -------- | ------------------------------------------------------------ | ----------- |
-| `params` | Yes      | [DataUploadCreateParams](protocol.md#datauploadcreateparams) |             |
-| `result` | Yes      | [DataUploadTarget](protocol.md#datauploadtarget)             |             |
+| `params` | Yes      | [DataUploadCancelParams](protocol.md#datauploadcancelparams) |             |
+| `result` | Yes      | [OkResult](protocol.md#okresult)                             |             |
 
-**data.upload.finish**
+**data.upload.pass**
 
-| Field    | Required | Type                                                     | Description |
-| -------- | -------- | -------------------------------------------------------- | ----------- |
-| `params` | Yes      | [DataUploadIdParams](protocol.md#datauploadidparams)     |             |
-| `result` | Yes      | [ConversationDataFile](protocol.md#conversationdatafile) |             |
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
+| `result` | Yes      | [DataUploadPass](protocol.md#datauploadpass)       |             |
 
 **data.upload.select**
 
@@ -12058,13 +12098,6 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------------------------ | ----------- |
 | `params` | Yes      | [DataUploadSelectParams](protocol.md#datauploadselectparams)       |             |
 | `result` | Yes      | [DataUploadSelectionResult](protocol.md#datauploadselectionresult) |             |
-
-**data.upload.start**
-
-| Field    | Required | Type                                                         | Description |
-| -------- | -------- | ------------------------------------------------------------ | ----------- |
-| `params` | Yes      | [DataUploadStartParams](protocol.md#datauploadstartparams)   |             |
-| `result` | Yes      | [ConversationDataUpload](protocol.md#conversationdataupload) |             |
 
 **data.upload.target**
 

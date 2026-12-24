@@ -162,14 +162,10 @@ export declare enum Method {
     CreditWalletHistory = "credit.walletHistory",
     /** Calls `data.upload.cancel`. */
     DataUploadCancel = "data.upload.cancel",
-    /** Calls `data.upload.create`. */
-    DataUploadCreate = "data.upload.create",
-    /** Calls `data.upload.finish`. */
-    DataUploadFinish = "data.upload.finish",
+    /** Calls `data.upload.pass`. */
+    DataUploadPass = "data.upload.pass",
     /** Calls `data.upload.select`. */
     DataUploadSelect = "data.upload.select",
-    /** Calls `data.upload.start`. */
-    DataUploadStart = "data.upload.start",
     /** Calls `data.upload.target`. */
     DataUploadTarget = "data.upload.target",
     /** Calls `decision.run`. */
