@@ -13,7 +13,7 @@ import type { WireTurnEvent } from './ProtocolEventTypes.js';
  */
 export declare const EventRevision: {
     readonly First: 1;
-    readonly Current: 1;
+    readonly Current: 2;
 };
 /** What the gateway does with an event kind for a client that reads only older revisions. */
 export declare const OlderReader: {

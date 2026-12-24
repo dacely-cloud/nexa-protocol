@@ -9,7 +9,7 @@
  * reads when it connects (`ConnectClientInfo.eventRevision`); one that says nothing reads
  * `First`. Raise `Current` when a change would be refused by a reader of the current revision.
  */
-export const EventRevision = { First: 1, Current: 1 };
+export const EventRevision = { First: 1, Current: 2 };
 /** What the gateway does with an event kind for a client that reads only older revisions. */
 export const OlderReader = {
     /** The event only adds to the view; it is not sent, and the saved history keeps it. */

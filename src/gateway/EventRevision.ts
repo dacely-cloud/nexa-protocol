@@ -15,7 +15,7 @@ import type { WireTurnEvent } from './ProtocolEventTypes.js';
  * reads when it connects (`ConnectClientInfo.eventRevision`); one that says nothing reads
  * `First`. Raise `Current` when a change would be refused by a reader of the current revision.
  */
-export const EventRevision = { First: 1, Current: 1 } as const;
+export const EventRevision = { First: 1, Current: 2 } as const;
 
 /** What the gateway does with an event kind for a client that reads only older revisions. */
 export const OlderReader = {

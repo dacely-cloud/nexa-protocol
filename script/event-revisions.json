@@ -24,5 +24,12 @@
         "events": {
             "meet.event": "cb976ef91bd6e6f0"
         }
+    },
+    {
+        "revision": 2,
+        "reason": "The player of a meeting can hold a file of somebody's device. A reader of revision 1 knows only videos of YouTube there and refuses the meeting.",
+        "events": {
+            "meet.event": "ff2f3d3b73ef7d2a"
+        }
     }
 ]

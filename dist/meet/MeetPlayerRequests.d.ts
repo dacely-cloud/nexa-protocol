@@ -5,8 +5,16 @@ export interface MeetYouTubeSource {
     /** Seconds into it where it begins. */
     readonly start?: number;
 }
+/** A file that the caller's client plays and sends itself. */
+export interface MeetFileSource {
+    readonly kind: 'file';
+    readonly media: 'audio' | 'video';
+    readonly title: string;
+    /** Seconds. */
+    readonly duration: number;
+}
 /** What somebody adds to the queue. */
-export type MeetPlaySource = MeetYouTubeSource;
+export type MeetPlaySource = MeetYouTubeSource | MeetFileSource;
 /** Adds a track to the end of the queue. It plays at once when nothing else does. */
 export interface MeetPlayerAddParams {
     readonly meetingId: string;

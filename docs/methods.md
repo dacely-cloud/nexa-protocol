@@ -4953,10 +4953,10 @@ const result: ResultOf<typeof Method.MeetPlayerAdd> = await client.call(
 
 Parameters: [MeetPlayerAddParams](protocol.md#meetplayeraddparams).
 
-| Field       | Required | Type                                               | Description |
-| ----------- | -------- | -------------------------------------------------- | ----------- |
-| `meetingId` | Yes      | `string`                                           |             |
-| `source`    | Yes      | [MeetYouTubeSource](protocol.md#meetyoutubesource) |             |
+| Field       | Required | Type                                         | Description |
+| ----------- | -------- | -------------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                     |             |
+| `source`    | Yes      | [MeetPlaySource](protocol.md#meetplaysource) |             |
 
 Result: [MeetPlayerAdded](protocol.md#meetplayeradded).
 

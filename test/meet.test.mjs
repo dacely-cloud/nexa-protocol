@@ -51,7 +51,7 @@ test('messages, silencing and Nexa are bounded', () => {
     assert.equal(meetNexaSetParams({ meetingId, mode: 'shout' }), false);
 });
 
-test('only the id of a video goes into the queue', () => {
+test('only a video id, or a file by its name, goes into the queue', () => {
     const add = (source) => meetPlayerAddParams({ meetingId: 'm', source });
     assert.equal(add({ kind: 'youtube', videoId: 'dQw4w9WgXcQ' }), true);
     assert.equal(add({ kind: 'youtube', videoId: 'dQw4w9WgXcQ', start: 42.5 }), true);
@@ -60,7 +60,10 @@ test('only the id of a video goes into the queue', () => {
     assert.equal(add({ kind: 'youtube', videoId: 'dQw4w9WgXcQ', start: -1 }), false);
     assert.equal(add({ kind: 'youtube', videoId: 'dQw4w9WgXcQ', title: 'Mine' }), false);
     assert.equal(add({ kind: 'link', address: 'https://example.com/a.mp3' }), false);
-    assert.equal(add({ kind: 'file', media: 'audio', title: 'Song', duration: 180 }), false);
+    assert.equal(add({ kind: 'file', media: 'audio', title: 'Song', duration: 180 }), true);
+    assert.equal(add({ kind: 'file', media: 'audio', title: '', duration: 180 }), false);
+    assert.equal(add({ kind: 'file', media: 'picture', title: 'x', duration: 1 }), false);
+    assert.equal(add({ kind: 'file', media: 'video', title: 'x', duration: 86_401 }), false);
 });
 
 test('orders to the player are bounded', () => {

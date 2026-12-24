@@ -16077,6 +16077,35 @@ The payload of the gateway event `meet.event`.
 | `meetingId` | Yes      | `string`                           |                                                                                                   |
 | `sequence`  | Yes      | `number`                           | Rises on one connection. Ignore an event that is not above {@link MeetAdmitted.sequence}. After a |
 
+## MeetFileSource
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+A file that the caller's client plays and sends itself.
+
+| Field      | Required | Type                  | Description |
+| ---------- | -------- | --------------------- | ----------- |
+| `duration` | Yes      | `number`              | Seconds.    |
+| `kind`     | Yes      | `"file"`              |             |
+| `media`    | Yes      | `"audio"` / `"video"` |             |
+| `title`    | Yes      | `string`              |             |
+
+## MeetFileTrack
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+A file on the device of whoever added it.
+
+| Field         | Required | Type                  | Description                                                     |
+| ------------- | -------- | --------------------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
+| `duration`    | Yes      | `number`              | Seconds.                                                        |
+| `kind`        | Yes      | `"file"`              |                                                                 |
+| `media`       | Yes      | `"audio"` / `"video"` |                                                                 |
+| `title`       | Yes      | `string`              | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`              |                                                                 |
+
 ## MeetFormer
 
 Module: `nexa-protocol/meet/MeetTypes.js`.
@@ -16429,19 +16458,42 @@ Who has a say over what plays for everybody.
 
 Type: `"everyone"` / `"host"` / `"own"`.
 
+## MeetPlaySource
+
+Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
+
+What somebody adds to the queue.
+
+Variant 1: [MeetYouTubeSource](protocol.md#meetyoutubesource)
+
+| Field     | Required | Type        | Description                      |
+| --------- | -------- | ----------- | -------------------------------- |
+| `kind`    | Yes      | `"youtube"` |                                  |
+| `start`   | No       | `number`    | Seconds into it where it begins. |
+| `videoId` | Yes      | `string`    |                                  |
+
+Variant 2: [MeetFileSource](protocol.md#meetfilesource)
+
+| Field      | Required | Type                  | Description |
+| ---------- | -------- | --------------------- | ----------- |
+| `duration` | Yes      | `number`              | Seconds.    |
+| `kind`     | Yes      | `"file"`              |             |
+| `media`    | Yes      | `"audio"` / `"video"` |             |
+| `title`    | Yes      | `string`              |             |
+
 ## MeetPlayer
 
 Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
 
 The one player of a meeting, the same for everybody, also for who joins later.
 
-| Field      | Required | Type                                                      | Description                                                                                             |
-| ---------- | -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `at`       | Yes      | `number`                                                  | Epoch milliseconds of the server, another value after every order. While {@link playing}, the place now |
-| `current`  | Yes      | `string`                                                  | The `trackId` of what plays now.                                                                        |
-| `playing`  | Yes      | `boolean`                                                 |                                                                                                         |
-| `position` | Yes      | `number`                                                  | Seconds into the track at {@link at}.                                                                   |
-| `tracks`   | Yes      | Array of [MeetYouTubeTrack](protocol.md#meetyoutubetrack) | What played, what plays and what comes, in this order.                                                  |
+| Field      | Required | Type                                        | Description                                                                                             |
+| ---------- | -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `at`       | Yes      | `number`                                    | Epoch milliseconds of the server, another value after every order. While {@link playing}, the place now |
+| `current`  | Yes      | `string`                                    | The `trackId` of what plays now.                                                                        |
+| `playing`  | Yes      | `boolean`                                   |                                                                                                         |
+| `position` | Yes      | `number`                                    | Seconds into the track at {@link at}.                                                                   |
+| `tracks`   | Yes      | Array of [MeetTrack](protocol.md#meettrack) | What played, what plays and what comes, in this order.                                                  |
 
 ## MeetPlayerAddParams
 
@@ -16449,10 +16501,10 @@ Module: `nexa-protocol/meet/MeetPlayerRequests.js`.
 
 Adds a track to the end of the queue. It plays at once when nothing else does.
 
-| Field       | Required | Type                                               | Description |
-| ----------- | -------- | -------------------------------------------------- | ----------- |
-| `meetingId` | Yes      | `string`                                           |             |
-| `source`    | Yes      | [MeetYouTubeSource](protocol.md#meetyoutubesource) |             |
+| Field       | Required | Type                                         | Description |
+| ----------- | -------- | -------------------------------------------- | ----------- |
+| `meetingId` | Yes      | `string`                                     |             |
+| `source`    | Yes      | [MeetPlaySource](protocol.md#meetplaysource) |             |
 
 ## MeetPlayerAdded
 
@@ -16733,6 +16785,35 @@ The picture of a tile that is shown now. Anybody in the meeting.
 | ----------- | -------- | -------- | ----------- |
 | `id`        | Yes      | `string` |             |
 | `meetingId` | Yes      | `string` |             |
+
+## MeetTrack
+
+Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
+
+Something that plays for everybody, or will.
+
+Variant 1: [MeetYouTubeTrack](protocol.md#meetyoutubetrack)
+
+| Field         | Required | Type        | Description                                                     |
+| ------------- | -------- | ----------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`    | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`    | Their name, also after they left.                               |
+| `kind`        | Yes      | `"youtube"` |                                                                 |
+| `title`       | Yes      | `string`    | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`    |                                                                 |
+| `videoId`     | Yes      | `string`    |                                                                 |
+
+Variant 2: [MeetFileTrack](protocol.md#meetfiletrack)
+
+| Field         | Required | Type                  | Description                                                     |
+| ------------- | -------- | --------------------- | --------------------------------------------------------------- |
+| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
+| `duration`    | Yes      | `number`              | Seconds.                                                        |
+| `kind`        | Yes      | `"file"`              |                                                                 |
+| `media`       | Yes      | `"audio"` / `"video"` |                                                                 |
+| `title`       | Yes      | `string`              | Text from outside. Show it, and never read it as anything else. |
+| `trackId`     | Yes      | `string`              |                                                                 |
 
 ## MeetTranscriptDeletedEvent
 

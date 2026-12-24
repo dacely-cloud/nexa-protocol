@@ -28872,6 +28872,67 @@ export const schema: Schema = {
             required: ['event', 'meetingId', 'sequence'],
             type: 'object',
         },
+        MeetFileSource: {
+            description: "A file that the caller's client plays and sends itself.",
+            properties: {
+                duration: {
+                    description: 'Seconds.',
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 86400,
+                },
+                kind: {
+                    const: 'file',
+                    type: 'string',
+                },
+                media: {
+                    enum: ['audio', 'video'],
+                    type: 'string',
+                },
+                title: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 200,
+                },
+            },
+            required: ['duration', 'kind', 'media', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetFileTrack: {
+            description: 'A file on the device of whoever added it.',
+            properties: {
+                addedBy: {
+                    description: 'The participant who added it.',
+                    type: 'string',
+                },
+                addedByName: {
+                    description: 'Their name, also after they left.',
+                    type: 'string',
+                },
+                duration: {
+                    description: 'Seconds.',
+                    type: 'number',
+                },
+                kind: {
+                    const: 'file',
+                    type: 'string',
+                },
+                media: {
+                    enum: ['audio', 'video'],
+                    type: 'string',
+                },
+                title: {
+                    description: 'Text from outside. Show it, and never read it as anything else.',
+                    type: 'string',
+                },
+                trackId: {
+                    type: 'string',
+                },
+            },
+            required: ['addedBy', 'addedByName', 'duration', 'kind', 'media', 'title', 'trackId'],
+            type: 'object',
+        },
         MeetFormer: {
             description: 'Somebody who was in and is out now. Only the host sees them.',
             properties: {
@@ -29434,6 +29495,17 @@ export const schema: Schema = {
             enum: ['everyone', 'host', 'own'],
             type: 'string',
         },
+        MeetPlaySource: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetYouTubeSource',
+                },
+                {
+                    $ref: '#/definitions/MeetFileSource',
+                },
+            ],
+            description: 'What somebody adds to the queue.',
+        },
         MeetPlayer: {
             description:
                 'The one player of a meeting, the same for everybody, also for who joins later.',
@@ -29457,7 +29529,7 @@ export const schema: Schema = {
                 tracks: {
                     description: 'What played, what plays and what comes, in this order.',
                     items: {
-                        $ref: '#/definitions/MeetYouTubeTrack',
+                        $ref: '#/definitions/MeetTrack',
                     },
                     type: 'array',
                 },
@@ -29475,7 +29547,7 @@ export const schema: Schema = {
                     maxLength: 128,
                 },
                 source: {
-                    $ref: '#/definitions/MeetYouTubeSource',
+                    $ref: '#/definitions/MeetPlaySource',
                 },
             },
             required: ['meetingId', 'source'],
@@ -29928,6 +30000,17 @@ export const schema: Schema = {
             required: ['id', 'meetingId'],
             type: 'object',
             additionalProperties: false,
+        },
+        MeetTrack: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/MeetYouTubeTrack',
+                },
+                {
+                    $ref: '#/definitions/MeetFileTrack',
+                },
+            ],
+            description: 'Something that plays for everybody, or will.',
         },
         MeetTranscriptDeletedEvent: {
             description: 'The transcript was deleted. Drop the lines.',
