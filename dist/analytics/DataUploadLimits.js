@@ -5,7 +5,7 @@ export const DATA_UPLOAD = {
     /** The gateway path every upload request is sent to with POST. */
     path: '/v1/uploads',
     /** The most bytes the head of a request may have. */
-    headBytes: 8 * 1024,
+    headBytes: 16 * 1024,
     /** The most file bytes one request may carry. */
     partBytes: 16 * 1024 * 1024,
     /** The requests of one file a client sends at the same time. */

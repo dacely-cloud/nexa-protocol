@@ -5,4 +5,5 @@ export const DataUploadAnswerState = {
     Receiving: 'receiving',
     Ready: 'ready',
     ChooseTarget: 'choose-target',
+    Stored: 'stored',
 };

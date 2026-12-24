@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
 import type { ConversationDataFile } from './ConversationUploadTypes.js';
+import type { WorkspaceUploadPlace } from '../workspace/BrowserFilesTypes.js';
 import type { DataUploadContext, DataUploadTarget } from './DataUploadTargetTypes.js';
 
 /**
@@ -34,8 +35,13 @@ export interface DataUploadIntoNew {
     readonly create: string;
 }
 
-/** Where an upload belongs. */
+/** Where an upload for a conversation belongs. */
 export type DataUploadDestination = DataUploadIntoConversation | DataUploadIntoNew;
+
+/** Uploads a new file into the folders of the account, a project or the VM. */
+export interface DataUploadIntoFiles {
+    readonly file: WorkspaceUploadPlace;
+}
 
 /**
  * What one upload request says before its bytes; see `DataUploadFrame` for the body around it.
@@ -49,7 +55,7 @@ export interface DataUploadHead {
     readonly pass: string;
     /** The identity of this file, unique within the account and the same for every repeat. */
     readonly requestId: string;
-    readonly target: DataUploadDestination;
+    readonly target: DataUploadDestination | DataUploadIntoFiles;
     readonly filename: string;
     /** The size of the whole file, as a decimal byte count. */
     readonly byteLength: string;
@@ -62,6 +68,7 @@ export const DataUploadAnswerState = {
     Receiving: 'receiving',
     Ready: 'ready',
     ChooseTarget: 'choose-target',
+    Stored: 'stored',
 } as const;
 
 /** How far an upload is after one accepted request. */
@@ -81,6 +88,11 @@ export interface DataUploadReady {
     readonly file: ConversationDataFile;
 }
 
+/** The whole file, or the folder its ZIP held, has its name in Files. */
+export interface DataUploadStored {
+    readonly state: typeof DataUploadAnswerState.Stored;
+}
+
 /** Nothing was stored: the person chooses a destination, then the client sends the file again. */
 export interface DataUploadChooseTarget {
     readonly state: typeof DataUploadAnswerState.ChooseTarget;
@@ -88,9 +100,12 @@ export interface DataUploadChooseTarget {
 }
 
 /** The answer to one accepted upload request; a refused one is answered with a `WireError`. */
-export type DataUploadAnswer = DataUploadReceiving | DataUploadReady | DataUploadChooseTarget;
+export type DataUploadAnswer =
+    DataUploadReceiving | DataUploadReady | DataUploadChooseTarget | DataUploadStored;
 
 /** Withdraws an upload of this account by its request, also before any answer named it. */
 export interface DataUploadCancelParams {
     readonly requestId: string;
+    /** Where an upload into Files was going; absent for an upload into a conversation. */
+    readonly file?: WorkspaceUploadPlace;
 }
