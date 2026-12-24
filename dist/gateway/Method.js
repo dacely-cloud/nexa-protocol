@@ -329,6 +329,8 @@ export var Method;
     Method["MeetChatRead"] = "meet.chat.read";
     /** Calls `meet.chat.send`. */
     Method["MeetChatSend"] = "meet.chat.send";
+    /** Calls `meet.clean`. */
+    Method["MeetClean"] = "meet.clean";
     /** Calls `meet.clock`. */
     Method["MeetClock"] = "meet.clock";
     /** Calls `meet.create`. */

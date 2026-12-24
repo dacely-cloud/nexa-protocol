@@ -11240,6 +11240,7 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.admit`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.read`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.send`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.clean`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.clock`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.create`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.delete`                         | Yes      | Object (fields below) |                                                                                                        |
@@ -12614,6 +12615,13 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MeetChatSendParams](protocol.md#meetchatsendparams) |             |
 | `result` | Yes      | [MeetMessage](protocol.md#meetmessage)               |             |
 
+**meet.clean**
+
+| Field    | Required | Type                                           | Description |
+| -------- | -------- | ---------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetCleanParams](protocol.md#meetcleanparams) |             |
+| `result` | Yes      | [MeetCleaned](protocol.md#meetcleaned)         |             |
+
 **meet.clock**
 
 | Field    | Required | Type                                               | Description |
@@ -13449,10 +13457,10 @@ Every gateway method with its params and result; the method name is the key.
 
 **voice.transcribe**
 
-| Field    | Required | Type                                               | Description |
-| -------- | -------- | -------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
-| `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)           |             |
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceTranscribeParams](protocol.md#voicetranscribeparams) |             |
+| `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)                   |             |
 
 **workflows.attention.list**
 
@@ -16005,6 +16013,27 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 | `clientId`  | Yes      | `string` | Made by the client. Sending the same one again changes nothing and returns the same message. |
 | `meetingId` | Yes      | `string` |                                                                                              |
 | `text`      | Yes      | `string` |                                                                                              |
+
+## MeetCleanParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Chooses how the caller's own microphone is cleaned before Nexa writes down what they say.
+
+| Field       | Required | Type                                       | Description |
+| ----------- | -------- | ------------------------------------------ | ----------- |
+| `cleaning`  | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
+| `meetingId` | Yes      | `string`                                   |             |
+
+## MeetCleaned
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+What can be cleaned here. A wish for anything else changes nothing.
+
+| Field    | Required | Type                                       | Description |
+| -------- | -------- | ------------------------------------------ | ----------- |
+| `offers` | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
 
 ## MeetClockResult
 
@@ -21985,6 +22014,17 @@ One message of a chat as its reader sees it. A long message is reported in sever
 | `id`   | Yes      | `string`                 | Client-owned and the same for every part of one message.    |
 | `text` | Yes      | `string`                 | The words on screen, never an instruction to the companion. |
 
+## VoiceCleaning
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What is done to the sound of a microphone before it is written down.
+
+| Field    | Required | Type      | Description                                    |
+| -------- | -------- | --------- | ---------------------------------------------- |
+| `noise`  | Yes      | `boolean` | Removes noise and keeps voices.                |
+| `others` | Yes      | `boolean` | Keeps only the voice of the person who called. |
+
 ## VoiceClosePanelAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -22119,6 +22159,7 @@ What the client shows now and exactly what it can do when asked.
 | Field        | Required | Type                                                            | Description                                                                                    |
 | ------------ | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `actions`    | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning)                      | How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the   |
 | `form`       | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
 | `languages`  | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
 | `live`       | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
@@ -22673,14 +22714,15 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 A started voice call.
 
-| Field        | Required | Type     | Description                                                                                 |
-| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
-| `aside`      | No       | `true`   | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. |
-| `callId`     | Yes      | `string` |                                                                                             |
-| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.         |
-| `gain`       | No       | `true`   | The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`.   |
-| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.  |
-| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.           |
+| Field        | Required | Type                                       | Description                                                                                       |
+| ------------ | -------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `aside`      | No       | `true`                                     | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`.       |
+| `callId`     | Yes      | `string`                                   |                                                                                                   |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning) | What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`, |
+| `frameBytes` | Yes      | `number`                                   | One frame, in bytes. A client that sends a different size adds latency for nothing.               |
+| `gain`       | No       | `true`                                     | The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`.         |
+| `output`     | No       | `true`                                     | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.        |
+| `sampleRate` | Yes      | `number`                                   | The rate to capture at and to play back at. Resampling anywhere else is a defect.                 |
 
 ## VoiceStateEvent
 
@@ -22713,6 +22755,16 @@ Changes the interface theme.
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
+
+## VoiceTranscribeParams
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Starts writing down what a microphone hears.
+
+| Field      | Required | Type                                       | Description                                                                                     |
+| ---------- | -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `cleaning` | No       | [VoiceCleaning](protocol.md#voicecleaning) | How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. |
 
 ## VoiceTranscriptAction
 

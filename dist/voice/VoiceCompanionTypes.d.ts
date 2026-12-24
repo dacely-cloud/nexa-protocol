@@ -28,7 +28,7 @@ export interface VoiceCompanionView {
      * `waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that
      * can tell about its sound names `output`, and sends {@link output} once the gateway takes it.
      * One that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is
-     * a no.
+     * a no. One that offers to have the microphone cleaned names `cleaning`.
      */
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
@@ -46,6 +46,23 @@ export interface VoiceCompanionView {
     readonly live?: readonly VoiceLiveTargetInfo[];
     /** How the sound of the call works here. Only for a gateway that answered `output` at the start. */
     readonly output?: VoiceOutputReport;
+    /**
+     * How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the
+     * start. Without it nothing is cleaned.
+     */
+    readonly cleaning?: VoiceCleaning;
+}
+/** What is done to the sound of a microphone before it is written down. */
+export interface VoiceCleaning {
+    /** Removes noise and keeps voices. */
+    readonly noise: boolean;
+    /**
+     * Keeps only the voice of the person who called.
+     *
+     * @remarks
+     * It is learned from the sound of this call, never saved, and forgotten when the call ends.
+     */
+    readonly others: boolean;
 }
 /**
  * How the sound of a call works on the client, so that a call nobody can hear is understood later.

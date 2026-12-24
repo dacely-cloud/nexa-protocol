@@ -13,6 +13,7 @@ import type {
     MeetSource,
     MeetView,
 } from './MeetTypes.js';
+import type { VoiceCleaning } from '../voice/VoiceCompanionTypes.js';
 
 /** Opens a meeting. The caller is its host and still has to join. */
 export interface MeetCreateParams {
@@ -176,6 +177,21 @@ export interface MeetHandParams {
     readonly meetingId: string;
     readonly raised: boolean;
     readonly participantId?: string;
+}
+
+/**
+ * Chooses how the caller's own microphone is cleaned before Nexa writes down what they say.
+ *
+ * @remarks The other people hear the microphone as it is. The choice holds until the caller leaves.
+ */
+export interface MeetCleanParams {
+    readonly meetingId: string;
+    readonly cleaning: VoiceCleaning;
+}
+
+/** What can be cleaned here. A wish for anything else changes nothing. */
+export interface MeetCleaned {
+    readonly offers: VoiceCleaning;
 }
 
 export interface MeetChatSendParams {

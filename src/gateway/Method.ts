@@ -329,6 +329,8 @@ export enum Method {
     MeetChatRead = 'meet.chat.read',
     /** Calls `meet.chat.send`. */
     MeetChatSend = 'meet.chat.send',
+    /** Calls `meet.clean`. */
+    MeetClean = 'meet.clean',
     /** Calls `meet.clock`. */
     MeetClock = 'meet.clock',
     /** Calls `meet.create`. */

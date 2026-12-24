@@ -21508,6 +21508,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.clean': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetCleanParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetCleaned',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'meet.clock': {
                     properties: {
                         params: {
@@ -23002,7 +23014,7 @@ export const schema = {
                 'voice.transcribe': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/VoiceTranscribeParams',
                         },
                         result: {
                             $ref: '#/definitions/VoiceStarted',
@@ -24043,6 +24055,7 @@ export const schema = {
                 'meet.admit',
                 'meet.chat.read',
                 'meet.chat.send',
+                'meet.clean',
                 'meet.clock',
                 'meet.create',
                 'meet.delete',
@@ -27816,6 +27829,32 @@ export const schema = {
             required: ['clientId', 'meetingId', 'text'],
             type: 'object',
             additionalProperties: false,
+        },
+        MeetCleanParams: {
+            description: "Chooses how the caller's own microphone is cleaned before Nexa writes down what they say.",
+            properties: {
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['cleaning', 'meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetCleaned: {
+            description: 'What can be cleaned here. A wish for anything else changes nothing.',
+            properties: {
+                offers: {
+                    $ref: '#/definitions/VoiceCleaning',
+                },
+            },
+            required: ['offers'],
+            type: 'object',
         },
         MeetClockResult: {
             description: 'The clock of the server, to play at the same place as the others.',
@@ -38763,6 +38802,22 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        VoiceCleaning: {
+            description: 'What is done to the sound of a microphone before it is written down.',
+            properties: {
+                noise: {
+                    description: 'Removes noise and keeps voices.',
+                    type: 'boolean',
+                },
+                others: {
+                    description: 'Keeps only the voice of the person who called.',
+                    type: 'boolean',
+                },
+            },
+            required: ['noise', 'others'],
+            type: 'object',
+            additionalProperties: false,
+        },
         VoiceClosePanelAction: {
             description: 'Closes the open side panel.',
             properties: {
@@ -38989,13 +39044,17 @@ export const schema = {
             description: 'What the client shows now and exactly what it can do when asked.',
             properties: {
                 actions: {
-                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no.',
+                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no. One that offers to have the microphone cleaned names `cleaning`.',
                     items: {
                         type: 'string',
                         maxLength: 64,
                     },
                     type: 'array',
                     maxItems: 32,
+                },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the\nstart. Without it nothing is cleaned.',
                 },
                 form: {
                     $ref: '#/definitions/VoiceCompanionForm',
@@ -40054,6 +40113,10 @@ export const schema = {
                 callId: {
                     type: 'string',
                 },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`,\nor a view whose actions name `cleaning`, and only where something can be done.',
+                },
                 frameBytes: {
                     description: 'One frame, in bytes. A client that sends a different size adds latency for nothing.',
                     type: 'number',
@@ -40114,6 +40177,17 @@ export const schema = {
             },
             required: ['kind', 'theme'],
             type: 'object',
+        },
+        VoiceTranscribeParams: {
+            description: 'Starts writing down what a microphone hears.',
+            properties: {
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer.',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         VoiceTranscriptAction: {
             description: "Shows the saved transcript of one of the caller's voice calls, with ways to download it.",

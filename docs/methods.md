@@ -1,6 +1,6 @@
 # RPC reference
 
-All 351 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 350 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 352 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 351 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -164,6 +164,7 @@ All 351 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.admit](#meetadmit)
 - [meet.chat.read](#meetchatread)
 - [meet.chat.send](#meetchatsend)
+- [meet.clean](#meetclean)
 - [meet.clock](#meetclock)
 - [meet.create](#meetcreate)
 - [meet.delete](#meetdelete)
@@ -4592,6 +4593,31 @@ Parameters: [MeetChatSendParams](protocol.md#meetchatsendparams).
 
 Result: [MeetMessage](protocol.md#meetmessage).
 
+## meet.clean
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetClean> = {
+    cleaning: {
+        noise: false,
+        others: false,
+    },
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetClean> = await client.call(Method.MeetClean, params);
+```
+
+Parameters: [MeetCleanParams](protocol.md#meetcleanparams).
+
+| Field       | Required | Type                                       | Description |
+| ----------- | -------- | ------------------------------------------ | ----------- |
+| `cleaning`  | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
+| `meetingId` | Yes      | `string`                                   |             |
+
+Result: [MeetCleaned](protocol.md#meetcleaned).
+
 ## meet.clock
 
 ```ts
@@ -7543,9 +7569,11 @@ const result: ResultOf<typeof Method.VoiceTranscribe> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [VoiceTranscribeParams](protocol.md#voicetranscribeparams).
 
-Type: Dictionary.
+| Field      | Required | Type                                       | Description                                                                                     |
+| ---------- | -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `cleaning` | No       | [VoiceCleaning](protocol.md#voicecleaning) | How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. |
 
 Result: [VoiceStarted](protocol.md#voicestarted).
 

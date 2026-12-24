@@ -102,6 +102,16 @@
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },
             "properties/participantId": { "minLength": 1, "maxLength": 128 }
         },
+        "MeetCleanParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
+        },
+        "VoiceTranscribeParams": {
+            "": { "additionalProperties": false }
+        },
+        "VoiceCleaning": {
+            "": { "additionalProperties": false }
+        },
         "MeetChatSendParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },

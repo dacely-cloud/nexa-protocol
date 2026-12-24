@@ -1465,6 +1465,14 @@ export function meetChatSendParams(value) {
 export function meetChatSendResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.chat.send/properties/result', value);
 }
+/** Validates the params of `meet.clean`. */
+export function meetCleanParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.clean/properties/params', value);
+}
+/** Validates the result of `meet.clean`. */
+export function meetCleanResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/meet.clean/properties/result', value);
+}
 /** Validates the params of `meet.clock`. */
 export function meetClockParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/meet.clock/properties/params', value);
