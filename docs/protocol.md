@@ -19371,7 +19371,7 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 
 Automatic requests can only retrieve passive dependencies.
 
-Type: `1` / `13` / `24` / `3` / `4` / `63` / `75`.
+Type: `1` / `13` / `24` / `3` / `4` / `63` / `73` / `74` / `75`.
 
 ## RobloxPreviewImportResult
 
@@ -19391,7 +19391,7 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 
 A separate, user-selected dependency can also be a model containing scripts.
 
-Type: `1` / `10` / `13` / `24` / `3` / `4` / `63` / `75`.
+Type: `1` / `10` / `13` / `24` / `3` / `4` / `63` / `73` / `74` / `75`.
 
 ## SafeguardFallback
 

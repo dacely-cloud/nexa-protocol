@@ -11,6 +11,14 @@ export declare const RobloxPreviewAssetType: {
      */
     readonly TexturePack: 63;
     /**
+     * A font family: which font file draws which weight and style. The gateway returns a new JSON
+     * document, `{"faces":[{"weight":400,"style":"normal","assetId":"rbxassetid://1"}]}`, with only
+     * these three values of each face that Roblox stores as an asset.
+     */
+    readonly FontFamily: 73;
+    /** One TrueType or OpenType font file of a family: the original bytes, after a check of its tables. */
+    readonly FontFace: 74;
+    /**
      * Which faces of a body or garment mesh layered clothing covers. The gateway returns a model
      * rebuilt from the two data fields of its only instance, a HiddenSurfaceRemovalAsset.
      */
@@ -49,6 +57,14 @@ export declare const RobloxPreviewImportType: {
      * settings and the IDs of its colour, normal, metalness and roughness maps.
      */
     readonly TexturePack: 63;
+    /**
+     * A font family: which font file draws which weight and style. The gateway returns a new JSON
+     * document, `{"faces":[{"weight":400,"style":"normal","assetId":"rbxassetid://1"}]}`, with only
+     * these three values of each face that Roblox stores as an asset.
+     */
+    readonly FontFamily: 73;
+    /** One TrueType or OpenType font file of a family: the original bytes, after a check of its tables. */
+    readonly FontFace: 74;
     /**
      * Which faces of a body or garment mesh layered clothing covers. The gateway returns a model
      * rebuilt from the two data fields of its only instance, a HiddenSurfaceRemovalAsset.
