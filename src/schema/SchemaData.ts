@@ -29850,7 +29850,7 @@ export const schema: Schema = {
                 },
                 play: {
                     $ref: '#/definitions/MeetPlayControl',
-                    description: 'Who controls what plays for everybody. Absent means `own`.',
+                    description: 'Who controls what plays for everybody. Absent means `everyone`.',
                 },
                 retention: {
                     $ref: '#/definitions/MeetRetention',
@@ -31640,7 +31640,7 @@ export const schema: Schema = {
                 },
                 play: {
                     $ref: '#/definitions/MeetPlayControl',
-                    description: 'Who controls what plays for everybody. Absent means `own`.',
+                    description: 'Who controls what plays for everybody. Absent means `everyone`.',
                 },
                 retention: {
                     $ref: '#/definitions/MeetRetention',

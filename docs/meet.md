@@ -47,7 +47,7 @@ and where it is, and every client plays along. Nothing that plays ever passes th
 - At the end of a track, or when its owner does not let it play here, send `meet.player.report`. Who may control the track sends it at once, everybody else a few
   seconds later, and only when it is still the same track with the same `at`.
 
-`settings.play` decides who controls. Without a say over a track, an order is `forbidden`. A track can only be moved
+`settings.play` decides who controls, and without it everybody does. Without a say over a track, an order is `forbidden`. A track can only be moved
 past tracks that the caller controls as well, and `meet.player.stop` needs a say over everything that is still to come.
 Who may not share a screen cannot add anything.
 

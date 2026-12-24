@@ -26,7 +26,7 @@ export interface MeetSettings {
     readonly locked: boolean;
     readonly chat: MeetPermission;
     readonly share: MeetPermission;
-    /** Who controls what plays for everybody. Absent means `own`. */
+    /** Who controls what plays for everybody. Absent means `everyone`. */
     readonly play?: MeetPlayControl;
     readonly retention: MeetRetention;
 }

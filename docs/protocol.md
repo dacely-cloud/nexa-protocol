@@ -16673,7 +16673,7 @@ What the host decides about a meeting.
 | ------------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `chat`        | Yes      | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
 | `locked`      | Yes      | `boolean`                                      | Nobody new comes in, not even into the waiting room. People with a seat can return. |
-| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `own`.                          |
+| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `everyone`.                     |
 | `retention`   | Yes      | [MeetRetention](protocol.md#meetretention)     |                                                                                     |
 | `share`       | Yes      | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
 | `waitingRoom` | Yes      | `boolean`                                      | People who follow the link wait until the host lets them in.                        |
@@ -17574,7 +17574,7 @@ The answer to a method that only reports success.
 | ------------- | -------- | ---------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `chat`        | No       | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
 | `locked`      | No       | `boolean`                                      | Nobody new comes in, not even into the waiting room. People with a seat can return. |
-| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `own`.                          |
+| `play`        | No       | [MeetPlayControl](protocol.md#meetplaycontrol) | Who controls what plays for everybody. Absent means `everyone`.                     |
 | `retention`   | No       | [MeetRetention](protocol.md#meetretention)     |                                                                                     |
 | `share`       | No       | [MeetPermission](protocol.md#meetpermission)   |                                                                                     |
 | `waitingRoom` | No       | `boolean`                                      | People who follow the link wait until the host lets them in.                        |
