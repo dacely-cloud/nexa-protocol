@@ -338,20 +338,16 @@ import type {
 } from '../workflows/WorkflowRequests.js';
 import type { WorkflowListPage } from '../workflows/WorkflowTypes.js';
 import type {
-    BrowserFilesChunkParams,
     BrowserFilesDone,
     BrowserFilesListParams,
     BrowserFilesPage,
-    BrowserFilesPosition,
-    BrowserFilesRead,
-    BrowserFilesReadParams,
     BrowserFilesRenameParams,
-    BrowserFilesCreateParams,
-    BrowserFilesStartParams,
     BrowserFilesTarget,
-    BrowserFilesUpload,
-    BrowserFilesUploadParams,
 } from '../workspace/BrowserFilesTypes.js';
+import type {
+    WorkspaceDownloadRef,
+    WorkspaceDownloadStatus,
+} from '../workspace/WorkspaceFileDownloads.js';
 import type { Workspace, WorkspacePage } from '../workspace/Types.js';
 import type { WorkspaceDescription } from '../workspace/WorkspaceManagerTypes.js';
 import type {
@@ -649,8 +645,6 @@ export interface GatewayFeatures {
     readonly leadGuidance?: true;
     /** NXMD frames carry outbound file bytes; JSON results contain matching metadata. */
     readonly binaryMedia?: true;
-    /** Concurrent workspace upload chunks per upload, each acknowledged with its own end offset. */
-    readonly workspaceFilesChunksInFlight?: number;
     readonly methods: readonly string[];
     readonly events: readonly string[];
     /**
@@ -1607,35 +1601,10 @@ export interface GatewayMethods {
         readonly params: BrowserFilesListParams;
         readonly result: BrowserFilesPage;
     };
-    /** Confined managed workspace browser operation. */
-    readonly 'workspace.files.read': {
-        readonly params: BrowserFilesReadParams;
-        readonly result: BrowserFilesRead;
-    };
-    /** Publish a small file atomically without replacing an existing entry. */
-    readonly 'workspace.files.create': {
-        readonly params: BrowserFilesCreateParams;
-        readonly result: BrowserFilesDone;
-    };
-    /** Confined managed workspace browser operation. */
-    readonly 'workspace.files.start': {
-        readonly params: BrowserFilesStartParams;
-        readonly result: BrowserFilesUpload;
-    };
-    /** Confined managed workspace browser operation. */
-    readonly 'workspace.files.chunk': {
-        readonly params: BrowserFilesChunkParams;
-        readonly result: BrowserFilesPosition;
-    };
-    /** Confined managed workspace browser operation. */
-    readonly 'workspace.files.finish': {
-        readonly params: BrowserFilesUploadParams;
-        readonly result: BrowserFilesDone;
-    };
-    /** Confined managed workspace browser operation. */
-    readonly 'workspace.files.cancel': {
-        readonly params: BrowserFilesUploadParams;
-        readonly result: BrowserFilesDone;
+    /** How a download of this account stands. */
+    readonly 'workspace.files.download': {
+        readonly params: WorkspaceDownloadRef;
+        readonly result: WorkspaceDownloadStatus;
     };
     /** Confined managed workspace browser operation. */
     readonly 'workspace.files.mkdir': {

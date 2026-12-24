@@ -664,26 +664,16 @@ export declare enum Method {
     WorkflowsSchedulesRead = "workflows.schedules.read",
     /** Calls `workflows.validate`. */
     WorkflowsValidate = "workflows.validate",
-    /** Calls `workspace.files.cancel`. */
-    WorkspaceFilesCancel = "workspace.files.cancel",
-    /** Calls `workspace.files.chunk`. */
-    WorkspaceFilesChunk = "workspace.files.chunk",
-    /** Calls `workspace.files.create`. */
-    WorkspaceFilesCreate = "workspace.files.create",
-    /** Calls `workspace.files.finish`. */
-    WorkspaceFilesFinish = "workspace.files.finish",
+    /** Calls `workspace.files.download`. */
+    WorkspaceFilesDownload = "workspace.files.download",
     /** Calls `workspace.files.list`. */
     WorkspaceFilesList = "workspace.files.list",
     /** Calls `workspace.files.mkdir`. */
     WorkspaceFilesMkdir = "workspace.files.mkdir",
-    /** Calls `workspace.files.read`. */
-    WorkspaceFilesRead = "workspace.files.read",
     /** Calls `workspace.files.remove`. */
     WorkspaceFilesRemove = "workspace.files.remove",
     /** Calls `workspace.files.rename`. */
     WorkspaceFilesRename = "workspace.files.rename",
-    /** Calls `workspace.files.start`. */
-    WorkspaceFilesStart = "workspace.files.start",
     /** Calls `workspaces.create`. */
     WorkspacesCreate = "workspaces.create",
     /** Calls `workspaces.describe`. */

@@ -46,6 +46,10 @@ import type {
     DataUploadAnswer,
     DataUploadHead,
 } from '../src/analytics/ConversationUploadRequests.js';
+import type {
+    WorkspaceDownloadLink,
+    WorkspaceDownloadRequest,
+} from '../src/workspace/WorkspaceFileDownloads.js';
 
 /**
  * Every wire contract the generated schema validates: the gateway methods, the events and the
@@ -56,6 +60,8 @@ export interface Contract {
     readonly conversationShareDescriptor: ConversationShareDescriptor;
     readonly dataUploadAnswer: DataUploadAnswer;
     readonly dataUploadHead: DataUploadHead;
+    readonly workspaceDownloadRequest: WorkspaceDownloadRequest;
+    readonly workspaceDownloadLink: WorkspaceDownloadLink;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
     readonly workspacePreferenceSet: WorkspacePreferenceSetParams;

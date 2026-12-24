@@ -2048,39 +2048,11 @@ The containment relation preserves the difference between light DOM, shadow and 
 
 Type: `"child"` / `"content-document"` / `"document"` / `"imported-document"` / `"pseudo-element"` / `"shadow-root"` / `"template-content"`.
 
-## BrowserFilesChunkParams
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-One acknowledged slice; retries must contain the same bytes at the same offset.
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `data`        | Yes      | `string`                                                 |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `offset`      | Yes      | `string`                                                 |                                                                        |
-| `uploadId`    | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-## BrowserFilesCreateParams
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Create one new regular file. ZIP extraction and larger files use staged uploads.
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `data`        | Yes      | `string`                                                 | Standard base64 containing one to 131072 bytes.                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
 ## BrowserFilesDone
 
 Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
 
-Publication succeeds only after the complete new file or directory is committed.
+A committed change of one entry.
 
 | Field | Required | Type      | Description |
 | ----- | -------- | --------- | ----------- |
@@ -2132,44 +2104,6 @@ Only one bounded directory page is materialized.
 | `entries`    | Yes      | Array of [BrowserFilesEntry](protocol.md#browserfilesentry) |             |
 | `nextCursor` | Yes      | `null,string`                                               |             |
 
-## BrowserFilesPosition
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Exact acknowledged byte position.
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `offset` | Yes      | `string` |             |
-
-## BrowserFilesRead
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-One bounded binary slice encoded for the existing gateway codec.
-
-| Field        | Required | Type     | Description |
-| ------------ | -------- | -------- | ----------- |
-| `assignment` | Yes      | `string` |             |
-| `byteLength` | Yes      | `string` |             |
-| `data`       | Yes      | `string` |             |
-| `revision`   | Yes      | `string` |             |
-
-## BrowserFilesReadParams
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Bounded reads retain the opened file's exact revision across download chunks.
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `offset`      | Yes      | `string`                                                 |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `revision`    | No       | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
 ## BrowserFilesRenameParams
 
 Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
@@ -2180,21 +2114,6 @@ Rename targets another sibling name and refuses replacement of existing data.
 | ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
 | `assignment`  | Yes      | `string`                                                 |                                                                        |
 | `destination` | Yes      | `string`                                                 |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-## BrowserFilesStartParams
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Uploads publish a new file or extract a ZIP into a new directory, without replacing existing data.
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `byteLength`  | Yes      | `string`                                                 |                                                                        |
-| `extractZip`  | Yes      | `boolean`                                                |                                                                        |
 | `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
 | `path`        | Yes      | `string`                                                 |                                                                        |
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
@@ -2210,29 +2129,6 @@ All operations after discovery retain the original account assignment.
 | `assignment`  | Yes      | `string`                                                 |                                                                        |
 | `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
 | `path`        | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-## BrowserFilesUpload
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Upload acknowledgement advertises its bounded chunk size.
-
-| Field        | Required | Type     | Description |
-| ------------ | -------- | -------- | ----------- |
-| `chunkBytes` | Yes      | `number` |             |
-| `uploadId`   | Yes      | `string` |             |
-
-## BrowserFilesUploadParams
-
-Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
-
-Opaque upload handles are scoped to the authenticated account and captured assignment.
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `uploadId`    | Yes      | `string`                                                 |                                                                        |
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 ## BrowserModuleCandidateRow
@@ -6112,7 +6008,13 @@ Variant 2: [DataUploadReady](protocol.md#datauploadready)
 | `file`  | Yes      | [ConversationDataFile](protocol.md#conversationdatafile) |             |
 | `state` | Yes      | `"ready"`                                                |             |
 
-Variant 3: [DataUploadChooseTarget](protocol.md#datauploadchoosetarget)
+Variant 3: [DataUploadStored](protocol.md#datauploadstored)
+
+| Field   | Required | Type       | Description |
+| ------- | -------- | ---------- | ----------- |
+| `state` | Yes      | `"stored"` |             |
+
+Variant 4: [DataUploadChooseTarget](protocol.md#datauploadchoosetarget)
 
 | Field    | Required | Type                                             | Description |
 | -------- | -------- | ------------------------------------------------ | ----------- |
@@ -6125,9 +6027,10 @@ Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
 Withdraws an upload of this account by its request, also before any answer named it.
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `requestId` | Yes      | `string` |             |
+| Field       | Required | Type                                                     | Description                                                                     |
+| ----------- | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `file`      | No       | [WorkspaceUploadPlace](protocol.md#workspaceuploadplace) | Where an upload into Files was going; absent for an upload into a conversation. |
+| `requestId` | Yes      | `string`                                                 |                                                                                 |
 
 ## DataUploadChoice
 
@@ -6173,38 +6076,20 @@ A client supplies a comparison context, never a machine address or private owner
 | `selectionRevision` | Yes      | `string` |             |
 | `sessionId`         | Yes      | `string` |             |
 
-## DataUploadDestination
-
-Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
-
-Where an upload belongs.
-
-Variant 1: [DataUploadIntoConversation](protocol.md#datauploadintoconversation)
-
-| Field     | Required | Type                                               | Description |
-| --------- | -------- | -------------------------------------------------- | ----------- |
-| `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
-
-Variant 2: [DataUploadIntoNew](protocol.md#datauploadintonew)
-
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `create` | Yes      | `string` |             |
-
 ## DataUploadHead
 
 Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
 What one upload request says before its bytes; see `DataUploadFrame` for the body around it.
 
-| Field        | Required | Type                                                       | Description                                                                         |
-| ------------ | -------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `string`                                                   | The size of the whole file, as a decimal byte count.                                |
-| `filename`   | Yes      | `string`                                                   |                                                                                     |
-| `offset`     | Yes      | `string`                                                   | The position in the file of the bytes that follow, as a decimal byte count.         |
-| `pass`       | Yes      | `string`                                                   |                                                                                     |
-| `requestId`  | Yes      | `string`                                                   | The identity of this file, unique within the account and the same for every repeat. |
-| `target`     | Yes      | [DataUploadDestination](protocol.md#datauploaddestination) |                                                                                     |
+| Field        | Required | Type                                                                                                                                                                               | Description                                                                         |
+| ------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                                                                                                                                                           | The size of the whole file, as a decimal byte count.                                |
+| `filename`   | Yes      | `string`                                                                                                                                                                           |                                                                                     |
+| `offset`     | Yes      | `string`                                                                                                                                                                           | The position in the file of the bytes that follow, as a decimal byte count.         |
+| `pass`       | Yes      | `string`                                                                                                                                                                           |                                                                                     |
+| `requestId`  | Yes      | `string`                                                                                                                                                                           | The identity of this file, unique within the account and the same for every repeat. |
+| `target`     | Yes      | [DataUploadIntoConversation](protocol.md#datauploadintoconversation) / [DataUploadIntoNew](protocol.md#datauploadintonew) / [DataUploadIntoFiles](protocol.md#datauploadintofiles) |                                                                                     |
 
 ## DataUploadHostState
 
@@ -6223,6 +6108,16 @@ Uploads into an existing conversation, at the destination the client last saw fo
 | Field     | Required | Type                                               | Description |
 | --------- | -------- | -------------------------------------------------- | ----------- |
 | `context` | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
+
+## DataUploadIntoFiles
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+Uploads a new file into the folders of the account, a project or the VM.
+
+| Field  | Required | Type                                                     | Description |
+| ------ | -------- | -------------------------------------------------------- | ----------- |
+| `file` | Yes      | [WorkspaceUploadPlace](protocol.md#workspaceuploadplace) |             |
 
 ## DataUploadIntoNew
 
@@ -6312,6 +6207,16 @@ Immutable original acceptance is separate from current placement, which may alre
 | --------- | -------- | ------------------------------------------------------------------------------ | ----------- |
 | `receipt` | Yes      | [ConnectorWorkspaceSelectionView](protocol.md#connectorworkspaceselectionview) |             |
 | `target`  | Yes      | [DataUploadTarget](protocol.md#datauploadtarget)                               |             |
+
+## DataUploadStored
+
+Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
+
+The whole file, or the folder its ZIP held, has its name in Files.
+
+| Field   | Required | Type       | Description |
+| ------- | -------- | ---------- | ----------- |
+| `state` | Yes      | `"stored"` |             |
 
 ## DataUploadTarget
 
@@ -11038,65 +10943,64 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 Methods, events, and additive capabilities supported by this gateway.
 
-| Field                          | Required | Type                                               | Description                                                                                         |
-| ------------------------------ | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `addressedSteering`            | No       | `true`                                             | Agent-specific steering and correlated live question replies.                                       |
-| `attachedEnvironmentKeys`      | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,         |
-| `attachedEnvironments`         | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.                   |
-| `attachedExcelText`            | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                     |
-| `attachedMcp`                  | No       | `true`                                             | An attachment owner may expose named MCP servers for tool discovery and calls.                      |
-| `attachedPdfPage`              | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                        |
-| `attachedPdfText`              | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                     |
-| `attachedReplicaReservations`  | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.             |
-| `attachedReplicas`             | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,         |
-| `attachedRobloxStudio`         | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Roblox editor.                                  |
-| `attachedRoots`                | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.          |
-| `attachedScopedExec`           | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.               |
-| `attachments`                  | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                                    |
-| `binaryHistory`                | No       | `true`                                             | History batches use acknowledged raw binary frames.                                                 |
-| `binaryMedia`                  | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                      |
-| `conversationRetryModel`       | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.           |
-| `designComponentRepeat`        | No       | `true`                                             | Component commands can place editable linked grids without copying source artwork.                  |
-| `designExtendedGradients`      | No       | `true`                                             | Angular and diamond gradient paints, geometry and compact edits.                                    |
-| `designImageAdjustments`       | No       | `true`                                             | Non-destructive color controls are shared by image layers, fills, strokes and exports.              |
-| `designImageTiles`             | No       | `true`                                             | Repeat cells retain independent image content transforms and original source crops.                 |
-| `designImageTransforms`        | No       | `true`                                             | Native image framing supports rotation, reflection, affine placement and repeated image tiles.      |
-| `designLayerCompositing`       | No       | `true`                                             | Native layer blending and explicit group isolation preserve editable appearance.                    |
-| `designResizeAnchors`          | No       | `true`                                             | Native Resize commands preserve normalized anchors through one-axis sizing and content reflow.      |
-| `designSignedGaps`             | No       | `true`                                             | Layout gaps accept signed values and use occupied bounds for overlapping flow and grid tracks.      |
-| `designStrokeDashOffset`       | No       | `true`                                             | Stroke phase is editable and preserved by SVG, glyph windows and Boolean silhouettes.               |
-| `designTextDirection`          | No       | `true`                                             | Native typography supports paragraph direction and shared Unicode ordering.                         |
-| `designTextInheritedPaint`     | No       | `true`                                             | Rich typography can inherit the layer's gradient, image or solid fill stack.                        |
-| `designTextPaintClipping`      | No       | `true`                                             | Native glyph windows can preserve shared shaping with bounded paint clips.                          |
-| `designTextRangeFills`         | No       | `true`                                             | UTF-16 rich ranges can replace layer fills with their own editable paint stacks.                    |
-| `designTidy`                   | No       | `true`                                             | Compact tidy commands arrange free selections without replacing their source bodies.                |
-| `designTidyPreview`            | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.                  |
-| `designVectorPatterns`         | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                       |
-| `events`                       | Yes      | Array of `string`                                  |                                                                                                     |
-| `jsonReplies`                  | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                          |
-| `leadGuidance`                 | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.                |
-| `maestro`                      | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                           |
-| `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.                |
-| `meet`                         | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                      |
-| `meetPlayer`                   | No       | `true`                                             | A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. |
-| `meetPlayerFiles`              | No       | `true`                                             | Its player also takes files that somebody's own device plays for everybody.                         |
-| `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                     |
-| `methods`                      | Yes      | Array of `string`                                  |                                                                                                     |
-| `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                               |
-| `sessionHistory`               | No       | `true`                                             | Durable complete presentation history and binary restoration.                                       |
-| `sessionHistoryUpdates`        | No       | `true`                                             | Session subscriptions notify exact journal ranges for live catch-up.                                |
-| `steeringImages`               | No       | `true`                                             | Active turns accept inline images alongside steering text.                                          |
-| `transcriptBlocks`             | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                        |
-| `userRegion`                   | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                           |
-| `voiceCalls`                   | No       | `true`                                             | The account's past voice calls can be listed, searched, read, downloaded and deleted.               |
-| `voiceCompanion`               | No       | `true`                                             | Spoken calls with the voice companion, which prompts, watches and navigates for the user.           |
-| `webPolicy`                    | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including      |
-| `workflowDraftsVersion`        | No       | `1`                                                |                                                                                                     |
-| `workflowGraphVersion`         | No       | `1`                                                | Exact component catalog and structural validation of pinned drafts.                                 |
-| `workflowGroupsVersion`        | No       | `1`                                                | Saved parent-local groups, published aliases and paginated immutable group records.                 |
-| `workflowPlanningVersion`      | No       | `1`                                                | Owner-scoped draft storage with bounded reads and revision-safe direct patches.                     |
-| `workflowRunsVersion`          | No       | `1`                                                | Durable core workflow test runs and bounded output inspection.                                      |
-| `workspaceFilesChunksInFlight` | No       | `number`                                           | Concurrent workspace upload chunks per upload, each acknowledged with its own end offset.           |
+| Field                         | Required | Type                                               | Description                                                                                         |
+| ----------------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `addressedSteering`           | No       | `true`                                             | Agent-specific steering and correlated live question replies.                                       |
+| `attachedEnvironmentKeys`     | No       | `true`                                             | Attached environments may be attached with a `key`, which keeps their id across reconnects,         |
+| `attachedEnvironments`        | No       | `true`                                             | Clients can attach their own environments and serve `environment.request` events.                   |
+| `attachedExcelText`           | No       | `true`                                             | An authorized scoped owner may opt in to its isolated legacy Excel text reader.                     |
+| `attachedMcp`                 | No       | `true`                                             | An attachment owner may expose named MCP servers for tool discovery and calls.                      |
+| `attachedPdfPage`             | No       | `true`                                             | An authorized attaching client may opt in to its isolated PDF page renderer.                        |
+| `attachedPdfText`             | No       | `true`                                             | An authorized attaching client may opt in to its own isolated PDF text decoder.                     |
+| `attachedReplicaReservations` | No       | `true`                                             | Replicating environments may opt in to single-use sibling snapshots on this connection.             |
+| `attachedReplicas`            | No       | `true`                                             | Attached environments may declare `replication`, replicas may be attached with `replicaOf`,         |
+| `attachedRobloxStudio`        | No       | `true`                                             | Linux attachments may offer their preinstalled Nexa Roblox editor.                                  |
+| `attachedRoots`               | No       | `true`                                             | Attached environments may declare `roots`, the directories the agent's file tools may use.          |
+| `attachedScopedExec`          | No       | `true`                                             | An attaching client may advertise support for privately scoped execution and cleanup.               |
+| `attachments`                 | No       | `true`                                             | User media attachments are validated and forwarded to the agent.                                    |
+| `binaryHistory`               | No       | `true`                                             | History batches use acknowledged raw binary frames.                                                 |
+| `binaryMedia`                 | No       | `true`                                             | NXMD frames carry outbound file bytes; JSON results contain matching metadata.                      |
+| `conversationRetryModel`      | No       | `true`                                             | The gateway honors an explicit reply model and Maestro options on saved-message versions.           |
+| `designComponentRepeat`       | No       | `true`                                             | Component commands can place editable linked grids without copying source artwork.                  |
+| `designExtendedGradients`     | No       | `true`                                             | Angular and diamond gradient paints, geometry and compact edits.                                    |
+| `designImageAdjustments`      | No       | `true`                                             | Non-destructive color controls are shared by image layers, fills, strokes and exports.              |
+| `designImageTiles`            | No       | `true`                                             | Repeat cells retain independent image content transforms and original source crops.                 |
+| `designImageTransforms`       | No       | `true`                                             | Native image framing supports rotation, reflection, affine placement and repeated image tiles.      |
+| `designLayerCompositing`      | No       | `true`                                             | Native layer blending and explicit group isolation preserve editable appearance.                    |
+| `designResizeAnchors`         | No       | `true`                                             | Native Resize commands preserve normalized anchors through one-axis sizing and content reflow.      |
+| `designSignedGaps`            | No       | `true`                                             | Layout gaps accept signed values and use occupied bounds for overlapping flow and grid tracks.      |
+| `designStrokeDashOffset`      | No       | `true`                                             | Stroke phase is editable and preserved by SVG, glyph windows and Boolean silhouettes.               |
+| `designTextDirection`         | No       | `true`                                             | Native typography supports paragraph direction and shared Unicode ordering.                         |
+| `designTextInheritedPaint`    | No       | `true`                                             | Rich typography can inherit the layer's gradient, image or solid fill stack.                        |
+| `designTextPaintClipping`     | No       | `true`                                             | Native glyph windows can preserve shared shaping with bounded paint clips.                          |
+| `designTextRangeFills`        | No       | `true`                                             | UTF-16 rich ranges can replace layer fills with their own editable paint stacks.                    |
+| `designTidy`                  | No       | `true`                                             | Compact tidy commands arrange free selections without replacing their source bodies.                |
+| `designTidyPreview`           | No       | `true`                                             | Read-only Tidy previews retain deferred text and exact owner-scoped font geometry.                  |
+| `designVectorPatterns`        | No       | `true`                                             | Linked component paints support revision-pinned bounded source-cell sampling.                       |
+| `events`                      | Yes      | Array of `string`                                  |                                                                                                     |
+| `jsonReplies`                 | No       | `true`                                             | Host validation of JSON final answers while native tools remain available.                          |
+| `leadGuidance`                | No       | `true`                                             | An empty steering target sends guidance to the lead while its question remains open.                |
+| `maestro`                     | No       | `true`                                             | Maestro can be selected as a model and its policy, catalog and runs read.                           |
+| `maestroNuanceResearch`       | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.                |
+| `meet`                        | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                      |
+| `meetPlayer`                  | No       | `true`                                             | A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. |
+| `meetPlayerFiles`             | No       | `true`                                             | Its player also takes files that somebody's own device plays for everybody.                         |
+| `methodScopes`                | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                     |
+| `methods`                     | Yes      | Array of `string`                                  |                                                                                                     |
+| `modelReview`                 | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                               |
+| `sessionHistory`              | No       | `true`                                             | Durable complete presentation history and binary restoration.                                       |
+| `sessionHistoryUpdates`       | No       | `true`                                             | Session subscriptions notify exact journal ranges for live catch-up.                                |
+| `steeringImages`              | No       | `true`                                             | Active turns accept inline images alongside steering text.                                          |
+| `transcriptBlocks`            | No       | `true`                                             | Compact persisted NDJSON blocks, read in bounded byte pages.                                        |
+| `userRegion`                  | No       | `true`                                             | Supports coarse per-turn regional context for news and local information.                           |
+| `voiceCalls`                  | No       | `true`                                             | The account's past voice calls can be listed, searched, read, downloaded and deleted.               |
+| `voiceCompanion`              | No       | `true`                                             | Spoken calls with the voice companion, which prompts, watches and navigates for the user.           |
+| `webPolicy`                   | No       | `true`                                             | Turns accept `webPolicy`, enforced in every web tool of the turn and its sub-agents, including      |
+| `workflowDraftsVersion`       | No       | `1`                                                |                                                                                                     |
+| `workflowGraphVersion`        | No       | `1`                                                | Exact component catalog and structural validation of pinned drafts.                                 |
+| `workflowGroupsVersion`       | No       | `1`                                                | Saved parent-local groups, published aliases and paginated immutable group records.                 |
+| `workflowPlanningVersion`     | No       | `1`                                                | Owner-scoped draft storage with bounded reads and revision-safe direct patches.                     |
+| `workflowRunsVersion`         | No       | `1`                                                | Durable core workflow test runs and bounded output inspection.                                      |
 
 ## GatewayLimits
 
@@ -11458,16 +11362,11 @@ Every gateway method with its params and result; the method name is the key.
 | `workflows.schedules.preview`         | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.schedules.read`            | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.validate`                  | Yes      | Object (fields below) |                                                                                                        |
-| `workspace.files.cancel`              | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
-| `workspace.files.chunk`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
-| `workspace.files.create`              | Yes      | Object (fields below) | Publish a small file atomically without replacing an existing entry.                                   |
-| `workspace.files.finish`              | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
+| `workspace.files.download`            | Yes      | Object (fields below) | How a download of this account stands.                                                                 |
 | `workspace.files.list`                | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.mkdir`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
-| `workspace.files.read`                | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.remove`              | Yes      | Object (fields below) | Confined removal of a user file or directory.                                                          |
 | `workspace.files.rename`              | Yes      | Object (fields below) | Confined, non-overwriting sibling rename.                                                              |
-| `workspace.files.start`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspaces.create`                   | Yes      | Object (fields below) |                                                                                                        |
 | `workspaces.describe`                 | Yes      | Object (fields below) |                                                                                                        |
 | `workspaces.destroy`                  | Yes      | Object (fields below) |                                                                                                        |
@@ -13842,33 +13741,12 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [WorkflowValidateRequest](protocol.md#workflowvalidaterequest) |             |
 | `result` | Yes      | [GraphValidation](protocol.md#graphvalidation)                 |             |
 
-**workspace.files.cancel**
-
-| Field    | Required | Type                                                             | Description |
-| -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [BrowserFilesUploadParams](protocol.md#browserfilesuploadparams) |             |
-| `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)                 |             |
-
-**workspace.files.chunk**
+**workspace.files.download**
 
 | Field    | Required | Type                                                           | Description |
 | -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [BrowserFilesChunkParams](protocol.md#browserfileschunkparams) |             |
-| `result` | Yes      | [BrowserFilesPosition](protocol.md#browserfilesposition)       |             |
-
-**workspace.files.create**
-
-| Field    | Required | Type                                                             | Description |
-| -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [BrowserFilesCreateParams](protocol.md#browserfilescreateparams) |             |
-| `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)                 |             |
-
-**workspace.files.finish**
-
-| Field    | Required | Type                                                             | Description |
-| -------- | -------- | ---------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [BrowserFilesUploadParams](protocol.md#browserfilesuploadparams) |             |
-| `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)                 |             |
+| `params` | Yes      | [WorkspaceDownloadRef](protocol.md#workspacedownloadref)       |             |
+| `result` | Yes      | [WorkspaceDownloadStatus](protocol.md#workspacedownloadstatus) |             |
 
 **workspace.files.list**
 
@@ -13884,13 +13762,6 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [BrowserFilesTarget](protocol.md#browserfilestarget) |             |
 | `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)     |             |
 
-**workspace.files.read**
-
-| Field    | Required | Type                                                         | Description |
-| -------- | -------- | ------------------------------------------------------------ | ----------- |
-| `params` | Yes      | [BrowserFilesReadParams](protocol.md#browserfilesreadparams) |             |
-| `result` | Yes      | [BrowserFilesRead](protocol.md#browserfilesread)             |             |
-
 **workspace.files.remove**
 
 | Field    | Required | Type                                                 | Description |
@@ -13904,13 +13775,6 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [BrowserFilesRenameParams](protocol.md#browserfilesrenameparams) |             |
 | `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)                 |             |
-
-**workspace.files.start**
-
-| Field    | Required | Type                                                           | Description |
-| -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [BrowserFilesStartParams](protocol.md#browserfilesstartparams) |             |
-| `result` | Yes      | [BrowserFilesUpload](protocol.md#browserfilesupload)           |             |
 
 **workspaces.create**
 
@@ -25240,6 +25104,79 @@ What `workspaces.destroy` is asked for.
 | `force` | No       | `boolean` | Overrides live leases. Recorded in the audit trail with the runs it overrode. |
 | `id`    | Yes      | `string`  |                                                                               |
 
+## WorkspaceDownloadLink
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+An address for the browser's own download of one generation of one file.
+
+| Field        | Required | Type     | Description                                                     |
+| ------------ | -------- | -------- | --------------------------------------------------------------- |
+| `byteLength` | Yes      | `string` |                                                                 |
+| `id`         | Yes      | `string` | The last segment of the address, which also names the download. |
+| `revision`   | Yes      | `string` |                                                                 |
+
+## WorkspaceDownloadRef
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+Names a download of this account.
+
+| Field | Required | Type     | Description |
+| ----- | -------- | -------- | ----------- |
+| `id`  | Yes      | `string` |             |
+
+## WorkspaceDownloadRequest
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+The body of `POST /v1/workspace-files`, as UTF-8 JSON with no header of its own.
+
+| Field    | Required | Type                                                           | Description                                   |
+| -------- | -------- | -------------------------------------------------------------- | --------------------------------------------- |
+| `file`   | Yes      | [BrowserFilesTarget](protocol.md#browserfilestarget)           |                                               |
+| `pass`   | Yes      | `string`                                                       |                                               |
+| `resume` | No       | [WorkspaceDownloadResume](protocol.md#workspacedownloadresume) | Only with {@link WorkspaceDownloadWay.Bytes}. |
+| `way`    | Yes      | [WorkspaceDownloadWay](protocol.md#workspacedownloadway)       |                                               |
+
+## WorkspaceDownloadResume
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+Where an interrupted download goes on, and the only generation of the file it may go on with.
+
+| Field      | Required | Type     | Description                             |
+| ---------- | -------- | -------- | --------------------------------------- |
+| `offset`   | Yes      | `string` | The next byte, as a decimal byte count. |
+| `revision` | Yes      | `string` |                                         |
+
+## WorkspaceDownloadState
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+How a download stands.
+
+Type: `"changed"` / `"interrupted"` / `"no-cookie"` / `"sending"` / `"sent"` / `"unconfirmed"` / `"unknown"` / `"waiting"` / `"withdrawn"`.
+
+## WorkspaceDownloadStatus
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+The state of one download.
+
+| Field    | Required | Type                                                         | Description                                                                       |
+| -------- | -------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `sha256` | No       | `string`                                                     | Lower-case hexadecimal digest of the file, when one connection carried all of it. |
+| `state`  | Yes      | [WorkspaceDownloadState](protocol.md#workspacedownloadstate) |                                                                                   |
+
+## WorkspaceDownloadWay
+
+Module: `nexa-protocol/workspace/WorkspaceFileDownloads.js`.
+
+How the bytes are to be delivered.
+
+Type: `"bytes"` / `"link"`.
+
 ## WorkspaceKind
 
 Module: `nexa-protocol/workspace/Types.js`.
@@ -25411,6 +25348,20 @@ Persisted assignment binding contains no transport credentials or controller fil
 | ------ | -------- | -------- | --------------------------------------------------------------- |
 | `id`   | Yes      | `string` | Opaque stable identity of the assigned host and workspace base. |
 | `root` | Yes      | `string` |                                                                 |
+
+## WorkspaceUploadPlace
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+The new name of an upload; an existing entry is never replaced.
+
+| Field         | Required | Type                                                     | Description                                                                 |
+| ------------- | -------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                             |
+| `extractZip`  | Yes      | `boolean`                                                | Unpacks a ZIP into a new directory of this name instead of storing the ZIP. |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                             |
+| `path`        | Yes      | `string`                                                 |                                                                             |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path.      |
 
 ## WorkspaceUsage
 

@@ -667,26 +667,16 @@ export var Method;
     Method["WorkflowsSchedulesRead"] = "workflows.schedules.read";
     /** Calls `workflows.validate`. */
     Method["WorkflowsValidate"] = "workflows.validate";
-    /** Calls `workspace.files.cancel`. */
-    Method["WorkspaceFilesCancel"] = "workspace.files.cancel";
-    /** Calls `workspace.files.chunk`. */
-    Method["WorkspaceFilesChunk"] = "workspace.files.chunk";
-    /** Calls `workspace.files.create`. */
-    Method["WorkspaceFilesCreate"] = "workspace.files.create";
-    /** Calls `workspace.files.finish`. */
-    Method["WorkspaceFilesFinish"] = "workspace.files.finish";
+    /** Calls `workspace.files.download`. */
+    Method["WorkspaceFilesDownload"] = "workspace.files.download";
     /** Calls `workspace.files.list`. */
     Method["WorkspaceFilesList"] = "workspace.files.list";
     /** Calls `workspace.files.mkdir`. */
     Method["WorkspaceFilesMkdir"] = "workspace.files.mkdir";
-    /** Calls `workspace.files.read`. */
-    Method["WorkspaceFilesRead"] = "workspace.files.read";
     /** Calls `workspace.files.remove`. */
     Method["WorkspaceFilesRemove"] = "workspace.files.remove";
     /** Calls `workspace.files.rename`. */
     Method["WorkspaceFilesRename"] = "workspace.files.rename";
-    /** Calls `workspace.files.start`. */
-    Method["WorkspaceFilesStart"] = "workspace.files.start";
     /** Calls `workspaces.create`. */
     Method["WorkspacesCreate"] = "workspaces.create";
     /** Calls `workspaces.describe`. */

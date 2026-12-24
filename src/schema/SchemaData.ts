@@ -3900,65 +3900,8 @@ export const schema: Schema = {
             ],
             type: 'string',
         },
-        BrowserFilesChunkParams: {
-            description:
-                'One acknowledged slice; retries must contain the same bytes at the same offset.',
-            properties: {
-                data: {
-                    type: 'string',
-                    maxLength: 1398104,
-                },
-                location: {
-                    $ref: '#/definitions/BrowserFilesLocation',
-                },
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,15})$',
-                    maxLength: 16,
-                },
-                uploadId: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-                workspaceId: {
-                    description:
-                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
-                    type: 'string',
-                },
-            },
-            required: ['data', 'offset', 'uploadId'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        BrowserFilesCreateParams: {
-            description:
-                'Create one new regular file. ZIP extraction and larger files use staged uploads.',
-            properties: {
-                assignment: {
-                    type: 'string',
-                },
-                data: {
-                    description: 'Standard base64 containing one to 131072 bytes.',
-                    type: 'string',
-                },
-                location: {
-                    $ref: '#/definitions/BrowserFilesLocation',
-                },
-                path: {
-                    type: 'string',
-                },
-                workspaceId: {
-                    description:
-                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
-                    type: 'string',
-                },
-            },
-            required: ['assignment', 'data', 'path'],
-            type: 'object',
-        },
         BrowserFilesDone: {
-            description:
-                'Publication succeeds only after the complete new file or directory is committed.',
+            description: 'A committed change of one entry.',
             properties: {
                 ok: {
                     type: 'boolean',
@@ -4042,78 +3985,6 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
-        BrowserFilesPosition: {
-            description: 'Exact acknowledged byte position.',
-            properties: {
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,15})$',
-                    maxLength: 16,
-                },
-            },
-            required: ['offset'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        BrowserFilesRead: {
-            description: 'One bounded binary slice encoded for the existing gateway codec.',
-            properties: {
-                assignment: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-                byteLength: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,15})$',
-                    maxLength: 16,
-                },
-                data: {
-                    type: 'string',
-                    maxLength: 1398104,
-                },
-                revision: {
-                    type: 'string',
-                    maxLength: 256,
-                },
-            },
-            required: ['assignment', 'byteLength', 'data', 'revision'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        BrowserFilesReadParams: {
-            description:
-                "Bounded reads retain the opened file's exact revision across download chunks.",
-            properties: {
-                assignment: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-                location: {
-                    $ref: '#/definitions/BrowserFilesLocation',
-                },
-                offset: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,15})$',
-                    maxLength: 16,
-                },
-                path: {
-                    type: 'string',
-                    maxLength: 4096,
-                },
-                revision: {
-                    type: 'string',
-                    maxLength: 256,
-                },
-                workspaceId: {
-                    description:
-                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
-                    type: 'string',
-                },
-            },
-            required: ['assignment', 'offset', 'path'],
-            type: 'object',
-            additionalProperties: false,
-        },
         BrowserFilesRenameParams: {
             description:
                 'Rename targets another sibling name and refuses replacement of existing data.',
@@ -4143,39 +4014,6 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
-        BrowserFilesStartParams: {
-            description:
-                'Uploads publish a new file or extract a ZIP into a new directory, without replacing existing data.',
-            properties: {
-                assignment: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-                byteLength: {
-                    type: 'string',
-                    pattern: '^(0|[1-9][0-9]{0,15})$',
-                    maxLength: 16,
-                },
-                extractZip: {
-                    type: 'boolean',
-                },
-                location: {
-                    $ref: '#/definitions/BrowserFilesLocation',
-                },
-                path: {
-                    type: 'string',
-                    maxLength: 4096,
-                },
-                workspaceId: {
-                    description:
-                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
-                    type: 'string',
-                },
-            },
-            required: ['assignment', 'byteLength', 'extractZip', 'path'],
-            type: 'object',
-            additionalProperties: false,
-        },
         BrowserFilesTarget: {
             description: 'All operations after discovery retain the original account assignment.',
             properties: {
@@ -4197,44 +4035,6 @@ export const schema: Schema = {
                 },
             },
             required: ['assignment', 'path'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        BrowserFilesUpload: {
-            description: 'Upload acknowledgement advertises its bounded chunk size.',
-            properties: {
-                chunkBytes: {
-                    type: 'number',
-                    minimum: 1,
-                    maximum: 1048576,
-                },
-                uploadId: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-            },
-            required: ['chunkBytes', 'uploadId'],
-            type: 'object',
-            additionalProperties: false,
-        },
-        BrowserFilesUploadParams: {
-            description:
-                'Opaque upload handles are scoped to the authenticated account and captured assignment.',
-            properties: {
-                location: {
-                    $ref: '#/definitions/BrowserFilesLocation',
-                },
-                uploadId: {
-                    type: 'string',
-                    pattern: '^[a-f0-9]{64}$',
-                },
-                workspaceId: {
-                    description:
-                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
-                    type: 'string',
-                },
-            },
-            required: ['uploadId'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11522,6 +11322,9 @@ export const schema: Schema = {
                     $ref: '#/definitions/DataUploadReady',
                 },
                 {
+                    $ref: '#/definitions/DataUploadStored',
+                },
+                {
                     $ref: '#/definitions/DataUploadChooseTarget',
                 },
             ],
@@ -11532,6 +11335,11 @@ export const schema: Schema = {
             description:
                 'Withdraws an upload of this account by its request, also before any answer named it.',
             properties: {
+                file: {
+                    $ref: '#/definitions/WorkspaceUploadPlace',
+                    description:
+                        'Where an upload into Files was going; absent for an upload into a conversation.',
+                },
                 requestId: {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
@@ -11591,17 +11399,6 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
-        DataUploadDestination: {
-            anyOf: [
-                {
-                    $ref: '#/definitions/DataUploadIntoConversation',
-                },
-                {
-                    $ref: '#/definitions/DataUploadIntoNew',
-                },
-            ],
-            description: 'Where an upload belongs.',
-        },
         DataUploadHead: {
             description:
                 'What one upload request says before its bytes; see `DataUploadFrame` for the body around it.',
@@ -11633,7 +11430,17 @@ export const schema: Schema = {
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
                 },
                 target: {
-                    $ref: '#/definitions/DataUploadDestination',
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/DataUploadIntoConversation',
+                        },
+                        {
+                            $ref: '#/definitions/DataUploadIntoNew',
+                        },
+                        {
+                            $ref: '#/definitions/DataUploadIntoFiles',
+                        },
+                    ],
                 },
             },
             required: ['byteLength', 'filename', 'offset', 'pass', 'requestId', 'target'],
@@ -11655,6 +11462,17 @@ export const schema: Schema = {
                 },
             },
             required: ['context'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadIntoFiles: {
+            description: 'Uploads a new file into the folders of the account, a project or the VM.',
+            properties: {
+                file: {
+                    $ref: '#/definitions/WorkspaceUploadPlace',
+                },
+            },
+            required: ['file'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11788,6 +11606,18 @@ export const schema: Schema = {
                 },
             },
             required: ['receipt', 'target'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        DataUploadStored: {
+            description: 'The whole file, or the folder its ZIP held, has its name in Files.',
+            properties: {
+                state: {
+                    const: 'stored',
+                    type: 'string',
+                },
+            },
+            required: ['state'],
             type: 'object',
             additionalProperties: false,
         },
@@ -20043,13 +19873,6 @@ export const schema: Schema = {
                     description: 'Durable core workflow test runs and bounded output inspection.',
                     type: 'number',
                 },
-                workspaceFilesChunksInFlight: {
-                    description:
-                        'Concurrent workspace upload chunks per upload, each acknowledged with its own end offset.',
-                    type: 'number',
-                    minimum: 1,
-                    maximum: 8,
-                },
             },
             required: ['events', 'methodScopes', 'methods'],
             type: 'object',
@@ -24458,54 +24281,14 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'workspace.files.cancel': {
-                    description: 'Confined managed workspace browser operation.',
+                'workspace.files.download': {
+                    description: 'How a download of this account stands.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/BrowserFilesUploadParams',
+                            $ref: '#/definitions/WorkspaceDownloadRef',
                         },
                         result: {
-                            $ref: '#/definitions/BrowserFilesDone',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'workspace.files.chunk': {
-                    description: 'Confined managed workspace browser operation.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/BrowserFilesChunkParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/BrowserFilesPosition',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'workspace.files.create': {
-                    description:
-                        'Publish a small file atomically without replacing an existing entry.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/BrowserFilesCreateParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/BrowserFilesDone',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'workspace.files.finish': {
-                    description: 'Confined managed workspace browser operation.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/BrowserFilesUploadParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/BrowserFilesDone',
+                            $ref: '#/definitions/WorkspaceDownloadStatus',
                         },
                     },
                     required: ['params', 'result'],
@@ -24537,19 +24320,6 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
-                'workspace.files.read': {
-                    description: 'Confined managed workspace browser operation.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/BrowserFilesReadParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/BrowserFilesRead',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
                 'workspace.files.remove': {
                     description: 'Confined removal of a user file or directory.',
                     properties: {
@@ -24571,19 +24341,6 @@ export const schema: Schema = {
                         },
                         result: {
                             $ref: '#/definitions/BrowserFilesDone',
-                        },
-                    },
-                    required: ['params', 'result'],
-                    type: 'object',
-                },
-                'workspace.files.start': {
-                    description: 'Confined managed workspace browser operation.',
-                    properties: {
-                        params: {
-                            $ref: '#/definitions/BrowserFilesStartParams',
-                        },
-                        result: {
-                            $ref: '#/definitions/BrowserFilesUpload',
                         },
                     },
                     required: ['params', 'result'],
@@ -24997,16 +24754,11 @@ export const schema: Schema = {
                 'workflows.schedules.preview',
                 'workflows.schedules.read',
                 'workflows.validate',
-                'workspace.files.cancel',
-                'workspace.files.chunk',
-                'workspace.files.create',
-                'workspace.files.finish',
+                'workspace.files.download',
                 'workspace.files.list',
                 'workspace.files.mkdir',
-                'workspace.files.read',
                 'workspace.files.remove',
                 'workspace.files.rename',
-                'workspace.files.start',
                 'workspaces.create',
                 'workspaces.describe',
                 'workspaces.destroy',
@@ -46092,6 +45844,119 @@ export const schema: Schema = {
             required: ['id'],
             type: 'object',
         },
+        WorkspaceDownloadLink: {
+            description: "An address for the browser's own download of one generation of one file.",
+            properties: {
+                byteLength: {
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,15})$',
+                },
+                id: {
+                    description: 'The last segment of the address, which also names the download.',
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{65}$',
+                },
+                revision: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+            },
+            required: ['byteLength', 'id', 'revision'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WorkspaceDownloadRef: {
+            description: 'Names a download of this account.',
+            properties: {
+                id: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{65}$',
+                },
+            },
+            required: ['id'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WorkspaceDownloadRequest: {
+            description:
+                'The body of `POST /v1/workspace-files`, as UTF-8 JSON with no header of its own.',
+            properties: {
+                file: {
+                    $ref: '#/definitions/BrowserFilesTarget',
+                },
+                pass: {
+                    type: 'string',
+                    pattern: '^[A-Za-z0-9_-]{32,1024}$',
+                },
+                resume: {
+                    $ref: '#/definitions/WorkspaceDownloadResume',
+                    description: 'Only with {@link WorkspaceDownloadWay.Bytes}.',
+                },
+                way: {
+                    $ref: '#/definitions/WorkspaceDownloadWay',
+                },
+            },
+            required: ['file', 'pass', 'way'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WorkspaceDownloadResume: {
+            description:
+                'Where an interrupted download goes on, and the only generation of the file it may go on with.',
+            properties: {
+                offset: {
+                    description: 'The next byte, as a decimal byte count.',
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,15})$',
+                },
+                revision: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 256,
+                },
+            },
+            required: ['offset', 'revision'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WorkspaceDownloadState: {
+            description: 'How a download stands.',
+            enum: [
+                'changed',
+                'interrupted',
+                'no-cookie',
+                'sending',
+                'sent',
+                'unconfirmed',
+                'unknown',
+                'waiting',
+                'withdrawn',
+            ],
+            type: 'string',
+        },
+        WorkspaceDownloadStatus: {
+            description: 'The state of one download.',
+            properties: {
+                sha256: {
+                    description:
+                        'Lower-case hexadecimal digest of the file, when one connection carried all of it.',
+                    type: 'string',
+                    pattern: '^[a-f0-9]{64}$',
+                },
+                state: {
+                    $ref: '#/definitions/WorkspaceDownloadState',
+                },
+            },
+            required: ['state'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        WorkspaceDownloadWay: {
+            description: 'How the bytes are to be delivered.',
+            enum: ['bytes', 'link'],
+            type: 'string',
+        },
         WorkspaceKind: {
             description:
                 'How a workspace came to exist, which decides how it is cleaned up.\nOne workspace kind.',
@@ -46343,6 +46208,35 @@ export const schema: Schema = {
             required: ['id', 'root'],
             type: 'object',
         },
+        WorkspaceUploadPlace: {
+            description: 'The new name of an upload; an existing entry is never replaced.',
+            properties: {
+                assignment: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{64}$',
+                },
+                extractZip: {
+                    description:
+                        'Unpacks a ZIP into a new directory of this name instead of storing the ZIP.',
+                    type: 'boolean',
+                },
+                location: {
+                    $ref: '#/definitions/BrowserFilesLocation',
+                },
+                path: {
+                    type: 'string',
+                    maxLength: 4096,
+                },
+                workspaceId: {
+                    description:
+                        'An owned Chat/project workspace ID, never an absolute filesystem path.',
+                    type: 'string',
+                },
+            },
+            required: ['assignment', 'extractZip', 'path'],
+            type: 'object',
+            additionalProperties: false,
+        },
         WorkspaceUsage: {
             description:
                 'What a workspace currently holds, and when that was last measured against the disk.',
@@ -46478,6 +46372,12 @@ export const schema: Schema = {
         voice: {
             $ref: '#/definitions/VoiceCallEvent',
         },
+        workspaceDownloadLink: {
+            $ref: '#/definitions/WorkspaceDownloadLink',
+        },
+        workspaceDownloadRequest: {
+            $ref: '#/definitions/WorkspaceDownloadRequest',
+        },
         workspacePreferenceGet: {
             $ref: '#/definitions/WorkspacePreferenceGetParams',
         },
@@ -46526,6 +46426,8 @@ export const schema: Schema = {
         'turnEnd',
         'turnEvent',
         'voice',
+        'workspaceDownloadLink',
+        'workspaceDownloadRequest',
         'workspacePreferenceGet',
         'workspacePreferenceSet',
         'workspacePreferenceView',

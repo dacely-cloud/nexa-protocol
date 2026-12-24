@@ -774,21 +774,6 @@
                 "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
             }
         },
-        "BrowserFilesChunkParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/data": {
-                "maxLength": 1398104
-            },
-            "properties/offset": {
-                "pattern": "^(0|[1-9][0-9]{0,15})$",
-                "maxLength": 16
-            },
-            "properties/uploadId": {
-                "pattern": "^[a-f0-9]{64}$"
-            }
-        },
         "BrowserFilesDone": {
             "": {
                 "additionalProperties": false
@@ -825,51 +810,6 @@
                 "maxItems": 128
             }
         },
-        "BrowserFilesPosition": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/offset": {
-                "pattern": "^(0|[1-9][0-9]{0,15})$",
-                "maxLength": 16
-            }
-        },
-        "BrowserFilesRead": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/assignment": {
-                "pattern": "^[a-f0-9]{64}$"
-            },
-            "properties/byteLength": {
-                "pattern": "^(0|[1-9][0-9]{0,15})$",
-                "maxLength": 16
-            },
-            "properties/data": {
-                "maxLength": 1398104
-            },
-            "properties/revision": {
-                "maxLength": 256
-            }
-        },
-        "BrowserFilesReadParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/assignment": {
-                "pattern": "^[a-f0-9]{64}$"
-            },
-            "properties/offset": {
-                "pattern": "^(0|[1-9][0-9]{0,15})$",
-                "maxLength": 16
-            },
-            "properties/path": {
-                "maxLength": 4096
-            },
-            "properties/revision": {
-                "maxLength": 256
-            }
-        },
         "BrowserFilesRenameParams": {
             "": {
                 "additionalProperties": false
@@ -884,19 +824,76 @@
                 "maxLength": 4096
             }
         },
-        "BrowserFilesStartParams": {
+        "WorkspaceUploadPlace": {
             "": {
                 "additionalProperties": false
             },
             "properties/assignment": {
                 "pattern": "^[a-f0-9]{64}$"
             },
-            "properties/byteLength": {
-                "pattern": "^(0|[1-9][0-9]{0,15})$",
-                "maxLength": 16
-            },
             "properties/path": {
                 "maxLength": 4096
+            }
+        },
+        "DataUploadIntoFiles": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "DataUploadStored": {
+            "": {
+                "additionalProperties": false
+            }
+        },
+        "WorkspaceDownloadRequest": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/pass": {
+                "pattern": "^[A-Za-z0-9_-]{32,1024}$"
+            }
+        },
+        "WorkspaceDownloadResume": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/offset": {
+                "pattern": "^(0|[1-9][0-9]{0,15})$"
+            },
+            "properties/revision": {
+                "minLength": 1,
+                "maxLength": 256
+            }
+        },
+        "WorkspaceDownloadLink": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/id": {
+                "pattern": "^[A-Za-z0-9_-]{65}$"
+            },
+            "properties/byteLength": {
+                "pattern": "^(0|[1-9][0-9]{0,15})$"
+            },
+            "properties/revision": {
+                "minLength": 1,
+                "maxLength": 256
+            }
+        },
+        "WorkspaceDownloadRef": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/id": {
+                "pattern": "^[A-Za-z0-9_-]{65}$"
+            }
+        },
+        "WorkspaceDownloadStatus": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/sha256": {
+                "pattern": "^[a-f0-9]{64}$"
             }
         },
         "BrowserFilesTarget": {
@@ -908,26 +905,6 @@
             },
             "properties/path": {
                 "maxLength": 4096
-            }
-        },
-        "BrowserFilesUpload": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/chunkBytes": {
-                "minimum": 1,
-                "maximum": 1048576
-            },
-            "properties/uploadId": {
-                "pattern": "^[a-f0-9]{64}$"
-            }
-        },
-        "BrowserFilesUploadParams": {
-            "": {
-                "additionalProperties": false
-            },
-            "properties/uploadId": {
-                "pattern": "^[a-f0-9]{64}$"
             }
         },
         "ConnectorExecutionCurrentJob": {
@@ -1472,12 +1449,6 @@
             },
             "properties/polygon": {
                 "additionalProperties": false
-            }
-        },
-        "GatewayFeatures": {
-            "properties/workspaceFilesChunksInFlight": {
-                "minimum": 1,
-                "maximum": 8
             }
         },
         "GatewayMethods": {

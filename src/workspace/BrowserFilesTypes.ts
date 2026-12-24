@@ -34,36 +34,10 @@ export interface BrowserFilesRenameParams extends BrowserFilesTarget {
     readonly destination: string;
 }
 
-/** Bounded reads retain the opened file's exact revision across download chunks. */
-export interface BrowserFilesReadParams extends BrowserFilesTarget {
-    readonly offset: string;
-    readonly revision?: string;
-}
-
-/** Bounded so the encoded payload and path fit one isolated filesystem request. */
-export const browserFilesCreateBytes = 131072;
-
-/** Create one new regular file. ZIP extraction and larger files use staged uploads. */
-export interface BrowserFilesCreateParams extends BrowserFilesTarget {
-    /** Standard base64 containing one to 131072 bytes. */
-    readonly data: string;
-}
-
-/** Uploads publish a new file or extract a ZIP into a new directory, without replacing existing data. */
-export interface BrowserFilesStartParams extends BrowserFilesTarget {
-    readonly byteLength: string;
+/** The new name of an upload; an existing entry is never replaced. */
+export interface WorkspaceUploadPlace extends BrowserFilesTarget {
+    /** Unpacks a ZIP into a new directory of this name instead of storing the ZIP. */
     readonly extractZip: boolean;
-}
-
-/** Opaque upload handles are scoped to the authenticated account and captured assignment. */
-export interface BrowserFilesUploadParams extends BrowserFilesContext {
-    readonly uploadId: string;
-}
-
-/** One acknowledged slice; retries must contain the same bytes at the same offset. */
-export interface BrowserFilesChunkParams extends BrowserFilesUploadParams {
-    readonly offset: string;
-    readonly data: string;
 }
 
 /** Metadata never follows symlinks, devices or mounts. */
@@ -81,26 +55,7 @@ export interface BrowserFilesPage {
     readonly nextCursor: string | null;
 }
 
-/** One bounded binary slice encoded for the existing gateway codec. */
-export interface BrowserFilesRead {
-    readonly assignment: string;
-    readonly revision: string;
-    readonly byteLength: string;
-    readonly data: string;
-}
-
-/** Upload acknowledgement advertises its bounded chunk size. */
-export interface BrowserFilesUpload {
-    readonly uploadId: string;
-    readonly chunkBytes: number;
-}
-
-/** Exact acknowledged byte position. */
-export interface BrowserFilesPosition {
-    readonly offset: string;
-}
-
-/** Publication succeeds only after the complete new file or directory is committed. */
+/** A committed change of one entry. */
 export interface BrowserFilesDone {
     readonly ok: boolean;
 }

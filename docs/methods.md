@@ -1,6 +1,6 @@
 # RPC reference
 
-All 347 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 346 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 342 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 341 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -333,16 +333,11 @@ All 347 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [workflows.schedules.preview](#workflowsschedulespreview)
 - [workflows.schedules.read](#workflowsschedulesread)
 - [workflows.validate](#workflowsvalidate)
-- [workspace.files.cancel](#workspacefilescancel)
-- [workspace.files.chunk](#workspacefileschunk)
-- [workspace.files.create](#workspacefilescreate)
-- [workspace.files.finish](#workspacefilesfinish)
+- [workspace.files.download](#workspacefilesdownload)
 - [workspace.files.list](#workspacefileslist)
 - [workspace.files.mkdir](#workspacefilesmkdir)
-- [workspace.files.read](#workspacefilesread)
 - [workspace.files.remove](#workspacefilesremove)
 - [workspace.files.rename](#workspacefilesrename)
-- [workspace.files.start](#workspacefilesstart)
 - [workspaces.create](#workspacescreate)
 - [workspaces.describe](#workspacesdescribe)
 - [workspaces.destroy](#workspacesdestroy)
@@ -2301,9 +2296,10 @@ const result: ResultOf<typeof Method.DataUploadCancel> = await client.call(
 
 Parameters: [DataUploadCancelParams](protocol.md#datauploadcancelparams).
 
-| Field       | Required | Type     | Description |
-| ----------- | -------- | -------- | ----------- |
-| `requestId` | Yes      | `string` |             |
+| Field       | Required | Type                                                     | Description                                                                     |
+| ----------- | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `file`      | No       | [WorkspaceUploadPlace](protocol.md#workspaceuploadplace) | Where an upload into Files was going; absent for an upload into a conversation. |
+| `requestId` | Yes      | `string`                                                 |                                                                                 |
 
 Result: [OkResult](protocol.md#okresult).
 
@@ -8988,113 +8984,28 @@ Parameters: [WorkflowValidateRequest](protocol.md#workflowvalidaterequest).
 
 Result: [GraphValidation](protocol.md#graphvalidation).
 
-## workspace.files.cancel
+## workspace.files.download
 
 ```ts
 import { Method } from 'nexa-protocol/gateway/Method.js';
 import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
 
-const params: ParamsOf<typeof Method.WorkspaceFilesCancel> = {
-    uploadId: 'YOUR_UPLOADID',
+const params: ParamsOf<typeof Method.WorkspaceFilesDownload> = {
+    id: 'YOUR_ID',
 };
-const result: ResultOf<typeof Method.WorkspaceFilesCancel> = await client.call(
-    Method.WorkspaceFilesCancel,
+const result: ResultOf<typeof Method.WorkspaceFilesDownload> = await client.call(
+    Method.WorkspaceFilesDownload,
     params,
 );
 ```
 
-Parameters: [BrowserFilesUploadParams](protocol.md#browserfilesuploadparams).
+Parameters: [WorkspaceDownloadRef](protocol.md#workspacedownloadref).
 
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `uploadId`    | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+| Field | Required | Type     | Description |
+| ----- | -------- | -------- | ----------- |
+| `id`  | Yes      | `string` |             |
 
-Result: [BrowserFilesDone](protocol.md#browserfilesdone).
-
-## workspace.files.chunk
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.WorkspaceFilesChunk> = {
-    data: 'YOUR_DATA',
-    offset: 'YOUR_OFFSET',
-    uploadId: 'YOUR_UPLOADID',
-};
-const result: ResultOf<typeof Method.WorkspaceFilesChunk> = await client.call(
-    Method.WorkspaceFilesChunk,
-    params,
-);
-```
-
-Parameters: [BrowserFilesChunkParams](protocol.md#browserfileschunkparams).
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `data`        | Yes      | `string`                                                 |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `offset`      | Yes      | `string`                                                 |                                                                        |
-| `uploadId`    | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-Result: [BrowserFilesPosition](protocol.md#browserfilesposition).
-
-## workspace.files.create
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.WorkspaceFilesCreate> = {
-    assignment: 'YOUR_ASSIGNMENT',
-    data: 'YOUR_DATA',
-    path: 'YOUR_PATH',
-};
-const result: ResultOf<typeof Method.WorkspaceFilesCreate> = await client.call(
-    Method.WorkspaceFilesCreate,
-    params,
-);
-```
-
-Parameters: [BrowserFilesCreateParams](protocol.md#browserfilescreateparams).
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `data`        | Yes      | `string`                                                 | Standard base64 containing one to 131072 bytes.                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-Result: [BrowserFilesDone](protocol.md#browserfilesdone).
-
-## workspace.files.finish
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.WorkspaceFilesFinish> = {
-    uploadId: 'YOUR_UPLOADID',
-};
-const result: ResultOf<typeof Method.WorkspaceFilesFinish> = await client.call(
-    Method.WorkspaceFilesFinish,
-    params,
-);
-```
-
-Parameters: [BrowserFilesUploadParams](protocol.md#browserfilesuploadparams).
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `uploadId`    | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-Result: [BrowserFilesDone](protocol.md#browserfilesdone).
+Result: [WorkspaceDownloadStatus](protocol.md#workspacedownloadstatus).
 
 ## workspace.files.list
 
@@ -9148,36 +9059,6 @@ Parameters: [BrowserFilesTarget](protocol.md#browserfilestarget).
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 Result: [BrowserFilesDone](protocol.md#browserfilesdone).
-
-## workspace.files.read
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.WorkspaceFilesRead> = {
-    assignment: 'YOUR_ASSIGNMENT',
-    offset: 'YOUR_OFFSET',
-    path: 'YOUR_PATH',
-};
-const result: ResultOf<typeof Method.WorkspaceFilesRead> = await client.call(
-    Method.WorkspaceFilesRead,
-    params,
-);
-```
-
-Parameters: [BrowserFilesReadParams](protocol.md#browserfilesreadparams).
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `offset`      | Yes      | `string`                                                 |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `revision`    | No       | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-Result: [BrowserFilesRead](protocol.md#browserfilesread).
 
 ## workspace.files.remove
 
@@ -9234,37 +9115,6 @@ Parameters: [BrowserFilesRenameParams](protocol.md#browserfilesrenameparams).
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 Result: [BrowserFilesDone](protocol.md#browserfilesdone).
-
-## workspace.files.start
-
-```ts
-import { Method } from 'nexa-protocol/gateway/Method.js';
-import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
-
-const params: ParamsOf<typeof Method.WorkspaceFilesStart> = {
-    assignment: 'YOUR_ASSIGNMENT',
-    byteLength: 'YOUR_BYTELENGTH',
-    extractZip: false,
-    path: 'YOUR_PATH',
-};
-const result: ResultOf<typeof Method.WorkspaceFilesStart> = await client.call(
-    Method.WorkspaceFilesStart,
-    params,
-);
-```
-
-Parameters: [BrowserFilesStartParams](protocol.md#browserfilesstartparams).
-
-| Field         | Required | Type                                                     | Description                                                            |
-| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                        |
-| `byteLength`  | Yes      | `string`                                                 |                                                                        |
-| `extractZip`  | Yes      | `boolean`                                                |                                                                        |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
-| `path`        | Yes      | `string`                                                 |                                                                        |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
-
-Result: [BrowserFilesUpload](protocol.md#browserfilesupload).
 
 ## workspaces.create
 

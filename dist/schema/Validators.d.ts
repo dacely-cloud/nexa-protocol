@@ -25,6 +25,7 @@ import type { ReverseNetworkDirectoryPage } from '../reverse/NetworkDirectoryTyp
 import type { ReverseRunSnapshot } from '../reverse/ProgressTypes.js';
 import type { ConversationShareDescriptor } from '../session/ConversationShareTypes.js';
 import type { VoiceCallEvent } from '../voice/VoiceCallTypes.js';
+import type { WorkspaceDownloadLink, WorkspaceDownloadRequest } from '../workspace/WorkspaceFileDownloads.js';
 /** Validates untrusted JSON at a protocol boundary. */
 export type Validator = (value: unknown) => boolean;
 /** Validates a approvalRequested payload and narrows it to its declared type. */
@@ -101,6 +102,10 @@ export declare function turnEnd(value: unknown): value is TurnEndData;
 export declare function turnEvent(value: unknown): value is TurnEventData;
 /** Validates a voice payload and narrows it to its declared type. */
 export declare function voice(value: unknown): value is VoiceCallEvent;
+/** Validates a workspaceDownloadLink payload and narrows it to its declared type. */
+export declare function workspaceDownloadLink(value: unknown): value is WorkspaceDownloadLink;
+/** Validates a workspaceDownloadRequest payload and narrows it to its declared type. */
+export declare function workspaceDownloadRequest(value: unknown): value is WorkspaceDownloadRequest;
 /** Validates a workspacePreferenceGet payload and narrows it to its declared type. */
 export declare function workspacePreferenceGet(value: unknown): value is WorkspacePreferenceGetParams;
 /** Validates a workspacePreferenceSet payload and narrows it to its declared type. */
@@ -1431,22 +1436,10 @@ export declare function workflowsSchedulesReadResult(value: unknown): boolean;
 export declare function workflowsValidateParams(value: unknown): boolean;
 /** Validates the result of `workflows.validate`. */
 export declare function workflowsValidateResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.cancel`. */
-export declare function workspaceFilesCancelParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.cancel`. */
-export declare function workspaceFilesCancelResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.chunk`. */
-export declare function workspaceFilesChunkParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.chunk`. */
-export declare function workspaceFilesChunkResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.create`. */
-export declare function workspaceFilesCreateParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.create`. */
-export declare function workspaceFilesCreateResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.finish`. */
-export declare function workspaceFilesFinishParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.finish`. */
-export declare function workspaceFilesFinishResult(value: unknown): boolean;
+/** Validates the params of `workspace.files.download`. */
+export declare function workspaceFilesDownloadParams(value: unknown): boolean;
+/** Validates the result of `workspace.files.download`. */
+export declare function workspaceFilesDownloadResult(value: unknown): boolean;
 /** Validates the params of `workspace.files.list`. */
 export declare function workspaceFilesListParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.list`. */
@@ -1455,10 +1448,6 @@ export declare function workspaceFilesListResult(value: unknown): boolean;
 export declare function workspaceFilesMkdirParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.mkdir`. */
 export declare function workspaceFilesMkdirResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.read`. */
-export declare function workspaceFilesReadParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.read`. */
-export declare function workspaceFilesReadResult(value: unknown): boolean;
 /** Validates the params of `workspace.files.remove`. */
 export declare function workspaceFilesRemoveParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.remove`. */
@@ -1467,10 +1456,6 @@ export declare function workspaceFilesRemoveResult(value: unknown): boolean;
 export declare function workspaceFilesRenameParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.rename`. */
 export declare function workspaceFilesRenameResult(value: unknown): boolean;
-/** Validates the params of `workspace.files.start`. */
-export declare function workspaceFilesStartParams(value: unknown): boolean;
-/** Validates the result of `workspace.files.start`. */
-export declare function workspaceFilesStartResult(value: unknown): boolean;
 /** Validates the params of `workspaces.create`. */
 export declare function workspacesCreateParams(value: unknown): boolean;
 /** Validates the result of `workspaces.create`. */

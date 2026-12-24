@@ -155,6 +155,14 @@ export function turnEvent(value) {
 export function voice(value) {
     return validator.validate('#/definitions/VoiceCallEvent', value);
 }
+/** Validates a workspaceDownloadLink payload and narrows it to its declared type. */
+export function workspaceDownloadLink(value) {
+    return validator.validate('#/definitions/WorkspaceDownloadLink', value);
+}
+/** Validates a workspaceDownloadRequest payload and narrows it to its declared type. */
+export function workspaceDownloadRequest(value) {
+    return validator.validate('#/definitions/WorkspaceDownloadRequest', value);
+}
 /** Validates a workspacePreferenceGet payload and narrows it to its declared type. */
 export function workspacePreferenceGet(value) {
     return validator.validate('#/definitions/WorkspacePreferenceGetParams', value);
@@ -2821,37 +2829,13 @@ export function workflowsValidateParams(value) {
 export function workflowsValidateResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workflows.validate/properties/result', value);
 }
-/** Validates the params of `workspace.files.cancel`. */
-export function workspaceFilesCancelParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.cancel/properties/params', value);
+/** Validates the params of `workspace.files.download`. */
+export function workspaceFilesDownloadParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.download/properties/params', value);
 }
-/** Validates the result of `workspace.files.cancel`. */
-export function workspaceFilesCancelResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.cancel/properties/result', value);
-}
-/** Validates the params of `workspace.files.chunk`. */
-export function workspaceFilesChunkParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.chunk/properties/params', value);
-}
-/** Validates the result of `workspace.files.chunk`. */
-export function workspaceFilesChunkResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.chunk/properties/result', value);
-}
-/** Validates the params of `workspace.files.create`. */
-export function workspaceFilesCreateParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.create/properties/params', value);
-}
-/** Validates the result of `workspace.files.create`. */
-export function workspaceFilesCreateResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.create/properties/result', value);
-}
-/** Validates the params of `workspace.files.finish`. */
-export function workspaceFilesFinishParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.finish/properties/params', value);
-}
-/** Validates the result of `workspace.files.finish`. */
-export function workspaceFilesFinishResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.finish/properties/result', value);
+/** Validates the result of `workspace.files.download`. */
+export function workspaceFilesDownloadResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.download/properties/result', value);
 }
 /** Validates the params of `workspace.files.list`. */
 export function workspaceFilesListParams(value) {
@@ -2869,14 +2853,6 @@ export function workspaceFilesMkdirParams(value) {
 export function workspaceFilesMkdirResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.mkdir/properties/result', value);
 }
-/** Validates the params of `workspace.files.read`. */
-export function workspaceFilesReadParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.read/properties/params', value);
-}
-/** Validates the result of `workspace.files.read`. */
-export function workspaceFilesReadResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.read/properties/result', value);
-}
 /** Validates the params of `workspace.files.remove`. */
 export function workspaceFilesRemoveParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.remove/properties/params', value);
@@ -2892,14 +2868,6 @@ export function workspaceFilesRenameParams(value) {
 /** Validates the result of `workspace.files.rename`. */
 export function workspaceFilesRenameResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.rename/properties/result', value);
-}
-/** Validates the params of `workspace.files.start`. */
-export function workspaceFilesStartParams(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.start/properties/params', value);
-}
-/** Validates the result of `workspace.files.start`. */
-export function workspaceFilesStartResult(value) {
-    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.start/properties/result', value);
 }
 /** Validates the params of `workspaces.create`. */
 export function workspacesCreateParams(value) {
