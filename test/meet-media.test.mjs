@@ -15,7 +15,7 @@ const frame = (bytes, sequence = 7) => ({
     droppable: false,
     data: Uint8Array.from({ length: bytes }, (_none, index) => index % 251),
 });
-const says = (value) => MeetMediaMessages.request(JSON.stringify(value));
+const says = (value, lane) => MeetMediaMessages.request(JSON.stringify(value), lane);
 
 test('a frame comes back whole after its parts', () => {
     for (const bytes of [1, MEET_MEDIA.partBytes, MEET_MEDIA.partBytes + 1, 1_000_000]) {
@@ -77,6 +77,22 @@ test('control messages have known fields only', () => {
     assert.equal(says({ kind: 'constructor' }), undefined);
     assert.equal(says({ kind: '__proto__' }), undefined);
     assert.equal(says([]), undefined);
-    assert.equal(MeetMediaMessages.request('{'), undefined);
+    assert.equal(MeetMediaMessages.request('{', undefined), undefined);
     assert.equal(MeetMediaMessages.request(' '.repeat(65_537)), undefined);
+});
+
+test('sound has one plain layer', () => {
+    const opus = { codec: 'opus', bitrate: 32_000, channels: 2 };
+    const layer = { layer: 0, ...opus };
+    const publish = { kind: 'publish', ref: 1, source: 'microphone', layers: [layer] };
+    const configure = { kind: 'configure', track: 3, ...opus };
+    assert.deepEqual(says(publish, 'sound'), publish);
+    assert.deepEqual(says(configure, 'sound'), configure);
+    for (const more of [{ description: 'AAAA' }, { width: 320 }, { codec: 'x'.repeat(64) }]) {
+        assert.equal(says({ ...publish, layers: [{ ...layer, ...more }] }, 'sound'), undefined);
+        assert.equal(says({ ...configure, ...more }, 'sound'), undefined);
+    }
+    const second = { ...layer, layer: 1 };
+    assert.equal(says({ ...publish, layers: [layer, second] }, 'sound'), undefined);
+    assert.equal(says({ ...publish, layers: [second] }, 'sound'), undefined);
 });

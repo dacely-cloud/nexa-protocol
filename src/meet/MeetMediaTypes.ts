@@ -11,11 +11,14 @@ export type MeetMediaLane = 'sound' | 'picture';
 /** What a track is. `screenSound` is the sound of a shared screen. */
 export type MeetTrackSource = 'microphone' | 'screenSound' | 'camera' | 'screen';
 
-/** How one layer is encoded. A layer is one size of the same picture; sound has only layer 0. */
+/**
+ * How one layer is encoded. A layer is one size of the same picture. Sound has only layer 0, with
+ * nothing but `codec`, `bitrate` and `channels`.
+ */
 export interface MeetMediaFormat {
     /** `opus`, or the codec string of WebCodecs. H.264 and H.265 come as Annex B. */
     readonly codec: string;
-    /** The decoder description in base64, for codecs that need one. */
+    /** The decoder description in base64, for codecs that need one. At most 512 characters. */
     readonly description?: string;
     /** Bits per second that the sender aims at. */
     readonly bitrate: number;
