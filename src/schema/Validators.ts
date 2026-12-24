@@ -3785,6 +3785,22 @@ export function robloxTelemetryProjectsResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `sessions.board`. */
+export function sessionsBoardParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.board/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.board`. */
+export function sessionsBoardResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.board/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `sessions.delete`. */
 export function sessionsDeleteParams(value: unknown): boolean {
     return validator.validate(

@@ -22193,6 +22193,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.board': {
+                    description: 'Reads a delivered KiCad board as a 3D model with its parts, made on the first request.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionBoardParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/SessionBoardResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.delete': {
                     properties: {
                         params: {
@@ -23957,6 +23970,7 @@ export const schema = {
                 'roblox.telemetry.funnel',
                 'roblox.telemetry.performance',
                 'roblox.telemetry.projects',
+                'sessions.board',
                 'sessions.delete',
                 'sessions.download',
                 'sessions.files',
@@ -33834,6 +33848,60 @@ export const schema = {
                 'usage',
             ],
             type: 'object',
+        },
+        SessionBoardParams: {
+            description: 'Which delivered board `sessions.board` reads: a `.kicad_pcb` file, or one inside a ZIP.',
+            properties: {
+                attachmentId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+                entry: {
+                    description: "Exact name of the board inside the ZIP; without it the ZIP's topmost board.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 1024,
+                },
+                id: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 512,
+                },
+            },
+            required: ['attachmentId', 'id'],
+            type: 'object',
+        },
+        SessionBoardResult: {
+            description: 'Answer to `sessions.board`.',
+            properties: {
+                missing: {
+                    description: 'References of the fitted parts for which no 3D model was found.',
+                    items: {
+                        type: 'string',
+                        maxLength: 64,
+                    },
+                    type: 'array',
+                    maxItems: 512,
+                },
+                model: {
+                    description: "The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name.",
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 13981016,
+                },
+                state: {
+                    $ref: '#/definitions/SessionBoardState',
+                    description: '`ready` with its model, `pending` while the model is being made and the caller should ask\nagain, or `none` when this file has no board that can be shown in 3D.',
+                },
+            },
+            required: ['state'],
+            type: 'object',
+        },
+        SessionBoardState: {
+            description: "Whether a board's 3D model can be shown.",
+            enum: ['none', 'pending', 'ready'],
+            type: 'string',
         },
         SessionFileListParams: {
             description: 'Indexed metadata paging inside one owned conversation.',

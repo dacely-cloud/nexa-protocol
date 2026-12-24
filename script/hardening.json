@@ -191,6 +191,16 @@
             "properties/messages": { "maxItems": 500 },
             "properties/older": { "minLength": 1, "maxLength": 1200 }
         },
+        "SessionBoardParams": {
+            "properties/id": { "minLength": 1, "maxLength": 512 },
+            "properties/attachmentId": { "minLength": 1, "maxLength": 512 },
+            "properties/entry": { "minLength": 1, "maxLength": 1024 }
+        },
+        "SessionBoardResult": {
+            "properties/model": { "minLength": 1, "maxLength": 13981016 },
+            "properties/missing": { "maxItems": 512 },
+            "properties/missing/items": { "maxLength": 64 }
+        },
         "SessionSite": {
             "": { "additionalProperties": false },
             "properties/port": { "type": "integer", "minimum": 1, "maximum": 65535 },

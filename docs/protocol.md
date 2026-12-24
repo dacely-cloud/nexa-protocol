@@ -11295,6 +11295,7 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.projects`           | Yes      | Object (fields below) |                                                                                                        |
+| `sessions.board`                      | Yes      | Object (fields below) | Reads a delivered KiCad board as a 3D model with its parts, made on the first request.                 |
 | `sessions.delete`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.download`                   | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.files`                      | Yes      | Object (fields below) |                                                                                                        |
@@ -12999,6 +13000,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | --------------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)        |             |
 | `result` | Yes      | Array of [TelemetryProject](protocol.md#telemetryproject) |             |
+
+**sessions.board**
+
+| Field    | Required | Type                                                 | Description |
+| -------- | -------- | ---------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionBoardParams](protocol.md#sessionboardparams) |             |
+| `result` | Yes      | [SessionBoardResult](protocol.md#sessionboardresult) |             |
 
 **sessions.delete**
 
@@ -19251,6 +19259,38 @@ A stored conversation as the gateway lists and reads it.
 | `versionBranchStreamId` | No       | `string`                             | The stream identity of that saved prompt, when the prompt has one.                             |
 | `versionRootId`         | No       | `string`                             | The first conversation of a set of versions. Every edit or regeneration of any version shares  |
 | `workspaceId`           | No       | `string`                             | The workspace this session's tools are rooted at.                                              |
+
+## SessionBoardParams
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Which delivered board `sessions.board` reads: a `.kicad_pcb` file, or one inside a ZIP.
+
+| Field          | Required | Type     | Description                                                                 |
+| -------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `attachmentId` | Yes      | `string` |                                                                             |
+| `entry`        | No       | `string` | Exact name of the board inside the ZIP; without it the ZIP's topmost board. |
+| `id`           | Yes      | `string` |                                                                             |
+
+## SessionBoardResult
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Answer to `sessions.board`.
+
+| Field     | Required | Type                                               | Description                                                                                                    |
+| --------- | -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `missing` | No       | Array of `string`                                  | References of the fitted parts for which no 3D model was found.                                                |
+| `model`   | No       | `string`                                           | The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name. |
+| `state`   | Yes      | [SessionBoardState](protocol.md#sessionboardstate) | `ready` with its model, `pending` while the model is being made and the caller should ask                      |
+
+## SessionBoardState
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Whether a board's 3D model can be shown.
+
+Type: `"none"` / `"pending"` / `"ready"`.
 
 ## SessionFileListParams
 

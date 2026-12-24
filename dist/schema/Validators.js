@@ -1921,6 +1921,14 @@ export function robloxTelemetryProjectsParams(value) {
 export function robloxTelemetryProjectsResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/roblox.telemetry.projects/properties/result', value);
 }
+/** Validates the params of `sessions.board`. */
+export function sessionsBoardParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.board/properties/params', value);
+}
+/** Validates the result of `sessions.board`. */
+export function sessionsBoardResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.board/properties/result', value);
+}
 /** Validates the params of `sessions.delete`. */
 export function sessionsDeleteParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.delete/properties/params', value);
