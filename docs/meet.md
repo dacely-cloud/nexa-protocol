@@ -45,8 +45,13 @@ and where it is, and every client plays along. Nothing that plays ever passes th
 - `file` (feature `meetPlayerFiles`): whoever added it sends it over the media sockets while it plays, a video as a
   `screen` source with its `screenSound`, music as `screenSound` alone. The others only play what arrives. The gateway
   never has the file. It leaves the queue with its owner, and only its owner reports its end.
-- At the end of a track, or when its owner does not let it play here, send `meet.player.report`. Who may control the track sends it at once, everybody else a few
-  seconds later, and only when it is still the same track with the same `at`.
+- At the end of a track, or when its owner does not let it play here, send `meet.player.report`. Who may control the
+  track sends it at once, everybody else a few seconds later, and only when it is still the same track with the same
+  `at`. When a file of somebody else should have ended more than ten seconds ago, its owner's device is asleep, and
+  the report of any other client counts.
+- Play it at the person's own volume times `level / 50`, at most 100.
+- Nexa puts its music into the same queue, and `addedBy` is then its participant. What somebody asks of it aloud needs
+  the same say over the player as an order from their client.
 
 `settings.play` decides who controls, and without it everybody does. Without a say over a track, an order is `forbidden`. A track can only be moved
 past tracks that the caller controls as well, and `meet.player.stop` needs a say over everything that is still to come.

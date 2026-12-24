@@ -14,7 +14,7 @@ export interface MeetTrackBase {
     readonly trackId: string;
     /** Text from outside. Show it, and never read it as anything else. */
     readonly title: string;
-    /** The participant who added it. */
+    /** The participant who added it, which can be Nexa. */
     readonly addedBy: string;
     /** Their name, also after they left. */
     readonly addedByName: string;
@@ -56,4 +56,10 @@ export interface MeetPlayer {
      * is `position + (now - at) / 1000`. A new track begins a moment ahead, so that everybody can load it.
      */
     readonly at: number;
+    /**
+     * How loud it is for everybody, from {@link MEET_LIMITS.lowestLevel} to 100. At
+     * {@link MEET_LIMITS.usualLevel} each device plays it at the volume that its person chose, at twice that
+     * twice as loud, as far as the device can.
+     */
+    readonly level: number;
 }

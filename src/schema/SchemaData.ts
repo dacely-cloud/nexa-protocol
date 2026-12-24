@@ -28886,7 +28886,7 @@ export const schema: Schema = {
             description: 'A file on the device of whoever added it.',
             properties: {
                 addedBy: {
-                    description: 'The participant who added it.',
+                    description: 'The participant who added it, which can be Nexa.',
                     type: 'string',
                 },
                 addedByName: {
@@ -29261,9 +29261,9 @@ export const schema: Schema = {
                 },
                 tiles: {
                     description:
-                        'What Nexa shows to everybody now, at most one of each kind. Absent when it shows nothing.',
+                        'What Nexa shows to everybody now, at most one. What it plays is in the player of the meeting.',
                     items: {
-                        $ref: '#/definitions/MeetTile',
+                        $ref: '#/definitions/MeetPictureTile',
                     },
                     type: 'array',
                 },
@@ -29502,6 +29502,11 @@ export const schema: Schema = {
                     description: 'The `trackId` of what plays now.',
                     type: 'string',
                 },
+                level: {
+                    description:
+                        'How loud it is for everybody, from {@link MEET_LIMITS.lowestLevel} to 100. At\n{@link MEET_LIMITS.usualLevel} each device plays it at the volume that its person chose, at twice that\ntwice as loud, as far as the device can.',
+                    type: 'number',
+                },
                 playing: {
                     type: 'boolean',
                 },
@@ -29517,7 +29522,7 @@ export const schema: Schema = {
                     type: 'array',
                 },
             },
-            required: ['at', 'current', 'playing', 'position', 'tracks'],
+            required: ['at', 'current', 'level', 'playing', 'position', 'tracks'],
             type: 'object',
         },
         MeetPlayerAddParams: {
@@ -29939,17 +29944,6 @@ export const schema: Schema = {
             enum: ['camera', 'microphone', 'screen'],
             type: 'string',
         },
-        MeetTile: {
-            anyOf: [
-                {
-                    $ref: '#/definitions/MeetPictureTile',
-                },
-                {
-                    $ref: '#/definitions/MeetYouTubeTile',
-                },
-            ],
-            description: 'What Nexa shows to everybody in the meeting.',
-        },
         MeetTileFile: {
             description: 'Where the bytes of a tile are for a short time.',
             properties: {
@@ -30198,44 +30192,12 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
-        MeetYouTubeTile: {
-            description:
-                "A video or song that each client plays in YouTube's own player, at the same place.",
-            properties: {
-                at: {
-                    description: 'Epoch milliseconds.',
-                    type: 'number',
-                },
-                id: {
-                    type: 'string',
-                },
-                kind: {
-                    const: 'youtube',
-                    type: 'string',
-                },
-                playing: {
-                    type: 'boolean',
-                },
-                position: {
-                    description: 'Seconds into the video at {@link at}.',
-                    type: 'number',
-                },
-                title: {
-                    type: 'string',
-                },
-                videoId: {
-                    type: 'string',
-                },
-            },
-            required: ['at', 'id', 'kind', 'playing', 'position', 'title', 'videoId'],
-            type: 'object',
-        },
         MeetYouTubeTrack: {
             description:
                 "A video or song that each client plays in YouTube's own player, visible and with nothing over it.",
             properties: {
                 addedBy: {
-                    description: 'The participant who added it.',
+                    description: 'The participant who added it, which can be Nexa.',
                     type: 'string',
                 },
                 addedByName: {

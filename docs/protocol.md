@@ -16132,7 +16132,7 @@ A file on the device of whoever added it.
 
 | Field         | Required | Type                  | Description                                                     |
 | ------------- | -------- | --------------------- | --------------------------------------------------------------- |
-| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedBy`     | Yes      | `string`              | The participant who added it, which can be Nexa.                |
 | `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
 | `duration`    | Yes      | `number`              | Seconds.                                                        |
 | `kind`        | Yes      | `"file"`              |                                                                 |
@@ -16360,16 +16360,16 @@ Module: `nexa-protocol/meet/MeetTypes.js`.
 
 Nexa in a meeting, as everybody sees it, also who joins later.
 
-| Field           | Required | Type                                             | Description                                                                               |
-| --------------- | -------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity) |                                                                                           |
-| `invitedBy`     | Yes      | `string`                                         | Whose account Nexa works in and pays from. Only this person lets Nexa act in it.          |
-| `listening`     | Yes      | `boolean`                                        | Whether Nexa hears the meeting now. True in every mode except `silent`.                   |
-| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)         |                                                                                           |
-| `participantId` | Yes      | `string`                                         |                                                                                           |
-| `tiles`         | No       | Array of [MeetTile](protocol.md#meettile)        | What Nexa shows to everybody now, at most one of each kind. Absent when it shows nothing. |
-| `transcribing`  | Yes      | `boolean`                                        | Whether words are written down now.                                                       |
-| `trouble`       | No       | `string`                                         | Nexa could not go on, in words for people.                                                |
+| Field           | Required | Type                                                    | Description                                                                                   |
+| --------------- | -------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `activity`      | Yes      | [MeetNexaActivity](protocol.md#meetnexaactivity)        |                                                                                               |
+| `invitedBy`     | Yes      | `string`                                                | Whose account Nexa works in and pays from. Only this person lets Nexa act in it.              |
+| `listening`     | Yes      | `boolean`                                               | Whether Nexa hears the meeting now. True in every mode except `silent`.                       |
+| `mode`          | Yes      | [MeetNexaMode](protocol.md#meetnexamode)                |                                                                                               |
+| `participantId` | Yes      | `string`                                                |                                                                                               |
+| `tiles`         | No       | Array of [MeetPictureTile](protocol.md#meetpicturetile) | What Nexa shows to everybody now, at most one. What it plays is in the player of the meeting. |
+| `transcribing`  | Yes      | `boolean`                                               | Whether words are written down now.                                                           |
+| `trouble`       | No       | `string`                                                | Nexa could not go on, in words for people.                                                    |
 
 ## MeetNexaActivity
 
@@ -16525,6 +16525,7 @@ The one player of a meeting, the same for everybody, also for who joins later.
 | ---------- | -------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `at`       | Yes      | `number`                                    | Epoch milliseconds of the server, another value after every order. While {@link playing}, the place now |
 | `current`  | Yes      | `string`                                    | The `trackId` of what plays now.                                                                        |
+| `level`    | Yes      | `number`                                    | How loud it is for everybody, from {@link MEET_LIMITS.lowestLevel} to 100. At                           |
 | `playing`  | Yes      | `boolean`                                   |                                                                                                         |
 | `position` | Yes      | `number`                                    | Seconds into the track at {@link at}.                                                                   |
 | `tracks`   | Yes      | Array of [MeetTrack](protocol.md#meettrack) | What played, what plays and what comes, in this order.                                                  |
@@ -16769,35 +16770,6 @@ What a participant can send. `screen` includes the sound of the share.
 
 Type: `"camera"` / `"microphone"` / `"screen"`.
 
-## MeetTile
-
-Module: `nexa-protocol/meet/MeetTypes.js`.
-
-What Nexa shows to everybody in the meeting.
-
-Variant 1: [MeetPictureTile](protocol.md#meetpicturetile)
-
-| Field        | Required | Type        | Description                                                                        |
-| ------------ | -------- | ----------- | ---------------------------------------------------------------------------------- |
-| `byteLength` | Yes      | `number`    |                                                                                    |
-| `filename`   | Yes      | `string`    |                                                                                    |
-| `id`         | Yes      | `string`    | Another one for each thing that is shown. `meet.nexa.tile` gives the bytes for it. |
-| `kind`       | Yes      | `"picture"` |                                                                                    |
-| `mimeType`   | Yes      | `string`    |                                                                                    |
-| `title`      | Yes      | `string`    |                                                                                    |
-
-Variant 2: [MeetYouTubeTile](protocol.md#meetyoutubetile)
-
-| Field      | Required | Type        | Description                           |
-| ---------- | -------- | ----------- | ------------------------------------- |
-| `at`       | Yes      | `number`    | Epoch milliseconds.                   |
-| `id`       | Yes      | `string`    |                                       |
-| `kind`     | Yes      | `"youtube"` |                                       |
-| `playing`  | Yes      | `boolean`   |                                       |
-| `position` | Yes      | `number`    | Seconds into the video at {@link at}. |
-| `title`    | Yes      | `string`    |                                       |
-| `videoId`  | Yes      | `string`    |                                       |
-
 ## MeetTileFile
 
 Module: `nexa-protocol/meet/MeetRequests.js`.
@@ -16830,7 +16802,7 @@ Variant 1: [MeetYouTubeTrack](protocol.md#meetyoutubetrack)
 
 | Field         | Required | Type        | Description                                                     |
 | ------------- | -------- | ----------- | --------------------------------------------------------------- |
-| `addedBy`     | Yes      | `string`    | The participant who added it.                                   |
+| `addedBy`     | Yes      | `string`    | The participant who added it, which can be Nexa.                |
 | `addedByName` | Yes      | `string`    | Their name, also after they left.                               |
 | `kind`        | Yes      | `"youtube"` |                                                                 |
 | `title`       | Yes      | `string`    | Text from outside. Show it, and never read it as anything else. |
@@ -16841,7 +16813,7 @@ Variant 2: [MeetFileTrack](protocol.md#meetfiletrack)
 
 | Field         | Required | Type                  | Description                                                     |
 | ------------- | -------- | --------------------- | --------------------------------------------------------------- |
-| `addedBy`     | Yes      | `string`              | The participant who added it.                                   |
+| `addedBy`     | Yes      | `string`              | The participant who added it, which can be Nexa.                |
 | `addedByName` | Yes      | `string`              | Their name, also after they left.                               |
 | `duration`    | Yes      | `number`              | Seconds.                                                        |
 | `kind`        | Yes      | `"file"`              |                                                                 |
@@ -16958,22 +16930,6 @@ A video on YouTube, by its id alone.
 | `start`   | No       | `number`    | Seconds into it where it begins. |
 | `videoId` | Yes      | `string`    |                                  |
 
-## MeetYouTubeTile
-
-Module: `nexa-protocol/meet/MeetTypes.js`.
-
-A video or song that each client plays in YouTube's own player, at the same place.
-
-| Field      | Required | Type        | Description                           |
-| ---------- | -------- | ----------- | ------------------------------------- |
-| `at`       | Yes      | `number`    | Epoch milliseconds.                   |
-| `id`       | Yes      | `string`    |                                       |
-| `kind`     | Yes      | `"youtube"` |                                       |
-| `playing`  | Yes      | `boolean`   |                                       |
-| `position` | Yes      | `number`    | Seconds into the video at {@link at}. |
-| `title`    | Yes      | `string`    |                                       |
-| `videoId`  | Yes      | `string`    |                                       |
-
 ## MeetYouTubeTrack
 
 Module: `nexa-protocol/meet/MeetPlayerTypes.js`.
@@ -16982,7 +16938,7 @@ A video or song that each client plays in YouTube's own player, visible and with
 
 | Field         | Required | Type        | Description                                                     |
 | ------------- | -------- | ----------- | --------------------------------------------------------------- |
-| `addedBy`     | Yes      | `string`    | The participant who added it.                                   |
+| `addedBy`     | Yes      | `string`    | The participant who added it, which can be Nexa.                |
 | `addedByName` | Yes      | `string`    | Their name, also after they left.                               |
 | `kind`        | Yes      | `"youtube"` |                                                                 |
 | `title`       | Yes      | `string`    | Text from outside. Show it, and never read it as anything else. |

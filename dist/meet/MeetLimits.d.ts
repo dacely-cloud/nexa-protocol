@@ -23,6 +23,10 @@ export declare const MEET_LIMITS: {
     readonly trackTitleCharacters: 200;
     /** The longest track, in seconds. */
     readonly trackSeconds: 86400;
+    /** The level of a player that nobody changed. */
+    readonly usualLevel: 50;
+    /** A player for everybody is never silent, because nobody would see why. It is paused instead. */
+    readonly lowestLevel: 5;
     /** Messages and lines that come with a place in the meeting. */
     readonly joinedItems: 100;
 };
