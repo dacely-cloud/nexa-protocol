@@ -981,6 +981,10 @@ export declare function robloxTelemetryPerformanceResult(value: unknown): boolea
 export declare function robloxTelemetryProjectsParams(value: unknown): boolean;
 /** Validates the result of `roblox.telemetry.projects`. */
 export declare function robloxTelemetryProjectsResult(value: unknown): boolean;
+/** Validates the params of `sessions.board`. */
+export declare function sessionsBoardParams(value: unknown): boolean;
+/** Validates the result of `sessions.board`. */
+export declare function sessionsBoardResult(value: unknown): boolean;
 /** Validates the params of `sessions.delete`. */
 export declare function sessionsDeleteParams(value: unknown): boolean;
 /** Validates the result of `sessions.delete`. */

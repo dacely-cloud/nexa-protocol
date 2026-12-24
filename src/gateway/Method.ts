@@ -443,6 +443,8 @@ export enum Method {
     RobloxTelemetryPerformance = 'roblox.telemetry.performance',
     /** Calls `roblox.telemetry.projects`. */
     RobloxTelemetryProjects = 'roblox.telemetry.projects',
+    /** Calls `sessions.board`. */
+    SessionsBoard = 'sessions.board',
     /** Calls `sessions.delete`. */
     SessionsDelete = 'sessions.delete',
     /** Calls `sessions.download`. */

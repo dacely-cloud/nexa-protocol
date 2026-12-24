@@ -1036,6 +1036,28 @@ export interface SessionSiteResult {
     readonly site: SessionSite | null;
 }
 
+/** Which delivered board `sessions.board` reads: a `.kicad_pcb` file, or one inside a ZIP. */
+export interface SessionBoardParams extends SessionFileParams {
+    /** Exact name of the board inside the ZIP; without it the ZIP's topmost board. */
+    readonly entry?: string;
+}
+
+/** Whether a board's 3D model can be shown. */
+export type SessionBoardState = 'ready' | 'pending' | 'none';
+
+/** Answer to `sessions.board`. */
+export interface SessionBoardResult {
+    /**
+     * `ready` with its model, `pending` while the model is being made and the caller should ask
+     * again, or `none` when this file has no board that can be shown in 3D.
+     */
+    readonly state: SessionBoardState;
+    /** The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name. */
+    readonly model?: string;
+    /** References of the fitted parts for which no 3D model was found. */
+    readonly missing?: readonly string[];
+}
+
 /** Independent inference accepts caller input and returns a validated JSON document. */
 /** A spending limit for one credit scope; the limit is integer micro-cents, never a floating-point amount. */
 export interface BudgetSetParams {
@@ -1638,6 +1660,11 @@ export interface GatewayMethods {
     };
     /** Reads the website that a server started by this conversation serves inside the owner's VM right now. */
     readonly 'sessions.site': { readonly params: SessionRef; readonly result: SessionSiteResult };
+    /** Reads a delivered KiCad board as a 3D model with its parts, made on the first request. */
+    readonly 'sessions.board': {
+        readonly params: SessionBoardParams;
+        readonly result: SessionBoardResult;
+    };
     readonly 'sessions.planning': { readonly params: SessionRef; readonly result: AgileView };
     readonly 'sessions.sprint': {
         readonly params: AgileSessionCommand;

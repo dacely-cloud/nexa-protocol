@@ -443,6 +443,8 @@ export var Method;
     Method["RobloxTelemetryPerformance"] = "roblox.telemetry.performance";
     /** Calls `roblox.telemetry.projects`. */
     Method["RobloxTelemetryProjects"] = "roblox.telemetry.projects";
+    /** Calls `sessions.board`. */
+    Method["SessionsBoard"] = "sessions.board";
     /** Calls `sessions.delete`. */
     Method["SessionsDelete"] = "sessions.delete";
     /** Calls `sessions.download`. */
