@@ -26,6 +26,10 @@ export const MEET_LIMITS = {
     trackTitleCharacters: 200,
     /** The longest track, in seconds. */
     trackSeconds: 86_400,
+    /** The level of a player that nobody changed. */
+    usualLevel: 50,
+    /** A player for everybody is never silent, because nobody would see why. It is paused instead. */
+    lowestLevel: 5,
     /** Messages and lines that come with a place in the meeting. */
     joinedItems: 100,
 } as const;
