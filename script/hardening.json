@@ -119,11 +119,6 @@
             "properties/videoId": { "minLength": 11, "maxLength": 11, "pattern": "^[A-Za-z0-9_-]+$" },
             "properties/start": { "minimum": 0, "maximum": 86400 }
         },
-        "MeetFileSource": {
-            "": { "additionalProperties": false },
-            "properties/title": { "minLength": 1, "maxLength": 200 },
-            "properties/duration": { "minimum": 0, "maximum": 86400 }
-        },
         "MeetPlayerAddParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 }

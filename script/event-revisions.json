@@ -22,7 +22,7 @@
         "revision": 1,
         "reason": "A meeting tells its player and who controls it in optional fields. Meeting shapes are open, so an older reader passes over them.",
         "events": {
-            "meet.event": "ff2f3d3b73ef7d2a"
+            "meet.event": "cb976ef91bd6e6f0"
         }
     }
 ]

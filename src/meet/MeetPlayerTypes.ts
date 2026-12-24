@@ -26,21 +26,8 @@ export interface MeetYouTubeTrack extends MeetTrackBase {
     readonly videoId: string;
 }
 
-/**
- * A file on the device of whoever added it.
- *
- * @remarks Its owner's client sends it over the media sockets while it plays. The server never has it, so
- * it leaves the queue together with its owner.
- */
-export interface MeetFileTrack extends MeetTrackBase {
-    readonly kind: 'file';
-    readonly media: 'audio' | 'video';
-    /** Seconds. */
-    readonly duration: number;
-}
-
 /** Something that plays for everybody, or will. */
-export type MeetTrack = MeetYouTubeTrack | MeetFileTrack;
+export type MeetTrack = MeetYouTubeTrack;
 
 /** The one player of a meeting, the same for everybody, also for who joins later. */
 export interface MeetPlayer {
