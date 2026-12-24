@@ -510,14 +510,13 @@ export interface ConnectClientInfo {
     /** Whether this client receives sent files; false states their paths instead, absent tries one send. */
     readonly acceptsAttachments?: boolean;
     /**
-     * The newest event revision this client reads (`EventRevision.Current` of the nexa-protocol it was built with).
+     * The version of the installed Nerva app, such as `0.1.63`. The website and other clients leave it out.
      *
      * @remarks
-     * Absent means revision 1. The gateway sends an event kind only to a client that can read it.
-     * @minimum 1
-     * @TJS-type integer
+     * The app says this about itself. The gateway uses it to refuse an app that is too old to understand it and to
+     * count versions, never for a right.
      */
-    readonly eventRevision?: number;
+    readonly app?: string;
 }
 
 /** The `connect` frame's params. */

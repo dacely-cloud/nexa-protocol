@@ -7649,11 +7649,10 @@ export const schema: Schema = {
                         'Whether this client receives sent files; false states their paths instead, absent tries one send.',
                     type: 'boolean',
                 },
-                eventRevision: {
+                app: {
                     description:
-                        'The newest event revision this client reads (`EventRevision.Current` of the nexa-protocol it was built with).',
-                    minimum: 1,
-                    type: 'integer',
+                        'The version of the installed Nerva app, such as `0.1.63`. The website and other clients leave it out.',
+                    type: 'string',
                 },
                 id: {
                     description: 'Stable per install, so a reconnect is recognisable in the logs.',

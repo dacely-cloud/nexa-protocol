@@ -66,18 +66,11 @@ change that adds the field.
 
 ### Changing an event
 
-Installed apps keep the reader they were built with, and that reader refuses an event kind, enum value or
-closed-shape field it does not know. `gateway/EventRevision.js` therefore holds the event revision a client names
-when it connects, and one rule per event kind; a client that names none reads revision 1. The gateway leaves a kind
-out of what it sends to a client of an older revision and keeps it in the saved history.
-
-- A new kind does not compile until `eventKinds` says since which revision it exists and what an older client gets:
-  nothing (`LeaveOut`), another event because the user must answer (`Replace`), or a refused operation because the
-  gateway waits for the client's answer (`Refuse`).
-- Any other change to what an event may contain fails `npm run generate` until `script/event-revisions.json` records
-  whether readers of the current revision accept it.
-- `test/event-revision.test.mjs` builds an example of every kind, optional field, enum value and bound from the
-  schema and replays them through the reader of commit 8655b24, which must accept all that is sent to it.
+Installed apps keep the reader they were built with. From app 0.1.62 that reader skips an event it cannot read and
+keeps the connection. An app that must not go on with a changed contract is refused by the gateway: raise the
+minimum app version in nexa in the same change that removes the old form. The app names its version when it
+connects (`ConnectClientInfo.app`), and the refusal is a `protocol` error whose details carry
+`reason: 'app-too-old'` and the `minimum` version.
 
 Change a definition here, run `npm run generate` and `npm run check`, commit `src/`, `dist/` and `docs/`
 together, then move every consumer to the new commit in the same change.
