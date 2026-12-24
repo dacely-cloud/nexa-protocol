@@ -42,8 +42,9 @@ and where it is, and every client plays along. Nothing that plays ever passes th
 - The place now is `position + (now - at) / 1000` while `playing`, by the clock of the gateway. Ask `meet.clock` a few
   times, take the answer with the shortest way, and ask again now and then. A new track has its `at` a moment ahead.
 - `youtube`: play `videoId` in YouTube's own player, visible, with nothing over it.
-- `file`: whoever added it sends it as a `screen` source over the media sockets while it plays. The others only show
-  it. It leaves the queue with its owner.
+- `file` (feature `meetPlayerFiles`): whoever added it sends it over the media sockets while it plays, a video as a
+  `screen` source with its `screenSound`, music as `screenSound` alone. The others only play what arrives. The gateway
+  never has the file. It leaves the queue with its owner, and only its owner reports its end.
 - At the end of a track, or when its owner does not let it play here, send `meet.player.report`. Who may control the track sends it at once, everybody else a few
   seconds later, and only when it is still the same track with the same `at`.
 

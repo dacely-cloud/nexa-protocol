@@ -11030,6 +11030,7 @@ Methods, events, and additive capabilities supported by this gateway.
 | `maestroNuanceResearch`        | No       | `true`                                             | Maestro policy methods accept the independent Nuance Hunter web research preference.                |
 | `meet`                         | No       | `true`                                             | Group calls with camera, screen share and Nexa. Absent without a media server.                      |
 | `meetPlayer`                   | No       | `true`                                             | A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. |
+| `meetPlayerFiles`              | No       | `true`                                             | Its player also takes files that somebody's own device plays for everybody.                         |
 | `methodScopes`                 | Yes      | [RecordstringScope](protocol.md#recordstringscope) | The scope each method requires.                                                                     |
 | `methods`                      | Yes      | Array of `string`                                  |                                                                                                     |
 | `modelReview`                  | No       | `true`                                             | Per-turn optional AI completion audits retain mandatory local checks.                               |

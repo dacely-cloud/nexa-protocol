@@ -19199,6 +19199,11 @@ export const schema = {
                     description: 'A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}.',
                     type: 'boolean',
                 },
+                meetPlayerFiles: {
+                    const: true,
+                    description: "Its player also takes files that somebody's own device plays for everybody.",
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description: "The scope each method requires.\n\nSent because the alternative is every client shipping its own copy of the server's\nauthorization table, which then drifts: a UI that greys out the wrong button is a support\nticket, and one that offers a button the server refuses is worse.",

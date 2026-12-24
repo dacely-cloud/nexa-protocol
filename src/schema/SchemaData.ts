@@ -19945,6 +19945,12 @@ export const schema: Schema = {
                         'A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}.',
                     type: 'boolean',
                 },
+                meetPlayerFiles: {
+                    const: true,
+                    description:
+                        "Its player also takes files that somebody's own device plays for everybody.",
+                    type: 'boolean',
+                },
                 methodScopes: {
                     $ref: '#/definitions/Record%3Cstring%2CScope%3E',
                     description:

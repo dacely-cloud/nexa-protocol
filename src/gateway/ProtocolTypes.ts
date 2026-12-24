@@ -564,6 +564,8 @@ export interface GatewayFeatures {
     readonly meet?: true;
     /** A meeting has a shared player with a queue: the `meet.player.` methods and {@link MeetView.player}. */
     readonly meetPlayer?: true;
+    /** Its player also takes files that somebody's own device plays for everybody. */
+    readonly meetPlayerFiles?: true;
     /** Maestro can be selected as a model and its policy, catalog and runs read. */
     readonly maestro?: true;
     /** Maestro policy methods accept the independent Nuance Hunter web research preference. */
