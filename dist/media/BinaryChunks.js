@@ -3,7 +3,7 @@ import { BinaryChunkTransfer } from './BinaryChunkTransfer.js';
 /** Ordered, bounded assembly of NXCH frames; JSON and PCM frames may pass between chunks. */
 export class BinaryChunks {
     budget;
-    static MAX_FILE_BYTES = 300 * 1024 * 1024;
+    static MAX_FILE_BYTES = 512 * 1024 * 1024;
     static MAX_TRANSFER_BYTES = BinaryChunks.MAX_FILE_BYTES + 1024 * 1024;
     static CHUNK_BYTES = 256 * 1024;
     static #retained = 0;
@@ -27,7 +27,7 @@ export class BinaryChunks {
     /** Produces small frames without duplicating the entire transfer. */
     static *split(bytes, chunkBytes = BinaryChunks.CHUNK_BYTES) {
         if (bytes.byteLength === 0 || bytes.byteLength > BinaryChunks.MAX_TRANSFER_BYTES) {
-            throw new RangeError('Binary transfer exceeds 300 MiB plus framing');
+            throw new RangeError('Binary transfer exceeds 512 MiB plus framing');
         }
         if (!Number.isSafeInteger(chunkBytes) ||
             chunkBytes < 1 ||
@@ -52,7 +52,7 @@ export class BinaryChunks {
         if (!Number.isSafeInteger(totalBytes) ||
             totalBytes < 1 ||
             totalBytes > BinaryChunks.MAX_TRANSFER_BYTES) {
-            throw new RangeError('Binary transfer exceeds 300 MiB plus framing');
+            throw new RangeError('Binary transfer exceeds 512 MiB plus framing');
         }
         if (!Number.isSafeInteger(chunkBytes) ||
             chunkBytes < 1 ||

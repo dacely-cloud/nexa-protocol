@@ -3,7 +3,7 @@ import type { BinaryJsonValue } from './interface/BinaryJsonValue.js';
 /** Validates and measures the whole envelope before copying metadata or allocating its frame. */
 export declare class BinaryEnvelopePlan {
     #private;
-    /** Existing NXBF metadata limit; byte bodies retain the separate 300 MiB media ceiling. */
+    /** Existing NXBF metadata limit; byte bodies retain the separate 512 MiB media ceiling. */
     static readonly MAX_HEADER_BYTES: number;
     /** Borrows input for one synchronous encode; callers retain it unchanged until framing completes. */
     constructor(raw: unknown);

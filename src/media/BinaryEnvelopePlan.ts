@@ -12,7 +12,7 @@ import type { BinaryPart } from './interface/BinaryPart.js';
 
 /** Validates and measures the whole envelope before copying metadata or allocating its frame. */
 export class BinaryEnvelopePlan {
-    /** Existing NXBF metadata limit; byte bodies retain the separate 300 MiB media ceiling. */
+    /** Existing NXBF metadata limit; byte bodies retain the separate 512 MiB media ceiling. */
     public static readonly MAX_HEADER_BYTES: number = 1024 * 1024;
     readonly #source: BinaryJsonValue;
     readonly #carriers: BinaryCarrier[] = [];

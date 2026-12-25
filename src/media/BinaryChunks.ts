@@ -6,7 +6,7 @@ import type { BinaryChunkReceipt } from './interface/BinaryChunkReceipt.js';
 
 /** Ordered, bounded assembly of NXCH frames; JSON and PCM frames may pass between chunks. */
 export class BinaryChunks {
-    public static readonly MAX_FILE_BYTES: number = 300 * 1024 * 1024;
+    public static readonly MAX_FILE_BYTES: number = 512 * 1024 * 1024;
     public static readonly MAX_TRANSFER_BYTES: number = BinaryChunks.MAX_FILE_BYTES + 1024 * 1024;
     public static readonly CHUNK_BYTES: number = 256 * 1024;
     static #retained: number = 0;
@@ -37,7 +37,7 @@ export class BinaryChunks {
         chunkBytes: number = BinaryChunks.CHUNK_BYTES,
     ): Generator<Uint8Array<ArrayBuffer>, void> {
         if (bytes.byteLength === 0 || bytes.byteLength > BinaryChunks.MAX_TRANSFER_BYTES) {
-            throw new RangeError('Binary transfer exceeds 300 MiB plus framing');
+            throw new RangeError('Binary transfer exceeds 512 MiB plus framing');
         }
         if (
             !Number.isSafeInteger(chunkBytes) ||
@@ -71,7 +71,7 @@ export class BinaryChunks {
             totalBytes < 1 ||
             totalBytes > BinaryChunks.MAX_TRANSFER_BYTES
         ) {
-            throw new RangeError('Binary transfer exceeds 300 MiB plus framing');
+            throw new RangeError('Binary transfer exceeds 512 MiB plus framing');
         }
         if (
             !Number.isSafeInteger(chunkBytes) ||

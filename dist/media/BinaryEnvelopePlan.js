@@ -6,7 +6,7 @@ import { BinaryMetadataMeasure } from './BinaryMetadataMeasure.js';
 import { JsonStringBytes } from './JsonStringBytes.js';
 /** Validates and measures the whole envelope before copying metadata or allocating its frame. */
 export class BinaryEnvelopePlan {
-    /** Existing NXBF metadata limit; byte bodies retain the separate 300 MiB media ceiling. */
+    /** Existing NXBF metadata limit; byte bodies retain the separate 512 MiB media ceiling. */
     static MAX_HEADER_BYTES = 1024 * 1024;
     #source;
     #carriers = [];
