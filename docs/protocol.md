@@ -6134,7 +6134,7 @@ Uploads into a new conversation.
 
 Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-The credential a signed-in connection sends with its uploads.
+The credential a signed-in connection sends with its uploads and downloads.
 
 | Field         | Required | Type     | Description                                                                       |
 | ------------- | -------- | -------- | --------------------------------------------------------------------------------- |

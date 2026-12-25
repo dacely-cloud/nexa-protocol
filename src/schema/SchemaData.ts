@@ -11495,7 +11495,8 @@ export const schema: Schema = {
             additionalProperties: false,
         },
         DataUploadPass: {
-            description: 'The credential a signed-in connection sends with its uploads.',
+            description:
+                'The credential a signed-in connection sends with its uploads and downloads.',
             properties: {
                 expiresAtMs: {
                     description:

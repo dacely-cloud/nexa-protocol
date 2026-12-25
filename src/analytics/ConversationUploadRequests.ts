@@ -6,11 +6,12 @@ import type { WorkspaceUploadPlace } from '../workspace/BrowserFilesTypes.js';
 import type { DataUploadContext, DataUploadTarget } from './DataUploadTargetTypes.js';
 
 /**
- * The credential a signed-in connection sends with its uploads.
+ * The credential a signed-in connection sends with its uploads and downloads.
  *
  * @remarks
- * It opens uploads of this account only, while this connection's sign-in is valid; the account is
- * checked again for every request. It travels in the {@link DataUploadHead} and never in an
+ * It opens uploads of this account and downloads of files it may read in Files, while this
+ * connection's sign-in is valid; the account and its right to the file are checked again for every
+ * request. It travels in the body of a request, for an upload in its {@link DataUploadHead}, and never in an
  * address, a cookie or a log.
  */
 export interface DataUploadPass {
