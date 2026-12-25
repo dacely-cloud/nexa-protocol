@@ -31,6 +31,8 @@ export interface BrowserFilesRenameParams extends BrowserFilesTarget {
 export interface WorkspaceUploadPlace extends BrowserFilesTarget {
     /** Unpacks a ZIP into a new directory of this name instead of storing the ZIP. */
     readonly extractZip: boolean;
+    /** Makes the missing folders of the path once the file is complete; otherwise they must exist. */
+    readonly makeFolders?: boolean;
 }
 /** Metadata never follows symlinks, devices or mounts. */
 export interface BrowserFilesEntry {

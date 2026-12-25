@@ -44875,6 +44875,10 @@ export const schema = {
                 location: {
                     $ref: '#/definitions/BrowserFilesLocation',
                 },
+                makeFolders: {
+                    description: 'Makes the missing folders of the path once the file is complete; otherwise they must exist.',
+                    type: 'boolean',
+                },
                 path: {
                     type: 'string',
                     maxLength: 4096,
