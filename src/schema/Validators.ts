@@ -3849,6 +3849,22 @@ export function robloxPreviewAssetResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `roblox.preview.fault`. */
+export function robloxPreviewFaultParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.fault/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `roblox.preview.fault`. */
+export function robloxPreviewFaultResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/roblox.preview.fault/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `roblox.preview.import`. */
 export function robloxPreviewImportParams(value: unknown): boolean {
     return validator.validate(

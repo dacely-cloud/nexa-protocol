@@ -420,6 +420,8 @@ import type {
 import type {
     RobloxPreviewAssetParams,
     RobloxPreviewAssetResult,
+    RobloxPreviewFaultParams,
+    RobloxPreviewFaultResult,
     RobloxPreviewImportResult,
 } from './RobloxPreviewTypes.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
@@ -1540,6 +1542,10 @@ export interface GatewayMethods {
     readonly 'roblox.preview.asset': {
         readonly params: RobloxPreviewAssetParams;
         readonly result: RobloxPreviewAssetResult;
+    };
+    readonly 'roblox.preview.fault': {
+        readonly params: RobloxPreviewFaultParams;
+        readonly result: RobloxPreviewFaultResult;
     };
     readonly 'roblox.preview.import': {
         readonly params: RobloxPreviewAssetParams;

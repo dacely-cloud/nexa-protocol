@@ -22247,6 +22247,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'roblox.preview.fault': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/RobloxPreviewFaultParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/RobloxPreviewFaultResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'roblox.preview.import': {
                     properties: {
                         params: {
@@ -24079,6 +24091,7 @@ export const schema = {
                 'roblox.credentials.set',
                 'roblox.credentials.status',
                 'roblox.preview.asset',
+                'roblox.preview.fault',
                 'roblox.preview.import',
                 'roblox.telemetry.funnel',
                 'roblox.telemetry.performance',
@@ -34002,6 +34015,79 @@ export const schema = {
             description: 'Automatic requests can only retrieve passive dependencies.',
             enum: [1, 13, 24, 3, 4, 63, 73, 74, 75],
             type: 'number',
+        },
+        RobloxPreviewFaultKind: {
+            description: "Whether a fault ended the website's player, or the game went on after it.",
+            enum: ['ended', 'note'],
+            type: 'string',
+        },
+        RobloxPreviewFaultParams: {
+            description: "What went wrong in the website's Roblox player, for the gateway's log alone.",
+            properties: {
+                browser: {
+                    description: 'Name and version as the browser tells them.',
+                    type: 'string',
+                    maxLength: 200,
+                },
+                file: {
+                    description: "The file's name with line and column. Empty where the browser does not tell it.",
+                    type: 'string',
+                    maxLength: 120,
+                },
+                from: {
+                    description: "The part of the player that heard it, such as its page or the scripts' worker.",
+                    type: 'string',
+                    maxLength: 20,
+                },
+                graphics: {
+                    description: '`webgpu` or `webgl2`, once the player told it.',
+                    type: 'string',
+                    maxLength: 20,
+                },
+                kind: {
+                    $ref: '#/definitions/RobloxPreviewFaultKind',
+                },
+                layout: {
+                    description: 'Whether the player drew in a `worker` or in its `page`, once it told it.',
+                    type: 'string',
+                    maxLength: 20,
+                },
+                placeMebibytes: {
+                    description: 'Size of the opened file in MiB, rounded up so that it does not tell one file from another.',
+                    type: 'integer',
+                    minimum: 0,
+                    maximum: 1048576,
+                },
+                stack: {
+                    type: 'string',
+                    maxLength: 1500,
+                },
+                state: {
+                    description: 'What the player was doing, such as `Playing`.',
+                    type: 'string',
+                    maxLength: 40,
+                },
+                text: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 300,
+                },
+            },
+            required: ['browser', 'file', 'from', 'kind', 'stack', 'state', 'text'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        RobloxPreviewFaultResult: {
+            description: 'The same answer whether the line was written or left out as one too many.',
+            properties: {
+                received: {
+                    const: true,
+                    type: 'boolean',
+                },
+            },
+            required: ['received'],
+            type: 'object',
+            additionalProperties: false,
         },
         RobloxPreviewImportResult: {
             description: 'Only a deliberate import may add a model to the temporary preview before Play.',

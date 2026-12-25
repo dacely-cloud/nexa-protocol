@@ -11301,6 +11301,7 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.credentials.set`              | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.status`           | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.preview.asset`                | Yes      | Object (fields below) |                                                                                                        |
+| `roblox.preview.fault`                | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.preview.import`               | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
@@ -13038,6 +13039,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams) |             |
 | `result` | Yes      | [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult) |             |
+
+**roblox.preview.fault**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [RobloxPreviewFaultParams](protocol.md#robloxpreviewfaultparams) |             |
+| `result` | Yes      | [RobloxPreviewFaultResult](protocol.md#robloxpreviewfaultresult) |             |
 
 **roblox.preview.import**
 
@@ -19372,6 +19380,43 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 Automatic requests can only retrieve passive dependencies.
 
 Type: `1` / `13` / `24` / `3` / `4` / `63` / `73` / `74` / `75`.
+
+## RobloxPreviewFaultKind
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+Whether a fault ended the website's player, or the game went on after it.
+
+Type: `"ended"` / `"note"`.
+
+## RobloxPreviewFaultParams
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+What went wrong in the website's Roblox player, for the gateway's log alone.
+
+| Field            | Required | Type                                                         | Description                                                                                |
+| ---------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `browser`        | Yes      | `string`                                                     | Name and version as the browser tells them.                                                |
+| `file`           | Yes      | `string`                                                     | The file's name with line and column. Empty where the browser does not tell it.            |
+| `from`           | Yes      | `string`                                                     | The part of the player that heard it, such as its page or the scripts' worker.             |
+| `graphics`       | No       | `string`                                                     | `webgpu` or `webgl2`, once the player told it.                                             |
+| `kind`           | Yes      | [RobloxPreviewFaultKind](protocol.md#robloxpreviewfaultkind) |                                                                                            |
+| `layout`         | No       | `string`                                                     | Whether the player drew in a `worker` or in its `page`, once it told it.                   |
+| `placeMebibytes` | No       | `integer`                                                    | Size of the opened file in MiB, rounded up so that it does not tell one file from another. |
+| `stack`          | Yes      | `string`                                                     |                                                                                            |
+| `state`          | Yes      | `string`                                                     | What the player was doing, such as `Playing`.                                              |
+| `text`           | Yes      | `string`                                                     |                                                                                            |
+
+## RobloxPreviewFaultResult
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+The same answer whether the line was written or left out as one too many.
+
+| Field      | Required | Type   | Description |
+| ---------- | -------- | ------ | ----------- |
+| `received` | Yes      | `true` |             |
 
 ## RobloxPreviewImportResult
 

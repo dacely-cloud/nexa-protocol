@@ -997,6 +997,10 @@ export declare function robloxCredentialsStatusResult(value: unknown): boolean;
 export declare function robloxPreviewAssetParams(value: unknown): boolean;
 /** Validates the result of `roblox.preview.asset`. */
 export declare function robloxPreviewAssetResult(value: unknown): boolean;
+/** Validates the params of `roblox.preview.fault`. */
+export declare function robloxPreviewFaultParams(value: unknown): boolean;
+/** Validates the result of `roblox.preview.fault`. */
+export declare function robloxPreviewFaultResult(value: unknown): boolean;
 /** Validates the params of `roblox.preview.import`. */
 export declare function robloxPreviewImportParams(value: unknown): boolean;
 /** Validates the result of `roblox.preview.import`. */
