@@ -2088,6 +2088,11 @@
                 "additionalProperties": false
             }
         },
+        "LinkedComputersNoticeEvent": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "ChatModelsPage": {
             "": {
                 "additionalProperties": false

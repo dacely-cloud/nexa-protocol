@@ -18,6 +18,28 @@ export interface GraphicEvent {
     readonly graphic: Graphic;
 }
 
+/**
+ * Maestro is about to use a linked computer that the person did not name, for the first time.
+ *
+ * @remarks
+ * Sent once per account, before anything reaches that computer. It asks nothing and the turn does
+ * not wait for it. The client shows it with the setting it speaks of,
+ * `environments.automatic` of the Maestro policy.
+ */
+export interface LinkedComputersNoticeEvent {
+    readonly type: 'linked-computers-notice';
+    /**
+     * The whole notice in plain words, for a client that shows text alone.
+     * @maxLength 16000
+     */
+    readonly text: string;
+    /**
+     * The names of the linked computers Maestro may use, as the person gave them.
+     * @maxItems 256
+     */
+    readonly computers: readonly string[];
+}
+
 /** Why a turn is answered by the safeguard fallback model instead of the selected one. */
 export const SafeguardFallbackCause = {
     /** The selected model declined this message on a safety refusal. */
@@ -104,6 +126,7 @@ export interface SafeguardFallbackEvent {
 export type TurnEvent =
     | GraphicEvent
     | SafeguardFallbackEvent
+    | LinkedComputersNoticeEvent
     | MaestroEvent
     | TurnActivityEvent
     | { readonly type: 'agents-status'; readonly workers: readonly WorkerStatus[] }

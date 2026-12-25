@@ -25485,6 +25485,31 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        LinkedComputersNoticeEvent: {
+            description: 'Maestro is about to use a linked computer that the person did not name, for the first time.',
+            properties: {
+                computers: {
+                    description: 'The names of the linked computers Maestro may use, as the person gave them.',
+                    items: {
+                        type: 'string',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+                text: {
+                    description: 'The whole notice in plain words, for a client that shows text alone.',
+                    maxLength: 16000,
+                    type: 'string',
+                },
+                type: {
+                    const: 'linked-computers-notice',
+                    type: 'string',
+                },
+            },
+            required: ['computers', 'text', 'type'],
+            type: 'object',
+            additionalProperties: false,
+        },
         ListSchema: {
             description: 'A list is a finalized collection; it is not a stream.',
             properties: {
@@ -40377,6 +40402,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/GraphicEvent',
+                },
+                {
+                    $ref: '#/definitions/LinkedComputersNoticeEvent',
                 },
                 {
                     $ref: '#/definitions/SafeguardFallbackEvent',

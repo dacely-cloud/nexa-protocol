@@ -14622,6 +14622,18 @@ The capability and capture time returned to the authenticated owner of a shared 
 | `token`      | Yes      | `string`  | Opaque 256-bit bearer token encoded as unpadded base64url.        |
 | `visibility` | Yes      | `"link"`  |                                                                   |
 
+## LinkedComputersNoticeEvent
+
+Module: `nexa-protocol/agent/Types.js`.
+
+Maestro is about to use a linked computer that the person did not name, for the first time.
+
+| Field       | Required | Type                        | Description                                                                 |
+| ----------- | -------- | --------------------------- | --------------------------------------------------------------------------- |
+| `computers` | Yes      | Array of `string`           | The names of the linked computers Maestro may use, as the person gave them. |
+| `text`      | Yes      | `string`                    | The whole notice in plain words, for a client that shows text alone.        |
+| `type`      | Yes      | `"linked-computers-notice"` |                                                                             |
+
 ## ListSchema
 
 Module: `nexa-protocol/workflows/SchemaTypes.js`.
@@ -23035,7 +23047,15 @@ Variant 3: [GraphicEvent](protocol.md#graphicevent)
 | `graphic` | Yes      | [Graphic](protocol.md#graphic)   |             |
 | `type`    | Yes      | `"graphic"`                      |             |
 
-Variant 4: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
+Variant 4: [LinkedComputersNoticeEvent](protocol.md#linkedcomputersnoticeevent)
+
+| Field       | Required | Type                        | Description                                                                 |
+| ----------- | -------- | --------------------------- | --------------------------------------------------------------------------- |
+| `computers` | Yes      | Array of `string`           | The names of the linked computers Maestro may use, as the person gave them. |
+| `text`      | Yes      | `string`                    | The whole notice in plain words, for a client that shows text alone.        |
+| `type`      | Yes      | `"linked-computers-notice"` |                                                                             |
+
+Variant 5: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
 
 | Field               | Required | Type                                                         | Description                                                              |
 | ------------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
@@ -23045,56 +23065,56 @@ Variant 4: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
 | `selected`          | Yes      | [ChatModelSelection](protocol.md#chatmodelselection)         | The model the user selected, which declined or is paused.                |
 | `type`              | Yes      | `"safeguard-fallback"`                                       |                                                                          |
 
-Variant 5: Object (fields below)
+Variant 6: Object (fields below)
 
 | Field     | Required | Type                                              | Description |
 | --------- | -------- | ------------------------------------------------- | ----------- |
 | `type`    | Yes      | `"agents-status"`                                 |             |
 | `workers` | Yes      | Array of [WorkerStatus](protocol.md#workerstatus) |             |
 
-Variant 6: Object (fields below)
+Variant 7: Object (fields below)
 
 | Field        | Required | Type                                                   | Description |
 | ------------ | -------- | ------------------------------------------------------ | ----------- |
 | `attachment` | Yes      | [DeliveredAttachment](protocol.md#deliveredattachment) |             |
 | `type`       | Yes      | `"attachment"`                                         |             |
 
-Variant 7: Object (fields below)
+Variant 8: Object (fields below)
 
 | Field    | Required | Type           | Description |
 | -------- | -------- | -------------- | ----------- |
 | `turnId` | Yes      | `string`       |             |
 | `type`   | Yes      | `"turn-start"` |             |
 
-Variant 8: Object (fields below)
+Variant 9: Object (fields below)
 
 | Field       | Required | Type                | Description |
 | ----------- | -------- | ------------------- | ----------- |
 | `iteration` | Yes      | `number`            |             |
 | `type`      | Yes      | `"iteration-start"` |             |
 
-Variant 9: Object (fields below)
+Variant 10: Object (fields below)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `text` | Yes      | `string` |             |
 | `type` | Yes      | `"text"` |             |
 
-Variant 10: Object (fields below)
+Variant 11: Object (fields below)
 
 | Field  | Required | Type          | Description |
 | ------ | -------- | ------------- | ----------- |
 | `text` | Yes      | `string`      |             |
 | `type` | Yes      | `"reasoning"` |             |
 
-Variant 11: Object (fields below)
+Variant 12: Object (fields below)
 
 | Field  | Required | Type                             | Description |
 | ------ | -------- | -------------------------------- | ----------- |
 | `call` | Yes      | [ToolCall](protocol.md#toolcall) |             |
 | `type` | Yes      | `"tool-start"`                   |             |
 
-Variant 12: Object (fields below)
+Variant 13: Object (fields below)
 
 | Field    | Required | Type                                     | Description |
 | -------- | -------- | ---------------------------------------- | ----------- |
@@ -23102,14 +23122,14 @@ Variant 12: Object (fields below)
 | `type`   | Yes      | `"tool-progress"`                        |             |
 | `update` | Yes      | [ToolProgress](protocol.md#toolprogress) |             |
 
-Variant 13: Object (fields below)
+Variant 14: Object (fields below)
 
 | Field     | Required | Type                                   | Description |
 | --------- | -------- | -------------------------------------- | ----------- |
 | `outcome` | Yes      | [ToolOutcome](protocol.md#tooloutcome) |             |
 | `type`    | Yes      | `"tool-finish"`                        |             |
 
-Variant 14: Object (fields below)
+Variant 15: Object (fields below)
 
 | Field     | Required | Type                  | Description |
 | --------- | -------- | --------------------- | ----------- |
@@ -23117,7 +23137,7 @@ Variant 14: Object (fields below)
 | `tool`    | Yes      | `string`              |             |
 | `type`    | Yes      | `"approval-required"` |             |
 
-Variant 15: Object (fields below)
+Variant 16: Object (fields below)
 
 | Field             | Required | Type          | Description |
 | ----------------- | -------- | ------------- | ----------- |
@@ -23125,7 +23145,7 @@ Variant 15: Object (fields below)
 | `summary`         | Yes      | `string`      |             |
 | `type`            | Yes      | `"compacted"` |             |
 
-Variant 16: Object (fields below)
+Variant 17: Object (fields below)
 
 | Field   | Required | Type                                 | Description                                                                            |
 | ------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -23133,7 +23153,7 @@ Variant 16: Object (fields below)
 | `type`  | Yes      | `"usage"`                            |                                                                                        |
 | `usage` | Yes      | [TokenUsage](protocol.md#tokenusage) |                                                                                        |
 
-Variant 17: Object (fields below)
+Variant 18: Object (fields below)
 
 | Field    | Required | Type                               | Description |
 | -------- | -------- | ---------------------------------- | ----------- |
@@ -23141,7 +23161,7 @@ Variant 17: Object (fields below)
 | `source` | Yes      | `string`                           |             |
 | `type`   | Yes      | `"native"`                         |             |
 
-Variant 18: Object (fields below)
+Variant 19: Object (fields below)
 
 | Field        | Required | Type                                     | Description |
 | ------------ | -------- | ---------------------------------------- | ----------- |
@@ -23151,7 +23171,7 @@ Variant 18: Object (fields below)
 | `type`       | Yes      | `"turn-finish"`                          |             |
 | `usage`      | Yes      | [TokenUsage](protocol.md#tokenusage)     |             |
 
-Variant 19: Object (fields below)
+Variant 20: Object (fields below)
 
 | Field       | Required | Type                               | Description |
 | ----------- | -------- | ---------------------------------- | ----------- |
