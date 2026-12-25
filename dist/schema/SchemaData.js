@@ -39119,6 +39119,12 @@ export const schema = {
         VoiceItem: {
             description: 'One thing a live target names.',
             properties: {
+                characters: {
+                    description: 'With a cut {@link value}, how many characters stand there besides spaces. Never told of what is private.',
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 9007199254740991,
+                },
                 name: {
                     type: 'string',
                     maxLength: 120,
@@ -39150,6 +39156,10 @@ export const schema = {
                     description: 'Such as "checked", "12 studs left" or "disabled".',
                     type: 'string',
                     maxLength: 120,
+                },
+                untold: {
+                    description: 'Said of what can be written in: whether it holds more than {@link value} tells, because that was\nleft out as private or is cut. With `false`, {@link value} is all of it, and nothing stands there\nwithout one. Absent when nobody looked.',
+                    type: 'boolean',
                 },
                 value: {
                     type: 'string',

@@ -327,6 +327,7 @@
             "properties/name": { "maxLength": 120 },
             "properties/state": { "maxLength": 120 },
             "properties/value": { "maxLength": 200 },
+            "properties/characters": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
             "properties/near": { "minLength": 1, "maxLength": 400 }
         },
         "VoiceObservation": {

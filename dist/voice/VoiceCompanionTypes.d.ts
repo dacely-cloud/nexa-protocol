@@ -89,6 +89,14 @@ export interface VoiceItem {
     readonly state?: string;
     readonly value?: string;
     /**
+     * Said of what can be written in: whether it holds more than {@link value} tells, because that was
+     * left out as private or is cut. With `false`, {@link value} is all of it, and nothing stands there
+     * without one. Absent when nobody looked.
+     */
+    readonly untold?: boolean;
+    /** With a cut {@link value}, how many characters stand there besides spaces. Never told of what is private. */
+    readonly characters?: number;
+    /**
      * What surrounds it, such as the words and fields of its form and where a link leads. Whether a
      * press on it is the person's own to make is judged by this.
      */
