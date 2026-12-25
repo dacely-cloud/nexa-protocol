@@ -25441,13 +25441,14 @@ Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
 
 The new name of an upload; an existing entry is never replaced.
 
-| Field         | Required | Type                                                     | Description                                                                 |
-| ------------- | -------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `assignment`  | Yes      | `string`                                                 |                                                                             |
-| `extractZip`  | Yes      | `boolean`                                                | Unpacks a ZIP into a new directory of this name instead of storing the ZIP. |
-| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                             |
-| `path`        | Yes      | `string`                                                 |                                                                             |
-| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path.      |
+| Field         | Required | Type                                                     | Description                                                                                 |
+| ------------- | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                                             |
+| `extractZip`  | Yes      | `boolean`                                                | Unpacks a ZIP into a new directory of this name instead of storing the ZIP.                 |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                                             |
+| `makeFolders` | No       | `boolean`                                                | Makes the missing folders of the path once the file is complete; otherwise they must exist. |
+| `path`        | Yes      | `string`                                                 |                                                                                             |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path.                      |
 
 ## WorkspaceUsage
 
