@@ -99,7 +99,7 @@ import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStat
 import type { ConversationShareListResult, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
 import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
-import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewImportResult } from './RobloxPreviewTypes.js';
+import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewFaultParams, RobloxPreviewFaultResult, RobloxPreviewImportResult } from './RobloxPreviewTypes.js';
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
@@ -1122,6 +1122,10 @@ export interface GatewayMethods {
     readonly 'roblox.preview.asset': {
         readonly params: RobloxPreviewAssetParams;
         readonly result: RobloxPreviewAssetResult;
+    };
+    readonly 'roblox.preview.fault': {
+        readonly params: RobloxPreviewFaultParams;
+        readonly result: RobloxPreviewFaultResult;
     };
     readonly 'roblox.preview.import': {
         readonly params: RobloxPreviewAssetParams;

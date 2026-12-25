@@ -447,6 +447,8 @@ export var Method;
     Method["RobloxCredentialsStatus"] = "roblox.credentials.status";
     /** Calls `roblox.preview.asset`. */
     Method["RobloxPreviewAsset"] = "roblox.preview.asset";
+    /** Calls `roblox.preview.fault`. */
+    Method["RobloxPreviewFault"] = "roblox.preview.fault";
     /** Calls `roblox.preview.import`. */
     Method["RobloxPreviewImport"] = "roblox.preview.import";
     /** Calls `roblox.telemetry.funnel`. */

@@ -39,3 +39,5 @@ export const RobloxPreviewImportType = {
     ...RobloxPreviewAssetType,
     Model: 10,
 };
+/** Whether a fault ended the website's player, or the game went on after it. */
+export const RobloxPreviewFaultKind = { Ended: 'ended', Note: 'note' };

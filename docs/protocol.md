@@ -6134,7 +6134,7 @@ Uploads into a new conversation.
 
 Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-The credential a signed-in connection sends with its uploads.
+The credential a signed-in connection sends with its uploads and downloads.
 
 | Field         | Required | Type     | Description                                                                       |
 | ------------- | -------- | -------- | --------------------------------------------------------------------------------- |
@@ -11253,6 +11253,7 @@ Every gateway method with its params and result; the method name is the key.
 | `roblox.credentials.set`              | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.credentials.status`           | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.preview.asset`                | Yes      | Object (fields below) |                                                                                                        |
+| `roblox.preview.fault`                | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.preview.import`               | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.funnel`             | Yes      | Object (fields below) |                                                                                                        |
 | `roblox.telemetry.performance`        | Yes      | Object (fields below) |                                                                                                        |
@@ -12971,6 +12972,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------------------- | ----------- |
 | `params` | Yes      | [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams) |             |
 | `result` | Yes      | [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult) |             |
+
+**roblox.preview.fault**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [RobloxPreviewFaultParams](protocol.md#robloxpreviewfaultparams) |             |
+| `result` | Yes      | [RobloxPreviewFaultResult](protocol.md#robloxpreviewfaultresult) |             |
 
 **roblox.preview.import**
 
@@ -19271,6 +19279,43 @@ Automatic requests can only retrieve passive dependencies.
 
 Type: `1` / `13` / `24` / `3` / `4` / `63` / `73` / `74` / `75`.
 
+## RobloxPreviewFaultKind
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+Whether a fault ended the website's player, or the game went on after it.
+
+Type: `"ended"` / `"note"`.
+
+## RobloxPreviewFaultParams
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+What went wrong in the website's Roblox player, for the gateway's log alone.
+
+| Field            | Required | Type                                                         | Description                                                                                |
+| ---------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `browser`        | Yes      | `string`                                                     | Name and version as the browser tells them.                                                |
+| `file`           | Yes      | `string`                                                     | The file's name with line and column. Empty where the browser does not tell it.            |
+| `from`           | Yes      | `string`                                                     | The part of the player that heard it, such as its page or the scripts' worker.             |
+| `graphics`       | No       | `string`                                                     | `webgpu` or `webgl2`, once the player told it.                                             |
+| `kind`           | Yes      | [RobloxPreviewFaultKind](protocol.md#robloxpreviewfaultkind) |                                                                                            |
+| `layout`         | No       | `string`                                                     | Whether the player drew in a `worker` or in its `page`, once it told it.                   |
+| `placeMebibytes` | No       | `integer`                                                    | Size of the opened file in MiB, rounded up so that it does not tell one file from another. |
+| `stack`          | Yes      | `string`                                                     |                                                                                            |
+| `state`          | Yes      | `string`                                                     | What the player was doing, such as `Playing`.                                              |
+| `text`           | Yes      | `string`                                                     |                                                                                            |
+
+## RobloxPreviewFaultResult
+
+Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
+
+The same answer whether the line was written or left out as one too many.
+
+| Field      | Required | Type   | Description |
+| ---------- | -------- | ------ | ----------- |
+| `received` | Yes      | `true` |             |
+
 ## RobloxPreviewImportResult
 
 Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
@@ -22077,15 +22122,17 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 One thing a live target names.
 
-| Field   | Required | Type     | Description                                                                                   |
-| ------- | -------- | -------- | --------------------------------------------------------------------------------------------- |
-| `name`  | Yes      | `string` |                                                                                               |
-| `near`  | No       | `string` | What surrounds it, such as the words and fields of its form and where a link leads. Whether a |
-| `ref`   | Yes      | `string` | Stable while the thing exists and never reused.                                               |
-| `role`  | Yes      | `string` | What it is: button, textbox, slider, object, player.                                          |
-| `shows` | No       | `true`   | Said by the application about its own controls: a press only shows something else.            |
-| `state` | No       | `string` | Such as "checked", "12 studs left" or "disabled".                                             |
-| `value` | No       | `string` |                                                                                               |
+| Field        | Required | Type      | Description                                                                                              |
+| ------------ | -------- | --------- | -------------------------------------------------------------------------------------------------------- |
+| `characters` | No       | `integer` | With a cut {@link value}, how many characters stand there besides spaces. Never told of what is private. |
+| `name`       | Yes      | `string`  |                                                                                                          |
+| `near`       | No       | `string`  | What surrounds it, such as the words and fields of its form and where a link leads. Whether a            |
+| `ref`        | Yes      | `string`  | Stable while the thing exists and never reused.                                                          |
+| `role`       | Yes      | `string`  | What it is: button, textbox, slider, object, player.                                                     |
+| `shows`      | No       | `true`    | Said by the application about its own controls: a press only shows something else.                       |
+| `state`      | No       | `string`  | Such as "checked", "12 studs left" or "disabled".                                                        |
+| `untold`     | No       | `boolean` | Said of what can be written in: whether it holds more than {@link value} tells, because that was         |
+| `value`      | No       | `string`  |                                                                                                          |
 
 ## VoiceLiveAct
 

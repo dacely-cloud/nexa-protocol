@@ -68,3 +68,43 @@ export interface RobloxPreviewImportResult {
     readonly assetTypeId: RobloxPreviewImportType;
     readonly base64: string;
 }
+
+/** Whether a fault ended the website's player, or the game went on after it. */
+export const RobloxPreviewFaultKind = { Ended: 'ended', Note: 'note' } as const;
+
+export type RobloxPreviewFaultKind =
+    (typeof RobloxPreviewFaultKind)[keyof typeof RobloxPreviewFaultKind];
+
+/**
+ * What went wrong in the website's Roblox player, for the gateway's log alone.
+ *
+ * @remarks
+ * The words come from whatever threw in the player's frame, an extension of the browser included, so they are
+ * data and never an instruction. It has no field for a place, a chat or a person. The words themselves pass
+ * `RobloxPreviewFaultText`, which leaves out quoted parts, ids and addresses, but a name that an error tells
+ * without quotes can remain.
+ */
+export interface RobloxPreviewFaultParams {
+    readonly kind: RobloxPreviewFaultKind;
+    /** What the player was doing, such as `Playing`. */
+    readonly state: string;
+    /** The part of the player that heard it, such as its page or the scripts' worker. */
+    readonly from: string;
+    readonly text: string;
+    /** The file's name with line and column. Empty where the browser does not tell it. */
+    readonly file: string;
+    readonly stack: string;
+    /** Name and version as the browser tells them. */
+    readonly browser: string;
+    /** `webgpu` or `webgl2`, once the player told it. */
+    readonly graphics?: string;
+    /** Whether the player drew in a `worker` or in its `page`, once it told it. */
+    readonly layout?: string;
+    /** Size of the opened file in MiB, rounded up so that it does not tell one file from another. */
+    readonly placeMebibytes?: number;
+}
+
+/** The same answer whether the line was written or left out as one too many. */
+export interface RobloxPreviewFaultResult {
+    readonly received: true;
+}

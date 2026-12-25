@@ -1,6 +1,6 @@
 # RPC reference
 
-All 342 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 341 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 343 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 342 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -223,6 +223,7 @@ All 342 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [roblox.credentials.set](#robloxcredentialsset)
 - [roblox.credentials.status](#robloxcredentialsstatus)
 - [roblox.preview.asset](#robloxpreviewasset)
+- [roblox.preview.fault](#robloxpreviewfault)
 - [roblox.preview.import](#robloxpreviewimport)
 - [roblox.telemetry.funnel](#robloxtelemetryfunnel)
 - [roblox.telemetry.performance](#robloxtelemetryperformance)
@@ -6030,6 +6031,44 @@ Parameters: [RobloxPreviewAssetParams](protocol.md#robloxpreviewassetparams).
 | `assetId` | Yes      | `string` | Positive int64 in canonical decimal form. |
 
 Result: [RobloxPreviewAssetResult](protocol.md#robloxpreviewassetresult).
+
+## roblox.preview.fault
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.RobloxPreviewFault> = {
+    browser: 'YOUR_BROWSER',
+    file: 'YOUR_FILE',
+    from: 'YOUR_FROM',
+    kind: 'ended',
+    stack: 'YOUR_STACK',
+    state: 'YOUR_STATE',
+    text: 'YOUR_TEXT',
+};
+const result: ResultOf<typeof Method.RobloxPreviewFault> = await client.call(
+    Method.RobloxPreviewFault,
+    params,
+);
+```
+
+Parameters: [RobloxPreviewFaultParams](protocol.md#robloxpreviewfaultparams).
+
+| Field            | Required | Type                                                         | Description                                                                                |
+| ---------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `browser`        | Yes      | `string`                                                     | Name and version as the browser tells them.                                                |
+| `file`           | Yes      | `string`                                                     | The file's name with line and column. Empty where the browser does not tell it.            |
+| `from`           | Yes      | `string`                                                     | The part of the player that heard it, such as its page or the scripts' worker.             |
+| `graphics`       | No       | `string`                                                     | `webgpu` or `webgl2`, once the player told it.                                             |
+| `kind`           | Yes      | [RobloxPreviewFaultKind](protocol.md#robloxpreviewfaultkind) |                                                                                            |
+| `layout`         | No       | `string`                                                     | Whether the player drew in a `worker` or in its `page`, once it told it.                   |
+| `placeMebibytes` | No       | `integer`                                                    | Size of the opened file in MiB, rounded up so that it does not tell one file from another. |
+| `stack`          | Yes      | `string`                                                     |                                                                                            |
+| `state`          | Yes      | `string`                                                     | What the player was doing, such as `Playing`.                                              |
+| `text`           | Yes      | `string`                                                     |                                                                                            |
+
+Result: [RobloxPreviewFaultResult](protocol.md#robloxpreviewfaultresult).
 
 ## roblox.preview.import
 

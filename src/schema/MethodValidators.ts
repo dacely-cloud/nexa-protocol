@@ -446,6 +446,8 @@ import {
     robloxCredentialsStatusResult,
     robloxPreviewAssetParams,
     robloxPreviewAssetResult,
+    robloxPreviewFaultParams,
+    robloxPreviewFaultResult,
     robloxPreviewImportParams,
     robloxPreviewImportResult,
     robloxTelemetryFunnelParams,
@@ -1132,6 +1134,7 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
         result: robloxCredentialsStatusResult,
     },
     'roblox.preview.asset': { params: robloxPreviewAssetParams, result: robloxPreviewAssetResult },
+    'roblox.preview.fault': { params: robloxPreviewFaultParams, result: robloxPreviewFaultResult },
     'roblox.preview.import': {
         params: robloxPreviewImportParams,
         result: robloxPreviewImportResult,
