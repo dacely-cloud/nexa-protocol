@@ -1182,6 +1182,17 @@ export interface MaestroPolicySetMethod {
     readonly result: MaestroPolicyView;
 }
 
+/** That the account will not be told about its linked computers again. */
+export interface MaestroLinkedComputersNoticed {
+    readonly noticed: true;
+}
+
+/** `maestro.linkedComputers.noticed` contract; the account is the connection's own. */
+export interface MaestroLinkedComputersNoticedMethod {
+    readonly params: Readonly<Record<string, never>>;
+    readonly result: MaestroLinkedComputersNoticed;
+}
+
 /** `maestro.models.list` contract. */
 export interface MaestroModelsListMethod {
     readonly params: Readonly<Record<string, never>>;

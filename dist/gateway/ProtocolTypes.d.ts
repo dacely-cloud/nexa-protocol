@@ -12,7 +12,7 @@ import type { ConnectionApplicationsCheckMethod, ConnectionApplicationsActivityM
 import type { Budget, BudgetEnforcement, BudgetPeriod, CreditScope, CreditSummary } from '../credit/Types.js';
 import type { WalletHistoryPage, WalletSnapshot } from '../credit/WalletReadTypes.js';
 import type { SpendPage, SpendParams } from '../credit/SpendTypes.js';
-import type { MaestroModelsListMethod, MaestroPolicyGetMethod, MaestroPolicySetMethod } from '../maestro/MaestroTypes.js';
+import type { MaestroLinkedComputersNoticedMethod, MaestroModelsListMethod, MaestroPolicyGetMethod, MaestroPolicySetMethod } from '../maestro/MaestroTypes.js';
 import type { EnvironmentsAttachMethod, EnvironmentsDetachMethod, EnvironmentsListMethod, EnvironmentsRespondMethod } from '../environments/AttachedEnvironmentTypes.js';
 import type { ResetAllowanceParams, ResetAllowanceResult, ResetHistoryPage, ResetSnapshot } from '../credit/WalletResetTypes.js';
 import type { ConnectorContextCheckMethod } from '../dataplane/ConnectorContextCheckTypes.js';
@@ -768,6 +768,8 @@ export interface GatewayMethods {
     readonly 'maestro.policy.get': MaestroPolicyGetMethod;
     /** Replace the account's Maestro policy when the revision still matches. */
     readonly 'maestro.policy.set': MaestroPolicySetMethod;
+    /** Say that the person was shown the `linked-computers-notice` event, which is then not sent again. */
+    readonly 'maestro.linkedComputers.noticed': MaestroLinkedComputersNoticedMethod;
     /** List every model Maestro knows, the connection serving each and whether the policy allows it. */
     readonly 'maestro.models.list': MaestroModelsListMethod;
     /** Attach an environment this connection serves, so its turns can work in it. */

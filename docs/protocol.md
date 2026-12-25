@@ -11232,6 +11232,7 @@ Every gateway method with its params and result; the method name is the key.
 | `luau.editor.hover`                   | Yes      | Object (fields below) |                                                                                                        |
 | `luau.editor.stage`                   | Yes      | Object (fields below) |                                                                                                        |
 | `luau.editor.start`                   | Yes      | Object (fields below) |                                                                                                        |
+| `maestro.linkedComputers.noticed`     | Yes      | Object (fields below) | `maestro.linkedComputers.noticed` contract; the account is the connection's own.                       |
 | `maestro.models.list`                 | Yes      | Object (fields below) | `maestro.models.list` contract.                                                                        |
 | `maestro.policy.get`                  | Yes      | Object (fields below) | `maestro.policy.get` contract.                                                                         |
 | `maestro.policy.set`                  | Yes      | Object (fields below) | `maestro.policy.set` contract.                                                                         |
@@ -12556,6 +12557,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------ | ----------- |
 | `params` | Yes      | [LuauEditorHandle](protocol.md#luaueditorhandle) |             |
 | `result` | Yes      | [LuauEditorAck](protocol.md#luaueditorack)       |             |
+
+**maestro.linkedComputers.noticed**
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [MaestroLinkedComputersNoticed](protocol.md#maestrolinkedcomputersnoticed) |             |
 
 **maestro.models.list**
 
@@ -15286,6 +15294,27 @@ Every limit Maestro can apply. All are off by default.
 | `data`     | Yes      | [MaestroDataRules](protocol.md#maestrodatarules)             |             |
 | `refusals` | Yes      | [MaestroRefusalHandling](protocol.md#maestrorefusalhandling) |             |
 | `spending` | Yes      | [MaestroSpendingCap](protocol.md#maestrospendingcap)         |             |
+
+## MaestroLinkedComputersNoticed
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+That the account will not be told about its linked computers again.
+
+| Field     | Required | Type   | Description |
+| --------- | -------- | ------ | ----------- |
+| `noticed` | Yes      | `true` |             |
+
+## MaestroLinkedComputersNoticedMethod
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+`maestro.linkedComputers.noticed` contract; the account is the connection's own.
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [MaestroLinkedComputersNoticed](protocol.md#maestrolinkedcomputersnoticed) |             |
 
 ## MaestroModelCeiling
 

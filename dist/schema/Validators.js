@@ -1401,6 +1401,14 @@ export function luauEditorStartParams(value) {
 export function luauEditorStartResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/luau.editor.start/properties/result', value);
 }
+/** Validates the params of `maestro.linkedComputers.noticed`. */
+export function maestroLinkedComputersNoticedParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/maestro.linkedComputers.noticed/properties/params', value);
+}
+/** Validates the result of `maestro.linkedComputers.noticed`. */
+export function maestroLinkedComputersNoticedResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/maestro.linkedComputers.noticed/properties/result', value);
+}
 /** Validates the params of `maestro.models.list`. */
 export function maestroModelsListParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/maestro.models.list/properties/params', value);

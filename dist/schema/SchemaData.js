@@ -21408,6 +21408,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'maestro.linkedComputers.noticed': {
+                    description: "`maestro.linkedComputers.noticed` contract; the account is the connection's own.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/MaestroLinkedComputersNoticed',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'maestro.models.list': {
                     description: '`maestro.models.list` contract.',
                     properties: {
@@ -24022,6 +24035,7 @@ export const schema = {
                 'luau.editor.hover',
                 'luau.editor.stage',
                 'luau.editor.start',
+                'maestro.linkedComputers.noticed',
                 'maestro.models.list',
                 'maestro.policy.get',
                 'maestro.policy.set',
@@ -26647,6 +26661,30 @@ export const schema = {
             required: ['agents', 'ceiling', 'data', 'refusals', 'spending'],
             type: 'object',
             additionalProperties: false,
+        },
+        MaestroLinkedComputersNoticed: {
+            description: 'That the account will not be told about its linked computers again.',
+            properties: {
+                noticed: {
+                    const: true,
+                    type: 'boolean',
+                },
+            },
+            required: ['noticed'],
+            type: 'object',
+        },
+        MaestroLinkedComputersNoticedMethod: {
+            description: "`maestro.linkedComputers.noticed` contract; the account is the connection's own.",
+            properties: {
+                params: {
+                    $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                },
+                result: {
+                    $ref: '#/definitions/MaestroLinkedComputersNoticed',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
         },
         MaestroModelCeiling: {
             description: 'An optional model ceiling: routine work stays at or under the tier unless a verified failure forces more.',

@@ -1,6 +1,6 @@
 # RPC reference
 
-All 350 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 349 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 351 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 350 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -156,6 +156,7 @@ All 350 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [luau.editor.hover](#luaueditorhover)
 - [luau.editor.stage](#luaueditorstage)
 - [luau.editor.start](#luaueditorstart)
+- [maestro.linkedComputers.noticed](#maestrolinkedcomputersnoticed)
 - [maestro.models.list](#maestromodelslist)
 - [maestro.policy.get](#maestropolicyget)
 - [maestro.policy.set](#maestropolicyset)
@@ -4367,6 +4368,25 @@ Parameters: [LuauEditorHandle](protocol.md#luaueditorhandle).
 | `id`     | Yes      | `string` |             |
 
 Result: [LuauEditorAck](protocol.md#luaueditorack).
+
+## maestro.linkedComputers.noticed
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MaestroLinkedComputersNoticed> = {};
+const result: ResultOf<typeof Method.MaestroLinkedComputersNoticed> = await client.call(
+    Method.MaestroLinkedComputersNoticed,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [MaestroLinkedComputersNoticed](protocol.md#maestrolinkedcomputersnoticed).
 
 ## maestro.models.list
 
