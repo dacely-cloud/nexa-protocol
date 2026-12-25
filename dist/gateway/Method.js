@@ -309,6 +309,8 @@ export var Method;
     Method["LuauEditorStage"] = "luau.editor.stage";
     /** Calls `luau.editor.start`. */
     Method["LuauEditorStart"] = "luau.editor.start";
+    /** Calls `maestro.linkedComputers.noticed`. */
+    Method["MaestroLinkedComputersNoticed"] = "maestro.linkedComputers.noticed";
     /** Calls `maestro.models.list`. */
     Method["MaestroModelsList"] = "maestro.models.list";
     /** Calls `maestro.policy.get`. */

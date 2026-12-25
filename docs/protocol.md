@@ -11184,6 +11184,7 @@ Every gateway method with its params and result; the method name is the key.
 | `luau.editor.hover`                   | Yes      | Object (fields below) |                                                                                                        |
 | `luau.editor.stage`                   | Yes      | Object (fields below) |                                                                                                        |
 | `luau.editor.start`                   | Yes      | Object (fields below) |                                                                                                        |
+| `maestro.linkedComputers.noticed`     | Yes      | Object (fields below) | `maestro.linkedComputers.noticed` contract; the account is the connection's own.                       |
 | `maestro.models.list`                 | Yes      | Object (fields below) | `maestro.models.list` contract.                                                                        |
 | `maestro.policy.get`                  | Yes      | Object (fields below) | `maestro.policy.get` contract.                                                                         |
 | `maestro.policy.set`                  | Yes      | Object (fields below) | `maestro.policy.set` contract.                                                                         |
@@ -12489,6 +12490,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ------------------------------------------------ | ----------- |
 | `params` | Yes      | [LuauEditorHandle](protocol.md#luaueditorhandle) |             |
 | `result` | Yes      | [LuauEditorAck](protocol.md#luaueditorack)       |             |
+
+**maestro.linkedComputers.noticed**
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [MaestroLinkedComputersNoticed](protocol.md#maestrolinkedcomputersnoticed) |             |
 
 **maestro.models.list**
 
@@ -14520,6 +14528,18 @@ The capability and capture time returned to the authenticated owner of a shared 
 | `token`      | Yes      | `string`  | Opaque 256-bit bearer token encoded as unpadded base64url.        |
 | `visibility` | Yes      | `"link"`  |                                                                   |
 
+## LinkedComputersNoticeEvent
+
+Module: `nexa-protocol/agent/Types.js`.
+
+Maestro is about to use a linked computer that the person did not name, for the first time.
+
+| Field       | Required | Type                        | Description                                                                 |
+| ----------- | -------- | --------------------------- | --------------------------------------------------------------------------- |
+| `computers` | Yes      | Array of `string`           | The names of the linked computers Maestro may use, as the person gave them. |
+| `text`      | Yes      | `string`                    | The whole notice in plain words, for a client that shows text alone.        |
+| `type`      | Yes      | `"linked-computers-notice"` |                                                                             |
+
 ## ListSchema
 
 Module: `nexa-protocol/workflows/SchemaTypes.js`.
@@ -15100,9 +15120,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Which environments Maestro may place work on.
 
-| Field      | Required | Type              | Description                   |
-| ---------- | -------- | ----------------- | ----------------------------- |
-| `disabled` | Yes      | Array of `string` | Environment ids switched off. |
+| Field       | Required | Type              | Description                                                                                     |
+| ----------- | -------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `automatic` | No       | `boolean`         | Whether Maestro chooses the working environment of a job by itself; false keeps the work on the |
+| `disabled`  | Yes      | Array of `string` | Environment ids switched off.                                                                   |
 
 ## MaestroEnvironmentUpdate
 
@@ -15171,6 +15192,27 @@ Every limit Maestro can apply. All are off by default.
 | `data`     | Yes      | [MaestroDataRules](protocol.md#maestrodatarules)             |             |
 | `refusals` | Yes      | [MaestroRefusalHandling](protocol.md#maestrorefusalhandling) |             |
 | `spending` | Yes      | [MaestroSpendingCap](protocol.md#maestrospendingcap)         |             |
+
+## MaestroLinkedComputersNoticed
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+That the account will not be told about its linked computers again.
+
+| Field     | Required | Type   | Description |
+| --------- | -------- | ------ | ----------- |
+| `noticed` | Yes      | `true` |             |
+
+## MaestroLinkedComputersNoticedMethod
+
+Module: `nexa-protocol/maestro/MaestroTypes.js`.
+
+`maestro.linkedComputers.noticed` contract; the account is the connection's own.
+
+| Field    | Required | Type                                                                       | Description |
+| -------- | -------- | -------------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                         |             |
+| `result` | Yes      | [MaestroLinkedComputersNoticed](protocol.md#maestrolinkedcomputersnoticed) |             |
 
 ## MaestroModelCeiling
 
@@ -15382,9 +15424,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Opts a settings client in to receiving newer policy fields it understands.
 
-| Field            | Required | Type   | Description |
-| ---------------- | -------- | ------ | ----------- |
-| `nuanceResearch` | No       | `true` |             |
+| Field                  | Required | Type   | Description |
+| ---------------------- | -------- | ------ | ----------- |
+| `automaticEnvironment` | No       | `true` |             |
+| `nuanceResearch`       | No       | `true` |             |
 
 ## MaestroPolicySetMethod
 
@@ -22931,7 +22974,15 @@ Variant 3: [GraphicEvent](protocol.md#graphicevent)
 | `graphic` | Yes      | [Graphic](protocol.md#graphic)   |             |
 | `type`    | Yes      | `"graphic"`                      |             |
 
-Variant 4: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
+Variant 4: [LinkedComputersNoticeEvent](protocol.md#linkedcomputersnoticeevent)
+
+| Field       | Required | Type                        | Description                                                                 |
+| ----------- | -------- | --------------------------- | --------------------------------------------------------------------------- |
+| `computers` | Yes      | Array of `string`           | The names of the linked computers Maestro may use, as the person gave them. |
+| `text`      | Yes      | `string`                    | The whole notice in plain words, for a client that shows text alone.        |
+| `type`      | Yes      | `"linked-computers-notice"` |                                                                             |
+
+Variant 5: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
 
 | Field               | Required | Type                                                         | Description                                                              |
 | ------------------- | -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
@@ -22941,56 +22992,56 @@ Variant 4: [SafeguardFallbackEvent](protocol.md#safeguardfallbackevent)
 | `selected`          | Yes      | [ChatModelSelection](protocol.md#chatmodelselection)         | The model the user selected, which declined or is paused.                |
 | `type`              | Yes      | `"safeguard-fallback"`                                       |                                                                          |
 
-Variant 5: Object (fields below)
+Variant 6: Object (fields below)
 
 | Field     | Required | Type                                              | Description |
 | --------- | -------- | ------------------------------------------------- | ----------- |
 | `type`    | Yes      | `"agents-status"`                                 |             |
 | `workers` | Yes      | Array of [WorkerStatus](protocol.md#workerstatus) |             |
 
-Variant 6: Object (fields below)
+Variant 7: Object (fields below)
 
 | Field        | Required | Type                                                   | Description |
 | ------------ | -------- | ------------------------------------------------------ | ----------- |
 | `attachment` | Yes      | [DeliveredAttachment](protocol.md#deliveredattachment) |             |
 | `type`       | Yes      | `"attachment"`                                         |             |
 
-Variant 7: Object (fields below)
+Variant 8: Object (fields below)
 
 | Field    | Required | Type           | Description |
 | -------- | -------- | -------------- | ----------- |
 | `turnId` | Yes      | `string`       |             |
 | `type`   | Yes      | `"turn-start"` |             |
 
-Variant 8: Object (fields below)
+Variant 9: Object (fields below)
 
 | Field       | Required | Type                | Description |
 | ----------- | -------- | ------------------- | ----------- |
 | `iteration` | Yes      | `number`            |             |
 | `type`      | Yes      | `"iteration-start"` |             |
 
-Variant 9: Object (fields below)
+Variant 10: Object (fields below)
 
 | Field  | Required | Type     | Description |
 | ------ | -------- | -------- | ----------- |
 | `text` | Yes      | `string` |             |
 | `type` | Yes      | `"text"` |             |
 
-Variant 10: Object (fields below)
+Variant 11: Object (fields below)
 
 | Field  | Required | Type          | Description |
 | ------ | -------- | ------------- | ----------- |
 | `text` | Yes      | `string`      |             |
 | `type` | Yes      | `"reasoning"` |             |
 
-Variant 11: Object (fields below)
+Variant 12: Object (fields below)
 
 | Field  | Required | Type                             | Description |
 | ------ | -------- | -------------------------------- | ----------- |
 | `call` | Yes      | [ToolCall](protocol.md#toolcall) |             |
 | `type` | Yes      | `"tool-start"`                   |             |
 
-Variant 12: Object (fields below)
+Variant 13: Object (fields below)
 
 | Field    | Required | Type                                     | Description |
 | -------- | -------- | ---------------------------------------- | ----------- |
@@ -22998,14 +23049,14 @@ Variant 12: Object (fields below)
 | `type`   | Yes      | `"tool-progress"`                        |             |
 | `update` | Yes      | [ToolProgress](protocol.md#toolprogress) |             |
 
-Variant 13: Object (fields below)
+Variant 14: Object (fields below)
 
 | Field     | Required | Type                                   | Description |
 | --------- | -------- | -------------------------------------- | ----------- |
 | `outcome` | Yes      | [ToolOutcome](protocol.md#tooloutcome) |             |
 | `type`    | Yes      | `"tool-finish"`                        |             |
 
-Variant 14: Object (fields below)
+Variant 15: Object (fields below)
 
 | Field     | Required | Type                  | Description |
 | --------- | -------- | --------------------- | ----------- |
@@ -23013,7 +23064,7 @@ Variant 14: Object (fields below)
 | `tool`    | Yes      | `string`              |             |
 | `type`    | Yes      | `"approval-required"` |             |
 
-Variant 15: Object (fields below)
+Variant 16: Object (fields below)
 
 | Field             | Required | Type          | Description |
 | ----------------- | -------- | ------------- | ----------- |
@@ -23021,7 +23072,7 @@ Variant 15: Object (fields below)
 | `summary`         | Yes      | `string`      |             |
 | `type`            | Yes      | `"compacted"` |             |
 
-Variant 16: Object (fields below)
+Variant 17: Object (fields below)
 
 | Field   | Required | Type                                 | Description                                                                            |
 | ------- | -------- | ------------------------------------ | -------------------------------------------------------------------------------------- |
@@ -23029,7 +23080,7 @@ Variant 16: Object (fields below)
 | `type`  | Yes      | `"usage"`                            |                                                                                        |
 | `usage` | Yes      | [TokenUsage](protocol.md#tokenusage) |                                                                                        |
 
-Variant 17: Object (fields below)
+Variant 18: Object (fields below)
 
 | Field    | Required | Type                               | Description |
 | -------- | -------- | ---------------------------------- | ----------- |
@@ -23037,7 +23088,7 @@ Variant 17: Object (fields below)
 | `source` | Yes      | `string`                           |             |
 | `type`   | Yes      | `"native"`                         |             |
 
-Variant 18: Object (fields below)
+Variant 19: Object (fields below)
 
 | Field        | Required | Type                                     | Description |
 | ------------ | -------- | ---------------------------------------- | ----------- |
@@ -23047,7 +23098,7 @@ Variant 18: Object (fields below)
 | `type`       | Yes      | `"turn-finish"`                          |             |
 | `usage`      | Yes      | [TokenUsage](protocol.md#tokenusage)     |             |
 
-Variant 19: Object (fields below)
+Variant 20: Object (fields below)
 
 | Field       | Required | Type                               | Description |
 | ----------- | -------- | ---------------------------------- | ----------- |

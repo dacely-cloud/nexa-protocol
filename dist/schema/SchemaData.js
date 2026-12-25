@@ -21232,6 +21232,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'maestro.linkedComputers.noticed': {
+                    description: "`maestro.linkedComputers.noticed` contract; the account is the connection's own.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/MaestroLinkedComputersNoticed',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'maestro.models.list': {
                     description: '`maestro.models.list` contract.',
                     properties: {
@@ -23779,6 +23792,7 @@ export const schema = {
                 'luau.editor.hover',
                 'luau.editor.stage',
                 'luau.editor.start',
+                'maestro.linkedComputers.noticed',
                 'maestro.models.list',
                 'maestro.policy.get',
                 'maestro.policy.set',
@@ -25237,6 +25251,31 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        LinkedComputersNoticeEvent: {
+            description: 'Maestro is about to use a linked computer that the person did not name, for the first time.',
+            properties: {
+                computers: {
+                    description: 'The names of the linked computers Maestro may use, as the person gave them.',
+                    items: {
+                        type: 'string',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+                text: {
+                    description: 'The whole notice in plain words, for a client that shows text alone.',
+                    maxLength: 16000,
+                    type: 'string',
+                },
+                type: {
+                    const: 'linked-computers-notice',
+                    type: 'string',
+                },
+            },
+            required: ['computers', 'text', 'type'],
+            type: 'object',
+            additionalProperties: false,
+        },
         ListSchema: {
             description: 'A list is a finalized collection; it is not a stream.',
             properties: {
@@ -26242,6 +26281,10 @@ export const schema = {
         MaestroEnvironmentRules: {
             description: 'Which environments Maestro may place work on.',
             properties: {
+                automatic: {
+                    description: "Whether Maestro chooses the working environment of a job by itself; false keeps the work on the\naccount's Nerva VM. A policy without it reads as on. The gateway names it only to a client\nthat asked for `automaticEnvironment`, and only where Maestro can make that choice.",
+                    type: 'boolean',
+                },
                 disabled: {
                     description: 'Environment ids switched off.',
                     items: {
@@ -26370,6 +26413,30 @@ export const schema = {
             required: ['agents', 'ceiling', 'data', 'refusals', 'spending'],
             type: 'object',
             additionalProperties: false,
+        },
+        MaestroLinkedComputersNoticed: {
+            description: 'That the account will not be told about its linked computers again.',
+            properties: {
+                noticed: {
+                    const: true,
+                    type: 'boolean',
+                },
+            },
+            required: ['noticed'],
+            type: 'object',
+        },
+        MaestroLinkedComputersNoticedMethod: {
+            description: "`maestro.linkedComputers.noticed` contract; the account is the connection's own.",
+            properties: {
+                params: {
+                    $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                },
+                result: {
+                    $ref: '#/definitions/MaestroLinkedComputersNoticed',
+                },
+            },
+            required: ['params', 'result'],
+            type: 'object',
         },
         MaestroModelCeiling: {
             description: 'An optional model ceiling: routine work stays at or under the tier unless a verified failure forces more.',
@@ -26842,6 +26909,10 @@ export const schema = {
         MaestroPolicyReadParams: {
             description: 'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
+                automaticEnvironment: {
+                    const: true,
+                    type: 'boolean',
+                },
                 nuanceResearch: {
                     const: true,
                     type: 'boolean',
@@ -40121,6 +40192,9 @@ export const schema = {
                 },
                 {
                     $ref: '#/definitions/GraphicEvent',
+                },
+                {
+                    $ref: '#/definitions/LinkedComputersNoticeEvent',
                 },
                 {
                     $ref: '#/definitions/SafeguardFallbackEvent',

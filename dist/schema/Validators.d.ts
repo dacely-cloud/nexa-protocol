@@ -722,6 +722,10 @@ export declare function luauEditorStageResult(value: unknown): boolean;
 export declare function luauEditorStartParams(value: unknown): boolean;
 /** Validates the result of `luau.editor.start`. */
 export declare function luauEditorStartResult(value: unknown): boolean;
+/** Validates the params of `maestro.linkedComputers.noticed`. */
+export declare function maestroLinkedComputersNoticedParams(value: unknown): boolean;
+/** Validates the result of `maestro.linkedComputers.noticed`. */
+export declare function maestroLinkedComputersNoticedResult(value: unknown): boolean;
 /** Validates the params of `maestro.models.list`. */
 export declare function maestroModelsListParams(value: unknown): boolean;
 /** Validates the result of `maestro.models.list`. */

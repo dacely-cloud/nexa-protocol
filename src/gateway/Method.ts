@@ -309,6 +309,8 @@ export enum Method {
     LuauEditorStage = 'luau.editor.stage',
     /** Calls `luau.editor.start`. */
     LuauEditorStart = 'luau.editor.start',
+    /** Calls `maestro.linkedComputers.noticed`. */
+    MaestroLinkedComputersNoticed = 'maestro.linkedComputers.noticed',
     /** Calls `maestro.models.list`. */
     MaestroModelsList = 'maestro.models.list',
     /** Calls `maestro.policy.get`. */

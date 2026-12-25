@@ -2741,6 +2741,22 @@ export function luauEditorStartResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `maestro.linkedComputers.noticed`. */
+export function maestroLinkedComputersNoticedParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/maestro.linkedComputers.noticed/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `maestro.linkedComputers.noticed`. */
+export function maestroLinkedComputersNoticedResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/maestro.linkedComputers.noticed/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `maestro.models.list`. */
 export function maestroModelsListParams(value: unknown): boolean {
     return validator.validate(

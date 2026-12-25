@@ -198,6 +198,12 @@ export interface MaestroModelRules {
 export interface MaestroEnvironmentRules {
     /** Environment ids switched off. */
     readonly disabled: readonly string[];
+    /**
+     * Whether Maestro chooses the working environment of a job by itself; false keeps the work on the
+     * account's Nerva VM. A policy without it reads as on. The gateway names it only to a client
+     * that asked for `automaticEnvironment`, and only where Maestro can make that choice.
+     */
+    readonly automatic?: boolean;
 }
 /** An optional spending cap. */
 export interface MaestroSpendingCap {
@@ -285,6 +291,7 @@ export interface MaestroPolicySetParams {
 /** Opts a settings client in to receiving newer policy fields it understands. */
 export interface MaestroPolicyReadParams {
     readonly nuanceResearch?: true;
+    readonly automaticEnvironment?: true;
 }
 /** A published benchmark result Maestro seeds its registry with. */
 export interface MaestroBenchmark {
@@ -1054,6 +1061,15 @@ export interface MaestroPolicyGetMethod {
 export interface MaestroPolicySetMethod {
     readonly params: MaestroPolicySetParams;
     readonly result: MaestroPolicyView;
+}
+/** That the account will not be told about its linked computers again. */
+export interface MaestroLinkedComputersNoticed {
+    readonly noticed: true;
+}
+/** `maestro.linkedComputers.noticed` contract; the account is the connection's own. */
+export interface MaestroLinkedComputersNoticedMethod {
+    readonly params: Readonly<Record<string, never>>;
+    readonly result: MaestroLinkedComputersNoticed;
 }
 /** `maestro.models.list` contract. */
 export interface MaestroModelsListMethod {
