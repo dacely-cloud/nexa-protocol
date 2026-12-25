@@ -49,3 +49,40 @@ export interface BrowserFilesPage {
 export interface BrowserFilesDone {
     readonly ok: boolean;
 }
+/** How far the removal of a folder is that was taken out of its place already. */
+export declare const BrowserFilesRemovalState: {
+    /** Its entries are being deleted. */
+    readonly Running: 'running';
+    /** Some entries could not be deleted; they wait until somebody puts them back. */
+    readonly Stuck: 'stuck';
+};
+/** One of {@link BrowserFilesRemovalState}. */
+export type BrowserFilesRemovalState = (typeof BrowserFilesRemovalState)[keyof typeof BrowserFilesRemovalState];
+/** The storage location whose removals are asked for. */
+export interface BrowserFilesRemovalsParams extends BrowserFilesContext {
+    readonly assignment: string;
+}
+/** Names one removal of a storage location. */
+export interface BrowserFilesKeepParams extends BrowserFilesRemovalsParams {
+    readonly id: string;
+}
+/** A large folder that a person removed and whose content is still being deleted. */
+export interface BrowserFilesRemoval {
+    readonly id: string;
+    /** Where the folder was. */
+    readonly path: string;
+    /** Entries it had when it was removed, itself included; a decimal number. */
+    readonly total: string;
+    /** Entries that are gone, about right after an interruption; a decimal number. */
+    readonly removed: string;
+    readonly state: BrowserFilesRemovalState;
+}
+/** Every removal of a storage location that has not ended. */
+export interface BrowserFilesRemovals {
+    readonly removals: readonly BrowserFilesRemoval[];
+}
+/** The end of a removal that was stopped. */
+export interface BrowserFilesKept {
+    /** Where the rest lies now, or null when nothing was left. */
+    readonly path: string | null;
+}

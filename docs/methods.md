@@ -1,6 +1,6 @@
 # RPC reference
 
-All 342 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 341 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 344 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 343 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -334,8 +334,10 @@ All 342 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [workflows.schedules.read](#workflowsschedulesread)
 - [workflows.validate](#workflowsvalidate)
 - [workspace.files.download](#workspacefilesdownload)
+- [workspace.files.keep](#workspacefileskeep)
 - [workspace.files.list](#workspacefileslist)
 - [workspace.files.mkdir](#workspacefilesmkdir)
+- [workspace.files.removals](#workspacefilesremovals)
 - [workspace.files.remove](#workspacefilesremove)
 - [workspace.files.rename](#workspacefilesrename)
 - [workspaces.create](#workspacescreate)
@@ -9008,6 +9010,33 @@ Parameters: [WorkspaceDownloadRef](protocol.md#workspacedownloadref).
 
 Result: [WorkspaceDownloadStatus](protocol.md#workspacedownloadstatus).
 
+## workspace.files.keep
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.WorkspaceFilesKeep> = {
+    assignment: 'YOUR_ASSIGNMENT',
+    id: 'YOUR_ID',
+};
+const result: ResultOf<typeof Method.WorkspaceFilesKeep> = await client.call(
+    Method.WorkspaceFilesKeep,
+    params,
+);
+```
+
+Parameters: [BrowserFilesKeepParams](protocol.md#browserfileskeepparams).
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `id`          | Yes      | `string`                                                 |                                                                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+
+Result: [BrowserFilesKept](protocol.md#browserfileskept).
+
 ## workspace.files.list
 
 ```ts
@@ -9060,6 +9089,31 @@ Parameters: [BrowserFilesTarget](protocol.md#browserfilestarget).
 | `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 Result: [BrowserFilesDone](protocol.md#browserfilesdone).
+
+## workspace.files.removals
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.WorkspaceFilesRemovals> = {
+    assignment: 'YOUR_ASSIGNMENT',
+};
+const result: ResultOf<typeof Method.WorkspaceFilesRemovals> = await client.call(
+    Method.WorkspaceFilesRemovals,
+    params,
+);
+```
+
+Parameters: [BrowserFilesRemovalsParams](protocol.md#browserfilesremovalsparams).
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+
+Result: [BrowserFilesRemovals](protocol.md#browserfilesremovals).
 
 ## workspace.files.remove
 

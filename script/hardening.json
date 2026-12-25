@@ -810,6 +810,57 @@
                 "maxItems": 128
             }
         },
+        "BrowserFilesRemovalsParams": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/assignment": {
+                "pattern": "^[a-f0-9]{64}$"
+            }
+        },
+        "BrowserFilesKeepParams": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/assignment": {
+                "pattern": "^[a-f0-9]{64}$"
+            },
+            "properties/id": {
+                "pattern": "^[a-f0-9]{32}$"
+            }
+        },
+        "BrowserFilesRemoval": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/id": {
+                "pattern": "^[a-f0-9]{32}$"
+            },
+            "properties/path": {
+                "maxLength": 4096
+            },
+            "properties/total": {
+                "pattern": "^(0|[1-9][0-9]{0,15})$",
+                "maxLength": 16
+            },
+            "properties/removed": {
+                "pattern": "^(0|[1-9][0-9]{0,15})$",
+                "maxLength": 16
+            }
+        },
+        "BrowserFilesRemovals": {
+            "": {
+                "additionalProperties": false
+            },
+            "properties/removals": {
+                "maxItems": 64
+            }
+        },
+        "BrowserFilesKept": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "BrowserFilesRenameParams": {
             "": {
                 "additionalProperties": false

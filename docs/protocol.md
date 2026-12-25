@@ -2071,6 +2071,29 @@ Metadata never follows symlinks, devices or mounts.
 | `modifiedAtNs` | Yes      | `string` |             |
 | `name`         | Yes      | `string` |             |
 
+## BrowserFilesKeepParams
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+Names one removal of a storage location.
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `id`          | Yes      | `string`                                                 |                                                                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
+
+## BrowserFilesKept
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+The end of a removal that was stopped.
+
+| Field  | Required | Type          | Description                                             |
+| ------ | -------- | ------------- | ------------------------------------------------------- |
+| `path` | Yes      | `null,string` | Where the rest lies now, or null when nothing was left. |
+
 ## BrowserFilesListParams
 
 Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
@@ -2103,6 +2126,50 @@ Only one bounded directory page is materialized.
 | `assignment` | Yes      | `string`                                                    |             |
 | `entries`    | Yes      | Array of [BrowserFilesEntry](protocol.md#browserfilesentry) |             |
 | `nextCursor` | Yes      | `null,string`                                               |             |
+
+## BrowserFilesRemoval
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+A large folder that a person removed and whose content is still being deleted.
+
+| Field     | Required | Type                                                             | Description                                                                 |
+| --------- | -------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `id`      | Yes      | `string`                                                         |                                                                             |
+| `path`    | Yes      | `string`                                                         | Where the folder was.                                                       |
+| `removed` | Yes      | `string`                                                         | Entries that are gone, about right after an interruption; a decimal number. |
+| `state`   | Yes      | [BrowserFilesRemovalState](protocol.md#browserfilesremovalstate) |                                                                             |
+| `total`   | Yes      | `string`                                                         | Entries it had when it was removed, itself included; a decimal number.      |
+
+## BrowserFilesRemovalState
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+How far the removal of a folder is that was taken out of its place already.
+
+Type: `"running"` / `"stuck"`.
+
+## BrowserFilesRemovals
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+Every removal of a storage location that has not ended.
+
+| Field      | Required | Type                                                            | Description |
+| ---------- | -------- | --------------------------------------------------------------- | ----------- |
+| `removals` | Yes      | Array of [BrowserFilesRemoval](protocol.md#browserfilesremoval) |             |
+
+## BrowserFilesRemovalsParams
+
+Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
+
+The storage location whose removals are asked for.
+
+| Field         | Required | Type                                                     | Description                                                            |
+| ------------- | -------- | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `assignment`  | Yes      | `string`                                                 |                                                                        |
+| `location`    | No       | [BrowserFilesLocation](protocol.md#browserfileslocation) |                                                                        |
+| `workspaceId` | No       | `string`                                                 | An owned Chat/project workspace ID, never an absolute filesystem path. |
 
 ## BrowserFilesRenameParams
 
@@ -6134,7 +6201,7 @@ Uploads into a new conversation.
 
 Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
-The credential a signed-in connection sends with its uploads.
+The credential a signed-in connection sends with its uploads and downloads.
 
 | Field         | Required | Type     | Description                                                                       |
 | ------------- | -------- | -------- | --------------------------------------------------------------------------------- |
@@ -11364,9 +11431,11 @@ Every gateway method with its params and result; the method name is the key.
 | `workflows.schedules.read`            | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.validate`                  | Yes      | Object (fields below) |                                                                                                        |
 | `workspace.files.download`            | Yes      | Object (fields below) | How a download of this account stands.                                                                 |
+| `workspace.files.keep`                | Yes      | Object (fields below) | Stops a removal and puts what is left back, never over an existing entry.                              |
 | `workspace.files.list`                | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
 | `workspace.files.mkdir`               | Yes      | Object (fields below) | Confined managed workspace browser operation.                                                          |
-| `workspace.files.remove`              | Yes      | Object (fields below) | Confined removal of a user file or directory.                                                          |
+| `workspace.files.removals`            | Yes      | Object (fields below) | Large directories whose content is still being deleted; one that was interrupted goes on.              |
+| `workspace.files.remove`              | Yes      | Object (fields below) | Confined removal of a user file or directory. A directory leaves its place at once; the content        |
 | `workspace.files.rename`              | Yes      | Object (fields below) | Confined, non-overwriting sibling rename.                                                              |
 | `workspaces.create`                   | Yes      | Object (fields below) |                                                                                                        |
 | `workspaces.describe`                 | Yes      | Object (fields below) |                                                                                                        |
@@ -13749,6 +13818,13 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [WorkspaceDownloadRef](protocol.md#workspacedownloadref)       |             |
 | `result` | Yes      | [WorkspaceDownloadStatus](protocol.md#workspacedownloadstatus) |             |
 
+**workspace.files.keep**
+
+| Field    | Required | Type                                                         | Description |
+| -------- | -------- | ------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [BrowserFilesKeepParams](protocol.md#browserfileskeepparams) |             |
+| `result` | Yes      | [BrowserFilesKept](protocol.md#browserfileskept)             |             |
+
 **workspace.files.list**
 
 | Field    | Required | Type                                                         | Description |
@@ -13762,6 +13838,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | ---------------------------------------------------- | ----------- |
 | `params` | Yes      | [BrowserFilesTarget](protocol.md#browserfilestarget) |             |
 | `result` | Yes      | [BrowserFilesDone](protocol.md#browserfilesdone)     |             |
+
+**workspace.files.removals**
+
+| Field    | Required | Type                                                                 | Description |
+| -------- | -------- | -------------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [BrowserFilesRemovalsParams](protocol.md#browserfilesremovalsparams) |             |
+| `result` | Yes      | [BrowserFilesRemovals](protocol.md#browserfilesremovals)             |             |
 
 **workspace.files.remove**
 

@@ -1442,6 +1442,10 @@ export declare function workflowsValidateResult(value: unknown): boolean;
 export declare function workspaceFilesDownloadParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.download`. */
 export declare function workspaceFilesDownloadResult(value: unknown): boolean;
+/** Validates the params of `workspace.files.keep`. */
+export declare function workspaceFilesKeepParams(value: unknown): boolean;
+/** Validates the result of `workspace.files.keep`. */
+export declare function workspaceFilesKeepResult(value: unknown): boolean;
 /** Validates the params of `workspace.files.list`. */
 export declare function workspaceFilesListParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.list`. */
@@ -1450,6 +1454,10 @@ export declare function workspaceFilesListResult(value: unknown): boolean;
 export declare function workspaceFilesMkdirParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.mkdir`. */
 export declare function workspaceFilesMkdirResult(value: unknown): boolean;
+/** Validates the params of `workspace.files.removals`. */
+export declare function workspaceFilesRemovalsParams(value: unknown): boolean;
+/** Validates the result of `workspace.files.removals`. */
+export declare function workspaceFilesRemovalsResult(value: unknown): boolean;
 /** Validates the params of `workspace.files.remove`. */
 export declare function workspaceFilesRemoveParams(value: unknown): boolean;
 /** Validates the result of `workspace.files.remove`. */

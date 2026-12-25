@@ -669,10 +669,14 @@ export var Method;
     Method["WorkflowsValidate"] = "workflows.validate";
     /** Calls `workspace.files.download`. */
     Method["WorkspaceFilesDownload"] = "workspace.files.download";
+    /** Calls `workspace.files.keep`. */
+    Method["WorkspaceFilesKeep"] = "workspace.files.keep";
     /** Calls `workspace.files.list`. */
     Method["WorkspaceFilesList"] = "workspace.files.list";
     /** Calls `workspace.files.mkdir`. */
     Method["WorkspaceFilesMkdir"] = "workspace.files.mkdir";
+    /** Calls `workspace.files.removals`. */
+    Method["WorkspaceFilesRemovals"] = "workspace.files.removals";
     /** Calls `workspace.files.remove`. */
     Method["WorkspaceFilesRemove"] = "workspace.files.remove";
     /** Calls `workspace.files.rename`. */

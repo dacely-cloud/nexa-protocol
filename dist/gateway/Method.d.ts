@@ -666,10 +666,14 @@ export declare enum Method {
     WorkflowsValidate = "workflows.validate",
     /** Calls `workspace.files.download`. */
     WorkspaceFilesDownload = "workspace.files.download",
+    /** Calls `workspace.files.keep`. */
+    WorkspaceFilesKeep = "workspace.files.keep",
     /** Calls `workspace.files.list`. */
     WorkspaceFilesList = "workspace.files.list",
     /** Calls `workspace.files.mkdir`. */
     WorkspaceFilesMkdir = "workspace.files.mkdir",
+    /** Calls `workspace.files.removals`. */
+    WorkspaceFilesRemovals = "workspace.files.removals",
     /** Calls `workspace.files.remove`. */
     WorkspaceFilesRemove = "workspace.files.remove",
     /** Calls `workspace.files.rename`. */

@@ -3778,6 +3778,41 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        BrowserFilesKeepParams: {
+            description: 'Names one removal of a storage location.',
+            properties: {
+                assignment: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{64}$',
+                },
+                id: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{32}$',
+                },
+                location: {
+                    $ref: '#/definitions/BrowserFilesLocation',
+                },
+                workspaceId: {
+                    description: 'An owned Chat/project workspace ID, never an absolute filesystem path.',
+                    type: 'string',
+                },
+            },
+            required: ['assignment', 'id'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        BrowserFilesKept: {
+            description: 'The end of a removal that was stopped.',
+            properties: {
+                path: {
+                    description: 'Where the rest lies now, or null when nothing was left.',
+                    type: ['null', 'string'],
+                },
+            },
+            required: ['path'],
+            type: 'object',
+            additionalProperties: false,
+        },
         BrowserFilesListParams: {
             description: 'Directory cursors bind both position and directory revision.',
             properties: {
@@ -3825,6 +3860,77 @@ export const schema = {
                 },
             },
             required: ['assignment', 'entries', 'nextCursor'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        BrowserFilesRemoval: {
+            description: 'A large folder that a person removed and whose content is still being deleted.',
+            properties: {
+                id: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{32}$',
+                },
+                path: {
+                    description: 'Where the folder was.',
+                    type: 'string',
+                    maxLength: 4096,
+                },
+                removed: {
+                    description: 'Entries that are gone, about right after an interruption; a decimal number.',
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,15})$',
+                    maxLength: 16,
+                },
+                state: {
+                    $ref: '#/definitions/BrowserFilesRemovalState',
+                },
+                total: {
+                    description: 'Entries it had when it was removed, itself included; a decimal number.',
+                    type: 'string',
+                    pattern: '^(0|[1-9][0-9]{0,15})$',
+                    maxLength: 16,
+                },
+            },
+            required: ['id', 'path', 'removed', 'state', 'total'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        BrowserFilesRemovalState: {
+            description: 'How far the removal of a folder is that was taken out of its place already.\nOne of {@link BrowserFilesRemovalState}.',
+            enum: ['running', 'stuck'],
+            type: 'string',
+        },
+        BrowserFilesRemovals: {
+            description: 'Every removal of a storage location that has not ended.',
+            properties: {
+                removals: {
+                    items: {
+                        $ref: '#/definitions/BrowserFilesRemoval',
+                    },
+                    type: 'array',
+                    maxItems: 64,
+                },
+            },
+            required: ['removals'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        BrowserFilesRemovalsParams: {
+            description: 'The storage location whose removals are asked for.',
+            properties: {
+                assignment: {
+                    type: 'string',
+                    pattern: '^[a-f0-9]{64}$',
+                },
+                location: {
+                    $ref: '#/definitions/BrowserFilesLocation',
+                },
+                workspaceId: {
+                    description: 'An owned Chat/project workspace ID, never an absolute filesystem path.',
+                    type: 'string',
+                },
+            },
+            required: ['assignment'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11081,7 +11187,7 @@ export const schema = {
             additionalProperties: false,
         },
         DataUploadPass: {
-            description: 'The credential a signed-in connection sends with its uploads.',
+            description: 'The credential a signed-in connection sends with its uploads and downloads.',
             properties: {
                 expiresAtMs: {
                     description: 'When the pass stops being accepted, in decimal milliseconds since the Unix epoch.',
@@ -23486,6 +23592,19 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'workspace.files.keep': {
+                    description: 'Stops a removal and puts what is left back, never over an existing entry.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/BrowserFilesKeepParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/BrowserFilesKept',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workspace.files.list': {
                     description: 'Confined managed workspace browser operation.',
                     properties: {
@@ -23512,8 +23631,21 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'workspace.files.removals': {
+                    description: 'Large directories whose content is still being deleted; one that was interrupted goes on.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/BrowserFilesRemovalsParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/BrowserFilesRemovals',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workspace.files.remove': {
-                    description: 'Confined removal of a user file or directory.',
+                    description: 'Confined removal of a user file or directory. A directory leaves its place at once; the content\nof a large one is deleted afterwards, see `workspace.files.removals`.',
                     properties: {
                         params: {
                             $ref: '#/definitions/BrowserFilesTarget',
@@ -23947,8 +24079,10 @@ export const schema = {
                 'workflows.schedules.read',
                 'workflows.validate',
                 'workspace.files.download',
+                'workspace.files.keep',
                 'workspace.files.list',
                 'workspace.files.mkdir',
+                'workspace.files.removals',
                 'workspace.files.remove',
                 'workspace.files.rename',
                 'workspaces.create',

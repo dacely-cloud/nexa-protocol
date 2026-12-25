@@ -2841,6 +2841,14 @@ export function workspaceFilesDownloadParams(value) {
 export function workspaceFilesDownloadResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.download/properties/result', value);
 }
+/** Validates the params of `workspace.files.keep`. */
+export function workspaceFilesKeepParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.keep/properties/params', value);
+}
+/** Validates the result of `workspace.files.keep`. */
+export function workspaceFilesKeepResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.keep/properties/result', value);
+}
 /** Validates the params of `workspace.files.list`. */
 export function workspaceFilesListParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.list/properties/params', value);
@@ -2856,6 +2864,14 @@ export function workspaceFilesMkdirParams(value) {
 /** Validates the result of `workspace.files.mkdir`. */
 export function workspaceFilesMkdirResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.mkdir/properties/result', value);
+}
+/** Validates the params of `workspace.files.removals`. */
+export function workspaceFilesRemovalsParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.removals/properties/params', value);
+}
+/** Validates the result of `workspace.files.removals`. */
+export function workspaceFilesRemovalsResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/workspace.files.removals/properties/result', value);
 }
 /** Validates the params of `workspace.files.remove`. */
 export function workspaceFilesRemoveParams(value) {

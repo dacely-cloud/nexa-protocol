@@ -339,8 +339,12 @@ import type {
 import type { WorkflowListPage } from '../workflows/WorkflowTypes.js';
 import type {
     BrowserFilesDone,
+    BrowserFilesKeepParams,
+    BrowserFilesKept,
     BrowserFilesListParams,
     BrowserFilesPage,
+    BrowserFilesRemovals,
+    BrowserFilesRemovalsParams,
     BrowserFilesRenameParams,
     BrowserFilesTarget,
 } from '../workspace/BrowserFilesTypes.js';
@@ -1616,10 +1620,23 @@ export interface GatewayMethods {
         readonly params: BrowserFilesRenameParams;
         readonly result: BrowserFilesDone;
     };
-    /** Confined removal of a user file or directory. */
+    /**
+     * Confined removal of a user file or directory. A directory leaves its place at once; the content
+     * of a large one is deleted afterwards, see `workspace.files.removals`.
+     */
     readonly 'workspace.files.remove': {
         readonly params: BrowserFilesTarget;
         readonly result: BrowserFilesDone;
+    };
+    /** Large directories whose content is still being deleted; one that was interrupted goes on. */
+    readonly 'workspace.files.removals': {
+        readonly params: BrowserFilesRemovalsParams;
+        readonly result: BrowserFilesRemovals;
+    };
+    /** Stops a removal and puts what is left back, never over an existing entry. */
+    readonly 'workspace.files.keep': {
+        readonly params: BrowserFilesKeepParams;
+        readonly result: BrowserFilesKept;
     };
     readonly 'sessions.files': {
         readonly params: SessionFileListParams;
