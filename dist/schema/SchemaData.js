@@ -11070,6 +11070,11 @@ export const schema = {
                     type: 'string',
                     pattern: '^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$',
                 },
+                managed: {
+                    const: true,
+                    description: 'Never uses a linked computer: where the account prefers one, the answer asks for a choice.',
+                    type: 'boolean',
+                },
             },
             required: ['create'],
             type: 'object',
