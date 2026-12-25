@@ -2005,6 +2005,8 @@ export interface VoiceStarted {
     readonly output?: true;
     /** The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. */
     readonly aside?: true;
+    /** The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`. */
+    readonly gain?: true;
 }
 /** One chunk of captured call audio. */
 export interface VoiceAudioParams {
@@ -2025,6 +2027,16 @@ export interface VoiceAudioParams {
      * but the music. Only for a gateway whose answer to the start named `aside`.
      */
     readonly aside?: string;
+    /**
+     * How many decibels the client added to `pcm`, negative when it took some away. Whoever is far
+     * from the microphone is told from the caller by how loud they really were. Absent when the
+     * client does not know, because the browser or the device levels the sound by itself. Only for a
+     * gateway whose answer to the start named `gain`.
+     *
+     * @minimum -60
+     * @maximum 60
+     */
+    readonly gain?: number;
 }
 /** Ends a voice call. */
 export interface VoiceStopParams {

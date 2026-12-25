@@ -7079,6 +7079,7 @@ Parameters: [VoiceAudioParams](protocol.md#voiceaudioparams).
 | -------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
 | `aside`  | No       | `string` | Up to four seconds from the same microphone but without echo cancelling, in the same format: one |
 | `callId` | Yes      | `string` |                                                                                                  |
+| `gain`   | No       | `number` | How many decibels the client added to `pcm`, negative when it took some away. Whoever is far     |
 | `music`  | No       | `string` | What the client's music player sent to the loudspeaker while `pcm` was captured, in the same     |
 | `pcm`    | Yes      | `string` | Base64 PCM16, mono, at the rate the call reported.                                               |
 
