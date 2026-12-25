@@ -26490,6 +26490,10 @@ export const schema = {
         MaestroEnvironmentRules: {
             description: 'Which environments Maestro may place work on.',
             properties: {
+                automatic: {
+                    description: "Whether Maestro chooses the working environment of a job by itself; false keeps the work on the\naccount's Nerva VM. A policy without it reads as on. The gateway names it only to a client\nthat asked for `automaticEnvironment`, and only where Maestro can make that choice.",
+                    type: 'boolean',
+                },
                 disabled: {
                     description: 'Environment ids switched off.',
                     items: {
@@ -27090,6 +27094,10 @@ export const schema = {
         MaestroPolicyReadParams: {
             description: 'Opts a settings client in to receiving newer policy fields it understands.',
             properties: {
+                automaticEnvironment: {
+                    const: true,
+                    type: 'boolean',
+                },
                 nuanceResearch: {
                     const: true,
                     type: 'boolean',

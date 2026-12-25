@@ -15202,9 +15202,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Which environments Maestro may place work on.
 
-| Field      | Required | Type              | Description                   |
-| ---------- | -------- | ----------------- | ----------------------------- |
-| `disabled` | Yes      | Array of `string` | Environment ids switched off. |
+| Field       | Required | Type              | Description                                                                                     |
+| ----------- | -------- | ----------------- | ----------------------------------------------------------------------------------------------- |
+| `automatic` | No       | `boolean`         | Whether Maestro chooses the working environment of a job by itself; false keeps the work on the |
+| `disabled`  | Yes      | Array of `string` | Environment ids switched off.                                                                   |
 
 ## MaestroEnvironmentUpdate
 
@@ -15484,9 +15485,10 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 Opts a settings client in to receiving newer policy fields it understands.
 
-| Field            | Required | Type   | Description |
-| ---------------- | -------- | ------ | ----------- |
-| `nuanceResearch` | No       | `true` |             |
+| Field                  | Required | Type   | Description |
+| ---------------------- | -------- | ------ | ----------- |
+| `automaticEnvironment` | No       | `true` |             |
+| `nuanceResearch`       | No       | `true` |             |
 
 ## MaestroPolicySetMethod
 

@@ -4402,9 +4402,10 @@ const result: ResultOf<typeof Method.MaestroPolicyGet> = await client.call(
 
 Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 
-| Field            | Required | Type   | Description |
-| ---------------- | -------- | ------ | ----------- |
-| `nuanceResearch` | No       | `true` |             |
+| Field                  | Required | Type   | Description |
+| ---------------------- | -------- | ------ | ----------- |
+| `automaticEnvironment` | No       | `true` |             |
+| `nuanceResearch`       | No       | `true` |             |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
 
