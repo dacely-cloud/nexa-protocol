@@ -2090,9 +2090,9 @@ Module: `nexa-protocol/workspace/BrowserFilesTypes.js`.
 
 The end of a removal that was stopped.
 
-| Field  | Required | Type          | Description                                             |
-| ------ | -------- | ------------- | ------------------------------------------------------- |
-| `path` | Yes      | `null,string` | Where the rest lies now, or null when nothing was left. |
+| Field  | Required | Type          | Description                                                          |
+| ------ | -------- | ------------- | -------------------------------------------------------------------- |
+| `path` | Yes      | `null,string` | Where the rest lies now, or null when the removal had already ended. |
 
 ## BrowserFilesListParams
 

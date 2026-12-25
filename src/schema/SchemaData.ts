@@ -3961,7 +3961,8 @@ export const schema: Schema = {
             description: 'The end of a removal that was stopped.',
             properties: {
                 path: {
-                    description: 'Where the rest lies now, or null when nothing was left.',
+                    description:
+                        'Where the rest lies now, or null when the removal had already ended.',
                     type: ['null', 'string'],
                 },
             },

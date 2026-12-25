@@ -83,6 +83,6 @@ export interface BrowserFilesRemovals {
 }
 /** The end of a removal that was stopped. */
 export interface BrowserFilesKept {
-    /** Where the rest lies now, or null when nothing was left. */
+    /** Where the rest lies now, or null when the removal had already ended. */
     readonly path: string | null;
 }
