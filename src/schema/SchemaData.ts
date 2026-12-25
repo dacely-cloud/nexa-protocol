@@ -1923,7 +1923,7 @@ export const schema: Schema = {
             properties: {
                 byteLength: {
                     description: 'Exact number of bytes in the original attachment.',
-                    maximum: 314572800,
+                    maximum: 536870912,
                     minimum: 0,
                     type: 'integer',
                 },
@@ -12137,7 +12137,7 @@ export const schema: Schema = {
                 byteLength: {
                     description:
                         'Size of the file, whether its bytes come as a binary WebSocket payload or from `download`.',
-                    maximum: 314572800,
+                    maximum: 536870912,
                     minimum: 0,
                     type: 'number',
                 },
