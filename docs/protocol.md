@@ -6125,9 +6125,10 @@ Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
 Uploads into a new conversation.
 
-| Field    | Required | Type     | Description |
-| -------- | -------- | -------- | ----------- |
-| `create` | Yes      | `string` |             |
+| Field     | Required | Type     | Description                                                                                |
+| --------- | -------- | -------- | ------------------------------------------------------------------------------------------ |
+| `create`  | Yes      | `string` |                                                                                            |
+| `managed` | No       | `true`   | Never uses a linked computer: where the account prefers one, the answer asks for a choice. |
 
 ## DataUploadPass
 

@@ -33,6 +33,13 @@ export interface DataUploadIntoConversation {
  */
 export interface DataUploadIntoNew {
     readonly create: string;
+    /**
+     * Never uses a linked computer: where the account prefers one, the answer asks for a choice.
+     *
+     * @remarks
+     * Part of what the file was declared as, so every repeat names it again.
+     */
+    readonly managed?: true;
 }
 
 /** Where an upload for a conversation belongs. */
