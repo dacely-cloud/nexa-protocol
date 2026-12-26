@@ -36,7 +36,7 @@ export interface VoiceCompanionView {
      * `waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that
      * can tell about its sound names `output`, and sends {@link output} once the gateway takes it.
      * One that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is
-     * a no.
+     * a no. One that shows {@link VoiceJobsEvent} names `jobs`.
      */
     readonly actions: readonly string[];
     /** BCP 47 interface language. The spoken language still decides the reply language. */
@@ -246,6 +246,17 @@ export interface VoiceCompanionConfirmParams {
     readonly callId: string;
     readonly confirmationId: string;
     readonly approved: boolean;
+}
+
+/**
+ * Ends a {@link VoiceLastingJob}, as saying so would.
+ *
+ * @remarks One that is over already answers with the error `not-found`.
+ */
+export interface VoiceCompanionEndJobParams {
+    readonly callId: string;
+    /** The {@link VoiceLastingJob.id}. */
+    readonly jobId: string;
 }
 
 /** Outcome of one {@link VoiceActionEvent}. */
@@ -682,6 +693,26 @@ export interface VoiceConfirmation {
     readonly requestedAt: number;
     /** Epoch milliseconds. Without an answer until then it is a no. */
     readonly expiresAt: number;
+}
+
+/** What the companion does with everything that is said, such as translating it, until somebody ends it. */
+export interface VoiceLastingJob {
+    readonly id: string;
+    /** What is done, in a few English words, such as "translate into Spanish". */
+    readonly job: string;
+    /** Who asked for it. Absent when it was the caller, or when nobody else is there. */
+    readonly by?: string;
+    /** The names of those whose words it is for. Absent when it is for everybody who is there. */
+    readonly whose?: readonly string[];
+}
+
+/**
+ * All jobs that go on now. It is sent whenever one begins, changes or ends, and takes the place of the
+ * one before.
+ */
+export interface VoiceJobsEvent {
+    readonly kind: 'jobs';
+    readonly jobs: readonly VoiceLastingJob[];
 }
 
 /**
