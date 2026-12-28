@@ -3,7 +3,10 @@ import { BinaryChunkTransfer } from './BinaryChunkTransfer.js';
 /** Ordered, bounded assembly of NXCH frames; JSON and PCM frames may pass between chunks. */
 export class BinaryChunks {
     budget;
+    /** The most bytes of one file that travel whole over the socket. */
     static MAX_FILE_BYTES = 512 * 1024 * 1024;
+    /** The most bytes of one file that a receiver fetches in pages by its description. */
+    static MAX_LINKED_BYTES = 1024 * 1024 * 1024;
     static MAX_TRANSFER_BYTES = BinaryChunks.MAX_FILE_BYTES + 1024 * 1024;
     static CHUNK_BYTES = 256 * 1024;
     static #retained = 0;

@@ -104,7 +104,7 @@ export interface ArtifactShareDescriptor {
     /**
      * Exact number of bytes in the original attachment.
      * @minimum 0
-     * @maximum 536870912
+     * @maximum 1073741824
      */
     readonly byteLength: number;
     /** The server verified that the original archive contains a website entry page. */

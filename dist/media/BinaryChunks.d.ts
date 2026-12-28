@@ -4,7 +4,10 @@ import type { BinaryChunkReceipt } from './interface/BinaryChunkReceipt.js';
 export declare class BinaryChunks {
     #private;
     readonly budget?: BinaryChunkBudget | undefined;
+    /** The most bytes of one file that travel whole over the socket. */
     static readonly MAX_FILE_BYTES: number;
+    /** The most bytes of one file that a receiver fetches in pages by its description. */
+    static readonly MAX_LINKED_BYTES: number;
     static readonly MAX_TRANSFER_BYTES: number;
     static readonly CHUNK_BYTES: number;
     /** Uses host accounting when supplied, otherwise a process-wide bounded receiver pool. */

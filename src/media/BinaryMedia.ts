@@ -226,7 +226,7 @@ export class BinaryMedia {
             typeof value['byteLength'] === 'number' &&
             Number.isSafeInteger(value['byteLength']) &&
             value['byteLength'] >= 0 &&
-            value['byteLength'] <= BinaryChunks.MAX_FILE_BYTES &&
+            value['byteLength'] <= BinaryChunks.MAX_LINKED_BYTES &&
             (value['description'] === undefined ||
                 (typeof value['description'] === 'string' &&
                     value['description'].length <= 4096)) &&
