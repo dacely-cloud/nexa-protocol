@@ -34871,8 +34871,6 @@ export const schema = {
                 archive: {
                     $ref: '#/definitions/DeliveredAttachment',
                     description: 'ZIP archive with `index.html` at its root.',
-                    minLength: 1,
-                    maxLength: 13981016,
                 },
                 port: {
                     description: 'Port the server listens on inside the VM.',
