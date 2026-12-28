@@ -35834,11 +35834,9 @@ export const schema: Schema = {
                     maxItems: 512,
                 },
                 model: {
+                    $ref: '#/definitions/DeliveredAttachment',
                     description:
-                        "The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name.",
-                    type: 'string',
-                    minLength: 1,
-                    maxLength: 13981016,
+                        "The board with its parts as a gzip-compressed binary glTF. A part's node has its reference as name.",
                 },
                 state: {
                     $ref: '#/definitions/SessionBoardState',

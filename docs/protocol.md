@@ -19686,11 +19686,11 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 Answer to `sessions.board`.
 
-| Field     | Required | Type                                               | Description                                                                                                    |
-| --------- | -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `missing` | No       | Array of `string`                                  | References of the fitted parts for which no 3D model was found.                                                |
-| `model`   | No       | `string`                                           | The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name. |
-| `state`   | Yes      | [SessionBoardState](protocol.md#sessionboardstate) | `ready` with its model, `pending` while the model is being made and the caller should ask                      |
+| Field     | Required | Type                                                   | Description                                                                                         |
+| --------- | -------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `missing` | No       | Array of `string`                                      | References of the fitted parts for which no 3D model was found.                                     |
+| `model`   | No       | [DeliveredAttachment](protocol.md#deliveredattachment) | The board with its parts as a gzip-compressed binary glTF. A part's node has its reference as name. |
+| `state`   | Yes      | [SessionBoardState](protocol.md#sessionboardstate)     | `ready` with its model, `pending` while the model is being made and the caller should ask           |
 
 ## SessionBoardState
 

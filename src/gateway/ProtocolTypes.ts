@@ -1075,8 +1075,15 @@ export interface SessionBoardResult {
      * again, or `none` when this file has no board that can be shown in 3D.
      */
     readonly state: SessionBoardState;
-    /** The board with its parts as a gzip-compressed binary glTF, as Base64. A part's node has its reference as name. */
-    readonly model?: string;
+    /**
+     * The board with its parts as a gzip-compressed binary glTF. A part's node has its reference as name.
+     *
+     * @remarks
+     * Over a connection its bytes arrive before this answer as binary media with this id and the
+     * session of the request, in pieces like every other file. Behind a public link they are read
+     * from the address of this answer followed by `/model`, with the same query.
+     */
+    readonly model?: DeliveredAttachment;
     /** References of the fitted parts for which no 3D model was found. */
     readonly missing?: readonly string[];
 }
