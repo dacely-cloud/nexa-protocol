@@ -116,7 +116,11 @@
         },
         "MeetYouTubeSource": {
             "": { "additionalProperties": false },
-            "properties/videoId": { "minLength": 11, "maxLength": 11, "pattern": "^[A-Za-z0-9_-]+$" },
+            "properties/videoId": {
+                "minLength": 11,
+                "maxLength": 11,
+                "pattern": "^[A-Za-z0-9_-]+$"
+            },
             "properties/start": { "minimum": 0, "maximum": 86400 }
         },
         "MeetFileSource": {
@@ -327,7 +331,11 @@
             "properties/name": { "maxLength": 120 },
             "properties/state": { "maxLength": 120 },
             "properties/value": { "maxLength": 200 },
-            "properties/characters": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+            "properties/characters": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+            },
             "properties/near": { "minLength": 1, "maxLength": 400 }
         },
         "VoiceObservation": {
@@ -2862,9 +2870,6 @@
         "AttachedEnvironmentsPage": {
             "": {
                 "additionalProperties": false
-            },
-            "properties/items": {
-                "maxItems": 1024
             }
         },
         "AttachedEnvironmentExec": {

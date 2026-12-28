@@ -3292,7 +3292,6 @@ export const schema: Schema = {
                         $ref: '#/definitions/AttachedEnvironment',
                     },
                     type: 'array',
-                    maxItems: 1024,
                 },
             },
             required: ['items'],
@@ -36170,8 +36169,8 @@ export const schema: Schema = {
                 'The files of one website as its own server answered them, taken at one moment.',
             properties: {
                 archive: {
-                    description: 'ZIP archive with `index.html` at its root, as Base64.',
-                    type: 'string',
+                    $ref: '#/definitions/DeliveredAttachment',
+                    description: 'ZIP archive with `index.html` at its root.',
                     minLength: 1,
                     maxLength: 13981016,
                 },

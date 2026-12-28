@@ -4,6 +4,7 @@
 import type { SteeringTarget } from '../agent/SteeringTarget.js';
 import type { AgentDefinition } from '../agent/AgentDefinition.js';
 import type { SteeringImage } from './AttachmentTypes.js';
+import type { DeliveredAttachment } from '../media/DeliveredAttachment.js';
 import type {
     AgentProfileCreateParams,
     AgentProfileDeleteParams,
@@ -1042,8 +1043,14 @@ export interface SessionSite {
     readonly port: number;
     /** Title of its first page, or an empty string. */
     readonly title: string;
-    /** ZIP archive with `index.html` at its root, as Base64. */
-    readonly archive: string;
+    /**
+     * ZIP archive with `index.html` at its root.
+     *
+     * @remarks
+     * Its bytes arrive before this answer as binary media with this id and the session of the
+     * request, in pieces like every other file, so its size does not limit the answer.
+     */
+    readonly archive: DeliveredAttachment;
 }
 
 /** Answer to `sessions.site`. */

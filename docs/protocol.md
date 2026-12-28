@@ -19919,11 +19919,11 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 The files of one website as its own server answered them, taken at one moment.
 
-| Field     | Required | Type      | Description                                           |
-| --------- | -------- | --------- | ----------------------------------------------------- |
-| `archive` | Yes      | `string`  | ZIP archive with `index.html` at its root, as Base64. |
-| `port`    | Yes      | `integer` | Port the server listens on inside the VM.             |
-| `title`   | Yes      | `string`  | Title of its first page, or an empty string.          |
+| Field     | Required | Type                                                   | Description                                  |
+| --------- | -------- | ------------------------------------------------------ | -------------------------------------------- |
+| `archive` | Yes      | [DeliveredAttachment](protocol.md#deliveredattachment) | ZIP archive with `index.html` at its root.   |
+| `port`    | Yes      | `integer`                                              | Port the server listens on inside the VM.    |
+| `title`   | Yes      | `string`                                               | Title of its first page, or an empty string. |
 
 ## SessionSiteResult
 
