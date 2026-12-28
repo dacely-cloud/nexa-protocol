@@ -337,7 +337,7 @@ export const schema = {
                     type: 'string',
                 },
                 instructions: {
-                    description: 'Static instructions appended within the inherited policy.',
+                    description: "The agent's persona and response rules, applied within the inherited policy.",
                     maxLength: 16000,
                     minLength: 1,
                     type: 'string',
@@ -453,7 +453,7 @@ export const schema = {
                     minLength: 0,
                 },
                 instructions: {
-                    description: 'Static instructions appended within the inherited policy.',
+                    description: "The agent's persona and response rules, applied within the inherited policy.",
                     maxLength: 16000,
                     minLength: 1,
                     type: 'string',

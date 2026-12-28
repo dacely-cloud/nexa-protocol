@@ -159,7 +159,7 @@ A private profile with a server-generated identity and exact revision.
 | ----------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `description`     | Yes      | `string`                                             | Short purpose shown in the profile list.                                          |
 | `id`              | Yes      | `string`                                             | Server-generated selector.                                                        |
-| `instructions`    | Yes      | `string`                                             | Static instructions appended within the inherited policy.                         |
+| `instructions`    | Yes      | `string`                                             | The agent's persona and response rules, applied within the inherited policy.      |
 | `model`           | Yes      | `string`                                             | Configured model identifier; empty inherits Nexa.                                 |
 | `modelConnection` | No       | [ChatModelSelection](protocol.md#chatmodelselection) | An account-owned API key or subscription; absent inherits the current Chat model. |
 | `name`            | Yes      | `string`                                             | Display name.                                                                     |
@@ -199,7 +199,7 @@ Editable instructions and tool limits for one account-owned agent.
 | Field             | Required | Type                                                 | Description                                                                       |
 | ----------------- | -------- | ---------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `description`     | Yes      | `string`                                             | Short purpose shown in the profile list.                                          |
-| `instructions`    | Yes      | `string`                                             | Static instructions appended within the inherited policy.                         |
+| `instructions`    | Yes      | `string`                                             | The agent's persona and response rules, applied within the inherited policy.      |
 | `model`           | Yes      | `string`                                             | Configured model identifier; empty inherits Nexa.                                 |
 | `modelConnection` | No       | [ChatModelSelection](protocol.md#chatmodelselection) | An account-owned API key or subscription; absent inherits the current Chat model. |
 | `name`            | Yes      | `string`                                             | Display name.                                                                     |
