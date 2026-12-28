@@ -11464,7 +11464,6 @@ export const schema: Schema = {
             properties: {
                 byteLength: {
                     description: 'Exact number of bytes in the captured transcript.',
-                    maximum: 33554432,
                     minimum: 1,
                     type: 'integer',
                 },

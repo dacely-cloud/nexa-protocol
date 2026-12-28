@@ -67,7 +67,6 @@ export interface ConversationShareDescriptor {
     /**
      * Exact number of bytes in the captured transcript.
      * @minimum 1
-     * @maximum 33554432
      */
     readonly byteLength: number;
     /**
