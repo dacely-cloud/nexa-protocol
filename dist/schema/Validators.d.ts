@@ -1257,6 +1257,10 @@ export declare function voiceStopResult(value: unknown): boolean;
 export declare function voiceTranscribeParams(value: unknown): boolean;
 /** Validates the result of `voice.transcribe`. */
 export declare function voiceTranscribeResult(value: unknown): boolean;
+/** Validates the params of `web.picture`. */
+export declare function webPictureParams(value: unknown): boolean;
+/** Validates the result of `web.picture`. */
+export declare function webPictureResult(value: unknown): boolean;
 /** Validates the params of `workflows.attention.list`. */
 export declare function workflowsAttentionListParams(value: unknown): boolean;
 /** Validates the result of `workflows.attention.list`. */

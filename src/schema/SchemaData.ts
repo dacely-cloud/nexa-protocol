@@ -8118,6 +8118,9 @@ export const schema: Schema = {
                     $ref: '#/definitions/ConnectorFileWrite',
                 },
                 {
+                    $ref: '#/definitions/ConnectorFileReceive',
+                },
+                {
                     $ref: '#/definitions/ConnectorFileRemove',
                 },
                 {
@@ -8141,6 +8144,12 @@ export const schema: Schema = {
         },
         ConnectorAccountFileResult: {
             anyOf: [
+                {
+                    $ref: '#/definitions/ConnectorFileDownloadResult',
+                },
+                {
+                    $ref: '#/definitions/ConnectorFileReceiveResult',
+                },
                 {
                     $ref: '#/definitions/ConnectorFileMkdirResult',
                 },
@@ -8800,6 +8809,24 @@ export const schema: Schema = {
             required: ['action', 'metadata', 'requestId'],
             type: 'object',
         },
+        ConnectorFileDownloadResult: {
+            description:
+                'A prepared download carries no file bytes or preliminary metadata on the job channel.',
+            properties: {
+                action: {
+                    const: 'read',
+                    type: 'string',
+                },
+                downloadId: {
+                    type: 'string',
+                },
+                requestId: {
+                    type: 'string',
+                },
+            },
+            required: ['action', 'downloadId', 'requestId'],
+            type: 'object',
+        },
         ConnectorFileEntry: {
             description:
                 'Directory names are untrusted display/path components and are never followed during listing.',
@@ -9014,6 +9041,11 @@ export const schema: Schema = {
                     const: 'read',
                     type: 'string',
                 },
+                downloadId: {
+                    description:
+                        'A fresh nonce prepares an authorized download instead of returning an inline chunk.',
+                    type: 'string',
+                },
                 limit: {
                     type: 'number',
                 },
@@ -9057,6 +9089,67 @@ export const schema: Schema = {
                 },
             },
             required: ['action', 'dataBase64', 'metadata', 'offset', 'requestId'],
+            type: 'object',
+        },
+        ConnectorFileReceive: {
+            description:
+                'Authorized preparation for a single create-only stream. No inline bytes or replacement mode.',
+            properties: {
+                action: {
+                    const: 'receive',
+                    description:
+                        'Prepare a separately authorized create-only stream under a write grant.',
+                    type: 'string',
+                },
+                downloadId: {
+                    description: "The SDK's commitment to a transfer-specific publication nonce.",
+                    type: 'string',
+                },
+                path: {
+                    type: 'string',
+                },
+                policySha256: {
+                    type: 'string',
+                },
+                requestId: {
+                    type: 'string',
+                },
+                rootId: {
+                    type: 'string',
+                },
+                write: {
+                    $ref: '#/definitions/ConnectorFileTransferWrite',
+                },
+            },
+            required: [
+                'action',
+                'downloadId',
+                'path',
+                'policySha256',
+                'requestId',
+                'rootId',
+                'write',
+            ],
+            type: 'object',
+        },
+        ConnectorFileReceiveResult: {
+            description:
+                'A completed preparation acknowledges the original intent. Publication needs a signed receipt.',
+            properties: {
+                action: {
+                    const: 'receive',
+                    description:
+                        'Prepare a separately authorized create-only stream under a write grant.',
+                    type: 'string',
+                },
+                downloadId: {
+                    type: 'string',
+                },
+                requestId: {
+                    type: 'string',
+                },
+            },
+            required: ['action', 'downloadId', 'requestId'],
             type: 'object',
         },
         ConnectorFileRemove: {
@@ -9230,6 +9323,23 @@ export const schema: Schema = {
                 },
             },
             required: ['acknowledgedSequence', 'environmentId', 'online', 'profile', 'sequence'],
+            type: 'object',
+        },
+        ConnectorFileTransferWrite: {
+            description:
+                'Signed create-only intent. The exact byte count remains decimal text in jobs and permits.',
+            properties: {
+                sha256: {
+                    description: 'Lowercase SHA-256 of the complete staged contents.',
+                    type: 'string',
+                },
+                size: {
+                    description:
+                        'Canonical nonnegative decimal byte count, including zero for an empty file.',
+                    type: 'string',
+                },
+            },
+            required: ['sha256', 'size'],
             type: 'object',
         },
         ConnectorFileWrite: {
@@ -23975,6 +24085,19 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'web.picture': {
+                    description: 'Read a picture of the public web through the gateway.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/WebPictureParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/WebPictureResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workflows.attention.list': {
                     properties: {
                         params: {
@@ -25134,6 +25257,7 @@ export const schema: Schema = {
                 'voice.start',
                 'voice.stop',
                 'voice.transcribe',
+                'web.picture',
                 'workflows.attention.list',
                 'workflows.catalog',
                 'workflows.create',
@@ -37015,7 +37139,8 @@ export const schema: Schema = {
                     type: 'array',
                 },
                 hostCapabilities: {
-                    description: 'Optional host-operation behaviour this connector supports.',
+                    description:
+                        'Optional connector capabilities, including downloads from an independently granted root.',
                     items: {
                         $ref: '#/definitions/ConnectorHostCapability',
                     },
@@ -42293,6 +42418,50 @@ export const schema: Schema = {
                 'How a {@link WebDenyRule} matches.\nUnion of {@link WebDenyRuleKind} values.',
             enum: ['host', 'prefix', 'term'],
             type: 'string',
+        },
+        WebPicture: {
+            description: 'The bytes of a fetched picture and the image type found in them.',
+            properties: {
+                data: {
+                    description: 'Base64.',
+                    type: 'string',
+                },
+                mimeType: {
+                    type: 'string',
+                },
+            },
+            required: ['data', 'mimeType'],
+            type: 'object',
+        },
+        WebPictureParams: {
+            description:
+                'Asks the gateway for a picture on the public web, so that its host never sees the reader.',
+            properties: {
+                url: {
+                    description: 'An absolute `http:` or `https:` address without credentials.',
+                    type: 'string',
+                },
+            },
+            required: ['url'],
+            type: 'object',
+        },
+        WebPictureResult: {
+            description:
+                'A picture the gateway fetched, or null when the address did not give one.',
+            properties: {
+                picture: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/WebPicture',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                },
+            },
+            required: ['picture'],
+            type: 'object',
         },
         WireError: {
             description: 'An error, in the shape a client can act on without parsing prose.',

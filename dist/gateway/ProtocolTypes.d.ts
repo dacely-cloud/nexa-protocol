@@ -1,3 +1,4 @@
+import type { WebPictureParams, WebPictureResult } from '../browser/WebPictureTypes.js';
 import type { SteeringTarget } from '../agent/SteeringTarget.js';
 import type { AgentDefinition } from '../agent/AgentDefinition.js';
 import type { SteeringImage } from './AttachmentTypes.js';
@@ -1231,6 +1232,11 @@ export interface GatewayMethods {
     readonly 'reverse.evidence': {
         readonly params: ReverseEvidenceQuery;
         readonly result: ReverseEvidencePage;
+    };
+    /** Read a picture of the public web through the gateway. */
+    readonly 'web.picture': {
+        readonly params: WebPictureParams;
+        readonly result: WebPictureResult;
     };
     /** Confined managed workspace browser operation. */
     readonly 'workspace.files.list': {

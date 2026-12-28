@@ -1,6 +1,6 @@
 # RPC reference
 
-All 357 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 356 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 358 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 357 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -290,6 +290,7 @@ All 357 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [voice.start](#voicestart)
 - [voice.stop](#voicestop)
 - [voice.transcribe](#voicetranscribe)
+- [web.picture](#webpicture)
 - [workflows.attention.list](#workflowsattentionlist)
 - [workflows.catalog](#workflowscatalog)
 - [workflows.create](#workflowscreate)
@@ -7691,6 +7692,26 @@ Parameters: [VoiceTranscribeParams](protocol.md#voicetranscribeparams).
 | `cleaning` | No       | [VoiceCleaning](protocol.md#voicecleaning) | How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. |
 
 Result: [VoiceStarted](protocol.md#voicestarted).
+
+## web.picture
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.WebPicture> = {
+    url: 'YOUR_URL',
+};
+const result: ResultOf<typeof Method.WebPicture> = await client.call(Method.WebPicture, params);
+```
+
+Parameters: [WebPictureParams](protocol.md#webpictureparams).
+
+| Field | Required | Type     | Description                                                  |
+| ----- | -------- | -------- | ------------------------------------------------------------ |
+| `url` | Yes      | `string` | An absolute `http:` or `https:` address without credentials. |
+
+Result: [WebPictureResult](protocol.md#webpictureresult).
 
 ## workflows.attention.list
 
