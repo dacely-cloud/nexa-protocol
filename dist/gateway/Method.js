@@ -569,6 +569,8 @@ export var Method;
     Method["VoiceStop"] = "voice.stop";
     /** Calls `voice.transcribe`. */
     Method["VoiceTranscribe"] = "voice.transcribe";
+    /** Calls `web.picture`. */
+    Method["WebPicture"] = "web.picture";
     /** Calls `workflows.attention.list`. */
     Method["WorkflowsAttentionList"] = "workflows.attention.list";
     /** Calls `workflows.catalog`. */

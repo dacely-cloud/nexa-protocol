@@ -11433,6 +11433,7 @@ Every gateway method with its params and result; the method name is the key.
 | `voice.start`                         | Yes      | Object (fields below) |                                                                                                        |
 | `voice.stop`                          | Yes      | Object (fields below) |                                                                                                        |
 | `voice.transcribe`                    | Yes      | Object (fields below) |                                                                                                        |
+| `web.picture`                         | Yes      | Object (fields below) | Read a picture of the public web through the gateway.                                                  |
 | `workflows.attention.list`            | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.catalog`                   | Yes      | Object (fields below) |                                                                                                        |
 | `workflows.create`                    | Yes      | Object (fields below) |                                                                                                        |
@@ -13526,6 +13527,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------- | ----------- |
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
 | `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)           |             |
+
+**web.picture**
+
+| Field    | Required | Type                                             | Description |
+| -------- | -------- | ------------------------------------------------ | ----------- |
+| `params` | Yes      | [WebPictureParams](protocol.md#webpictureparams) |             |
+| `result` | Yes      | [WebPictureResult](protocol.md#webpictureresult) |             |
 
 **workflows.attention.list**
 
@@ -23099,6 +23107,37 @@ Module: `nexa-protocol/tools/WebPolicyTypes.js`.
 How a {@link WebDenyRule} matches.
 
 Type: `"host"` / `"prefix"` / `"term"`.
+
+## WebPicture
+
+Module: `nexa-protocol/browser/WebPictureTypes.js`.
+
+The bytes of a fetched picture and the image type found in them.
+
+| Field      | Required | Type     | Description |
+| ---------- | -------- | -------- | ----------- |
+| `data`     | Yes      | `string` | Base64.     |
+| `mimeType` | Yes      | `string` |             |
+
+## WebPictureParams
+
+Module: `nexa-protocol/browser/WebPictureTypes.js`.
+
+Asks the gateway for a picture on the public web, so that its host never sees the reader.
+
+| Field | Required | Type     | Description                                                  |
+| ----- | -------- | -------- | ------------------------------------------------------------ |
+| `url` | Yes      | `string` | An absolute `http:` or `https:` address without credentials. |
+
+## WebPictureResult
+
+Module: `nexa-protocol/browser/WebPictureTypes.js`.
+
+A picture the gateway fetched, or null when the address did not give one.
+
+| Field     | Required | Type                                          | Description |
+| --------- | -------- | --------------------------------------------- | ----------- |
+| `picture` | Yes      | [WebPicture](protocol.md#webpicture) / `null` |             |
 
 ## WireError
 

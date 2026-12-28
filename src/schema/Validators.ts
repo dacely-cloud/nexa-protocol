@@ -4793,6 +4793,22 @@ export function voiceTranscribeResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `web.picture`. */
+export function webPictureParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/web.picture/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `web.picture`. */
+export function webPictureResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/web.picture/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `workflows.attention.list`. */
 export function workflowsAttentionListParams(value: unknown): boolean {
     return validator.validate(

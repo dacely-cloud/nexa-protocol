@@ -566,6 +566,8 @@ export declare enum Method {
     VoiceStop = "voice.stop",
     /** Calls `voice.transcribe`. */
     VoiceTranscribe = "voice.transcribe",
+    /** Calls `web.picture`. */
+    WebPicture = "web.picture",
     /** Calls `workflows.attention.list`. */
     WorkflowsAttentionList = "workflows.attention.list",
     /** Calls `workflows.catalog`. */

@@ -23952,6 +23952,19 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'web.picture': {
+                    description: 'Read a picture of the public web through the gateway.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/WebPictureParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/WebPictureResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'workflows.attention.list': {
                     properties: {
                         params: {
@@ -25105,6 +25118,7 @@ export const schema: Schema = {
                 'voice.start',
                 'voice.stop',
                 'voice.transcribe',
+                'web.picture',
                 'workflows.attention.list',
                 'workflows.catalog',
                 'workflows.create',
@@ -42091,6 +42105,50 @@ export const schema: Schema = {
                 'How a {@link WebDenyRule} matches.\nUnion of {@link WebDenyRuleKind} values.',
             enum: ['host', 'prefix', 'term'],
             type: 'string',
+        },
+        WebPicture: {
+            description: 'The bytes of a fetched picture and the image type found in them.',
+            properties: {
+                data: {
+                    description: 'Base64.',
+                    type: 'string',
+                },
+                mimeType: {
+                    type: 'string',
+                },
+            },
+            required: ['data', 'mimeType'],
+            type: 'object',
+        },
+        WebPictureParams: {
+            description:
+                'Asks the gateway for a picture on the public web, so that its host never sees the reader.',
+            properties: {
+                url: {
+                    description: 'An absolute `http:` or `https:` address without credentials.',
+                    type: 'string',
+                },
+            },
+            required: ['url'],
+            type: 'object',
+        },
+        WebPictureResult: {
+            description:
+                'A picture the gateway fetched, or null when the address did not give one.',
+            properties: {
+                picture: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/WebPicture',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                },
+            },
+            required: ['picture'],
+            type: 'object',
         },
         WireError: {
             description: 'An error, in the shape a client can act on without parsing prose.',

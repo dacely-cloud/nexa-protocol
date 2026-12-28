@@ -2425,6 +2425,14 @@ export function voiceTranscribeParams(value) {
 export function voiceTranscribeResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/voice.transcribe/properties/result', value);
 }
+/** Validates the params of `web.picture`. */
+export function webPictureParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/web.picture/properties/params', value);
+}
+/** Validates the result of `web.picture`. */
+export function webPictureResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/web.picture/properties/result', value);
+}
 /** Validates the params of `workflows.attention.list`. */
 export function workflowsAttentionListParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/workflows.attention.list/properties/params', value);
