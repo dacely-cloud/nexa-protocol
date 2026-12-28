@@ -4190,7 +4190,19 @@ Variant 2: [ConnectorFileWrite](protocol.md#connectorfilewrite)
 | `requestId`    | Yes      | `string`                                             |             |
 | `rootId`       | Yes      | `string`                                             |             |
 
-Variant 3: [ConnectorFileRemove](protocol.md#connectorfileremove)
+Variant 3: [ConnectorFileReceive](protocol.md#connectorfilereceive)
+
+| Field          | Required | Type                                                                 | Description                                                             |
+| -------------- | -------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `action`       | Yes      | `"receive"`                                                          | Prepare a separately authorized create-only stream under a write grant. |
+| `downloadId`   | Yes      | `string`                                                             | The SDK's commitment to a transfer-specific publication nonce.          |
+| `path`         | Yes      | `string`                                                             |                                                                         |
+| `policySha256` | Yes      | `string`                                                             |                                                                         |
+| `requestId`    | Yes      | `string`                                                             |                                                                         |
+| `rootId`       | Yes      | `string`                                                             |                                                                         |
+| `write`        | Yes      | [ConnectorFileTransferWrite](protocol.md#connectorfiletransferwrite) |                                                                         |
+
+Variant 4: [ConnectorFileRemove](protocol.md#connectorfileremove)
 
 | Field          | Required | Type       | Description |
 | -------------- | -------- | ---------- | ----------- |
@@ -4201,7 +4213,7 @@ Variant 3: [ConnectorFileRemove](protocol.md#connectorfileremove)
 | `requestId`    | Yes      | `string`   |             |
 | `rootId`       | Yes      | `string`   |             |
 
-Variant 4: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
+Variant 5: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
 
 | Field          | Required | Type      | Description |
 | -------------- | -------- | --------- | ----------- |
@@ -4211,7 +4223,7 @@ Variant 4: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
 | `requestId`    | Yes      | `string`  |             |
 | `rootId`       | Yes      | `string`  |             |
 
-Variant 5: [ConnectorFileChmod](protocol.md#connectorfilechmod)
+Variant 6: [ConnectorFileChmod](protocol.md#connectorfilechmod)
 
 | Field          | Required | Type                                                                   | Description |
 | -------------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4222,7 +4234,7 @@ Variant 5: [ConnectorFileChmod](protocol.md#connectorfilechmod)
 | `requestId`    | Yes      | `string`                                                               |             |
 | `rootId`       | Yes      | `string`                                                               |             |
 
-Variant 6: [ConnectorFileRename](protocol.md#connectorfilerename)
+Variant 7: [ConnectorFileRename](protocol.md#connectorfilerename)
 
 | Field          | Required | Type                                                 | Description |
 | -------------- | -------- | ---------------------------------------------------- | ----------- |
@@ -4234,19 +4246,20 @@ Variant 6: [ConnectorFileRename](protocol.md#connectorfilerename)
 | `requestId`    | Yes      | `string`                                             |             |
 | `rootId`       | Yes      | `string`                                             |             |
 
-Variant 7: [ConnectorFileReadstring](protocol.md#connectorfilereadstring)
+Variant 8: [ConnectorFileReadstring](protocol.md#connectorfilereadstring)
 
-| Field          | Required | Type     | Description |
-| -------------- | -------- | -------- | ----------- |
-| `action`       | Yes      | `"read"` |             |
-| `limit`        | Yes      | `number` |             |
-| `offset`       | Yes      | `string` |             |
-| `path`         | Yes      | `string` |             |
-| `policySha256` | Yes      | `string` |             |
-| `requestId`    | Yes      | `string` |             |
-| `rootId`       | Yes      | `string` |             |
+| Field          | Required | Type     | Description                                                                         |
+| -------------- | -------- | -------- | ----------------------------------------------------------------------------------- |
+| `action`       | Yes      | `"read"` |                                                                                     |
+| `downloadId`   | No       | `string` | A fresh nonce prepares an authorized download instead of returning an inline chunk. |
+| `limit`        | Yes      | `number` |                                                                                     |
+| `offset`       | Yes      | `string` |                                                                                     |
+| `path`         | Yes      | `string` |                                                                                     |
+| `policySha256` | Yes      | `string` |                                                                                     |
+| `requestId`    | Yes      | `string` |                                                                                     |
+| `rootId`       | Yes      | `string` |                                                                                     |
 
-Variant 8: [ConnectorFileListstring](protocol.md#connectorfileliststring)
+Variant 9: [ConnectorFileListstring](protocol.md#connectorfileliststring)
 
 | Field          | Required | Type     | Description |
 | -------------- | -------- | -------- | ----------- |
@@ -4263,14 +4276,30 @@ Module: `nexa-protocol/dataplane/ConnectorTypes.js`.
 
 The results of the file actions an account can submit.
 
-Variant 1: [ConnectorFileMkdirResult](protocol.md#connectorfilemkdirresult)
+Variant 1: [ConnectorFileDownloadResult](protocol.md#connectorfiledownloadresult)
+
+| Field        | Required | Type     | Description |
+| ------------ | -------- | -------- | ----------- |
+| `action`     | Yes      | `"read"` |             |
+| `downloadId` | Yes      | `string` |             |
+| `requestId`  | Yes      | `string` |             |
+
+Variant 2: [ConnectorFileReceiveResult](protocol.md#connectorfilereceiveresult)
+
+| Field        | Required | Type        | Description                                                             |
+| ------------ | -------- | ----------- | ----------------------------------------------------------------------- |
+| `action`     | Yes      | `"receive"` | Prepare a separately authorized create-only stream under a write grant. |
+| `downloadId` | Yes      | `string`    |                                                                         |
+| `requestId`  | Yes      | `string`    |                                                                         |
+
+Variant 3: [ConnectorFileMkdirResult](protocol.md#connectorfilemkdirresult)
 
 | Field       | Required | Type      | Description |
 | ----------- | -------- | --------- | ----------- |
 | `action`    | Yes      | `"mkdir"` |             |
 | `requestId` | Yes      | `string`  |             |
 
-Variant 2: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultstring)
+Variant 4: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultstring)
 
 | Field        | Required | Type                                                                   | Description |
 | ------------ | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4280,7 +4309,7 @@ Variant 2: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultst
 | `offset`     | Yes      | `string`                                                               |             |
 | `requestId`  | Yes      | `string`                                                               |             |
 
-Variant 3: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultstring)
+Variant 5: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4288,7 +4317,7 @@ Variant 3: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultst
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
-Variant 4: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultstring)
+Variant 6: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultstring)
 
 | Field        | Required | Type                                                                   | Description |
 | ------------ | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4298,7 +4327,7 @@ Variant 4: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultst
 | `nextCursor` | Yes      | `null,string`                                                          |             |
 | `requestId`  | Yes      | `string`                                                               |             |
 
-Variant 5: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresultstring)
+Variant 7: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresultstring)
 
 | Field          | Required | Type                                                                   | Description |
 | -------------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4307,7 +4336,7 @@ Variant 5: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresult
 | `metadata`     | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId`    | Yes      | `string`                                                               |             |
 
-Variant 6: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresultstring)
+Variant 8: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresultstring)
 
 | Field            | Required | Type       | Description |
 | ---------------- | -------- | ---------- | ----------- |
@@ -4315,7 +4344,7 @@ Variant 6: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresu
 | `entriesRemoved` | Yes      | `string`   |             |
 | `requestId`      | Yes      | `string`   |             |
 
-Variant 7: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresultstring)
+Variant 9: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4323,7 +4352,7 @@ Variant 7: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresult
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
-Variant 8: [ConnectorFileRenameResultstring](protocol.md#connectorfilerenameresultstring)
+Variant 10: [ConnectorFileRenameResultstring](protocol.md#connectorfilerenameresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4670,6 +4699,16 @@ The regular-file metadata must confirm the exact requested private permission mo
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
+## ConnectorFileDownloadResult
+
+A prepared download carries no file bytes or preliminary metadata on the job channel.
+
+| Field        | Required | Type     | Description |
+| ------------ | -------- | -------- | ----------- |
+| `action`     | Yes      | `"read"` |             |
+| `downloadId` | Yes      | `string` |             |
+| `requestId`  | Yes      | `string` |             |
+
 ## ConnectorFileEntry
 
 Directory names are untrusted display/path components and are never followed during listing.
@@ -4792,15 +4831,16 @@ Public profile contains aliases and commitments; local absolute paths remain pri
 
 Offset remains exact until the native boundary.
 
-| Field          | Required | Type     | Description |
-| -------------- | -------- | -------- | ----------- |
-| `action`       | Yes      | `"read"` |             |
-| `limit`        | Yes      | `number` |             |
-| `offset`       | Yes      | `string` |             |
-| `path`         | Yes      | `string` |             |
-| `policySha256` | Yes      | `string` |             |
-| `requestId`    | Yes      | `string` |             |
-| `rootId`       | Yes      | `string` |             |
+| Field          | Required | Type     | Description                                                                         |
+| -------------- | -------- | -------- | ----------------------------------------------------------------------------------- |
+| `action`       | Yes      | `"read"` |                                                                                     |
+| `downloadId`   | No       | `string` | A fresh nonce prepares an authorized download instead of returning an inline chunk. |
+| `limit`        | Yes      | `number` |                                                                                     |
+| `offset`       | Yes      | `string` |                                                                                     |
+| `path`         | Yes      | `string` |                                                                                     |
+| `policySha256` | Yes      | `string` |                                                                                     |
+| `requestId`    | Yes      | `string` |                                                                                     |
+| `rootId`       | Yes      | `string` |                                                                                     |
 
 ## ConnectorFileReadResultstring
 
@@ -4813,6 +4853,30 @@ A chunk is correlated to the original offset and bounded request.
 | `metadata`   | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `offset`     | Yes      | `string`                                                               |             |
 | `requestId`  | Yes      | `string`                                                               |             |
+
+## ConnectorFileReceive
+
+Authorized preparation for a single create-only stream. No inline bytes or replacement mode.
+
+| Field          | Required | Type                                                                 | Description                                                             |
+| -------------- | -------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `action`       | Yes      | `"receive"`                                                          | Prepare a separately authorized create-only stream under a write grant. |
+| `downloadId`   | Yes      | `string`                                                             | The SDK's commitment to a transfer-specific publication nonce.          |
+| `path`         | Yes      | `string`                                                             |                                                                         |
+| `policySha256` | Yes      | `string`                                                             |                                                                         |
+| `requestId`    | Yes      | `string`                                                             |                                                                         |
+| `rootId`       | Yes      | `string`                                                             |                                                                         |
+| `write`        | Yes      | [ConnectorFileTransferWrite](protocol.md#connectorfiletransferwrite) |                                                                         |
+
+## ConnectorFileReceiveResult
+
+A completed preparation acknowledges the original intent. Publication needs a signed receipt.
+
+| Field        | Required | Type        | Description                                                             |
+| ------------ | -------- | ----------- | ----------------------------------------------------------------------- |
+| `action`     | Yes      | `"receive"` | Prepare a separately authorized create-only stream under a write grant. |
+| `downloadId` | Yes      | `string`    |                                                                         |
+| `requestId`  | Yes      | `string`    |                                                                         |
 
 ## ConnectorFileRemove
 
@@ -4894,6 +4958,15 @@ Current signed local grants are separate from recent device authentication.
 | `online`               | Yes      | `boolean`                                                                     |             |
 | `profile`              | Yes      | [ConnectorFileProfilestring](protocol.md#connectorfileprofilestring) / `null` |             |
 | `sequence`             | Yes      | `string`                                                                      |             |
+
+## ConnectorFileTransferWrite
+
+Signed create-only intent. The exact byte count remains decimal text in jobs and permits.
+
+| Field    | Required | Type     | Description                                                                 |
+| -------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `sha256` | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                          |
+| `size`   | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file. |
 
 ## ConnectorFileWrite
 
@@ -20279,21 +20352,21 @@ Type: `"linux"` / `"windows"` / `"macos"` / `"other"`.
 
 Account-visible metadata contains no IP address, username, process list, mount paths or credentials.
 
-| Field                  | Required | Type                                                                    | Description                                                                         |
-| ---------------------- | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `architecture`         | Yes      | `string`                                                                |                                                                                     |
-| `availableMemoryBytes` | Yes      | `string`                                                                |                                                                                     |
-| `cpuModel`             | Yes      | `string`                                                                |                                                                                     |
-| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)                      |                                                                                     |
-| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification)               |                                                                                     |
-| `hostCapabilities`     | No       | Array of [ConnectorHostCapability](protocol.md#connectorhostcapability) | Optional host-operation behaviour this connector supports.                          |
-| `logicalCpuCount`      | Yes      | `number`                                                                |                                                                                     |
-| `mcpServers`           | No       | Array of [McpServerSummary](protocol.md#mcpserversummary)               | Servers saved in the connector's `/mcp`, by name, transport and enabled state only. |
-| `observedAtMs`         | Yes      | `string`                                                                |                                                                                     |
-| `osRelease`            | Yes      | `string`                                                                |                                                                                     |
-| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)                            |                                                                                     |
-| `totalMemoryBytes`     | Yes      | `string`                                                                |                                                                                     |
-| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                                  | Live load from a connector that samples it; absent from older connectors.           |
+| Field                  | Required | Type                                                                    | Description                                                                              |
+| ---------------------- | -------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `architecture`         | Yes      | `string`                                                                |                                                                                          |
+| `availableMemoryBytes` | Yes      | `string`                                                                |                                                                                          |
+| `cpuModel`             | Yes      | `string`                                                                |                                                                                          |
+| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)                      |                                                                                          |
+| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification)               |                                                                                          |
+| `hostCapabilities`     | No       | Array of [ConnectorHostCapability](protocol.md#connectorhostcapability) | Optional connector capabilities, including downloads from an independently granted root. |
+| `logicalCpuCount`      | Yes      | `number`                                                                |                                                                                          |
+| `mcpServers`           | No       | Array of [McpServerSummary](protocol.md#mcpserversummary)               | Servers saved in the connector's `/mcp`, by name, transport and enabled state only.      |
+| `observedAtMs`         | Yes      | `string`                                                                |                                                                                          |
+| `osRelease`            | Yes      | `string`                                                                |                                                                                          |
+| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)                            |                                                                                          |
+| `totalMemoryBytes`     | Yes      | `string`                                                                |                                                                                          |
+| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                                  | Live load from a connector that samples it; absent from older connectors.                |
 
 ## SystemUsage
 
