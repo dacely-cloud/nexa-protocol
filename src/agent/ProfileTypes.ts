@@ -14,7 +14,7 @@ export interface AgentProfileInput {
      * @maxLength 2000
      */
     readonly description: string;
-    /** Static instructions appended within the inherited policy.
+    /** The agent's persona and response rules, applied within the inherited policy.
      * @minLength 1
      * @maxLength 16000
      */

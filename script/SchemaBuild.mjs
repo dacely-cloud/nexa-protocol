@@ -87,6 +87,13 @@ export function normalize(schema) {
             { type: 'object', additionalProperties: { $ref: '#/definitions/JsonValue' } },
         ],
     };
+    /**
+     * A connector may report a capability this package does not know yet. A closed list would refuse the whole
+     * inventory reply and hide every linked computer, so an unknown name is only a name without a meaning.
+     */
+    const capability = definitions.ConnectorHostCapability;
+    if (capability?.type !== 'string') throw new Error('Missing connector capability names');
+    delete capability.enum;
     /** The native history payload is private binary transport state, never a JSON response field. */
     delete definitions.SessionHistoryPage.properties.payload;
     /** An empty schema is an open JSON value. */
