@@ -263,6 +263,13 @@ export interface MaestroPolicy {
     readonly models: MaestroModelRules;
     readonly environments: MaestroEnvironmentRules;
     readonly limits: MaestroLimits;
+    /**
+     * Whether scenes get the full look when the request does not say how they should look: lighting,
+     * materials, reflections and weather, as far as the device carries them. Off builds them plain
+     * and fast. The words of a request win for that request. A policy without it reads as on. The
+     * gateway names it only to a client that asked for `qualityScenes`.
+     */
+    readonly qualityScenes?: boolean;
 }
 /** The stored policy with its revision. */
 export interface MaestroPolicyView {
@@ -292,6 +299,7 @@ export interface MaestroPolicySetParams {
 export interface MaestroPolicyReadParams {
     readonly nuanceResearch?: true;
     readonly automaticEnvironment?: true;
+    readonly qualityScenes?: true;
 }
 /** A published benchmark result Maestro seeds its registry with. */
 export interface MaestroBenchmark {

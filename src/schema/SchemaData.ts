@@ -28247,6 +28247,11 @@ export const schema: Schema = {
                 models: {
                     $ref: '#/definitions/MaestroModelRules',
                 },
+                qualityScenes: {
+                    description:
+                        'Whether scenes get the full look when the request does not say how they should look: lighting,\nmaterials, reflections and weather, as far as the device carries them. Off builds them plain\nand fast. The words of a request win for that request. A policy without it reads as on. The\ngateway names it only to a client that asked for `qualityScenes`.',
+                    type: 'boolean',
+                },
                 roles: {
                     $ref: '#/definitions/MaestroRoles',
                 },
@@ -28289,6 +28294,10 @@ export const schema: Schema = {
                     type: 'boolean',
                 },
                 nuanceResearch: {
+                    const: true,
+                    type: 'boolean',
+                },
+                qualityScenes: {
                     const: true,
                     type: 'boolean',
                 },

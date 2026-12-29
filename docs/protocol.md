@@ -15607,15 +15607,16 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 The user's Maestro configuration. One stored policy drives the settings page and the router.
 
-| Field          | Required | Type                                                           | Description                                                                                            |
-| -------------- | -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `environments` | Yes      | [MaestroEnvironmentRules](protocol.md#maestroenvironmentrules) |                                                                                                        |
-| `goal`         | Yes      | [MaestroGoal](protocol.md#maestrogoal)                         |                                                                                                        |
-| `limits`       | Yes      | [MaestroLimits](protocol.md#maestrolimits)                     |                                                                                                        |
-| `models`       | Yes      | [MaestroModelRules](protocol.md#maestromodelrules)             |                                                                                                        |
-| `roles`        | Yes      | [MaestroRoles](protocol.md#maestroroles)                       |                                                                                                        |
-| `strategy`     | No       | [MaestroStrategy](protocol.md#maestrostrategy)                 | How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`). |
-| `width`        | Yes      | `null,number`                                                  | Parallel attempts on a stuck part, or null to let Maestro choose.                                      |
+| Field           | Required | Type                                                           | Description                                                                                            |
+| --------------- | -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `environments`  | Yes      | [MaestroEnvironmentRules](protocol.md#maestroenvironmentrules) |                                                                                                        |
+| `goal`          | Yes      | [MaestroGoal](protocol.md#maestrogoal)                         |                                                                                                        |
+| `limits`        | Yes      | [MaestroLimits](protocol.md#maestrolimits)                     |                                                                                                        |
+| `models`        | Yes      | [MaestroModelRules](protocol.md#maestromodelrules)             |                                                                                                        |
+| `qualityScenes` | No       | `boolean`                                                      | Whether scenes get the full look when the request does not say how they should look: lighting,         |
+| `roles`         | Yes      | [MaestroRoles](protocol.md#maestroroles)                       |                                                                                                        |
+| `strategy`      | No       | [MaestroStrategy](protocol.md#maestrostrategy)                 | How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`). |
+| `width`         | Yes      | `null,number`                                                  | Parallel attempts on a stuck part, or null to let Maestro choose.                                      |
 
 ## MaestroPolicyGetMethod
 
@@ -15638,6 +15639,7 @@ Opts a settings client in to receiving newer policy fields it understands.
 | ---------------------- | -------- | ------ | ----------- |
 | `automaticEnvironment` | No       | `true` |             |
 | `nuanceResearch`       | No       | `true` |             |
+| `qualityScenes`        | No       | `true` |             |
 
 ## MaestroPolicySetMethod
 
