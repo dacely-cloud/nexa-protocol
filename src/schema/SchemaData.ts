@@ -42121,7 +42121,7 @@ export const schema: Schema = {
             properties: {
                 date: {
                     description:
-                        'When it was made or last changed, as it is told to them. Absent when nobody knows.',
+                        'The day and the time when it was made or last changed, with digits. Absent when nobody knows.',
                     type: 'string',
                 },
                 id: {
@@ -42129,12 +42129,17 @@ export const schema: Schema = {
                         'The same for this thing everywhere in the application, and never that of another one.',
                     type: 'string',
                 },
+                kind: {
+                    description: 'What it is, in English, such as "chat", "dashboard" or "file".',
+                    type: 'string',
+                },
                 name: {
-                    description: 'All of its name.',
+                    description:
+                        'All of its name. Empty for what has none, such as a call, which its date tells.',
                     type: 'string',
                 },
             },
-            required: ['id', 'name'],
+            required: ['id', 'kind', 'name'],
             type: 'object',
         },
         VoiceTranscribeParams: {

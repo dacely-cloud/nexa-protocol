@@ -23016,11 +23016,12 @@ Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
 
 One saved thing of the caller, such as a chat, a design or a file.
 
-| Field  | Required | Type     | Description                                                                           |
-| ------ | -------- | -------- | ------------------------------------------------------------------------------------- |
-| `date` | No       | `string` | When it was made or last changed, as it is told to them. Absent when nobody knows.    |
-| `id`   | Yes      | `string` | The same for this thing everywhere in the application, and never that of another one. |
-| `name` | Yes      | `string` | All of its name.                                                                      |
+| Field  | Required | Type     | Description                                                                                   |
+| ------ | -------- | -------- | --------------------------------------------------------------------------------------------- |
+| `date` | No       | `string` | The day and the time when it was made or last changed, with digits. Absent when nobody knows. |
+| `id`   | Yes      | `string` | The same for this thing everywhere in the application, and never that of another one.         |
+| `kind` | Yes      | `string` | What it is, in English, such as "chat", "dashboard" or "file".                                |
+| `name` | Yes      | `string` | All of its name. Empty for what has none, such as a call, which its date tells.               |
 
 ## VoiceTranscribeParams
 

@@ -118,9 +118,11 @@ export interface VoiceLiveTargetInfo {
 export interface VoiceThing {
     /** The same for this thing everywhere in the application, and never that of another one. */
     readonly id: string;
-    /** All of its name. */
+    /** What it is, in English, such as "chat", "dashboard" or "file". */
+    readonly kind: string;
+    /** All of its name. Empty for what has none, such as a call, which its date tells. */
     readonly name: string;
-    /** When it was made or last changed, as it is told to them. Absent when nobody knows. */
+    /** The day and the time when it was made or last changed, with digits. Absent when nobody knows. */
     readonly date?: string;
 }
 
