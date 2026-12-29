@@ -6011,6 +6011,44 @@ All active conversation links owned by the authenticated account.
 | -------- | -------- | --------------------------------------------------------------------- | ----------- |
 | `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |             |
 
+## ConversationSharePreview
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+What readers of a conversation's link would see beside its messages if it were published now.
+
+| Field   | Required | Type              | Description                                                                         |
+| ------- | -------- | ----------------- | ----------------------------------------------------------------------------------- |
+| `files` | Yes      | Array of `string` | Names of the saved files readers can open, in the order in which a link lists them. |
+| `title` | Yes      | `null,string`     | The title readers see, or null when the conversation has none.                      |
+
+## ConversationSharePublication
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+The latest publication of a conversation, returned only to its authenticated owner.
+
+Variant 1: [IdleConversationSharePublication](protocol.md#idleconversationsharepublication)
+
+| Field   | Required | Type     | Description |
+| ------- | -------- | -------- | ----------- |
+| `phase` | Yes      | `"idle"` |             |
+
+Variant 2: [RunningConversationSharePublication](protocol.md#runningconversationsharepublication)
+
+| Field       | Required | Type        | Description                          |
+| ----------- | -------- | ----------- | ------------------------------------ |
+| `phase`     | Yes      | `"running"` |                                      |
+| `startedAt` | Yes      | `integer`   | When it began, in Unix milliseconds. |
+
+Variant 3: [FailedConversationSharePublication](protocol.md#failedconversationsharepublication)
+
+| Field       | Required | Type       | Description                          |
+| ----------- | -------- | ---------- | ------------------------------------ |
+| `message`   | Yes      | `string`   | Why it ended, worded for the owner.  |
+| `phase`     | Yes      | `"failed"` |                                      |
+| `startedAt` | Yes      | `integer`  | When it began, in Unix milliseconds. |
+
 ## ConversationShareSetParams
 
 Module: `nexa-protocol/session/ConversationShareTypes.js`.
@@ -10901,6 +10939,18 @@ Execution authority is distinct from a file-read grant; this controls persistent
 
 Type: `"read-only"` / `"read-write"`.
 
+## FailedConversationSharePublication
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+A publication that ended without changing the link.
+
+| Field       | Required | Type       | Description                          |
+| ----------- | -------- | ---------- | ------------------------------------ |
+| `message`   | Yes      | `string`   | Why it ended, worded for the owner.  |
+| `phase`     | Yes      | `"failed"` |                                      |
+| `startedAt` | Yes      | `integer`  | When it began, in Unix milliseconds. |
+
 ## FinishReason
 
 Module: `nexa-protocol/providers/Types.js`.
@@ -11324,6 +11374,8 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.retry`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.share.get`                  | Yes      | Object (fields below) | Reads the authenticated owner's share settings for a conversation.                                     |
 | `sessions.share.list`                 | Yes      | Object (fields below) | Lists the active conversation links of the authenticated owner.                                        |
+| `sessions.share.preview`              | Yes      | Object (fields below) | Tells the owner which title and file names readers would see if the conversation were published now.   |
+| `sessions.share.publication`          | Yes      | Object (fields below) | Reads how the latest publication of the owner's conversation stands. A publication goes on when the    |
 | `sessions.share.rotate`               | Yes      | Object (fields below) | Replaces the owner's existing conversation link and invalidates its previous token.                    |
 | `sessions.share.set`                  | Yes      | Object (fields below) | Publishes the owner's conversation as it is now, or revokes its public link.                           |
 | `sessions.share.update`               | Yes      | Object (fields below) | Replaces the published transcript with the conversation as it is now and keeps the link.               |
@@ -13206,6 +13258,20 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                     |             |
 | `result` | Yes      | [ConversationShareListResult](protocol.md#conversationsharelistresult) |             |
 
+**sessions.share.preview**
+
+| Field    | Required | Type                                                             | Description |
+| -------- | -------- | ---------------------------------------------------------------- | ----------- |
+| `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget)   |             |
+| `result` | Yes      | [ConversationSharePreview](protocol.md#conversationsharepreview) |             |
+
+**sessions.share.publication**
+
+| Field    | Required | Type                                                                     | Description |
+| -------- | -------- | ------------------------------------------------------------------------ | ----------- |
+| `params` | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget)           |             |
+| `result` | Yes      | [ConversationSharePublication](protocol.md#conversationsharepublication) |             |
+
 **sessions.share.rotate**
 
 | Field    | Required | Type                                                           | Description |
@@ -14324,6 +14390,16 @@ Names one record.
 | Field | Required | Type     | Description |
 | ----- | -------- | -------- | ----------- |
 | `id`  | Yes      | `string` |             |
+
+## IdleConversationSharePublication
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+No publication is under way; the sharing status tells what is published.
+
+| Field   | Required | Type     | Description |
+| ------- | -------- | -------- | ----------- |
+| `phase` | Yes      | `"idle"` |             |
 
 ## InboundAttachment
 
@@ -19533,6 +19609,17 @@ Module: `nexa-protocol/gateway/RobloxPreviewTypes.js`.
 A separate, user-selected dependency can also be a model containing scripts.
 
 Type: `1` / `10` / `13` / `24` / `3` / `4` / `63` / `73` / `74` / `75`.
+
+## RunningConversationSharePublication
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+A publication that goes on without the connection that asked for it.
+
+| Field       | Required | Type        | Description                          |
+| ----------- | -------- | ----------- | ------------------------------------ |
+| `phase`     | Yes      | `"running"` |                                      |
+| `startedAt` | Yes      | `integer`   | When it began, in Unix milliseconds. |
 
 ## SafeguardFallback
 

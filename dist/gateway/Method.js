@@ -497,6 +497,10 @@ export var Method;
     Method["SessionsShareGet"] = "sessions.share.get";
     /** Calls `sessions.share.list`. */
     Method["SessionsShareList"] = "sessions.share.list";
+    /** Calls `sessions.share.preview`. */
+    Method["SessionsSharePreview"] = "sessions.share.preview";
+    /** Calls `sessions.share.publication`. */
+    Method["SessionsSharePublication"] = "sessions.share.publication";
     /** Calls `sessions.share.rotate`. */
     Method["SessionsShareRotate"] = "sessions.share.rotate";
     /** Calls `sessions.share.set`. */

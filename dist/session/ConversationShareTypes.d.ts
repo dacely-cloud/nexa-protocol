@@ -67,7 +67,6 @@ export interface ConversationShareDescriptor {
     /**
      * Exact number of bytes in the captured transcript.
      * @minimum 1
-     * @maximum 33554432
      */
     readonly byteLength: number;
     /**
@@ -93,4 +92,58 @@ export interface ConversationShareListResult {
     /** @maxItems 256 */
     readonly shares: readonly ConversationOwnedShare[];
 }
+/** What readers of a conversation's link would see beside its messages if it were published now. */
+export interface ConversationSharePreview {
+    /**
+     * The title readers see, or null when the conversation has none.
+     * @maxLength 512
+     */
+    readonly title: string | null;
+    /**
+     * Names of the saved files readers can open, in the order in which a link lists them.
+     * @maxItems 256
+     */
+    readonly files: readonly string[];
+}
+/** What a gateway knows of the latest publication of a conversation. */
+export declare const ConversationSharePublicationPhase: {
+    /** Nothing is being published, and the latest publication did not fail. */
+    readonly Idle: 'idle';
+    /** The conversation is being published, whether or not somebody waits for it. */
+    readonly Running: 'running';
+    /** The latest publication ended without changing the link. */
+    readonly Failed: 'failed';
+};
+/** What a gateway knows of the latest publication of a conversation. */
+export type ConversationSharePublicationPhase = (typeof ConversationSharePublicationPhase)[keyof typeof ConversationSharePublicationPhase];
+/** No publication is under way; the sharing status tells what is published. */
+export interface IdleConversationSharePublication {
+    readonly phase: typeof ConversationSharePublicationPhase.Idle;
+}
+/** A publication that goes on without the connection that asked for it. */
+export interface RunningConversationSharePublication {
+    readonly phase: typeof ConversationSharePublicationPhase.Running;
+    /**
+     * When it began, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly startedAt: number;
+}
+/** A publication that ended without changing the link. */
+export interface FailedConversationSharePublication {
+    readonly phase: typeof ConversationSharePublicationPhase.Failed;
+    /**
+     * When it began, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly startedAt: number;
+    /**
+     * Why it ended, worded for the owner.
+     * @minLength 1
+     * @maxLength 1024
+     */
+    readonly message: string;
+}
+/** The latest publication of a conversation, returned only to its authenticated owner. */
+export type ConversationSharePublication = IdleConversationSharePublication | RunningConversationSharePublication | FailedConversationSharePublication;
 export {};

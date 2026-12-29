@@ -2137,6 +2137,22 @@ export function sessionsShareListParams(value) {
 export function sessionsShareListResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.list/properties/result', value);
 }
+/** Validates the params of `sessions.share.preview`. */
+export function sessionsSharePreviewParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.preview/properties/params', value);
+}
+/** Validates the result of `sessions.share.preview`. */
+export function sessionsSharePreviewResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.preview/properties/result', value);
+}
+/** Validates the params of `sessions.share.publication`. */
+export function sessionsSharePublicationParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.publication/properties/params', value);
+}
+/** Validates the result of `sessions.share.publication`. */
+export function sessionsSharePublicationResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.publication/properties/result', value);
+}
 /** Validates the params of `sessions.share.rotate`. */
 export function sessionsShareRotateParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.share.rotate/properties/params', value);

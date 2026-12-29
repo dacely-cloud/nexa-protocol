@@ -494,6 +494,10 @@ export declare enum Method {
     SessionsShareGet = "sessions.share.get",
     /** Calls `sessions.share.list`. */
     SessionsShareList = "sessions.share.list",
+    /** Calls `sessions.share.preview`. */
+    SessionsSharePreview = "sessions.share.preview",
+    /** Calls `sessions.share.publication`. */
+    SessionsSharePublication = "sessions.share.publication",
     /** Calls `sessions.share.rotate`. */
     SessionsShareRotate = "sessions.share.rotate",
     /** Calls `sessions.share.set`. */

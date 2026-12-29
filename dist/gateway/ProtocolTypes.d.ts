@@ -96,7 +96,7 @@ import type { SessionHistoryPage, SessionHistoryParams, SessionHistoryRange, Ses
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
 import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
-import type { ConversationShareListResult, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
+import type { ConversationShareListResult, ConversationSharePreview, ConversationSharePublication, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
 import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
 import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewFaultParams, RobloxPreviewFaultResult, RobloxPreviewImportResult } from './RobloxPreviewTypes.js';
@@ -1348,6 +1348,19 @@ export interface GatewayMethods {
     readonly 'sessions.share.rotate': {
         readonly params: ConversationShareTarget;
         readonly result: ConversationShareStatus;
+    };
+    /** Tells the owner which title and file names readers would see if the conversation were published now. */
+    readonly 'sessions.share.preview': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationSharePreview;
+    };
+    /**
+     * Reads how the latest publication of the owner's conversation stands. A publication goes on when the
+     * connection that asked for it is lost.
+     */
+    readonly 'sessions.share.publication': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationSharePublication;
     };
     readonly 'media.acknowledge': {
         readonly params: MediaAcknowledgeParams;

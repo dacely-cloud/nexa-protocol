@@ -11354,7 +11354,6 @@ export const schema: Schema = {
             properties: {
                 byteLength: {
                     description: 'Exact number of bytes in the captured transcript.',
-                    maximum: 33554432,
                     minimum: 1,
                     type: 'integer',
                 },
@@ -11400,6 +11399,43 @@ export const schema: Schema = {
             required: ['shares'],
             type: 'object',
             additionalProperties: false,
+        },
+        ConversationSharePreview: {
+            description:
+                "What readers of a conversation's link would see beside its messages if it were published now.",
+            properties: {
+                files: {
+                    description:
+                        'Names of the saved files readers can open, in the order in which a link lists them.',
+                    items: {
+                        type: 'string',
+                    },
+                    maxItems: 256,
+                    type: 'array',
+                },
+                title: {
+                    description: 'The title readers see, or null when the conversation has none.',
+                    maxLength: 512,
+                    type: ['null', 'string'],
+                },
+            },
+            required: ['files', 'title'],
+            type: 'object',
+        },
+        ConversationSharePublication: {
+            anyOf: [
+                {
+                    $ref: '#/definitions/IdleConversationSharePublication',
+                },
+                {
+                    $ref: '#/definitions/RunningConversationSharePublication',
+                },
+                {
+                    $ref: '#/definitions/FailedConversationSharePublication',
+                },
+            ],
+            description:
+                'The latest publication of a conversation, returned only to its authenticated owner.',
         },
         ConversationShareSetParams: {
             description: "Publishes the owner's conversation as it is now, or revokes its link.",
@@ -19516,6 +19552,28 @@ export const schema: Schema = {
             enum: ['read-only', 'read-write'],
             type: 'string',
         },
+        FailedConversationSharePublication: {
+            description: 'A publication that ended without changing the link.',
+            properties: {
+                message: {
+                    description: 'Why it ended, worded for the owner.',
+                    maxLength: 1024,
+                    minLength: 1,
+                    type: 'string',
+                },
+                phase: {
+                    const: 'failed',
+                    type: 'string',
+                },
+                startedAt: {
+                    description: 'When it began, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['message', 'phase', 'startedAt'],
+            type: 'object',
+        },
         FinishReason: {
             description: 'Why a turn stopped.\nWhy a model turn ended.',
             enum: [
@@ -23367,6 +23425,34 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.share.preview': {
+                    description:
+                        'Tells the owner which title and file names readers would see if the conversation were published now.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationSharePreview',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'sessions.share.publication': {
+                    description:
+                        "Reads how the latest publication of the owner's conversation stands. A publication goes on when the\nconnection that asked for it is lost.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/ConversationShareTarget',
+                        },
+                        result: {
+                            $ref: '#/definitions/ConversationSharePublication',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.share.rotate': {
                     description:
                         "Replaces the owner's existing conversation link and invalidates its previous token.",
@@ -25007,6 +25093,8 @@ export const schema: Schema = {
                 'sessions.retry',
                 'sessions.share.get',
                 'sessions.share.list',
+                'sessions.share.preview',
+                'sessions.share.publication',
                 'sessions.share.rotate',
                 'sessions.share.set',
                 'sessions.share.update',
@@ -25789,6 +25877,17 @@ export const schema: Schema = {
                 },
             },
             required: ['id'],
+            type: 'object',
+        },
+        IdleConversationSharePublication: {
+            description: 'No publication is under way; the sharing status tells what is published.',
+            properties: {
+                phase: {
+                    const: 'idle',
+                    type: 'string',
+                },
+            },
+            required: ['phase'],
             type: 'object',
         },
         InboundAttachment: {
@@ -35509,6 +35608,22 @@ export const schema: Schema = {
                 'A separate, user-selected dependency can also be a model containing scripts.',
             enum: [1, 10, 13, 24, 3, 4, 63, 73, 74, 75],
             type: 'number',
+        },
+        RunningConversationSharePublication: {
+            description: 'A publication that goes on without the connection that asked for it.',
+            properties: {
+                phase: {
+                    const: 'running',
+                    type: 'string',
+                },
+                startedAt: {
+                    description: 'When it began, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['phase', 'startedAt'],
+            type: 'object',
         },
         SafeguardFallback: {
             description:
