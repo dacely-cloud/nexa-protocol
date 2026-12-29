@@ -9327,8 +9327,13 @@ export const schema: Schema = {
         },
         ConnectorFileTransferWrite: {
             description:
-                'Signed create-only intent. The exact byte count remains decimal text in jobs and permits.',
+                'Signed write intent. The exact byte count remains decimal text in jobs and permits.',
             properties: {
+                replaces: {
+                    description:
+                        'Lowercase SHA-256 of the present contents this write replaces. Absent for a new file.',
+                    type: 'string',
+                },
                 sha256: {
                     description: 'Lowercase SHA-256 of the complete staged contents.',
                     type: 'string',

@@ -4961,12 +4961,13 @@ Current signed local grants are separate from recent device authentication.
 
 ## ConnectorFileTransferWrite
 
-Signed create-only intent. The exact byte count remains decimal text in jobs and permits.
+Signed write intent. The exact byte count remains decimal text in jobs and permits.
 
-| Field    | Required | Type     | Description                                                                 |
-| -------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `sha256` | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                          |
-| `size`   | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file. |
+| Field      | Required | Type     | Description                                                                           |
+| ---------- | -------- | -------- | ------------------------------------------------------------------------------------- |
+| `replaces` | No       | `string` | Lowercase SHA-256 of the present contents this write replaces. Absent for a new file. |
+| `sha256`   | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                                    |
+| `size`     | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file.           |
 
 ## ConnectorFileWrite
 
