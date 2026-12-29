@@ -54,8 +54,9 @@ export type ConversationShareStatus = PrivateConversationShare | LinkConversatio
  *
  * @remarks
  * The transcript is newline-delimited `SessionHistoryRecord` JSON in the gateway's compact
- * display projection without delegated worker events. The visitor reads it and each listed file
- * through the same token; no account, session credential or conversation identifier is exposed.
+ * display projection without delegated worker events. The visitor reads it, the list of files and
+ * each listed file through the same token; no account, session credential or conversation identifier
+ * is exposed.
  */
 export interface ConversationShareDescriptor {
     /**
@@ -78,8 +79,23 @@ export interface ConversationShareDescriptor {
      * @minimum 1
      */
     readonly byteLength: number;
-    /** Saved conversation files the visitor can open through the link. */
+    /**
+     * How many saved files the visitor can open through the link; {@link ConversationShareFilePage}
+     * lists them.
+     * @minimum 0
+     */
+    readonly files: number;
+}
+
+/** One page of the saved files a visitor can open through a conversation link, by identifier. */
+export interface ConversationShareFilePage {
+    /** @maxItems 1000 */
     readonly files: readonly DeliveredAttachment[];
+    /**
+     * Pass it as `after` to read the following page. Absent on the last page.
+     * @maxLength 36
+     */
+    readonly next?: string;
 }
 
 /** An active conversation link and its private target, returned only to its authenticated owner. */

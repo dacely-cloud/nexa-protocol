@@ -547,7 +547,14 @@
             "": { "additionalProperties": false },
             "properties/createdAt": { "type": "integer" },
             "properties/sharedAt": { "type": "integer" },
-            "properties/byteLength": { "type": "integer" }
+            "properties/byteLength": { "type": "integer" },
+            "properties/files": { "type": "integer" }
+        },
+        "ConversationShareFilePage": {
+            "": { "additionalProperties": false },
+            "properties/next": {
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
         },
         "VmFleetRequest": {
             "": {

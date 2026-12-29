@@ -11497,11 +11497,10 @@ export const schema: Schema = {
                     type: 'integer',
                 },
                 files: {
-                    description: 'Saved conversation files the visitor can open through the link.',
-                    items: {
-                        $ref: '#/definitions/DeliveredAttachment',
-                    },
-                    type: 'array',
+                    description:
+                        'How many saved files the visitor can open through the link; {@link ConversationShareFilePage}\nlists them.',
+                    minimum: 0,
+                    type: 'integer',
                 },
                 sharedAt: {
                     description: 'When the transcript was captured, in Unix milliseconds.',
@@ -11515,6 +11514,29 @@ export const schema: Schema = {
                 },
             },
             required: ['byteLength', 'createdAt', 'files', 'sharedAt', 'title'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConversationShareFilePage: {
+            description:
+                'One page of the saved files a visitor can open through a conversation link, by identifier.',
+            properties: {
+                files: {
+                    items: {
+                        $ref: '#/definitions/DeliveredAttachment',
+                    },
+                    maxItems: 1000,
+                    type: 'array',
+                },
+                next: {
+                    description:
+                        'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 36,
+                    type: 'string',
+                    pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+                },
+            },
+            required: ['files'],
             type: 'object',
             additionalProperties: false,
         },
@@ -47133,6 +47155,9 @@ export const schema: Schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
+        conversationShareFilePage: {
+            $ref: '#/definitions/ConversationShareFilePage',
+        },
         dataUploadPartReceipt: {
             $ref: '#/definitions/DataUploadPartReceipt',
         },
@@ -47241,6 +47266,7 @@ export const schema: Schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
+        'conversationShareFilePage',
         'dataUploadPartReceipt',
         'environmentRequest',
         'error',

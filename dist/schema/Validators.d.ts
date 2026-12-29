@@ -23,7 +23,7 @@ import type { ReverseFunctionsPage, ReverseInspectResult } from '../reverse/Navi
 import type { ReverseNetworkDetailPage } from '../reverse/NetworkDetailTypes.js';
 import type { ReverseNetworkDirectoryPage } from '../reverse/NetworkDirectoryTypes.js';
 import type { ReverseRunSnapshot } from '../reverse/ProgressTypes.js';
-import type { ConversationShareDescriptor } from '../session/ConversationShareTypes.js';
+import type { ConversationShareDescriptor, ConversationShareFilePage } from '../session/ConversationShareTypes.js';
 import type { VoiceCallEvent } from '../voice/VoiceCallTypes.js';
 /** Validates untrusted JSON at a protocol boundary. */
 export type Validator = (value: unknown) => boolean;
@@ -39,6 +39,8 @@ export declare function challenge(value: unknown): value is ConnectChallengeData
 export declare function changed(value: unknown): value is ChangedData;
 /** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
 export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
+/** Validates a conversationShareFilePage payload and narrows it to its declared type. */
+export declare function conversationShareFilePage(value: unknown): value is ConversationShareFilePage;
 /** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
 export declare function dataUploadPartReceipt(value: unknown): value is DataUploadPartReceipt;
 /** Validates a environmentRequest payload and narrows it to its declared type. */

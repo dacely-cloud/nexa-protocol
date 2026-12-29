@@ -6070,13 +6070,24 @@ Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
 Conversation metadata exposed to a visitor who presents a valid link token.
 
-| Field        | Required | Type                                                            | Description                                                     |
-| ------------ | -------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
-| `byteLength` | Yes      | `integer`                                                       | Exact number of bytes in the captured transcript.               |
-| `createdAt`  | Yes      | `integer`                                                       | When the conversation started, in Unix milliseconds.            |
-| `files`      | Yes      | Array of [DeliveredAttachment](protocol.md#deliveredattachment) | Saved conversation files the visitor can open through the link. |
-| `sharedAt`   | Yes      | `integer`                                                       | When the transcript was captured, in Unix milliseconds.         |
-| `title`      | Yes      | `null,string`                                                   | Conversation title when the transcript was captured.            |
+| Field        | Required | Type          | Description                                                                                   |
+| ------------ | -------- | ------------- | --------------------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `integer`     | Exact number of bytes in the captured transcript.                                             |
+| `createdAt`  | Yes      | `integer`     | When the conversation started, in Unix milliseconds.                                          |
+| `files`      | Yes      | `integer`     | How many saved files the visitor can open through the link; {@link ConversationShareFilePage} |
+| `sharedAt`   | Yes      | `integer`     | When the transcript was captured, in Unix milliseconds.                                       |
+| `title`      | Yes      | `null,string` | Conversation title when the transcript was captured.                                          |
+
+## ConversationShareFilePage
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+One page of the saved files a visitor can open through a conversation link, by identifier.
+
+| Field   | Required | Type                                                            | Description                                                             |
+| ------- | -------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `files` | Yes      | Array of [DeliveredAttachment](protocol.md#deliveredattachment) |                                                                         |
+| `next`  | No       | `string`                                                        | Pass it as `after` to read the following page. Absent on the last page. |
 
 ## ConversationShareListResult
 

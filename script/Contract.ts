@@ -41,7 +41,10 @@ import type { ReverseNetworkDetailPage } from '../src/reverse/NetworkDetailTypes
 import type { ReverseNetworkDirectoryPage } from '../src/reverse/NetworkDirectoryTypes.js';
 import type { ReverseRunSnapshot } from '../src/reverse/ProgressTypes.js';
 import type { ArtifactShareDescriptor } from '../src/artifacts/ArtifactShareTypes.js';
-import type { ConversationShareDescriptor } from '../src/session/ConversationShareTypes.js';
+import type {
+    ConversationShareDescriptor,
+    ConversationShareFilePage,
+} from '../src/session/ConversationShareTypes.js';
 import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadTypes.js';
 
 /**
@@ -51,6 +54,7 @@ import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadT
 export interface Contract {
     readonly artifactShareDescriptor: ArtifactShareDescriptor;
     readonly conversationShareDescriptor: ConversationShareDescriptor;
+    readonly conversationShareFilePage: ConversationShareFilePage;
     readonly dataUploadPartReceipt: DataUploadPartReceipt;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
