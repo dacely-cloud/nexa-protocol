@@ -850,11 +850,12 @@ File metadata exposed to a visitor who presents a valid link token.
 
 Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
 
-All active artifact links owned by the authenticated account.
+One page of the active artifact links owned by the authenticated account, newest first.
 
-| Field    | Required | Type                                                          | Description |
-| -------- | -------- | ------------------------------------------------------------- | ----------- |
-| `shares` | Yes      | Array of [ArtifactOwnedShare](protocol.md#artifactownedshare) |             |
+| Field    | Required | Type                                                          | Description                                                             |
+| -------- | -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `next`   | No       | `string`                                                      | Pass it as `after` to read the following page. Absent on the last page. |
+| `shares` | Yes      | Array of [ArtifactOwnedShare](protocol.md#artifactownedshare) |                                                                         |
 
 ## ArtifactShareSetParams
 
@@ -5962,11 +5963,13 @@ Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
 An active conversation link and its private target, returned only to its authenticated owner.
 
-| Field        | Required | Type                                                                   | Description                                                |
-| ------------ | -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `descriptor` | Yes      | [ConversationShareDescriptor](protocol.md#conversationsharedescriptor) |                                                            |
-| `target`     | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget)         |                                                            |
-| `token`      | Yes      | `string`                                                               | Opaque 256-bit bearer token encoded as unpadded base64url. |
+| Field      | Required | Type                                                           | Description                                                       |
+| ---------- | -------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `files`    | Yes      | `integer`                                                      | How many saved files the visitor can open through the link.       |
+| `sharedAt` | Yes      | `integer`                                                      | When the published transcript was captured, in Unix milliseconds. |
+| `target`   | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |                                                                   |
+| `title`    | Yes      | `null,string`                                                  | Conversation title when the transcript was captured.              |
+| `token`    | Yes      | `string`                                                       | Opaque 256-bit bearer token encoded as unpadded base64url.        |
 
 ## ConversationPin
 
@@ -6079,11 +6082,12 @@ Conversation metadata exposed to a visitor who presents a valid link token.
 
 Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
-All active conversation links owned by the authenticated account.
+One page of the active conversation links owned by the authenticated account, newest first.
 
-| Field    | Required | Type                                                                  | Description |
-| -------- | -------- | --------------------------------------------------------------------- | ----------- |
-| `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |             |
+| Field    | Required | Type                                                                  | Description                                                             |
+| -------- | -------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `next`   | No       | `string`                                                              | Pass it as `after` to read the following page. Absent on the last page. |
+| `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |                                                                         |
 
 ## ConversationSharePreview
 
@@ -11219,7 +11223,7 @@ Every gateway method with its params and result; the method name is the key.
 | `approvals.list`                      | Yes      | Object (fields below) |                                                                                                        |
 | `approvals.resolve`                   | Yes      | Object (fields below) |                                                                                                        |
 | `artifacts.share.get`                 | Yes      | Object (fields below) | Reads the authenticated owner's share settings for an archived artifact.                               |
-| `artifacts.share.list`                | Yes      | Object (fields below) | Lists the active artifact links of the authenticated owner.                                            |
+| `artifacts.share.list`                | Yes      | Object (fields below) | Lists one page of the active artifact links of the authenticated owner, newest first.                  |
 | `artifacts.share.publishSnapshot`     | Yes      | Object (fields below) | Publishes exactly the selected, bounded source bytes from an owned session.                            |
 | `artifacts.share.rotate`              | Yes      | Object (fields below) | Replaces the authenticated owner's existing link and invalidates its previous token.                   |
 | `artifacts.share.set`                 | Yes      | Object (fields below) | Publishes or revokes a public link for the authenticated owner's archived artifact.                    |
@@ -11447,7 +11451,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.rename`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.retry`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.share.get`                  | Yes      | Object (fields below) | Reads the authenticated owner's share settings for a conversation.                                     |
-| `sessions.share.list`                 | Yes      | Object (fields below) | Lists the active conversation links of the authenticated owner.                                        |
+| `sessions.share.list`                 | Yes      | Object (fields below) | Lists one page of the active conversation links of the authenticated owner, newest first.              |
 | `sessions.share.preview`              | Yes      | Object (fields below) | Tells the owner which title and file names readers would see if the conversation were published now.   |
 | `sessions.share.publication`          | Yes      | Object (fields below) | Reads how the latest publication of the owner's conversation stands. A publication goes on when the    |
 | `sessions.share.rotate`               | Yes      | Object (fields below) | Replaces the owner's existing conversation link and invalidates its previous token.                    |
@@ -11690,7 +11694,7 @@ Every gateway method with its params and result; the method name is the key.
 
 | Field    | Required | Type                                                           | Description |
 | -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)             |             |
+| `params` | Yes      | [ShareListParams](protocol.md#sharelistparams)                 |             |
 | `result` | Yes      | [ArtifactShareListResult](protocol.md#artifactsharelistresult) |             |
 
 **artifacts.share.publishSnapshot**
@@ -13330,7 +13334,7 @@ Every gateway method with its params and result; the method name is the key.
 
 | Field    | Required | Type                                                                   | Description |
 | -------- | -------- | ---------------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                     |             |
+| `params` | Yes      | [ShareListParams](protocol.md#sharelistparams)                         |             |
 | `result` | Yes      | [ConversationShareListResult](protocol.md#conversationsharelistresult) |             |
 
 **sessions.share.preview**
@@ -20168,6 +20172,16 @@ Creates a share.
 | `id`          | No       | `string` |             |
 | `name`        | Yes      | `string` |             |
 | `path`        | No       | `string` |             |
+
+## ShareListParams
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Where a page of the owner's links begins.
+
+| Field   | Required | Type     | Description                                           |
+| ------- | -------- | -------- | ----------------------------------------------------- |
+| `after` | No       | `string` | `next` of the page before. Absent for the first page. |
 
 ## ShareMemberParams
 

@@ -97,7 +97,7 @@ import type { Scope } from './GatewayScopeTypes.js';
 import type { SessionHistoryPage, SessionHistoryParams, SessionHistoryRange, SessionTurnReceiptParams, SessionWatcherParticipantsParams, SessionWatcherParticipantsPage } from './HistoryTypes.js';
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
-import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication } from '../artifacts/ArtifactShareTypes.js';
+import type { ArtifactShareListResult, ArtifactShareSetParams, ArtifactShareStatus, ArtifactShareTarget, ArtifactSnapshotParams, ArtifactSnapshotPublication, ShareListParams } from '../artifacts/ArtifactShareTypes.js';
 import type { ConversationShareListResult, ConversationSharePreview, ConversationSharePublication, ConversationShareSetParams, ConversationShareStatus, ConversationShareTarget } from '../session/ConversationShareTypes.js';
 import type { ApprovalRequestedData, AskParams, AskResult, VoiceNote } from './ProtocolEventTypes.js';
 import type { RedTeamGetMethod, RedTeamListMethod, RedTeamStartMethod, RedTeamStopMethod, RedTeamUpdateMethod } from './RedTeamMethods.js';
@@ -1324,9 +1324,9 @@ export interface GatewayMethods {
         readonly params: ArtifactShareTarget;
         readonly result: ArtifactShareStatus;
     };
-    /** Lists the active artifact links of the authenticated owner. */
+    /** Lists one page of the active artifact links of the authenticated owner, newest first. */
     readonly 'artifacts.share.list': {
-        readonly params: Record<string, never>;
+        readonly params: ShareListParams;
         readonly result: ArtifactShareListResult;
     };
     /** Publishes or revokes a public link for the authenticated owner's archived artifact. */
@@ -1349,9 +1349,9 @@ export interface GatewayMethods {
         readonly params: ConversationShareTarget;
         readonly result: ConversationShareStatus;
     };
-    /** Lists the active conversation links of the authenticated owner. */
+    /** Lists one page of the active conversation links of the authenticated owner, newest first. */
     readonly 'sessions.share.list': {
-        readonly params: Record<string, never>;
+        readonly params: ShareListParams;
         readonly result: ConversationShareListResult;
     };
     /** Publishes the owner's conversation as it is now, or revokes its public link. */

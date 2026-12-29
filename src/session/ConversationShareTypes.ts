@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
-import type { ArtifactShareVisibility } from '../artifacts/ArtifactShareTypes.js';
+import type { ArtifactShareVisibility, ShareListPage } from '../artifacts/ArtifactShareTypes.js';
 import type { DeliveredAttachment } from '../media/DeliveredAttachment.js';
 
 /** Identifies a conversation owned by the requesting account. */
@@ -78,10 +78,7 @@ export interface ConversationShareDescriptor {
      * @minimum 1
      */
     readonly byteLength: number;
-    /**
-     * Saved conversation files the visitor can open through the link.
-     * @maxItems 256
-     */
+    /** Saved conversation files the visitor can open through the link. */
     readonly files: readonly DeliveredAttachment[];
 }
 
@@ -95,11 +92,25 @@ export interface ConversationOwnedShare {
      */
     readonly token: string;
     readonly target: ConversationShareTarget;
-    readonly descriptor: ConversationShareDescriptor;
+    /**
+     * Conversation title when the transcript was captured.
+     * @maxLength 512
+     */
+    readonly title: string | null;
+    /**
+     * When the published transcript was captured, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly sharedAt: number;
+    /**
+     * How many saved files the visitor can open through the link.
+     * @minimum 0
+     */
+    readonly files: number;
 }
 
-/** All active conversation links owned by the authenticated account. */
-export interface ConversationShareListResult {
+/** One page of the active conversation links owned by the authenticated account, newest first. */
+export interface ConversationShareListResult extends ShareListPage {
     /** @maxItems 256 */
     readonly shares: readonly ConversationOwnedShare[];
 }
@@ -111,10 +122,7 @@ export interface ConversationSharePreview {
      * @maxLength 512
      */
     readonly title: string | null;
-    /**
-     * Names of the saved files readers can open, in the order in which a link lists them.
-     * @maxItems 256
-     */
+    /** Names of the saved files readers can open, in the order in which a link lists them. */
     readonly files: readonly string[];
 }
 

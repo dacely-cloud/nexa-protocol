@@ -104,7 +104,6 @@ export interface ArtifactShareDescriptor {
     /**
      * Exact number of bytes in the original attachment.
      * @minimum 0
-     * @maximum 1073741824
      */
     readonly byteLength: number;
     /** The server verified that the original archive contains a website entry page. */
@@ -117,8 +116,28 @@ export interface ArtifactOwnedShare extends ArtifactLinkToken {
     readonly descriptor: ArtifactShareDescriptor;
 }
 
-/** All active artifact links owned by the authenticated account. */
-export interface ArtifactShareListResult {
+/** Where a page of the owner's links begins. */
+export interface ShareListParams {
+    /**
+     * `next` of the page before. Absent for the first page.
+     * @maxLength 80
+     * @pattern ^[0-9]{1,15}\.[0-9a-f]{64}$
+     */
+    readonly after?: string;
+}
+
+/** Where the owner's links go on after a page of them. */
+export interface ShareListPage {
+    /**
+     * Pass it as `after` to read the following page. Absent on the last page.
+     * @maxLength 80
+     * @pattern ^[0-9]{1,15}\.[0-9a-f]{64}$
+     */
+    readonly next?: string;
+}
+
+/** One page of the active artifact links owned by the authenticated account, newest first. */
+export interface ArtifactShareListResult extends ShareListPage {
     /** @maxItems 256 */
     readonly shares: readonly ArtifactOwnedShare[];
 }
