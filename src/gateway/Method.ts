@@ -329,6 +329,8 @@ export enum Method {
     MeetChatRead = 'meet.chat.read',
     /** Calls `meet.chat.send`. */
     MeetChatSend = 'meet.chat.send',
+    /** Calls `meet.clean`. */
+    MeetClean = 'meet.clean',
     /** Calls `meet.clock`. */
     MeetClock = 'meet.clock',
     /** Calls `meet.create`. */
@@ -567,6 +569,12 @@ export enum Method {
     VoiceCompanionStart = 'voice.companion.start',
     /** Calls `voice.companion.view`. */
     VoiceCompanionView = 'voice.companion.view',
+    /** Calls `voice.sample.delete`. */
+    VoiceSampleDelete = 'voice.sample.delete',
+    /** Calls `voice.sample.read`. */
+    VoiceSampleRead = 'voice.sample.read',
+    /** Calls `voice.sample.save`. */
+    VoiceSampleSave = 'voice.sample.save',
     /** Calls `voice.start`. */
     VoiceStart = 'voice.start',
     /** Calls `voice.stop`. */

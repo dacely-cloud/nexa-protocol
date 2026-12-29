@@ -432,6 +432,7 @@ import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './Roblox
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
 import type {
+    VoiceCleaning,
     VoiceCompanionConfirmParams,
     VoiceCompanionInterruptParams,
     VoiceCompanionQueueParams,
@@ -440,9 +441,18 @@ import type {
     VoiceCompanionViewParams,
 } from '../voice/VoiceCompanionTypes.js';
 import type {
+    VoiceSampleDeleted,
+    VoiceSampleReadParams,
+    VoiceSampleSaved,
+    VoiceSampleSaveParams,
+    VoiceSampleState,
+} from '../voice/VoiceSampleTypes.js';
+import type {
     MeetChatPage,
     MeetChatSendParams,
     MeetCreateParams,
+    MeetCleanParams,
+    MeetCleaned,
     MeetHandParams,
     MeetInviteResult,
     MeetJoinParams,
@@ -1792,7 +1802,7 @@ export interface GatewayMethods {
     readonly 'voice.start': { readonly params: VoiceStartParams; readonly result: VoiceStarted };
     readonly 'voice.audio': { readonly params: VoiceAudioParams; readonly result: OkResult };
     readonly 'voice.transcribe': {
-        readonly params: Record<string, never>;
+        readonly params: VoiceTranscribeParams;
         readonly result: VoiceStarted;
     };
     readonly 'meet.create': { readonly params: MeetCreateParams; readonly result: MeetView };
@@ -1816,6 +1826,7 @@ export interface GatewayMethods {
     readonly 'meet.silence': { readonly params: MeetSilenceParams; readonly result: OkResult };
     readonly 'meet.unblock': { readonly params: MeetUnblockParams; readonly result: OkResult };
     readonly 'meet.hand': { readonly params: MeetHandParams; readonly result: OkResult };
+    readonly 'meet.clean': { readonly params: MeetCleanParams; readonly result: MeetCleaned };
     readonly 'meet.chat.send': {
         readonly params: MeetChatSendParams;
         readonly result: MeetMessage;
@@ -1899,6 +1910,18 @@ export interface GatewayMethods {
         readonly result: OkResult;
     };
     readonly 'voice.stop': { readonly params: VoiceStopParams; readonly result: OkResult };
+    readonly 'voice.sample.read': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleState;
+    };
+    readonly 'voice.sample.save': {
+        readonly params: VoiceSampleSaveParams;
+        readonly result: VoiceSampleSaved;
+    };
+    readonly 'voice.sample.delete': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleDeleted;
+    };
     readonly 'sessions.list': {
         readonly params: SessionListParams;
         readonly result: readonly Session[];
@@ -2311,6 +2334,12 @@ export interface VoiceStartParams {
     readonly conversationId?: string;
 }
 
+/** Starts writing down what a microphone hears. */
+export interface VoiceTranscribeParams {
+    /** How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. */
+    readonly cleaning?: VoiceCleaning;
+}
+
 /** A started voice call. */
 export interface VoiceStarted {
     readonly callId: string;
@@ -2324,6 +2353,11 @@ export interface VoiceStarted {
     readonly aside?: true;
     /** The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`. */
     readonly gain?: true;
+    /**
+     * What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`,
+     * or a view whose actions name `cleaning`, and only where something can be done.
+     */
+    readonly cleaning?: VoiceCleaning;
 }
 
 /** One chunk of captured call audio. */

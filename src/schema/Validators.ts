@@ -2873,6 +2873,22 @@ export function meetChatSendResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `meet.clean`. */
+export function meetCleanParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.clean/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `meet.clean`. */
+export function meetCleanResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/meet.clean/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `meet.clock`. */
 export function meetClockParams(value: unknown): boolean {
     return validator.validate(
@@ -4773,6 +4789,54 @@ export function voiceCompanionViewParams(value: unknown): boolean {
 export function voiceCompanionViewResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/voice.companion.view/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.sample.delete`. */
+export function voiceSampleDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.delete`. */
+export function voiceSampleDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.delete/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.sample.read`. */
+export function voiceSampleReadParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.read/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.read`. */
+export function voiceSampleReadResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.read/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.sample.save`. */
+export function voiceSampleSaveParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.save/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.save`. */
+export function voiceSampleSaveResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.save/properties/result',
         value,
     );
 }

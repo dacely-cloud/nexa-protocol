@@ -4190,19 +4190,7 @@ Variant 2: [ConnectorFileWrite](protocol.md#connectorfilewrite)
 | `requestId`    | Yes      | `string`                                             |             |
 | `rootId`       | Yes      | `string`                                             |             |
 
-Variant 3: [ConnectorFileReceive](protocol.md#connectorfilereceive)
-
-| Field          | Required | Type                                                                 | Description                                                             |
-| -------------- | -------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `action`       | Yes      | `"receive"`                                                          | Prepare a separately authorized create-only stream under a write grant. |
-| `downloadId`   | Yes      | `string`                                                             | The SDK's commitment to a transfer-specific publication nonce.          |
-| `path`         | Yes      | `string`                                                             |                                                                         |
-| `policySha256` | Yes      | `string`                                                             |                                                                         |
-| `requestId`    | Yes      | `string`                                                             |                                                                         |
-| `rootId`       | Yes      | `string`                                                             |                                                                         |
-| `write`        | Yes      | [ConnectorFileTransferWrite](protocol.md#connectorfiletransferwrite) |                                                                         |
-
-Variant 4: [ConnectorFileRemove](protocol.md#connectorfileremove)
+Variant 3: [ConnectorFileRemove](protocol.md#connectorfileremove)
 
 | Field          | Required | Type       | Description |
 | -------------- | -------- | ---------- | ----------- |
@@ -4213,7 +4201,7 @@ Variant 4: [ConnectorFileRemove](protocol.md#connectorfileremove)
 | `requestId`    | Yes      | `string`   |             |
 | `rootId`       | Yes      | `string`   |             |
 
-Variant 5: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
+Variant 4: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
 
 | Field          | Required | Type      | Description |
 | -------------- | -------- | --------- | ----------- |
@@ -4223,7 +4211,7 @@ Variant 5: [ConnectorFileMkdir](protocol.md#connectorfilemkdir)
 | `requestId`    | Yes      | `string`  |             |
 | `rootId`       | Yes      | `string`  |             |
 
-Variant 6: [ConnectorFileChmod](protocol.md#connectorfilechmod)
+Variant 5: [ConnectorFileChmod](protocol.md#connectorfilechmod)
 
 | Field          | Required | Type                                                                   | Description |
 | -------------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4234,7 +4222,7 @@ Variant 6: [ConnectorFileChmod](protocol.md#connectorfilechmod)
 | `requestId`    | Yes      | `string`                                                               |             |
 | `rootId`       | Yes      | `string`                                                               |             |
 
-Variant 7: [ConnectorFileRename](protocol.md#connectorfilerename)
+Variant 6: [ConnectorFileRename](protocol.md#connectorfilerename)
 
 | Field          | Required | Type                                                 | Description |
 | -------------- | -------- | ---------------------------------------------------- | ----------- |
@@ -4246,20 +4234,19 @@ Variant 7: [ConnectorFileRename](protocol.md#connectorfilerename)
 | `requestId`    | Yes      | `string`                                             |             |
 | `rootId`       | Yes      | `string`                                             |             |
 
-Variant 8: [ConnectorFileReadstring](protocol.md#connectorfilereadstring)
+Variant 7: [ConnectorFileReadstring](protocol.md#connectorfilereadstring)
 
-| Field          | Required | Type     | Description                                                                         |
-| -------------- | -------- | -------- | ----------------------------------------------------------------------------------- |
-| `action`       | Yes      | `"read"` |                                                                                     |
-| `downloadId`   | No       | `string` | A fresh nonce prepares an authorized download instead of returning an inline chunk. |
-| `limit`        | Yes      | `number` |                                                                                     |
-| `offset`       | Yes      | `string` |                                                                                     |
-| `path`         | Yes      | `string` |                                                                                     |
-| `policySha256` | Yes      | `string` |                                                                                     |
-| `requestId`    | Yes      | `string` |                                                                                     |
-| `rootId`       | Yes      | `string` |                                                                                     |
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `action`       | Yes      | `"read"` |             |
+| `limit`        | Yes      | `number` |             |
+| `offset`       | Yes      | `string` |             |
+| `path`         | Yes      | `string` |             |
+| `policySha256` | Yes      | `string` |             |
+| `requestId`    | Yes      | `string` |             |
+| `rootId`       | Yes      | `string` |             |
 
-Variant 9: [ConnectorFileListstring](protocol.md#connectorfileliststring)
+Variant 8: [ConnectorFileListstring](protocol.md#connectorfileliststring)
 
 | Field          | Required | Type     | Description |
 | -------------- | -------- | -------- | ----------- |
@@ -4276,30 +4263,14 @@ Module: `nexa-protocol/dataplane/ConnectorTypes.js`.
 
 The results of the file actions an account can submit.
 
-Variant 1: [ConnectorFileDownloadResult](protocol.md#connectorfiledownloadresult)
-
-| Field        | Required | Type     | Description |
-| ------------ | -------- | -------- | ----------- |
-| `action`     | Yes      | `"read"` |             |
-| `downloadId` | Yes      | `string` |             |
-| `requestId`  | Yes      | `string` |             |
-
-Variant 2: [ConnectorFileReceiveResult](protocol.md#connectorfilereceiveresult)
-
-| Field        | Required | Type        | Description                                                             |
-| ------------ | -------- | ----------- | ----------------------------------------------------------------------- |
-| `action`     | Yes      | `"receive"` | Prepare a separately authorized create-only stream under a write grant. |
-| `downloadId` | Yes      | `string`    |                                                                         |
-| `requestId`  | Yes      | `string`    |                                                                         |
-
-Variant 3: [ConnectorFileMkdirResult](protocol.md#connectorfilemkdirresult)
+Variant 1: [ConnectorFileMkdirResult](protocol.md#connectorfilemkdirresult)
 
 | Field       | Required | Type      | Description |
 | ----------- | -------- | --------- | ----------- |
 | `action`    | Yes      | `"mkdir"` |             |
 | `requestId` | Yes      | `string`  |             |
 
-Variant 4: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultstring)
+Variant 2: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultstring)
 
 | Field        | Required | Type                                                                   | Description |
 | ------------ | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4309,7 +4280,7 @@ Variant 4: [ConnectorFileReadResultstring](protocol.md#connectorfilereadresultst
 | `offset`     | Yes      | `string`                                                               |             |
 | `requestId`  | Yes      | `string`                                                               |             |
 
-Variant 5: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultstring)
+Variant 3: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4317,7 +4288,7 @@ Variant 5: [ConnectorFileStatResultstring](protocol.md#connectorfilestatresultst
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
-Variant 6: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultstring)
+Variant 4: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultstring)
 
 | Field        | Required | Type                                                                   | Description |
 | ------------ | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4327,7 +4298,7 @@ Variant 6: [ConnectorFileListResultstring](protocol.md#connectorfilelistresultst
 | `nextCursor` | Yes      | `null,string`                                                          |             |
 | `requestId`  | Yes      | `string`                                                               |             |
 
-Variant 7: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresultstring)
+Variant 5: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresultstring)
 
 | Field          | Required | Type                                                                   | Description |
 | -------------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4336,7 +4307,7 @@ Variant 7: [ConnectorFileWriteResultstring](protocol.md#connectorfilewriteresult
 | `metadata`     | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId`    | Yes      | `string`                                                               |             |
 
-Variant 8: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresultstring)
+Variant 6: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresultstring)
 
 | Field            | Required | Type       | Description |
 | ---------------- | -------- | ---------- | ----------- |
@@ -4344,7 +4315,7 @@ Variant 8: [ConnectorFileRemoveResultstring](protocol.md#connectorfileremoveresu
 | `entriesRemoved` | Yes      | `string`   |             |
 | `requestId`      | Yes      | `string`   |             |
 
-Variant 9: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresultstring)
+Variant 7: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4352,7 +4323,7 @@ Variant 9: [ConnectorFileChmodResultstring](protocol.md#connectorfilechmodresult
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
-Variant 10: [ConnectorFileRenameResultstring](protocol.md#connectorfilerenameresultstring)
+Variant 8: [ConnectorFileRenameResultstring](protocol.md#connectorfilerenameresultstring)
 
 | Field       | Required | Type                                                                   | Description |
 | ----------- | -------- | ---------------------------------------------------------------------- | ----------- |
@@ -4699,16 +4670,6 @@ The regular-file metadata must confirm the exact requested private permission mo
 | `metadata`  | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `requestId` | Yes      | `string`                                                               |             |
 
-## ConnectorFileDownloadResult
-
-A prepared download carries no file bytes or preliminary metadata on the job channel.
-
-| Field        | Required | Type     | Description |
-| ------------ | -------- | -------- | ----------- |
-| `action`     | Yes      | `"read"` |             |
-| `downloadId` | Yes      | `string` |             |
-| `requestId`  | Yes      | `string` |             |
-
 ## ConnectorFileEntry
 
 Directory names are untrusted display/path components and are never followed during listing.
@@ -4831,16 +4792,15 @@ Public profile contains aliases and commitments; local absolute paths remain pri
 
 Offset remains exact until the native boundary.
 
-| Field          | Required | Type     | Description                                                                         |
-| -------------- | -------- | -------- | ----------------------------------------------------------------------------------- |
-| `action`       | Yes      | `"read"` |                                                                                     |
-| `downloadId`   | No       | `string` | A fresh nonce prepares an authorized download instead of returning an inline chunk. |
-| `limit`        | Yes      | `number` |                                                                                     |
-| `offset`       | Yes      | `string` |                                                                                     |
-| `path`         | Yes      | `string` |                                                                                     |
-| `policySha256` | Yes      | `string` |                                                                                     |
-| `requestId`    | Yes      | `string` |                                                                                     |
-| `rootId`       | Yes      | `string` |                                                                                     |
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `action`       | Yes      | `"read"` |             |
+| `limit`        | Yes      | `number` |             |
+| `offset`       | Yes      | `string` |             |
+| `path`         | Yes      | `string` |             |
+| `policySha256` | Yes      | `string` |             |
+| `requestId`    | Yes      | `string` |             |
+| `rootId`       | Yes      | `string` |             |
 
 ## ConnectorFileReadResultstring
 
@@ -4853,30 +4813,6 @@ A chunk is correlated to the original offset and bounded request.
 | `metadata`   | Yes      | [ConnectorFileMetadatastring](protocol.md#connectorfilemetadatastring) |             |
 | `offset`     | Yes      | `string`                                                               |             |
 | `requestId`  | Yes      | `string`                                                               |             |
-
-## ConnectorFileReceive
-
-Authorized preparation for a single create-only stream. No inline bytes or replacement mode.
-
-| Field          | Required | Type                                                                 | Description                                                             |
-| -------------- | -------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `action`       | Yes      | `"receive"`                                                          | Prepare a separately authorized create-only stream under a write grant. |
-| `downloadId`   | Yes      | `string`                                                             | The SDK's commitment to a transfer-specific publication nonce.          |
-| `path`         | Yes      | `string`                                                             |                                                                         |
-| `policySha256` | Yes      | `string`                                                             |                                                                         |
-| `requestId`    | Yes      | `string`                                                             |                                                                         |
-| `rootId`       | Yes      | `string`                                                             |                                                                         |
-| `write`        | Yes      | [ConnectorFileTransferWrite](protocol.md#connectorfiletransferwrite) |                                                                         |
-
-## ConnectorFileReceiveResult
-
-A completed preparation acknowledges the original intent. Publication needs a signed receipt.
-
-| Field        | Required | Type        | Description                                                             |
-| ------------ | -------- | ----------- | ----------------------------------------------------------------------- |
-| `action`     | Yes      | `"receive"` | Prepare a separately authorized create-only stream under a write grant. |
-| `downloadId` | Yes      | `string`    |                                                                         |
-| `requestId`  | Yes      | `string`    |                                                                         |
 
 ## ConnectorFileRemove
 
@@ -4958,15 +4894,6 @@ Current signed local grants are separate from recent device authentication.
 | `online`               | Yes      | `boolean`                                                                     |             |
 | `profile`              | Yes      | [ConnectorFileProfilestring](protocol.md#connectorfileprofilestring) / `null` |             |
 | `sequence`             | Yes      | `string`                                                                      |             |
-
-## ConnectorFileTransferWrite
-
-Signed create-only intent. The exact byte count remains decimal text in jobs and permits.
-
-| Field    | Required | Type     | Description                                                                 |
-| -------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `sha256` | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                          |
-| `size`   | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file. |
 
 ## ConnectorFileWrite
 
@@ -11363,6 +11290,7 @@ Every gateway method with its params and result; the method name is the key.
 | `meet.admit`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.read`                      | Yes      | Object (fields below) |                                                                                                        |
 | `meet.chat.send`                      | Yes      | Object (fields below) |                                                                                                        |
+| `meet.clean`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.clock`                          | Yes      | Object (fields below) |                                                                                                        |
 | `meet.create`                         | Yes      | Object (fields below) |                                                                                                        |
 | `meet.delete`                         | Yes      | Object (fields below) |                                                                                                        |
@@ -11482,6 +11410,9 @@ Every gateway method with its params and result; the method name is the key.
 | `voice.companion.result`              | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.start`               | Yes      | Object (fields below) |                                                                                                        |
 | `voice.companion.view`                | Yes      | Object (fields below) |                                                                                                        |
+| `voice.sample.delete`                 | Yes      | Object (fields below) |                                                                                                        |
+| `voice.sample.read`                   | Yes      | Object (fields below) |                                                                                                        |
+| `voice.sample.save`                   | Yes      | Object (fields below) |                                                                                                        |
 | `voice.start`                         | Yes      | Object (fields below) |                                                                                                        |
 | `voice.stop`                          | Yes      | Object (fields below) |                                                                                                        |
 | `voice.transcribe`                    | Yes      | Object (fields below) |                                                                                                        |
@@ -12739,6 +12670,13 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [MeetChatSendParams](protocol.md#meetchatsendparams) |             |
 | `result` | Yes      | [MeetMessage](protocol.md#meetmessage)               |             |
 
+**meet.clean**
+
+| Field    | Required | Type                                           | Description |
+| -------- | -------- | ---------------------------------------------- | ----------- |
+| `params` | Yes      | [MeetCleanParams](protocol.md#meetcleanparams) |             |
+| `result` | Yes      | [MeetCleaned](protocol.md#meetcleaned)         |             |
+
 **meet.clock**
 
 | Field    | Required | Type                                               | Description |
@@ -13572,6 +13510,27 @@ Every gateway method with its params and result; the method name is the key.
 | `params` | Yes      | [VoiceCompanionViewParams](protocol.md#voicecompanionviewparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                                 |             |
 
+**voice.sample.delete**
+
+| Field    | Required | Type                                                 | Description |
+| -------- | -------- | ---------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)   |             |
+| `result` | Yes      | [VoiceSampleDeleted](protocol.md#voicesampledeleted) |             |
+
+**voice.sample.read**
+
+| Field    | Required | Type                                               | Description |
+| -------- | -------- | -------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
+| `result` | Yes      | [VoiceSampleState](protocol.md#voicesamplestate)   |             |
+
+**voice.sample.save**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceSampleSaveParams](protocol.md#voicesamplesaveparams) |             |
+| `result` | Yes      | [VoiceSampleSaved](protocol.md#voicesamplesaved)           |             |
+
 **voice.start**
 
 | Field    | Required | Type                                             | Description |
@@ -13588,10 +13547,10 @@ Every gateway method with its params and result; the method name is the key.
 
 **voice.transcribe**
 
-| Field    | Required | Type                                               | Description |
-| -------- | -------- | -------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever) |             |
-| `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)           |             |
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [VoiceTranscribeParams](protocol.md#voicetranscribeparams) |             |
+| `result` | Yes      | [VoiceStarted](protocol.md#voicestarted)                   |             |
 
 **workflows.attention.list**
 
@@ -16154,6 +16113,27 @@ Module: `nexa-protocol/meet/MeetRequests.js`.
 | `clientId`  | Yes      | `string` | Made by the client. Sending the same one again changes nothing and returns the same message. |
 | `meetingId` | Yes      | `string` |                                                                                              |
 | `text`      | Yes      | `string` |                                                                                              |
+
+## MeetCleanParams
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+Chooses how the caller's own microphone is cleaned before Nexa writes down what they say.
+
+| Field       | Required | Type                                       | Description |
+| ----------- | -------- | ------------------------------------------ | ----------- |
+| `cleaning`  | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
+| `meetingId` | Yes      | `string`                                   |             |
+
+## MeetCleaned
+
+Module: `nexa-protocol/meet/MeetRequests.js`.
+
+What can be cleaned here. A wish for anything else changes nothing.
+
+| Field    | Required | Type                                       | Description |
+| -------- | -------- | ------------------------------------------ | ----------- |
+| `offers` | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
 
 ## MeetClockResult
 
@@ -20352,21 +20332,21 @@ Type: `"linux"` / `"windows"` / `"macos"` / `"other"`.
 
 Account-visible metadata contains no IP address, username, process list, mount paths or credentials.
 
-| Field                  | Required | Type                                                                    | Description                                                                              |
-| ---------------------- | -------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `architecture`         | Yes      | `string`                                                                |                                                                                          |
-| `availableMemoryBytes` | Yes      | `string`                                                                |                                                                                          |
-| `cpuModel`             | Yes      | `string`                                                                |                                                                                          |
-| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)                      |                                                                                          |
-| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification)               |                                                                                          |
-| `hostCapabilities`     | No       | Array of [ConnectorHostCapability](protocol.md#connectorhostcapability) | Optional connector capabilities, including downloads from an independently granted root. |
-| `logicalCpuCount`      | Yes      | `number`                                                                |                                                                                          |
-| `mcpServers`           | No       | Array of [McpServerSummary](protocol.md#mcpserversummary)               | Servers saved in the connector's `/mcp`, by name, transport and enabled state only.      |
-| `observedAtMs`         | Yes      | `string`                                                                |                                                                                          |
-| `osRelease`            | Yes      | `string`                                                                |                                                                                          |
-| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)                            |                                                                                          |
-| `totalMemoryBytes`     | Yes      | `string`                                                                |                                                                                          |
-| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                                  | Live load from a connector that samples it; absent from older connectors.                |
+| Field                  | Required | Type                                                                    | Description                                                                         |
+| ---------------------- | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `architecture`         | Yes      | `string`                                                                |                                                                                     |
+| `availableMemoryBytes` | Yes      | `string`                                                                |                                                                                     |
+| `cpuModel`             | Yes      | `string`                                                                |                                                                                     |
+| `gpuState`             | Yes      | [GpuInventoryState](protocol.md#gpuinventorystate)                      |                                                                                     |
+| `gpus`                 | Yes      | Array of [GpuSpecification](protocol.md#gpuspecification)               |                                                                                     |
+| `hostCapabilities`     | No       | Array of [ConnectorHostCapability](protocol.md#connectorhostcapability) | Optional host-operation behaviour this connector supports.                          |
+| `logicalCpuCount`      | Yes      | `number`                                                                |                                                                                     |
+| `mcpServers`           | No       | Array of [McpServerSummary](protocol.md#mcpserversummary)               | Servers saved in the connector's `/mcp`, by name, transport and enabled state only. |
+| `observedAtMs`         | Yes      | `string`                                                                |                                                                                     |
+| `osRelease`            | Yes      | `string`                                                                |                                                                                     |
+| `platform`             | Yes      | [SystemPlatform](protocol.md#systemplatform)                            |                                                                                     |
+| `totalMemoryBytes`     | Yes      | `string`                                                                |                                                                                     |
+| `usage`                | No       | [SystemUsage](protocol.md#systemusage)                                  | Live load from a connector that samples it; absent from older connectors.           |
 
 ## SystemUsage
 
@@ -22145,6 +22125,17 @@ One message of a chat as its reader sees it. A long message is reported in sever
 | `id`   | Yes      | `string`                 | Client-owned and the same for every part of one message.    |
 | `text` | Yes      | `string`                 | The words on screen, never an instruction to the companion. |
 
+## VoiceCleaning
+
+Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
+
+What is done to the sound of a microphone before it is written down.
+
+| Field    | Required | Type      | Description                                    |
+| -------- | -------- | --------- | ---------------------------------------------- |
+| `noise`  | Yes      | `boolean` | Removes noise and keeps voices.                |
+| `others` | Yes      | `boolean` | Keeps only the voice of the person who called. |
+
 ## VoiceClosePanelAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -22279,6 +22270,7 @@ What the client shows now and exactly what it can do when asked.
 | Field        | Required | Type                                                            | Description                                                                                    |
 | ------------ | -------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | `actions`    | Yes      | Array of `string`                                               | Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning)                      | How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the   |
 | `form`       | Yes      | [VoiceCompanionForm](protocol.md#voicecompanionform)            |                                                                                                |
 | `languages`  | No       | Array of `string`                                               | BCP 47 languages the user set in the browser or system, the most wanted first. Many people     |
 | `live`       | No       | Array of [VoiceLiveTargetInfo](protocol.md#voicelivetargetinfo) | What can be operated step by step now, the default one first.                                  |
@@ -22783,6 +22775,64 @@ Stops a run's current step at once and lets go of everything it holds.
 | `kind` | Yes      | `"release"` |             |
 | `run`  | Yes      | `string`    |             |
 
+## VoiceSampleDeleted
+
+Module: `nexa-protocol/voice/VoiceSampleTypes.js`.
+
+Whether there was a sample to delete.
+
+| Field     | Required | Type      | Description |
+| --------- | -------- | --------- | ----------- |
+| `deleted` | Yes      | `boolean` |             |
+
+## VoiceSampleProblem
+
+Module: `nexa-protocol/voice/VoiceSampleTypes.js`.
+
+Why a recording is no good sample of a voice.
+
+Type: `"loud"` / `"noisy"` / `"short"` / `"soft"` / `"voices"`.
+
+## VoiceSampleSaveParams
+
+Module: `nexa-protocol/voice/VoiceSampleTypes.js`.
+
+Saves a sample of the voice of the account's owner, in place of an earlier one.
+
+| Field    | Required | Type     | Description                                                                              |
+| -------- | -------- | -------- | ---------------------------------------------------------------------------------------- |
+| `agreed` | Yes      | `true`   | The person was told what is saved and why, and said yes to it.                           |
+| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at 16 kHz: somebody reading aloud for about ten seconds, 15 at most. |
+
+## VoiceSampleSaved
+
+Module: `nexa-protocol/voice/VoiceSampleTypes.js`.
+
+Whether the recording was saved. With a problem nothing was, and an earlier sample stays.
+
+Variant 1: Object (fields below)
+
+| Field     | Required | Type     | Description |
+| --------- | -------- | -------- | ----------- |
+| `savedAt` | Yes      | `number` |             |
+
+Variant 2: Object (fields below)
+
+| Field     | Required | Type                                                 | Description |
+| --------- | -------- | ---------------------------------------------------- | ----------- |
+| `problem` | Yes      | [VoiceSampleProblem](protocol.md#voicesampleproblem) |             |
+
+## VoiceSampleState
+
+Module: `nexa-protocol/voice/VoiceSampleTypes.js`.
+
+What is known about the voice sample of an account. The sample itself is never given out.
+
+| Field     | Required | Type      | Description                                                                   |
+| --------- | -------- | --------- | ----------------------------------------------------------------------------- |
+| `offered` | Yes      | `boolean` | Whether this gateway can keep a sample and use it.                            |
+| `savedAt` | No       | `number`  | When the saved sample was recorded and agreed to, in milliseconds since 1970. |
+
 ## VoiceScrollAction
 
 Module: `nexa-protocol/voice/VoiceCompanionTypes.js`.
@@ -22833,14 +22883,15 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 
 A started voice call.
 
-| Field        | Required | Type     | Description                                                                                 |
-| ------------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
-| `aside`      | No       | `true`   | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`. |
-| `callId`     | Yes      | `string` |                                                                                             |
-| `frameBytes` | Yes      | `number` | One frame, in bytes. A client that sends a different size adds latency for nothing.         |
-| `gain`       | No       | `true`   | The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`.   |
-| `output`     | No       | `true`   | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.  |
-| `sampleRate` | Yes      | `number` | The rate to capture at and to play back at. Resampling anywhere else is a defect.           |
+| Field        | Required | Type                                       | Description                                                                                       |
+| ------------ | -------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `aside`      | No       | `true`                                     | The gateway takes `aside` in voice.audio. Sent only to a client whose actions name `aside`.       |
+| `callId`     | Yes      | `string`                                   |                                                                                                   |
+| `cleaning`   | No       | [VoiceCleaning](protocol.md#voicecleaning) | What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`, |
+| `frameBytes` | Yes      | `number`                                   | One frame, in bytes. A client that sends a different size adds latency for nothing.               |
+| `gain`       | No       | `true`                                     | The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`.         |
+| `output`     | No       | `true`                                     | The gateway takes `output` in the view. Sent only to a client whose actions name `output`.        |
+| `sampleRate` | Yes      | `number`                                   | The rate to capture at and to play back at. Resampling anywhere else is a defect.                 |
 
 ## VoiceStateEvent
 
@@ -22873,6 +22924,16 @@ Changes the interface theme.
 | ------- | -------- | --------------------------------- | ----------- |
 | `kind`  | Yes      | `"theme"`                         |             |
 | `theme` | Yes      | `"dark"` / `"light"` / `"system"` |             |
+
+## VoiceTranscribeParams
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+Starts writing down what a microphone hears.
+
+| Field      | Required | Type                                       | Description                                                                                     |
+| ---------- | -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `cleaning` | No       | [VoiceCleaning](protocol.md#voicecleaning) | How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. |
 
 ## VoiceTranscriptAction
 

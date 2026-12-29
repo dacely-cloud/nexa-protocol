@@ -7825,9 +7825,6 @@ export const schema = {
                     $ref: '#/definitions/ConnectorFileWrite',
                 },
                 {
-                    $ref: '#/definitions/ConnectorFileReceive',
-                },
-                {
                     $ref: '#/definitions/ConnectorFileRemove',
                 },
                 {
@@ -7850,12 +7847,6 @@ export const schema = {
         },
         ConnectorAccountFileResult: {
             anyOf: [
-                {
-                    $ref: '#/definitions/ConnectorFileDownloadResult',
-                },
-                {
-                    $ref: '#/definitions/ConnectorFileReceiveResult',
-                },
                 {
                     $ref: '#/definitions/ConnectorFileMkdirResult',
                 },
@@ -8492,23 +8483,6 @@ export const schema = {
             required: ['action', 'metadata', 'requestId'],
             type: 'object',
         },
-        ConnectorFileDownloadResult: {
-            description: 'A prepared download carries no file bytes or preliminary metadata on the job channel.',
-            properties: {
-                action: {
-                    const: 'read',
-                    type: 'string',
-                },
-                downloadId: {
-                    type: 'string',
-                },
-                requestId: {
-                    type: 'string',
-                },
-            },
-            required: ['action', 'downloadId', 'requestId'],
-            type: 'object',
-        },
         ConnectorFileEntry: {
             description: 'Directory names are untrusted display/path components and are never followed during listing.',
             properties: {
@@ -8714,10 +8688,6 @@ export const schema = {
                     const: 'read',
                     type: 'string',
                 },
-                downloadId: {
-                    description: 'A fresh nonce prepares an authorized download instead of returning an inline chunk.',
-                    type: 'string',
-                },
                 limit: {
                     type: 'number',
                 },
@@ -8761,63 +8731,6 @@ export const schema = {
                 },
             },
             required: ['action', 'dataBase64', 'metadata', 'offset', 'requestId'],
-            type: 'object',
-        },
-        ConnectorFileReceive: {
-            description: 'Authorized preparation for a single create-only stream. No inline bytes or replacement mode.',
-            properties: {
-                action: {
-                    const: 'receive',
-                    description: 'Prepare a separately authorized create-only stream under a write grant.',
-                    type: 'string',
-                },
-                downloadId: {
-                    description: "The SDK's commitment to a transfer-specific publication nonce.",
-                    type: 'string',
-                },
-                path: {
-                    type: 'string',
-                },
-                policySha256: {
-                    type: 'string',
-                },
-                requestId: {
-                    type: 'string',
-                },
-                rootId: {
-                    type: 'string',
-                },
-                write: {
-                    $ref: '#/definitions/ConnectorFileTransferWrite',
-                },
-            },
-            required: [
-                'action',
-                'downloadId',
-                'path',
-                'policySha256',
-                'requestId',
-                'rootId',
-                'write',
-            ],
-            type: 'object',
-        },
-        ConnectorFileReceiveResult: {
-            description: 'A completed preparation acknowledges the original intent. Publication needs a signed receipt.',
-            properties: {
-                action: {
-                    const: 'receive',
-                    description: 'Prepare a separately authorized create-only stream under a write grant.',
-                    type: 'string',
-                },
-                downloadId: {
-                    type: 'string',
-                },
-                requestId: {
-                    type: 'string',
-                },
-            },
-            required: ['action', 'downloadId', 'requestId'],
             type: 'object',
         },
         ConnectorFileRemove: {
@@ -8986,21 +8899,6 @@ export const schema = {
                 },
             },
             required: ['acknowledgedSequence', 'environmentId', 'online', 'profile', 'sequence'],
-            type: 'object',
-        },
-        ConnectorFileTransferWrite: {
-            description: 'Signed create-only intent. The exact byte count remains decimal text in jobs and permits.',
-            properties: {
-                sha256: {
-                    description: 'Lowercase SHA-256 of the complete staged contents.',
-                    type: 'string',
-                },
-                size: {
-                    description: 'Canonical nonnegative decimal byte count, including zero for an empty file.',
-                    type: 'string',
-                },
-            },
-            required: ['sha256', 'size'],
             type: 'object',
         },
         ConnectorFileWrite: {
@@ -21663,6 +21561,18 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'meet.clean': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/MeetCleanParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/MeetCleaned',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'meet.clock': {
                     properties: {
                         params: {
@@ -23156,6 +23066,42 @@ export const schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'voice.sample.delete': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceSampleDeleted',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.sample.read': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceSampleState',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
+                'voice.sample.save': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/VoiceSampleSaveParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/VoiceSampleSaved',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'voice.start': {
                     properties: {
                         params: {
@@ -23183,7 +23129,7 @@ export const schema = {
                 'voice.transcribe': {
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/VoiceTranscribeParams',
                         },
                         result: {
                             $ref: '#/definitions/VoiceStarted',
@@ -24224,6 +24170,7 @@ export const schema = {
                 'meet.admit',
                 'meet.chat.read',
                 'meet.chat.send',
+                'meet.clean',
                 'meet.clock',
                 'meet.create',
                 'meet.delete',
@@ -24343,6 +24290,9 @@ export const schema = {
                 'voice.companion.result',
                 'voice.companion.start',
                 'voice.companion.view',
+                'voice.sample.delete',
+                'voice.sample.read',
+                'voice.sample.save',
                 'voice.start',
                 'voice.stop',
                 'voice.transcribe',
@@ -28010,6 +27960,32 @@ export const schema = {
             required: ['clientId', 'meetingId', 'text'],
             type: 'object',
             additionalProperties: false,
+        },
+        MeetCleanParams: {
+            description: "Chooses how the caller's own microphone is cleaned before Nexa writes down what they say.",
+            properties: {
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                },
+                meetingId: {
+                    type: 'string',
+                    minLength: 1,
+                    maxLength: 128,
+                },
+            },
+            required: ['cleaning', 'meetingId'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        MeetCleaned: {
+            description: 'What can be cleaned here. A wish for anything else changes nothing.',
+            properties: {
+                offers: {
+                    $ref: '#/definitions/VoiceCleaning',
+                },
+            },
+            required: ['offers'],
+            type: 'object',
         },
         MeetClockResult: {
             description: 'The clock of the server, to play at the same place as the others.',
@@ -35691,7 +35667,7 @@ export const schema = {
                     type: 'array',
                 },
                 hostCapabilities: {
-                    description: 'Optional connector capabilities, including downloads from an independently granted root.',
+                    description: 'Optional host-operation behaviour this connector supports.',
                     items: {
                         $ref: '#/definitions/ConnectorHostCapability',
                     },
@@ -38969,6 +38945,22 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
+        VoiceCleaning: {
+            description: 'What is done to the sound of a microphone before it is written down.',
+            properties: {
+                noise: {
+                    description: 'Removes noise and keeps voices.',
+                    type: 'boolean',
+                },
+                others: {
+                    description: 'Keeps only the voice of the person who called.',
+                    type: 'boolean',
+                },
+            },
+            required: ['noise', 'others'],
+            type: 'object',
+            additionalProperties: false,
+        },
         VoiceClosePanelAction: {
             description: 'Closes the open side panel.',
             properties: {
@@ -39195,13 +39187,17 @@ export const schema = {
             description: 'What the client shows now and exactly what it can do when asked.',
             properties: {
                 actions: {
-                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no.',
+                    description: 'Kinds of {@link VoiceUiAction} the client performs. The gateway sends no others, and ignores a\nkind it does not know, so a client and a gateway of different releases can still talk.\n\nA client that shows {@link VoiceUnspokenEvent} or {@link VoiceWaitingEvent} names `unspoken` or\n`waiting` here too. Clients refuse event kinds they do not know, so no others get them. One that\ncan tell about its sound names `output`, and sends {@link output} once the gateway takes it.\nOne that can ask with {@link VoiceConfirmEvent} names `confirm`. Without it every such question is\na no. One that offers to have the microphone cleaned names `cleaning`.',
                     items: {
                         type: 'string',
                         maxLength: 64,
                     },
                     type: 'array',
                     maxItems: 32,
+                },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'How the person wants their sound cleaned. Only for a gateway that answered `cleaning` at the\nstart. Without it nothing is cleaned.',
                 },
                 form: {
                     $ref: '#/definitions/VoiceCompanionForm',
@@ -40187,6 +40183,78 @@ export const schema = {
             required: ['kind', 'run'],
             type: 'object',
         },
+        VoiceSampleDeleted: {
+            description: 'Whether there was a sample to delete.',
+            properties: {
+                deleted: {
+                    type: 'boolean',
+                },
+            },
+            required: ['deleted'],
+            type: 'object',
+        },
+        VoiceSampleProblem: {
+            description: 'Why a recording is no good sample of a voice.',
+            enum: ['loud', 'noisy', 'short', 'soft', 'voices'],
+            type: 'string',
+        },
+        VoiceSampleSaveParams: {
+            description: "Saves a sample of the voice of the account's owner, in place of an earlier one.",
+            properties: {
+                agreed: {
+                    const: true,
+                    description: 'The person was told what is saved and why, and said yes to it.',
+                    type: 'boolean',
+                },
+                pcm: {
+                    description: 'Base64 PCM16, mono, at 16 kHz: somebody reading aloud for about ten seconds, 15 at most.',
+                    type: 'string',
+                    minLength: 4,
+                    maxLength: 640000,
+                },
+            },
+            required: ['agreed', 'pcm'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        VoiceSampleSaved: {
+            anyOf: [
+                {
+                    properties: {
+                        savedAt: {
+                            type: 'number',
+                        },
+                    },
+                    required: ['savedAt'],
+                    type: 'object',
+                },
+                {
+                    properties: {
+                        problem: {
+                            $ref: '#/definitions/VoiceSampleProblem',
+                        },
+                    },
+                    required: ['problem'],
+                    type: 'object',
+                },
+            ],
+            description: 'Whether the recording was saved. With a problem nothing was, and an earlier sample stays.',
+        },
+        VoiceSampleState: {
+            description: 'What is known about the voice sample of an account. The sample itself is never given out.',
+            properties: {
+                offered: {
+                    description: 'Whether this gateway can keep a sample and use it.',
+                    type: 'boolean',
+                },
+                savedAt: {
+                    description: 'When the saved sample was recorded and agreed to, in milliseconds since 1970.',
+                    type: 'number',
+                },
+            },
+            required: ['offered'],
+            type: 'object',
+        },
         VoiceScrollAction: {
             description: 'Scrolls the open chat.',
             properties: {
@@ -40260,6 +40328,10 @@ export const schema = {
                 callId: {
                     type: 'string',
                 },
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`,\nor a view whose actions name `cleaning`, and only where something can be done.',
+                },
                 frameBytes: {
                     description: 'One frame, in bytes. A client that sends a different size adds latency for nothing.',
                     type: 'number',
@@ -40320,6 +40392,17 @@ export const schema = {
             },
             required: ['kind', 'theme'],
             type: 'object',
+        },
+        VoiceTranscribeParams: {
+            description: 'Starts writing down what a microphone hears.',
+            properties: {
+                cleaning: {
+                    $ref: '#/definitions/VoiceCleaning',
+                    description: 'How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer.',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         VoiceTranscriptAction: {
             description: "Shows the saved transcript of one of the caller's voice calls, with ways to download it.",

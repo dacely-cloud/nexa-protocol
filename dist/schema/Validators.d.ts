@@ -753,6 +753,10 @@ export declare function meetChatReadResult(value: unknown): boolean;
 export declare function meetChatSendParams(value: unknown): boolean;
 /** Validates the result of `meet.chat.send`. */
 export declare function meetChatSendResult(value: unknown): boolean;
+/** Validates the params of `meet.clean`. */
+export declare function meetCleanParams(value: unknown): boolean;
+/** Validates the result of `meet.clean`. */
+export declare function meetCleanResult(value: unknown): boolean;
 /** Validates the params of `meet.clock`. */
 export declare function meetClockParams(value: unknown): boolean;
 /** Validates the result of `meet.clock`. */
@@ -1229,6 +1233,18 @@ export declare function voiceCompanionStartResult(value: unknown): boolean;
 export declare function voiceCompanionViewParams(value: unknown): boolean;
 /** Validates the result of `voice.companion.view`. */
 export declare function voiceCompanionViewResult(value: unknown): boolean;
+/** Validates the params of `voice.sample.delete`. */
+export declare function voiceSampleDeleteParams(value: unknown): boolean;
+/** Validates the result of `voice.sample.delete`. */
+export declare function voiceSampleDeleteResult(value: unknown): boolean;
+/** Validates the params of `voice.sample.read`. */
+export declare function voiceSampleReadParams(value: unknown): boolean;
+/** Validates the result of `voice.sample.read`. */
+export declare function voiceSampleReadResult(value: unknown): boolean;
+/** Validates the params of `voice.sample.save`. */
+export declare function voiceSampleSaveParams(value: unknown): boolean;
+/** Validates the result of `voice.sample.save`. */
+export declare function voiceSampleSaveResult(value: unknown): boolean;
 /** Validates the params of `voice.start`. */
 export declare function voiceStartParams(value: unknown): boolean;
 /** Validates the result of `voice.start`. */

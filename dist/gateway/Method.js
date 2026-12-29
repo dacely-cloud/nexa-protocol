@@ -329,6 +329,8 @@ export var Method;
     Method["MeetChatRead"] = "meet.chat.read";
     /** Calls `meet.chat.send`. */
     Method["MeetChatSend"] = "meet.chat.send";
+    /** Calls `meet.clean`. */
+    Method["MeetClean"] = "meet.clean";
     /** Calls `meet.clock`. */
     Method["MeetClock"] = "meet.clock";
     /** Calls `meet.create`. */
@@ -567,6 +569,12 @@ export var Method;
     Method["VoiceCompanionStart"] = "voice.companion.start";
     /** Calls `voice.companion.view`. */
     Method["VoiceCompanionView"] = "voice.companion.view";
+    /** Calls `voice.sample.delete`. */
+    Method["VoiceSampleDelete"] = "voice.sample.delete";
+    /** Calls `voice.sample.read`. */
+    Method["VoiceSampleRead"] = "voice.sample.read";
+    /** Calls `voice.sample.save`. */
+    Method["VoiceSampleSave"] = "voice.sample.save";
     /** Calls `voice.start`. */
     Method["VoiceStart"] = "voice.start";
     /** Calls `voice.stop`. */

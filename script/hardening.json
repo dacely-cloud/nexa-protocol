@@ -102,6 +102,20 @@
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },
             "properties/participantId": { "minLength": 1, "maxLength": 128 }
         },
+        "MeetCleanParams": {
+            "": { "additionalProperties": false },
+            "properties/meetingId": { "minLength": 1, "maxLength": 128 }
+        },
+        "VoiceTranscribeParams": {
+            "": { "additionalProperties": false }
+        },
+        "VoiceCleaning": {
+            "": { "additionalProperties": false }
+        },
+        "VoiceSampleSaveParams": {
+            "": { "additionalProperties": false },
+            "properties/pcm": { "minLength": 4, "maxLength": 640000 }
+        },
         "MeetChatSendParams": {
             "": { "additionalProperties": false },
             "properties/meetingId": { "minLength": 1, "maxLength": 128 },

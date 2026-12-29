@@ -1,6 +1,6 @@
 # RPC reference
 
-All 353 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 352 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 357 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 356 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -164,6 +164,7 @@ All 353 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [meet.admit](#meetadmit)
 - [meet.chat.read](#meetchatread)
 - [meet.chat.send](#meetchatsend)
+- [meet.clean](#meetclean)
 - [meet.clock](#meetclock)
 - [meet.create](#meetcreate)
 - [meet.delete](#meetdelete)
@@ -283,6 +284,9 @@ All 353 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [voice.companion.result](#voicecompanionresult)
 - [voice.companion.start](#voicecompanionstart)
 - [voice.companion.view](#voicecompanionview)
+- [voice.sample.delete](#voicesampledelete)
+- [voice.sample.read](#voicesampleread)
+- [voice.sample.save](#voicesamplesave)
 - [voice.start](#voicestart)
 - [voice.stop](#voicestop)
 - [voice.transcribe](#voicetranscribe)
@@ -4594,6 +4598,31 @@ Parameters: [MeetChatSendParams](protocol.md#meetchatsendparams).
 
 Result: [MeetMessage](protocol.md#meetmessage).
 
+## meet.clean
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.MeetClean> = {
+    cleaning: {
+        noise: false,
+        others: false,
+    },
+    meetingId: 'YOUR_MEETINGID',
+};
+const result: ResultOf<typeof Method.MeetClean> = await client.call(Method.MeetClean, params);
+```
+
+Parameters: [MeetCleanParams](protocol.md#meetcleanparams).
+
+| Field       | Required | Type                                       | Description |
+| ----------- | -------- | ------------------------------------------ | ----------- |
+| `cleaning`  | Yes      | [VoiceCleaning](protocol.md#voicecleaning) |             |
+| `meetingId` | Yes      | `string`                                   |             |
+
+Result: [MeetCleaned](protocol.md#meetcleaned).
+
 ## meet.clock
 
 ```ts
@@ -7540,6 +7569,69 @@ Parameters: [VoiceCompanionViewParams](protocol.md#voicecompanionviewparams).
 
 Result: [OkResult](protocol.md#okresult).
 
+## voice.sample.delete
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceSampleDelete> = {};
+const result: ResultOf<typeof Method.VoiceSampleDelete> = await client.call(
+    Method.VoiceSampleDelete,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [VoiceSampleDeleted](protocol.md#voicesampledeleted).
+
+## voice.sample.read
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceSampleRead> = {};
+const result: ResultOf<typeof Method.VoiceSampleRead> = await client.call(
+    Method.VoiceSampleRead,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [VoiceSampleState](protocol.md#voicesamplestate).
+
+## voice.sample.save
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.VoiceSampleSave> = {
+    agreed: true,
+    pcm: 'YOUR_PCM',
+};
+const result: ResultOf<typeof Method.VoiceSampleSave> = await client.call(
+    Method.VoiceSampleSave,
+    params,
+);
+```
+
+Parameters: [VoiceSampleSaveParams](protocol.md#voicesamplesaveparams).
+
+| Field    | Required | Type     | Description                                                                              |
+| -------- | -------- | -------- | ---------------------------------------------------------------------------------------- |
+| `agreed` | Yes      | `true`   | The person was told what is saved and why, and said yes to it.                           |
+| `pcm`    | Yes      | `string` | Base64 PCM16, mono, at 16 kHz: somebody reading aloud for about ten seconds, 15 at most. |
+
+Result: [VoiceSampleSaved](protocol.md#voicesamplesaved).
+
 ## voice.start
 
 ```ts
@@ -7591,9 +7683,11 @@ const result: ResultOf<typeof Method.VoiceTranscribe> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [VoiceTranscribeParams](protocol.md#voicetranscribeparams).
 
-Type: Dictionary.
+| Field      | Required | Type                                       | Description                                                                                     |
+| ---------- | -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `cleaning` | No       | [VoiceCleaning](protocol.md#voicecleaning) | How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. |
 
 Result: [VoiceStarted](protocol.md#voicestarted).
 

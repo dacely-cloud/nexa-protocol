@@ -104,8 +104,9 @@ import type { RobloxPreviewAssetParams, RobloxPreviewAssetResult, RobloxPreviewF
 import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './RobloxCredentialTypes.js';
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
-import type { VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
-import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetLeaveParams, MeetResumeParams, MeetShowParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
+import type { VoiceCleaning, VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
+import type { VoiceSampleDeleted, VoiceSampleReadParams, VoiceSampleSaved, VoiceSampleSaveParams, VoiceSampleState } from '../voice/VoiceSampleTypes.js';
+import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetCleanParams, MeetCleaned, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetLeaveParams, MeetResumeParams, MeetShowParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
 import type { MeetClockResult, MeetPlayerAdded, MeetPlayerAddParams, MeetPlayerGoParams, MeetPlayerMoveParams, MeetPlayerReportParams, MeetPlayerSetParams, MeetPlayerTrackParams } from '../meet/MeetPlayerRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
 import type { VoiceCallDeleteParams, VoiceCallExportParams, VoiceCallExportResult, VoiceCallListParams, VoiceCallListResult, VoiceCallReadParams, VoiceCallReadResult } from '../voice/VoiceTranscriptTypes.js';
@@ -1410,7 +1411,7 @@ export interface GatewayMethods {
         readonly result: OkResult;
     };
     readonly 'voice.transcribe': {
-        readonly params: Record<string, never>;
+        readonly params: VoiceTranscribeParams;
         readonly result: VoiceStarted;
     };
     readonly 'meet.create': {
@@ -1484,6 +1485,10 @@ export interface GatewayMethods {
     readonly 'meet.hand': {
         readonly params: MeetHandParams;
         readonly result: OkResult;
+    };
+    readonly 'meet.clean': {
+        readonly params: MeetCleanParams;
+        readonly result: MeetCleaned;
     };
     readonly 'meet.chat.send': {
         readonly params: MeetChatSendParams;
@@ -1600,6 +1605,18 @@ export interface GatewayMethods {
     readonly 'voice.stop': {
         readonly params: VoiceStopParams;
         readonly result: OkResult;
+    };
+    readonly 'voice.sample.read': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleState;
+    };
+    readonly 'voice.sample.save': {
+        readonly params: VoiceSampleSaveParams;
+        readonly result: VoiceSampleSaved;
+    };
+    readonly 'voice.sample.delete': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleDeleted;
     };
     readonly 'sessions.list': {
         readonly params: SessionListParams;
@@ -2064,6 +2081,11 @@ export interface ConfigWriteResult {
 export interface VoiceStartParams {
     readonly conversationId?: string;
 }
+/** Starts writing down what a microphone hears. */
+export interface VoiceTranscribeParams {
+    /** How the person wants their sound cleaned. Without it nothing is, and the answer tells no offer. */
+    readonly cleaning?: VoiceCleaning;
+}
 /** A started voice call. */
 export interface VoiceStarted {
     readonly callId: string;
@@ -2077,6 +2099,11 @@ export interface VoiceStarted {
     readonly aside?: true;
     /** The gateway takes `gain` in voice.audio. Sent only to a client whose actions name `gain`. */
     readonly gain?: true;
+    /**
+     * What the gateway can do to the sound of the microphone. Answers `cleaning` in `voice.transcribe`,
+     * or a view whose actions name `cleaning`, and only where something can be done.
+     */
+    readonly cleaning?: VoiceCleaning;
 }
 /** One chunk of captured call audio. */
 export interface VoiceAudioParams {
