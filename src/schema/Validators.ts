@@ -4201,6 +4201,38 @@ export function sessionsShareListResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `sessions.share.preview`. */
+export function sessionsSharePreviewParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.share.preview/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.share.preview`. */
+export function sessionsSharePreviewResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.share.preview/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `sessions.share.publication`. */
+export function sessionsSharePublicationParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.share.publication/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.share.publication`. */
+export function sessionsSharePublicationResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.share.publication/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `sessions.share.rotate`. */
 export function sessionsShareRotateParams(value: unknown): boolean {
     return validator.validate(

@@ -402,6 +402,8 @@ import type {
 } from '../artifacts/ArtifactShareTypes.js';
 import type {
     ConversationShareListResult,
+    ConversationSharePreview,
+    ConversationSharePublication,
     ConversationShareSetParams,
     ConversationShareStatus,
     ConversationShareTarget,
@@ -1761,6 +1763,19 @@ export interface GatewayMethods {
     readonly 'sessions.share.rotate': {
         readonly params: ConversationShareTarget;
         readonly result: ConversationShareStatus;
+    };
+    /** Tells the owner which title and file names readers would see if the conversation were published now. */
+    readonly 'sessions.share.preview': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationSharePreview;
+    };
+    /**
+     * Reads how the latest publication of the owner's conversation stands. A publication goes on when the
+     * connection that asked for it is lost.
+     */
+    readonly 'sessions.share.publication': {
+        readonly params: ConversationShareTarget;
+        readonly result: ConversationSharePublication;
     };
     readonly 'media.acknowledge': {
         readonly params: MediaAcknowledgeParams;

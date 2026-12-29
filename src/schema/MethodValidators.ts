@@ -494,6 +494,10 @@ import {
     sessionsShareGetResult,
     sessionsShareListParams,
     sessionsShareListResult,
+    sessionsSharePreviewParams,
+    sessionsSharePreviewResult,
+    sessionsSharePublicationParams,
+    sessionsSharePublicationResult,
     sessionsShareRotateParams,
     sessionsShareRotateResult,
     sessionsShareSetParams,
@@ -1192,6 +1196,14 @@ export const methodValidators: Readonly<Record<MethodName, MethodValidation>> = 
     'sessions.retry': { params: sessionsRetryParams, result: sessionsRetryResult },
     'sessions.share.get': { params: sessionsShareGetParams, result: sessionsShareGetResult },
     'sessions.share.list': { params: sessionsShareListParams, result: sessionsShareListResult },
+    'sessions.share.preview': {
+        params: sessionsSharePreviewParams,
+        result: sessionsSharePreviewResult,
+    },
+    'sessions.share.publication': {
+        params: sessionsSharePublicationParams,
+        result: sessionsSharePublicationResult,
+    },
     'sessions.share.rotate': {
         params: sessionsShareRotateParams,
         result: sessionsShareRotateResult,

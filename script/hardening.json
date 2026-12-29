@@ -510,6 +510,12 @@
             "": { "additionalProperties": false },
             "properties/sharedAt": { "type": "integer" }
         },
+        "RunningConversationSharePublication": {
+            "properties/startedAt": { "type": "integer" }
+        },
+        "FailedConversationSharePublication": {
+            "properties/startedAt": { "type": "integer" }
+        },
         "ConversationShareDescriptor": {
             "": { "additionalProperties": false },
             "properties/createdAt": { "type": "integer" },
