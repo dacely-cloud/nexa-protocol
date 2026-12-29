@@ -1925,7 +1925,6 @@ export const schema: Schema = {
             properties: {
                 byteLength: {
                     description: 'Exact number of bytes in the original attachment.',
-                    maximum: 1073741824,
                     minimum: 0,
                     type: 'integer',
                 },
@@ -1955,8 +1954,16 @@ export const schema: Schema = {
             additionalProperties: false,
         },
         ArtifactShareListResult: {
-            description: 'All active artifact links owned by the authenticated account.',
+            description:
+                'One page of the active artifact links owned by the authenticated account, newest first.',
             properties: {
+                next: {
+                    description:
+                        'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
                 shares: {
                     items: {
                         $ref: '#/definitions/ArtifactOwnedShare',
@@ -11281,11 +11288,24 @@ export const schema: Schema = {
             description:
                 'An active conversation link and its private target, returned only to its authenticated owner.',
             properties: {
-                descriptor: {
-                    $ref: '#/definitions/ConversationShareDescriptor',
+                files: {
+                    description: 'How many saved files the visitor can open through the link.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                sharedAt: {
+                    description:
+                        'When the published transcript was captured, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
                 },
                 target: {
                     $ref: '#/definitions/ConversationShareTarget',
+                },
+                title: {
+                    description: 'Conversation title when the transcript was captured.',
+                    maxLength: 512,
+                    type: ['null', 'string'],
                 },
                 token: {
                     description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
@@ -11295,7 +11315,7 @@ export const schema: Schema = {
                     type: 'string',
                 },
             },
-            required: ['descriptor', 'target', 'token'],
+            required: ['files', 'sharedAt', 'target', 'title', 'token'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11476,7 +11496,6 @@ export const schema: Schema = {
                     items: {
                         $ref: '#/definitions/DeliveredAttachment',
                     },
-                    maxItems: 256,
                     type: 'array',
                 },
                 sharedAt: {
@@ -11495,8 +11514,16 @@ export const schema: Schema = {
             additionalProperties: false,
         },
         ConversationShareListResult: {
-            description: 'All active conversation links owned by the authenticated account.',
+            description:
+                'One page of the active conversation links owned by the authenticated account, newest first.',
             properties: {
+                next: {
+                    description:
+                        'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
                 shares: {
                     items: {
                         $ref: '#/definitions/ConversationOwnedShare',
@@ -11519,7 +11546,6 @@ export const schema: Schema = {
                     items: {
                         type: 'string',
                     },
-                    maxItems: 256,
                     type: 'array',
                 },
                 title: {
@@ -20521,10 +20547,11 @@ export const schema: Schema = {
                     type: 'object',
                 },
                 'artifacts.share.list': {
-                    description: 'Lists the active artifact links of the authenticated owner.',
+                    description:
+                        'Lists one page of the active artifact links of the authenticated owner, newest first.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/ShareListParams',
                         },
                         result: {
                             $ref: '#/definitions/ArtifactShareListResult',
@@ -23522,10 +23549,11 @@ export const schema: Schema = {
                     type: 'object',
                 },
                 'sessions.share.list': {
-                    description: 'Lists the active conversation links of the authenticated owner.',
+                    description:
+                        'Lists one page of the active conversation links of the authenticated owner, newest first.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/ShareListParams',
                         },
                         result: {
                             $ref: '#/definitions/ConversationShareListResult',
@@ -36584,6 +36612,19 @@ export const schema: Schema = {
             },
             required: ['name'],
             type: 'object',
+        },
+        ShareListParams: {
+            description: "Where a page of the owner's links begins.",
+            properties: {
+                after: {
+                    description: '`next` of the page before. Absent for the first page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         ShareMemberParams: {
             description: 'Adds, re-modes or removes one subject. A `mode` of null removes.',
