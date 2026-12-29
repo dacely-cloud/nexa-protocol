@@ -438,6 +438,13 @@ import type {
     VoiceCompanionViewParams,
 } from '../voice/VoiceCompanionTypes.js';
 import type {
+    VoiceSampleDeleted,
+    VoiceSampleReadParams,
+    VoiceSampleSaved,
+    VoiceSampleSaveParams,
+    VoiceSampleState,
+} from '../voice/VoiceSampleTypes.js';
+import type {
     MeetChatPage,
     MeetChatSendParams,
     MeetCreateParams,
@@ -1874,6 +1881,18 @@ export interface GatewayMethods {
         readonly result: OkResult;
     };
     readonly 'voice.stop': { readonly params: VoiceStopParams; readonly result: OkResult };
+    readonly 'voice.sample.read': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleState;
+    };
+    readonly 'voice.sample.save': {
+        readonly params: VoiceSampleSaveParams;
+        readonly result: VoiceSampleSaved;
+    };
+    readonly 'voice.sample.delete': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleDeleted;
+    };
     readonly 'sessions.list': {
         readonly params: SessionListParams;
         readonly result: readonly Session[];

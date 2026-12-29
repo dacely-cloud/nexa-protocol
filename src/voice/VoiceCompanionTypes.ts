@@ -69,7 +69,8 @@ export interface VoiceCleaning {
      * Keeps only the voice of the person who called.
      *
      * @remarks
-     * It is learned from the sound of this call, never saved, and forgotten when the call ends.
+     * It is known from the sample that the person saved with `voice.sample.save`. Without one it is
+     * learned from the sound of this call, never saved, and forgotten when the call ends.
      */
     readonly others: boolean;
 }

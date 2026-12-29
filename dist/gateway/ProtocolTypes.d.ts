@@ -104,6 +104,7 @@ import type { RobloxCredentialSetParams, RobloxCredentialStatus } from './Roblox
 import type { TelemetryFunnelParams, TelemetryPerformanceParams } from './TelemetryParams.js';
 import type { JsonValue } from '../json/JsonValue.js';
 import type { VoiceCleaning, VoiceCompanionConfirmParams, VoiceCompanionInterruptParams, VoiceCompanionQueueParams, VoiceCompanionResultParams, VoiceCompanionStartParams, VoiceCompanionViewParams } from '../voice/VoiceCompanionTypes.js';
+import type { VoiceSampleDeleted, VoiceSampleReadParams, VoiceSampleSaved, VoiceSampleSaveParams, VoiceSampleState } from '../voice/VoiceSampleTypes.js';
 import type { MeetChatPage, MeetChatSendParams, MeetCreateParams, MeetCleanParams, MeetCleaned, MeetHandParams, MeetInviteResult, MeetJoinParams, MeetJoinResult, MeetListParams, MeetListResult, MeetNexaParams, MeetPageParams, MeetParams, MeetParticipantParams, MeetPreviewParams, MeetLeaveParams, MeetResumeParams, MeetShowParams, MeetSilenceParams, MeetTileFile, MeetTileParams, MeetTranscriptPage, MeetUnblockParams, MeetUpdateParams, MeetWaitingParams } from '../meet/MeetRequests.js';
 import type { MeetClockResult, MeetPlayerAdded, MeetPlayerAddParams, MeetPlayerGoParams, MeetPlayerMoveParams, MeetPlayerReportParams, MeetPlayerSetParams, MeetPlayerTrackParams } from '../meet/MeetPlayerRequests.js';
 import type { MeetMessage, MeetPreview, MeetView } from '../meet/MeetTypes.js';
@@ -1577,6 +1578,18 @@ export interface GatewayMethods {
     readonly 'voice.stop': {
         readonly params: VoiceStopParams;
         readonly result: OkResult;
+    };
+    readonly 'voice.sample.read': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleState;
+    };
+    readonly 'voice.sample.save': {
+        readonly params: VoiceSampleSaveParams;
+        readonly result: VoiceSampleSaved;
+    };
+    readonly 'voice.sample.delete': {
+        readonly params: VoiceSampleReadParams;
+        readonly result: VoiceSampleDeleted;
     };
     readonly 'sessions.list': {
         readonly params: SessionListParams;

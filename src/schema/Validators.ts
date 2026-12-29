@@ -4761,6 +4761,54 @@ export function voiceCompanionViewResult(value: unknown): boolean {
     );
 }
 
+/** Validates the params of `voice.sample.delete`. */
+export function voiceSampleDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.delete`. */
+export function voiceSampleDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.delete/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.sample.read`. */
+export function voiceSampleReadParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.read/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.read`. */
+export function voiceSampleReadResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.read/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `voice.sample.save`. */
+export function voiceSampleSaveParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.save/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `voice.sample.save`. */
+export function voiceSampleSaveResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/voice.sample.save/properties/result',
+        value,
+    );
+}
+
 /** Validates the params of `voice.start`. */
 export function voiceStartParams(value: unknown): boolean {
     return validator.validate(

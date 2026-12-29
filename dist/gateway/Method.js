@@ -565,6 +565,12 @@ export var Method;
     Method["VoiceCompanionStart"] = "voice.companion.start";
     /** Calls `voice.companion.view`. */
     Method["VoiceCompanionView"] = "voice.companion.view";
+    /** Calls `voice.sample.delete`. */
+    Method["VoiceSampleDelete"] = "voice.sample.delete";
+    /** Calls `voice.sample.read`. */
+    Method["VoiceSampleRead"] = "voice.sample.read";
+    /** Calls `voice.sample.save`. */
+    Method["VoiceSampleSave"] = "voice.sample.save";
     /** Calls `voice.start`. */
     Method["VoiceStart"] = "voice.start";
     /** Calls `voice.stop`. */
