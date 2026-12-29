@@ -1085,6 +1085,14 @@ export declare function sessionsShareGetResult(value: unknown): boolean;
 export declare function sessionsShareListParams(value: unknown): boolean;
 /** Validates the result of `sessions.share.list`. */
 export declare function sessionsShareListResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.preview`. */
+export declare function sessionsSharePreviewParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.preview`. */
+export declare function sessionsSharePreviewResult(value: unknown): boolean;
+/** Validates the params of `sessions.share.publication`. */
+export declare function sessionsSharePublicationParams(value: unknown): boolean;
+/** Validates the result of `sessions.share.publication`. */
+export declare function sessionsSharePublicationResult(value: unknown): boolean;
 /** Validates the params of `sessions.share.rotate`. */
 export declare function sessionsShareRotateParams(value: unknown): boolean;
 /** Validates the result of `sessions.share.rotate`. */
