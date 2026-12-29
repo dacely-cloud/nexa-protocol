@@ -41186,6 +41186,11 @@ export const schema: Schema = {
                     type: 'string',
                     maxLength: 120,
                 },
+                thing: {
+                    $ref: '#/definitions/VoiceThing',
+                    description:
+                        'Said by the application about its own controls: the one saved thing of theirs that it is about.',
+                },
                 untold: {
                     description:
                         'Said of what can be written in: whether it holds more than {@link value} tells, because that was\nleft out as private or is cut. With `false`, {@link value} is all of it, and nothing stands there\nwithout one. Absent when nobody looked.',
@@ -42109,6 +42114,27 @@ export const schema: Schema = {
                 },
             },
             required: ['kind', 'theme'],
+            type: 'object',
+        },
+        VoiceThing: {
+            description: 'One saved thing of the caller, such as a chat, a design or a file.',
+            properties: {
+                date: {
+                    description:
+                        'When it was made or last changed, as it is told to them. Absent when nobody knows.',
+                    type: 'string',
+                },
+                id: {
+                    description:
+                        'The same for this thing everywhere in the application, and never that of another one.',
+                    type: 'string',
+                },
+                name: {
+                    description: 'All of its name.',
+                    type: 'string',
+                },
+            },
+            required: ['id', 'name'],
             type: 'object',
         },
         VoiceTranscribeParams: {

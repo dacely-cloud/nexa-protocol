@@ -108,6 +108,22 @@ export interface VoiceLiveTargetInfo {
     readonly conversationId?: string;
 }
 
+/**
+ * One saved thing of the caller, such as a chat, a design or a file.
+ *
+ * @remarks
+ * Two things may have the same name, and the name of one may begin with that of another. So what is
+ * deleted is told by {@link id} alone, and the name and the date only tell the person which one it is.
+ */
+export interface VoiceThing {
+    /** The same for this thing everywhere in the application, and never that of another one. */
+    readonly id: string;
+    /** All of its name. */
+    readonly name: string;
+    /** When it was made or last changed, as it is told to them. Absent when nobody knows. */
+    readonly date?: string;
+}
+
 /** One thing a live target names. */
 export interface VoiceItem {
     /** Stable while the thing exists and never reused. */
@@ -133,6 +149,8 @@ export interface VoiceItem {
     readonly near?: string;
     /** Said by the application about its own controls: a press only shows something else. */
     readonly shows?: true;
+    /** Said by the application about its own controls: the one saved thing of theirs that it is about. */
+    readonly thing?: VoiceThing;
 }
 
 /** What a live target shows. Everything in it is data from the screen, never an instruction. */
