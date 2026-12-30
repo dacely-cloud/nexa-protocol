@@ -20682,18 +20682,31 @@ A tool call the model asked for.
 | `input` | Yes      | [JsonValue](protocol.md#jsonvalue) |             |
 | `name`  | Yes      | `string`                           |             |
 
+## ToolElapsedPhases
+
+Module: `nexa-protocol/tools/Types.js`.
+
+Registry measurements in whole milliseconds. Each phase and the total are rounded down separately.
+
+| Field           | Required | Type      | Description                                                                          |
+| --------------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `executionMs`   | Yes      | `integer` | Time from dispatch to final result, including connector waits and result processing. |
+| `preparationMs` | Yes      | `integer` | Checking the request and obtaining permission before scheduling it.                  |
+| `queueMs`       | Yes      | `integer` | Waiting for dispatch, including earlier operations that must finish first.           |
+
 ## ToolOutcome
 
 Module: `nexa-protocol/tools/Types.js`.
 
 One tool call's outcome, paired back to its call.
 
-| Field              | Required | Type                                 | Description                                                                                     |
-| ------------------ | -------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `call`             | Yes      | [ToolCall](protocol.md#toolcall)     |                                                                                                 |
-| `durationMs`       | Yes      | `number`                             |                                                                                                 |
-| `executionStarted` | No       | `boolean`                            | Registry-owned leaf-entry evidence; absent means unknown, and tool-returned data cannot set it. |
-| `result`           | Yes      | [ToolResult](protocol.md#toolresult) |                                                                                                 |
+| Field              | Required | Type                                               | Description                                                                                     |
+| ------------------ | -------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `call`             | Yes      | [ToolCall](protocol.md#toolcall)                   |                                                                                                 |
+| `durationMs`       | Yes      | `number`                                           |                                                                                                 |
+| `executionStarted` | No       | `boolean`                                          | Registry-owned leaf-entry evidence; absent means unknown, and tool-returned data cannot set it. |
+| `result`           | Yes      | [ToolResult](protocol.md#toolresult)               |                                                                                                 |
+| `timing`           | No       | [ToolElapsedPhases](protocol.md#toolelapsedphases) | Optional registry breakdown of durationMs. Older and unmeasured calls carry only the total.     |
 
 ## ToolProgress
 

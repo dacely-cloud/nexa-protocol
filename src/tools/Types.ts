@@ -245,6 +245,31 @@ export interface ToolCall {
     readonly input: JsonValue;
 }
 
+/** Registry measurements in whole milliseconds. Each phase and the total are rounded down separately. */
+export interface ToolElapsedPhases {
+    /**
+     * Checking the request and obtaining permission before scheduling it.
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @TJS-type integer
+     */
+    readonly preparationMs: number;
+    /**
+     * Waiting for dispatch, including earlier operations that must finish first.
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @TJS-type integer
+     */
+    readonly queueMs: number;
+    /**
+     * Time from dispatch to final result, including connector waits and result processing.
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @TJS-type integer
+     */
+    readonly executionMs: number;
+}
+
 /** One tool call's outcome, paired back to its call. */
 export interface ToolOutcome {
     /** Registry-owned leaf-entry evidence; absent means unknown, and tool-returned data cannot set it. */
@@ -252,4 +277,6 @@ export interface ToolOutcome {
     readonly call: ToolCall;
     readonly result: ToolResult;
     readonly durationMs: number;
+    /** Optional registry breakdown of durationMs. Older and unmeasured calls carry only the total. */
+    readonly timing?: ToolElapsedPhases;
 }

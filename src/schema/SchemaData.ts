@@ -37706,6 +37706,35 @@ export const schema: Schema = {
             required: ['id', 'input', 'name'],
             type: 'object',
         },
+        ToolElapsedPhases: {
+            description:
+                'Registry measurements in whole milliseconds. Each phase and the total are rounded down separately.',
+            properties: {
+                executionMs: {
+                    description:
+                        'Time from dispatch to final result, including connector waits and result processing.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+                preparationMs: {
+                    description:
+                        'Checking the request and obtaining permission before scheduling it.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+                queueMs: {
+                    description:
+                        'Waiting for dispatch, including earlier operations that must finish first.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['executionMs', 'preparationMs', 'queueMs'],
+            type: 'object',
+        },
         ToolOutcome: {
             description: "One tool call's outcome, paired back to its call.",
             properties: {
@@ -37722,6 +37751,11 @@ export const schema: Schema = {
                 },
                 result: {
                     $ref: '#/definitions/ToolResult',
+                },
+                timing: {
+                    $ref: '#/definitions/ToolElapsedPhases',
+                    description:
+                        'Optional registry breakdown of durationMs. Older and unmeasured calls carry only the total.',
                 },
             },
             required: ['call', 'durationMs', 'result'],
