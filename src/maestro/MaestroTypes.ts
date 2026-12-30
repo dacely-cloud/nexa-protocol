@@ -573,6 +573,12 @@ export interface MaestroSubtask {
     readonly goal?: string;
     /** Where this subtask is in its lifecycle; absent on plans recorded before subtasks had a state. */
     readonly state?: MaestroSubtaskState;
+    /**
+     * Set when it finished but no check stands for the result: nothing was run on it, or its checks
+     * could not run, so only its maker's own report says that it holds. Clients never count or show
+     * it as passed. Absent on every other state and once it runs again.
+     */
+    readonly unchecked?: true;
     /** The model, reasoning effort and connection chosen to do it; set on subtasks that run as one unit. */
     readonly model?: MaestroModelUse;
     /** The sub-agent running it, matching that agent's `agentId` in its events; absent when the lead runs it. */
@@ -770,6 +776,12 @@ export interface MaestroAgentUpdate {
     /** What it is doing now or how it ended, in plain words; complete, never cut. */
     readonly activity: string;
     readonly tests?: MaestroTestTally;
+    /**
+     * Set when it finished but no check stands for the result: nothing was run on it, or its checks
+     * could not run, so only its maker's own report says that it holds. Clients never count or show
+     * it as passed. Absent on every other state and once it runs again.
+     */
+    readonly unchecked?: true;
     /**
      * The hidden conversation that holds this sub-agent's whole transcript, readable by the run's
      * owner with `sessions.messages`; absent for the lead and for an agent that journals none.
