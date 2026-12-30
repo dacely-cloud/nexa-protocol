@@ -39,6 +39,11 @@ export interface TurnActivityEvent {
 export interface TurnActivityStatusEvent {
     readonly type: 'status';
     readonly status: string;
+    /**
+     * On `steering-consumed`, the UUID of the correction the agent read, as reported by the host.
+     * @format uuid
+     */
+    readonly steeringInputId?: string;
     readonly detail?: string;
     readonly activity?: TurnActivityEvent;
     /** Alternatives for a clarification, in the same language as the question in detail. */

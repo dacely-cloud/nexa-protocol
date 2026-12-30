@@ -761,6 +761,16 @@ export interface SteerParams {
     readonly images?: readonly SteeringImage[];
 }
 
+/** The gateway can accept a correction before the agent reads it. */
+export interface SteerResult {
+    readonly accepted: boolean;
+    /**
+     * The gateway assigns this UUID to the correction and its input and consumption events.
+     * @format uuid
+     */
+    readonly inputId?: string;
+}
+
 /** The acknowledgement of a streaming run. */
 export interface StreamAccepted {
     /** A saved recording and its final transcript, when the input was a voice note. */
@@ -1803,7 +1813,7 @@ export interface GatewayMethods {
     readonly 'agent.ask': { readonly params: AskParams; readonly result: AskResult };
     readonly 'agent.steer': {
         readonly params: SteerParams;
-        readonly result: { readonly accepted: boolean };
+        readonly result: SteerResult;
     };
     readonly 'agent.stream': { readonly params: StreamParams; readonly result: StreamAccepted };
     readonly 'voice.start': { readonly params: VoiceStartParams; readonly result: VoiceStarted };

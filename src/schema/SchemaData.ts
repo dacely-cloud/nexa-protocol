@@ -20481,13 +20481,7 @@ export const schema: Schema = {
                             $ref: '#/definitions/SteerParams',
                         },
                         result: {
-                            properties: {
-                                accepted: {
-                                    type: 'boolean',
-                                },
-                            },
-                            required: ['accepted'],
-                            type: 'object',
+                            $ref: '#/definitions/SteerResult',
                         },
                     },
                     required: ['params', 'result'],
@@ -36392,6 +36386,12 @@ export const schema: Schema = {
                     },
                     type: 'array',
                 },
+                inputId: {
+                    description:
+                        "The gateway's input UUID, preserved when replaying this message from history.",
+                    format: 'uuid',
+                    type: 'string',
+                },
                 principalId: {
                     description:
                         'Who sent it, so a shared-agent transcript can attribute the turn to a person.',
@@ -36990,6 +36990,22 @@ export const schema: Schema = {
                 },
             },
             required: ['message', 'runId'],
+            type: 'object',
+        },
+        SteerResult: {
+            description: 'The gateway can accept a correction before the agent reads it.',
+            properties: {
+                accepted: {
+                    type: 'boolean',
+                },
+                inputId: {
+                    description:
+                        'The gateway assigns this UUID to the correction and its input and consumption events.',
+                    format: 'uuid',
+                    type: 'string',
+                },
+            },
+            required: ['accepted'],
             type: 'object',
         },
         SteeringImage: {
@@ -38136,6 +38152,12 @@ export const schema: Schema = {
                     description: 'A structured live playtest update on status playing.',
                 },
                 status: {
+                    type: 'string',
+                },
+                steeringInputId: {
+                    description:
+                        'On `steering-consumed`, the UUID of the correction the agent read, as reported by the host.',
+                    format: 'uuid',
                     type: 'string',
                 },
                 type: {

@@ -11651,13 +11651,7 @@ Every gateway method with its params and result; the method name is the key.
 | Field    | Required | Type                                   | Description |
 | -------- | -------- | -------------------------------------- | ----------- |
 | `params` | Yes      | [SteerParams](protocol.md#steerparams) |             |
-| `result` | Yes      | Object (fields below)                  |             |
-
-**agent.steer.result**
-
-| Field      | Required | Type      | Description |
-| ---------- | -------- | --------- | ----------- |
-| `accepted` | Yes      | `boolean` |             |
+| `result` | Yes      | [SteerResult](protocol.md#steerresult) |             |
 
 **agent.stream**
 
@@ -20061,6 +20055,7 @@ The payload of a {@link GATEWAY_EVENTS.SessionMessage} event.
 | ------------- | -------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `at`          | Yes      | `number`                                                    |                                                                                  |
 | `attachments` | No       | Array of [InboundAttachment](protocol.md#inboundattachment) | Attachments sent with this message, preserved for session viewers.               |
+| `inputId`     | No       | `string`                                                    | The gateway's input UUID, preserved when replaying this message from history.    |
 | `principalId` | Yes      | `string`                                                    | Who sent it, so a shared-agent transcript can attribute the turn to a person.    |
 | `role`        | Yes      | `"assistant"` / `"user"`                                    |                                                                                  |
 | `sessionId`   | Yes      | `string`                                                    |                                                                                  |
@@ -20358,6 +20353,17 @@ A correction for the server-minted active run, not a follow-up turn.
 | `message` | Yes      | `string`                                            |             |
 | `runId`   | Yes      | `string`                                            |             |
 | `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
+
+## SteerResult
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+The gateway can accept a correction before the agent reads it.
+
+| Field      | Required | Type      | Description                                                                           |
+| ---------- | -------- | --------- | ------------------------------------------------------------------------------------- |
+| `accepted` | Yes      | `boolean` |                                                                                       |
+| `inputId`  | No       | `string`  | The gateway assigns this UUID to the correction and its input and consumption events. |
 
 ## SteeringImage
 
@@ -20863,14 +20869,15 @@ Module: `nexa-protocol/agent/TurnActivityTypes.js`.
 
 Existing clients can display the status while newer clients read its structured activity.
 
-| Field                  | Required | Type                                               | Description                                                                       |
-| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
-| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
-| `detail`               | No       | `string`                                           |                                                                                   |
-| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
-| `status`               | Yes      | `string`                                           |                                                                                   |
-| `type`                 | Yes      | `"status"`                                         |                                                                                   |
+| Field                  | Required | Type                                               | Description                                                                                 |
+| ---------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                             |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail.           |
+| `detail`               | No       | `string`                                           |                                                                                             |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                                        |
+| `status`               | Yes      | `string`                                           |                                                                                             |
+| `steeringInputId`      | No       | `string`                                           | On `steering-consumed`, the UUID of the correction the agent read, as reported by the host. |
+| `type`                 | Yes      | `"status"`                                         |                                                                                             |
 
 ## TurnEndData
 
@@ -23420,14 +23427,15 @@ Variant 1: [MaestroEvent](protocol.md#maestroevent)
 
 Variant 2: [TurnActivityStatusEvent](protocol.md#turnactivitystatusevent)
 
-| Field                  | Required | Type                                               | Description                                                                       |
-| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
-| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
-| `detail`               | No       | `string`                                           |                                                                                   |
-| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
-| `status`               | Yes      | `string`                                           |                                                                                   |
-| `type`                 | Yes      | `"status"`                                         |                                                                                   |
+| Field                  | Required | Type                                               | Description                                                                                 |
+| ---------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                             |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail.           |
+| `detail`               | No       | `string`                                           |                                                                                             |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                                        |
+| `status`               | Yes      | `string`                                           |                                                                                             |
+| `steeringInputId`      | No       | `string`                                           | On `steering-consumed`, the UUID of the correction the agent read, as reported by the host. |
+| `type`                 | Yes      | `"status"`                                         |                                                                                             |
 
 Variant 3: [GraphicEvent](protocol.md#graphicevent)
 

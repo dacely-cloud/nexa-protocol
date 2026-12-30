@@ -645,7 +645,7 @@ Parameters: [SteerParams](protocol.md#steerparams).
 | `runId`   | Yes      | `string`                                            |             |
 | `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
 
-Result: Object (fields below).
+Result: [SteerResult](protocol.md#steerresult).
 
 ## agent.stream
 
