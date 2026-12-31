@@ -28432,6 +28432,14 @@ export const schema: Schema = {
                 models: {
                     $ref: '#/definitions/MaestroModelRules',
                 },
+                planOnly: {
+                    description:
+                        "The subscriptions whose models never run on an API key, by application id such as\n`claude-code`: neither the account's own keys nor Nerva's, also while the subscription is\nused up or signed out, when a model of another maker takes the work. For a subscription that\nis not listed, a key takes over while it cannot be used. A policy without it lists none. The\ngateway names it only to a client that asked for `planOnly`.",
+                    items: {
+                        type: 'string',
+                    },
+                    type: 'array',
+                },
                 qualityScenes: {
                     description:
                         'Whether scenes get the full look when the request does not say how they should look: lighting,\nmaterials, reflections and weather, as far as the device carries them. Off builds them plain\nand fast. The words of a request win for that request. A policy without it reads as on. The\ngateway names it only to a client that asked for `qualityScenes`.',
@@ -28479,6 +28487,10 @@ export const schema: Schema = {
                     type: 'boolean',
                 },
                 nuanceResearch: {
+                    const: true,
+                    type: 'boolean',
+                },
+                planOnly: {
                     const: true,
                     type: 'boolean',
                 },
