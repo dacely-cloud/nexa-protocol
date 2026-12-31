@@ -1119,6 +1119,12 @@ export const schema: Schema = {
                     type: 'string',
                     maxLength: 4000,
                 },
+                unchecked: {
+                    const: true,
+                    description:
+                        "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
+                },
                 usage: {
                     $ref: '#/definitions/AgileMaestroUsage',
                     description:
@@ -27217,6 +27223,12 @@ export const schema: Schema = {
                     minLength: 1,
                     maxLength: 1024,
                 },
+                unchecked: {
+                    const: true,
+                    description:
+                        "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
+                },
             },
             required: ['activity', 'goal', 'kind', 'parentId', 'state', 'switches', 'title'],
             type: 'object',
@@ -28793,6 +28805,12 @@ export const schema: Schema = {
                 title: {
                     type: 'string',
                     maxLength: 300,
+                },
+                unchecked: {
+                    const: true,
+                    description:
+                        "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
                 },
             },
             required: ['dependsOn', 'id', 'title'],
