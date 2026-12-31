@@ -15694,6 +15694,7 @@ The user's Maestro configuration. One stored policy drives the settings page and
 | `goal`          | Yes      | [MaestroGoal](protocol.md#maestrogoal)                         |                                                                                                        |
 | `limits`        | Yes      | [MaestroLimits](protocol.md#maestrolimits)                     |                                                                                                        |
 | `models`        | Yes      | [MaestroModelRules](protocol.md#maestromodelrules)             |                                                                                                        |
+| `planOnly`      | No       | Array of `string`                                              | The subscriptions whose models never run on an API key, by application id such as                      |
 | `qualityScenes` | No       | `boolean`                                                      | Whether scenes get the full look when the request does not say how they should look: lighting,         |
 | `roles`         | Yes      | [MaestroRoles](protocol.md#maestroroles)                       |                                                                                                        |
 | `strategy`      | No       | [MaestroStrategy](protocol.md#maestrostrategy)                 | How Maestro runs a task; absent uses Maestro's default strategy (`MaestroPolicyView.defaultStrategy`). |
@@ -15720,6 +15721,7 @@ Opts a settings client in to receiving newer policy fields it understands.
 | ---------------------- | -------- | ------ | ----------- |
 | `automaticEnvironment` | No       | `true` |             |
 | `nuanceResearch`       | No       | `true` |             |
+| `planOnly`             | No       | `true` |             |
 | `qualityScenes`        | No       | `true` |             |
 
 ## MaestroPolicySetMethod

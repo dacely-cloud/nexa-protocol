@@ -270,6 +270,14 @@ export interface MaestroPolicy {
      * gateway names it only to a client that asked for `qualityScenes`.
      */
     readonly qualityScenes?: boolean;
+    /**
+     * The subscriptions whose models never run on an API key, by application id such as
+     * `claude-code`: neither the account's own keys nor Nerva's, also while the subscription is
+     * used up or signed out, when a model of another maker takes the work. For a subscription that
+     * is not listed, a key takes over while it cannot be used. A policy without it lists none. The
+     * gateway names it only to a client that asked for `planOnly`.
+     */
+    readonly planOnly?: readonly string[];
 }
 /** The stored policy with its revision. */
 export interface MaestroPolicyView {
@@ -300,6 +308,7 @@ export interface MaestroPolicyReadParams {
     readonly nuanceResearch?: true;
     readonly automaticEnvironment?: true;
     readonly qualityScenes?: true;
+    readonly planOnly?: true;
 }
 /** A published benchmark result Maestro seeds its registry with. */
 export interface MaestroBenchmark {

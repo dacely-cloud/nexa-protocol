@@ -4433,6 +4433,7 @@ Parameters: [MaestroPolicyReadParams](protocol.md#maestropolicyreadparams).
 | ---------------------- | -------- | ------ | ----------- |
 | `automaticEnvironment` | No       | `true` |             |
 | `nuanceResearch`       | No       | `true` |             |
+| `planOnly`             | No       | `true` |             |
 | `qualityScenes`        | No       | `true` |             |
 
 Result: [MaestroPolicyView](protocol.md#maestropolicyview).
