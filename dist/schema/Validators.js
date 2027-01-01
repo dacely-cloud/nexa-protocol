@@ -2033,6 +2033,14 @@ export function sessionsDownloadParams(value) {
 export function sessionsDownloadResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.download/properties/result', value);
 }
+/** Validates the params of `sessions.file.link`. */
+export function sessionsFileLinkParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.file.link/properties/params', value);
+}
+/** Validates the result of `sessions.file.link`. */
+export function sessionsFileLinkResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.file.link/properties/result', value);
+}
 /** Validates the params of `sessions.files`. */
 export function sessionsFilesParams(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.files/properties/params', value);

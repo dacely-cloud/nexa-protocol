@@ -391,6 +391,7 @@ import type {
     SessionWatcherParticipantsParams,
     SessionWatcherParticipantsPage,
 } from './HistoryTypes.js';
+import type { SessionFileLinkResult } from './interface/SessionFileLinkResult.js';
 import type { SessionFileListParams } from './interface/SessionFileListParams.js';
 import type { SessionFilePage } from './interface/SessionFilePage.js';
 import type {
@@ -1707,6 +1708,10 @@ export interface GatewayMethods {
     readonly 'workspace.files.remove': {
         readonly params: BrowserFilesTarget;
         readonly result: BrowserFilesDone;
+    };
+    readonly 'sessions.file.link': {
+        readonly params: SessionFileParams;
+        readonly result: SessionFileLinkResult;
     };
     readonly 'sessions.files': {
         readonly params: SessionFileListParams;

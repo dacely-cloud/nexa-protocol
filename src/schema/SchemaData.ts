@@ -23360,6 +23360,18 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.file.link': {
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionFileParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/SessionFileLinkResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.files': {
                     properties: {
                         params: {
@@ -25202,6 +25214,7 @@ export const schema: Schema = {
                 'sessions.board',
                 'sessions.delete',
                 'sessions.download',
+                'sessions.file.link',
                 'sessions.files',
                 'sessions.get',
                 'sessions.input',
@@ -36080,6 +36093,41 @@ export const schema: Schema = {
             description: "Whether a board's 3D model can be shown.",
             enum: ['none', 'pending', 'ready'],
             type: 'string',
+        },
+        SessionFileLink: {
+            description:
+                'An address that gives whoever has it one saved file, straight from the file store.',
+            properties: {
+                expiresAt: {
+                    description: 'When it stops opening the file, in milliseconds since 1970.',
+                    type: 'number',
+                },
+                url: {
+                    maxLength: 2048,
+                    type: 'string',
+                },
+            },
+            required: ['expiresAt', 'url'],
+            type: 'object',
+        },
+        SessionFileLinkResult: {
+            description: 'Where a client loads one saved file from.',
+            properties: {
+                link: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/SessionFileLink',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                    description:
+                        'Null when the file is read with `sessions.download`, because the file store does not hold it.',
+                },
+            },
+            required: ['link'],
+            type: 'object',
         },
         SessionFileListParams: {
             description: 'Indexed metadata paging inside one owned conversation.',

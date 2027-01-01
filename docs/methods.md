@@ -1,6 +1,6 @@
 # RPC reference
 
-All 358 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 357 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 359 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 358 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
@@ -235,6 +235,7 @@ All 358 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [sessions.board](#sessionsboard)
 - [sessions.delete](#sessionsdelete)
 - [sessions.download](#sessionsdownload)
+- [sessions.file.link](#sessionsfilelink)
 - [sessions.files](#sessionsfiles)
 - [sessions.get](#sessionsget)
 - [sessions.input](#sessionsinput)
@@ -6368,6 +6369,31 @@ Parameters: [SessionFileParams](protocol.md#sessionfileparams).
 | `id`           | Yes      | `string` |             |
 
 Result: [OkResult](protocol.md#okresult).
+
+## sessions.file.link
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsFileLink> = {
+    attachmentId: 'YOUR_ATTACHMENTID',
+    id: 'YOUR_ID',
+};
+const result: ResultOf<typeof Method.SessionsFileLink> = await client.call(
+    Method.SessionsFileLink,
+    params,
+);
+```
+
+Parameters: [SessionFileParams](protocol.md#sessionfileparams).
+
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `attachmentId` | Yes      | `string` |             |
+| `id`           | Yes      | `string` |             |
+
+Result: [SessionFileLinkResult](protocol.md#sessionfilelinkresult).
 
 ## sessions.files
 

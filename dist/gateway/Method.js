@@ -471,6 +471,8 @@ export var Method;
     Method["SessionsDelete"] = "sessions.delete";
     /** Calls `sessions.download`. */
     Method["SessionsDownload"] = "sessions.download";
+    /** Calls `sessions.file.link`. */
+    Method["SessionsFileLink"] = "sessions.file.link";
     /** Calls `sessions.files`. */
     Method["SessionsFiles"] = "sessions.files";
     /** Calls `sessions.get`. */
