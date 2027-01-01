@@ -11436,6 +11436,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.board`                      | Yes      | Object (fields below) | Reads a delivered KiCad board as a 3D model with its parts, made on the first request.                 |
 | `sessions.delete`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.download`                   | Yes      | Object (fields below) |                                                                                                        |
+| `sessions.file.link`                  | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.files`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.get`                        | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.input`                      | Yes      | Object (fields below) |                                                                                                        |
@@ -13242,6 +13243,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------- | ----------- |
 | `params` | Yes      | [SessionFileParams](protocol.md#sessionfileparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**sessions.file.link**
+
+| Field    | Required | Type                                                       | Description |
+| -------- | -------- | ---------------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionFileParams](protocol.md#sessionfileparams)         |             |
+| `result` | Yes      | [SessionFileLinkResult](protocol.md#sessionfilelinkresult) |             |
 
 **sessions.files**
 
@@ -19854,6 +19862,27 @@ Module: `nexa-protocol/gateway/ProtocolTypes.js`.
 Whether a board's 3D model can be shown.
 
 Type: `"none"` / `"pending"` / `"ready"`.
+
+## SessionFileLink
+
+Module: `nexa-protocol/gateway/interface/SessionFileLinkResult.js`.
+
+An address that gives whoever has it one saved file, straight from the file store.
+
+| Field       | Required | Type     | Description                                                 |
+| ----------- | -------- | -------- | ----------------------------------------------------------- |
+| `expiresAt` | Yes      | `number` | When it stops opening the file, in milliseconds since 1970. |
+| `url`       | Yes      | `string` |                                                             |
+
+## SessionFileLinkResult
+
+Module: `nexa-protocol/gateway/interface/SessionFileLinkResult.js`.
+
+Where a client loads one saved file from.
+
+| Field  | Required | Type                                                    | Description                                                                                   |
+| ------ | -------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `link` | Yes      | [SessionFileLink](protocol.md#sessionfilelink) / `null` | Null when the file is read with `sessions.download`, because the file store does not hold it. |
 
 ## SessionFileListParams
 

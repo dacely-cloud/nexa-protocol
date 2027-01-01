@@ -468,6 +468,8 @@ export declare enum Method {
     SessionsDelete = "sessions.delete",
     /** Calls `sessions.download`. */
     SessionsDownload = "sessions.download",
+    /** Calls `sessions.file.link`. */
+    SessionsFileLink = "sessions.file.link",
     /** Calls `sessions.files`. */
     SessionsFiles = "sessions.files",
     /** Calls `sessions.get`. */

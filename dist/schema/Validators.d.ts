@@ -1037,6 +1037,10 @@ export declare function sessionsDeleteResult(value: unknown): boolean;
 export declare function sessionsDownloadParams(value: unknown): boolean;
 /** Validates the result of `sessions.download`. */
 export declare function sessionsDownloadResult(value: unknown): boolean;
+/** Validates the params of `sessions.file.link`. */
+export declare function sessionsFileLinkParams(value: unknown): boolean;
+/** Validates the result of `sessions.file.link`. */
+export declare function sessionsFileLinkResult(value: unknown): boolean;
 /** Validates the params of `sessions.files`. */
 export declare function sessionsFilesParams(value: unknown): boolean;
 /** Validates the result of `sessions.files`. */
