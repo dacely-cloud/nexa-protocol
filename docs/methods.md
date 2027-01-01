@@ -646,7 +646,7 @@ Parameters: [SteerParams](protocol.md#steerparams).
 | `runId`   | Yes      | `string`                                            |             |
 | `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
 
-Result: Object (fields below).
+Result: [SteerResult](protocol.md#steerresult).
 
 ## agent.stream
 
@@ -811,9 +811,11 @@ const result: ResultOf<typeof Method.ArtifactsShareList> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [ShareListParams](protocol.md#sharelistparams).
 
-Type: Dictionary.
+| Field   | Required | Type     | Description                                           |
+| ------- | -------- | -------- | ----------------------------------------------------- |
+| `after` | No       | `string` | `next` of the page before. Absent for the first page. |
 
 Result: [ArtifactShareListResult](protocol.md#artifactsharelistresult).
 
@@ -6709,9 +6711,11 @@ const result: ResultOf<typeof Method.SessionsShareList> = await client.call(
 );
 ```
 
-Parameters: [Recordstringnever](protocol.md#recordstringnever).
+Parameters: [ShareListParams](protocol.md#sharelistparams).
 
-Type: Dictionary.
+| Field   | Required | Type     | Description                                           |
+| ------- | -------- | -------- | ----------------------------------------------------- |
+| `after` | No       | `string` | `next` of the page before. Absent for the first page. |
 
 Result: [ConversationShareListResult](protocol.md#conversationsharelistresult).
 

@@ -16,6 +16,7 @@ export interface Schema {
     readonly maximum?: number;
     readonly maxLength?: number;
     readonly minLength?: number;
+    readonly format?: string;
     /** Trusted generated contracts may constrain opaque identifiers and exact revision encodings. */
     readonly pattern?: string;
     readonly maxItems?: number;

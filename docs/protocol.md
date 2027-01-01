@@ -472,6 +472,7 @@ One node of a Maestro run's task tree as an agile item.
 | `state`        | Yes      | [MaestroSubtaskState](protocol.md#maestrosubtaskstate)                    |                                                                                                     |
 | `status`       | Yes      | [PlanStepStatus](protocol.md#planstepstatus)                              |                                                                                                     |
 | `title`        | Yes      | `string`                                                                  | The subtask's title, or the run's title for the epic; never cut.                                    |
+| `unchecked`    | No       | `true`                                                                    | Set when it finished but no check stands for the result: nothing was run on it, or its checks       |
 | `usage`        | No       | [AgileMaestroUsage](protocol.md#agilemaestrousage)                        | What the node's own agents spent; absent until the meter attributed usage to them.                  |
 | `waits`        | No       | Array of [AgileMaestroWait](protocol.md#agilemaestrowait)                 | What the node waits for from other nodes right now, oldest first; absent when it waits for nothing. |
 
@@ -850,11 +851,12 @@ File metadata exposed to a visitor who presents a valid link token.
 
 Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
 
-All active artifact links owned by the authenticated account.
+One page of the active artifact links owned by the authenticated account, newest first.
 
-| Field    | Required | Type                                                          | Description |
-| -------- | -------- | ------------------------------------------------------------- | ----------- |
-| `shares` | Yes      | Array of [ArtifactOwnedShare](protocol.md#artifactownedshare) |             |
+| Field    | Required | Type                                                          | Description                                                             |
+| -------- | -------- | ------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `next`   | No       | `string`                                                      | Pass it as `after` to read the following page. Absent on the last page. |
+| `shares` | Yes      | Array of [ArtifactOwnedShare](protocol.md#artifactownedshare) |                                                                         |
 
 ## ArtifactShareSetParams
 
@@ -4961,12 +4963,13 @@ Current signed local grants are separate from recent device authentication.
 
 ## ConnectorFileTransferWrite
 
-Signed create-only intent. The exact byte count remains decimal text in jobs and permits.
+Signed write intent. The exact byte count remains decimal text in jobs and permits.
 
-| Field    | Required | Type     | Description                                                                 |
-| -------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `sha256` | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                          |
-| `size`   | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file. |
+| Field      | Required | Type     | Description                                                                           |
+| ---------- | -------- | -------- | ------------------------------------------------------------------------------------- |
+| `replaces` | No       | `string` | Lowercase SHA-256 of the present contents this write replaces. Absent for a new file. |
+| `sha256`   | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                                    |
+| `size`     | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file.           |
 
 ## ConnectorFileWrite
 
@@ -5961,11 +5964,13 @@ Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
 An active conversation link and its private target, returned only to its authenticated owner.
 
-| Field        | Required | Type                                                                   | Description                                                |
-| ------------ | -------- | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `descriptor` | Yes      | [ConversationShareDescriptor](protocol.md#conversationsharedescriptor) |                                                            |
-| `target`     | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget)         |                                                            |
-| `token`      | Yes      | `string`                                                               | Opaque 256-bit bearer token encoded as unpadded base64url. |
+| Field      | Required | Type                                                           | Description                                                       |
+| ---------- | -------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `files`    | Yes      | `integer`                                                      | How many saved files the visitor can open through the link.       |
+| `sharedAt` | Yes      | `integer`                                                      | When the published transcript was captured, in Unix milliseconds. |
+| `target`   | Yes      | [ConversationShareTarget](protocol.md#conversationsharetarget) |                                                                   |
+| `title`    | Yes      | `null,string`                                                  | Conversation title when the transcript was captured.              |
+| `token`    | Yes      | `string`                                                       | Opaque 256-bit bearer token encoded as unpadded base64url.        |
 
 ## ConversationPin
 
@@ -6066,23 +6071,35 @@ Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
 Conversation metadata exposed to a visitor who presents a valid link token.
 
-| Field        | Required | Type                                                            | Description                                                     |
-| ------------ | -------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
-| `byteLength` | Yes      | `integer`                                                       | Exact number of bytes in the captured transcript.               |
-| `createdAt`  | Yes      | `integer`                                                       | When the conversation started, in Unix milliseconds.            |
-| `files`      | Yes      | Array of [DeliveredAttachment](protocol.md#deliveredattachment) | Saved conversation files the visitor can open through the link. |
-| `sharedAt`   | Yes      | `integer`                                                       | When the transcript was captured, in Unix milliseconds.         |
-| `title`      | Yes      | `null,string`                                                   | Conversation title when the transcript was captured.            |
+| Field        | Required | Type          | Description                                                                                   |
+| ------------ | -------- | ------------- | --------------------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `integer`     | Exact number of bytes in the captured transcript.                                             |
+| `createdAt`  | Yes      | `integer`     | When the conversation started, in Unix milliseconds.                                          |
+| `files`      | Yes      | `integer`     | How many saved files the visitor can open through the link; {@link ConversationShareFilePage} |
+| `sharedAt`   | Yes      | `integer`     | When the transcript was captured, in Unix milliseconds.                                       |
+| `title`      | Yes      | `null,string` | Conversation title when the transcript was captured.                                          |
+
+## ConversationShareFilePage
+
+Module: `nexa-protocol/session/ConversationShareTypes.js`.
+
+One page of the saved files a visitor can open through a conversation link, by identifier.
+
+| Field   | Required | Type                                                            | Description                                                             |
+| ------- | -------- | --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `files` | Yes      | Array of [DeliveredAttachment](protocol.md#deliveredattachment) |                                                                         |
+| `next`  | No       | `string`                                                        | Pass it as `after` to read the following page. Absent on the last page. |
 
 ## ConversationShareListResult
 
 Module: `nexa-protocol/session/ConversationShareTypes.js`.
 
-All active conversation links owned by the authenticated account.
+One page of the active conversation links owned by the authenticated account, newest first.
 
-| Field    | Required | Type                                                                  | Description |
-| -------- | -------- | --------------------------------------------------------------------- | ----------- |
-| `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |             |
+| Field    | Required | Type                                                                  | Description                                                             |
+| -------- | -------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `next`   | No       | `string`                                                              | Pass it as `after` to read the following page. Absent on the last page. |
+| `shares` | Yes      | Array of [ConversationOwnedShare](protocol.md#conversationownedshare) |                                                                         |
 
 ## ConversationSharePreview
 
@@ -11218,7 +11235,7 @@ Every gateway method with its params and result; the method name is the key.
 | `approvals.list`                      | Yes      | Object (fields below) |                                                                                                        |
 | `approvals.resolve`                   | Yes      | Object (fields below) |                                                                                                        |
 | `artifacts.share.get`                 | Yes      | Object (fields below) | Reads the authenticated owner's share settings for an archived artifact.                               |
-| `artifacts.share.list`                | Yes      | Object (fields below) | Lists the active artifact links of the authenticated owner.                                            |
+| `artifacts.share.list`                | Yes      | Object (fields below) | Lists one page of the active artifact links of the authenticated owner, newest first.                  |
 | `artifacts.share.publishSnapshot`     | Yes      | Object (fields below) | Publishes exactly the selected, bounded source bytes from an owned session.                            |
 | `artifacts.share.rotate`              | Yes      | Object (fields below) | Replaces the authenticated owner's existing link and invalidates its previous token.                   |
 | `artifacts.share.set`                 | Yes      | Object (fields below) | Publishes or revokes a public link for the authenticated owner's archived artifact.                    |
@@ -11447,7 +11464,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.rename`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.retry`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.share.get`                  | Yes      | Object (fields below) | Reads the authenticated owner's share settings for a conversation.                                     |
-| `sessions.share.list`                 | Yes      | Object (fields below) | Lists the active conversation links of the authenticated owner.                                        |
+| `sessions.share.list`                 | Yes      | Object (fields below) | Lists one page of the active conversation links of the authenticated owner, newest first.              |
 | `sessions.share.preview`              | Yes      | Object (fields below) | Tells the owner which title and file names readers would see if the conversation were published now.   |
 | `sessions.share.publication`          | Yes      | Object (fields below) | Reads how the latest publication of the owner's conversation stands. A publication goes on when the    |
 | `sessions.share.rotate`               | Yes      | Object (fields below) | Replaces the owner's existing conversation link and invalidates its previous token.                    |
@@ -11636,13 +11653,7 @@ Every gateway method with its params and result; the method name is the key.
 | Field    | Required | Type                                   | Description |
 | -------- | -------- | -------------------------------------- | ----------- |
 | `params` | Yes      | [SteerParams](protocol.md#steerparams) |             |
-| `result` | Yes      | Object (fields below)                  |             |
-
-**agent.steer.result**
-
-| Field      | Required | Type      | Description |
-| ---------- | -------- | --------- | ----------- |
-| `accepted` | Yes      | `boolean` |             |
+| `result` | Yes      | [SteerResult](protocol.md#steerresult) |             |
 
 **agent.stream**
 
@@ -11690,7 +11701,7 @@ Every gateway method with its params and result; the method name is the key.
 
 | Field    | Required | Type                                                           | Description |
 | -------- | -------- | -------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)             |             |
+| `params` | Yes      | [ShareListParams](protocol.md#sharelistparams)                 |             |
 | `result` | Yes      | [ArtifactShareListResult](protocol.md#artifactsharelistresult) |             |
 
 **artifacts.share.publishSnapshot**
@@ -13337,7 +13348,7 @@ Every gateway method with its params and result; the method name is the key.
 
 | Field    | Required | Type                                                                   | Description |
 | -------- | -------- | ---------------------------------------------------------------------- | ----------- |
-| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)                     |             |
+| `params` | Yes      | [ShareListParams](protocol.md#sharelistparams)                         |             |
 | `result` | Yes      | [ConversationShareListResult](protocol.md#conversationsharelistresult) |             |
 
 **sessions.share.preview**
@@ -15090,20 +15101,21 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A sub-agent changed state. Each sub-agent is a full Maestro.
 
-| Field                 | Required | Type                                                       | Description                                                                                 |
-| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
-| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
-| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
-| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
-| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
-| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
-| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
-| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
-| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
-| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
-| `title`               | Yes      | `string`                                                   |                                                                                             |
-| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
+| Field                 | Required | Type                                                       | Description                                                                                   |
+| --------------------- | -------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                    |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                               |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.        |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                               |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                               |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                    |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and    |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                               |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                        |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                               |
+| `title`               | Yes      | `string`                                                   |                                                                                               |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's   |
+| `unchecked`           | No       | `true`                                                     | Set when it finished but no check stands for the result: nothing was run on it, or its checks |
 
 ## MaestroBenchmark
 
@@ -15910,6 +15922,7 @@ One node of a plan's task tree.
 | `parentId`      | No       | `string`                                               | The subtask this one refines, by its id in the same plan update; absent when top-level.                |
 | `state`         | No       | [MaestroSubtaskState](protocol.md#maestrosubtaskstate) | Where this subtask is in its lifecycle; absent on plans recorded before subtasks had a state.          |
 | `title`         | Yes      | `string`                                               |                                                                                                        |
+| `unchecked`     | No       | `true`                                                 | Set when it finished but no check stands for the result: nothing was run on it, or its checks          |
 
 ## MaestroSubtaskState
 
@@ -15999,20 +16012,21 @@ Variant 4: [MaestroPlanUpdate](protocol.md#maestroplanupdate)
 
 Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
-| Field                 | Required | Type                                                       | Description                                                                                 |
-| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
-| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
-| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
-| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
-| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
-| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
-| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
-| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
-| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
-| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
-| `title`               | Yes      | `string`                                                   |                                                                                             |
-| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
+| Field                 | Required | Type                                                       | Description                                                                                   |
+| --------------------- | -------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                    |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                               |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.        |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                               |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                               |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                    |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and    |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                               |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                        |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                               |
+| `title`               | Yes      | `string`                                                   |                                                                                               |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's   |
+| `unchecked`           | No       | `true`                                                     | Set when it finished but no check stands for the result: nothing was run on it, or its checks |
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
@@ -20076,6 +20090,7 @@ The payload of a {@link GATEWAY_EVENTS.SessionMessage} event.
 | ------------- | -------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | `at`          | Yes      | `number`                                                    |                                                                                  |
 | `attachments` | No       | Array of [InboundAttachment](protocol.md#inboundattachment) | Attachments sent with this message, preserved for session viewers.               |
+| `inputId`     | No       | `string`                                                    | The gateway's input UUID, preserved when replaying this message from history.    |
 | `principalId` | Yes      | `string`                                                    | Who sent it, so a shared-agent transcript can attribute the turn to a person.    |
 | `role`        | Yes      | `"assistant"` / `"user"`                                    |                                                                                  |
 | `sessionId`   | Yes      | `string`                                                    |                                                                                  |
@@ -20198,6 +20213,16 @@ Creates a share.
 | `id`          | No       | `string` |             |
 | `name`        | Yes      | `string` |             |
 | `path`        | No       | `string` |             |
+
+## ShareListParams
+
+Module: `nexa-protocol/artifacts/ArtifactShareTypes.js`.
+
+Where a page of the owner's links begins.
+
+| Field   | Required | Type     | Description                                           |
+| ------- | -------- | -------- | ----------------------------------------------------- |
+| `after` | No       | `string` | `next` of the page before. Absent for the first page. |
 
 ## ShareMemberParams
 
@@ -20363,6 +20388,17 @@ A correction for the server-minted active run, not a follow-up turn.
 | `message` | Yes      | `string`                                            |             |
 | `runId`   | Yes      | `string`                                            |             |
 | `target`  | No       | [SteeringTarget](protocol.md#steeringtarget)        |             |
+
+## SteerResult
+
+Module: `nexa-protocol/gateway/ProtocolTypes.js`.
+
+The gateway can accept a correction before the agent reads it.
+
+| Field      | Required | Type      | Description                                                                           |
+| ---------- | -------- | --------- | ------------------------------------------------------------------------------------- |
+| `accepted` | Yes      | `boolean` |                                                                                       |
+| `inputId`  | No       | `string`  | The gateway assigns this UUID to the correction and its input and consumption events. |
 
 ## SteeringImage
 
@@ -20681,18 +20717,31 @@ A tool call the model asked for.
 | `input` | Yes      | [JsonValue](protocol.md#jsonvalue) |             |
 | `name`  | Yes      | `string`                           |             |
 
+## ToolElapsedPhases
+
+Module: `nexa-protocol/tools/Types.js`.
+
+Registry measurements in whole milliseconds. Each phase and the total are rounded down separately.
+
+| Field           | Required | Type      | Description                                                                          |
+| --------------- | -------- | --------- | ------------------------------------------------------------------------------------ |
+| `executionMs`   | Yes      | `integer` | Time from dispatch to final result, including connector waits and result processing. |
+| `preparationMs` | Yes      | `integer` | Checking the request and obtaining permission before scheduling it.                  |
+| `queueMs`       | Yes      | `integer` | Waiting for dispatch, including earlier operations that must finish first.           |
+
 ## ToolOutcome
 
 Module: `nexa-protocol/tools/Types.js`.
 
 One tool call's outcome, paired back to its call.
 
-| Field              | Required | Type                                 | Description                                                                                     |
-| ------------------ | -------- | ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `call`             | Yes      | [ToolCall](protocol.md#toolcall)     |                                                                                                 |
-| `durationMs`       | Yes      | `number`                             |                                                                                                 |
-| `executionStarted` | No       | `boolean`                            | Registry-owned leaf-entry evidence; absent means unknown, and tool-returned data cannot set it. |
-| `result`           | Yes      | [ToolResult](protocol.md#toolresult) |                                                                                                 |
+| Field              | Required | Type                                               | Description                                                                                     |
+| ------------------ | -------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `call`             | Yes      | [ToolCall](protocol.md#toolcall)                   |                                                                                                 |
+| `durationMs`       | Yes      | `number`                                           |                                                                                                 |
+| `executionStarted` | No       | `boolean`                                          | Registry-owned leaf-entry evidence; absent means unknown, and tool-returned data cannot set it. |
+| `result`           | Yes      | [ToolResult](protocol.md#toolresult)               |                                                                                                 |
+| `timing`           | No       | [ToolElapsedPhases](protocol.md#toolelapsedphases) | Optional registry breakdown of durationMs. Older and unmeasured calls carry only the total.     |
 
 ## ToolProgress
 
@@ -20868,14 +20917,15 @@ Module: `nexa-protocol/agent/TurnActivityTypes.js`.
 
 Existing clients can display the status while newer clients read its structured activity.
 
-| Field                  | Required | Type                                               | Description                                                                       |
-| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
-| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
-| `detail`               | No       | `string`                                           |                                                                                   |
-| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
-| `status`               | Yes      | `string`                                           |                                                                                   |
-| `type`                 | Yes      | `"status"`                                         |                                                                                   |
+| Field                  | Required | Type                                               | Description                                                                                 |
+| ---------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                             |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail.           |
+| `detail`               | No       | `string`                                           |                                                                                             |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                                        |
+| `status`               | Yes      | `string`                                           |                                                                                             |
+| `steeringInputId`      | No       | `string`                                           | On `steering-consumed`, the UUID of the correction the agent read, as reported by the host. |
+| `type`                 | Yes      | `"status"`                                         |                                                                                             |
 
 ## TurnEndData
 
@@ -23425,14 +23475,15 @@ Variant 1: [MaestroEvent](protocol.md#maestroevent)
 
 Variant 2: [TurnActivityStatusEvent](protocol.md#turnactivitystatusevent)
 
-| Field                  | Required | Type                                               | Description                                                                       |
-| ---------------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                   |
-| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail. |
-| `detail`               | No       | `string`                                           |                                                                                   |
-| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                              |
-| `status`               | Yes      | `string`                                           |                                                                                   |
-| `type`                 | Yes      | `"status"`                                         |                                                                                   |
+| Field                  | Required | Type                                               | Description                                                                                 |
+| ---------------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `activity`             | No       | [TurnActivityEvent](protocol.md#turnactivityevent) |                                                                                             |
+| `clarificationOptions` | No       | Array of `string`                                  | Alternatives for a clarification, in the same language as the question in detail.           |
+| `detail`               | No       | `string`                                           |                                                                                             |
+| `play`                 | No       | [PlayActivity](protocol.md#playactivity)           | A structured live playtest update on status playing.                                        |
+| `status`               | Yes      | `string`                                           |                                                                                             |
+| `steeringInputId`      | No       | `string`                                           | On `steering-consumed`, the UUID of the correction the agent read, as reported by the host. |
+| `type`                 | Yes      | `"status"`                                         |                                                                                             |
 
 Variant 3: [GraphicEvent](protocol.md#graphicevent)
 

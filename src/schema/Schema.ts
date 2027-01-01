@@ -22,6 +22,7 @@ export interface Schema {
     readonly maximum?: number;
     readonly maxLength?: number;
     readonly minLength?: number;
+    readonly format?: string;
     /** Trusted generated contracts may constrain opaque identifiers and exact revision encodings. */
     readonly pattern?: string;
     readonly maxItems?: number;
@@ -208,7 +209,8 @@ export class SchemaValidator {
         if (
             typeof value === 'string' &&
             ((schema.maxLength !== undefined && value.length > schema.maxLength) ||
-                (schema.minLength !== undefined && value.length < schema.minLength))
+                (schema.minLength !== undefined && value.length < schema.minLength) ||
+                (schema.format === 'uuid' && !isUuid(value)))
         ) {
             return false;
         }
@@ -287,6 +289,29 @@ export class SchemaValidator {
         }
     }
 }
+
+/** A UUID in the standard hexadecimal representation with four separators. */
+function isUuid(value: string): boolean {
+    if (value.length !== 36) {
+        return false;
+    }
+    for (let index: number = 0; index < value.length; index++) {
+        const digit: string = value.charAt(index);
+        if (index === 8 || index === 13 || index === 18 || index === 23) {
+            if (digit !== '-') {
+                return false;
+            }
+        } else if (
+            !(digit >= '0' && digit <= '9') &&
+            !(digit >= 'a' && digit <= 'f') &&
+            !(digit >= 'A' && digit <= 'F')
+        ) {
+            return false;
+        }
+    }
+    return true;
+}
+
 /** Narrows objects only at the schema trust boundary. */
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);

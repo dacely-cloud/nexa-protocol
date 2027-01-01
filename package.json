@@ -31,11 +31,16 @@
         "url": "git+https://github.com/dacely-cloud/nexa-protocol.git"
     },
     "dependencies": {
-        "nerva-connector-protocol": "https://codeload.github.com/dacely-cloud/nerva-connector-protocol/tar.gz/95a0ddb22cca851434bb1e6010fd2c327be6b552"
+        "nerva-connector-protocol": "https://codeload.github.com/dacely-cloud/nerva-connector-protocol/tar.gz/bf144c0a1aa85d28259ecf10e1f21f28e4141674"
     },
     "devDependencies": {
         "prettier": "3.10.3",
-        "typescript": "7.0.2",
+        "typescript": "7.1.2",
         "typescript-json-schema": "0.68.0"
+    },
+    "overrides": {
+        "typescript-json-schema": {
+            "glob": "15.0.19"
+        }
     }
 }

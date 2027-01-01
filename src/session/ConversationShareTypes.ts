@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
-import type { ArtifactShareVisibility } from '../artifacts/ArtifactShareTypes.js';
+import type { ArtifactShareVisibility, ShareListPage } from '../artifacts/ArtifactShareTypes.js';
 import type { DeliveredAttachment } from '../media/DeliveredAttachment.js';
 
 /** Identifies a conversation owned by the requesting account. */
@@ -54,8 +54,9 @@ export type ConversationShareStatus = PrivateConversationShare | LinkConversatio
  *
  * @remarks
  * The transcript is newline-delimited `SessionHistoryRecord` JSON in the gateway's compact
- * display projection without delegated worker events. The visitor reads it and each listed file
- * through the same token; no account, session credential or conversation identifier is exposed.
+ * display projection without delegated worker events. The visitor reads it, the list of files and
+ * each listed file through the same token; no account, session credential or conversation identifier
+ * is exposed.
  */
 export interface ConversationShareDescriptor {
     /**
@@ -79,10 +80,22 @@ export interface ConversationShareDescriptor {
      */
     readonly byteLength: number;
     /**
-     * Saved conversation files the visitor can open through the link.
-     * @maxItems 256
+     * How many saved files the visitor can open through the link; {@link ConversationShareFilePage}
+     * lists them.
+     * @minimum 0
      */
+    readonly files: number;
+}
+
+/** One page of the saved files a visitor can open through a conversation link, by identifier. */
+export interface ConversationShareFilePage {
+    /** @maxItems 1000 */
     readonly files: readonly DeliveredAttachment[];
+    /**
+     * Pass it as `after` to read the following page. Absent on the last page.
+     * @maxLength 36
+     */
+    readonly next?: string;
 }
 
 /** An active conversation link and its private target, returned only to its authenticated owner. */
@@ -95,11 +108,25 @@ export interface ConversationOwnedShare {
      */
     readonly token: string;
     readonly target: ConversationShareTarget;
-    readonly descriptor: ConversationShareDescriptor;
+    /**
+     * Conversation title when the transcript was captured.
+     * @maxLength 512
+     */
+    readonly title: string | null;
+    /**
+     * When the published transcript was captured, in Unix milliseconds.
+     * @minimum 0
+     */
+    readonly sharedAt: number;
+    /**
+     * How many saved files the visitor can open through the link.
+     * @minimum 0
+     */
+    readonly files: number;
 }
 
-/** All active conversation links owned by the authenticated account. */
-export interface ConversationShareListResult {
+/** One page of the active conversation links owned by the authenticated account, newest first. */
+export interface ConversationShareListResult extends ShareListPage {
     /** @maxItems 256 */
     readonly shares: readonly ConversationOwnedShare[];
 }
@@ -111,10 +138,7 @@ export interface ConversationSharePreview {
      * @maxLength 512
      */
     readonly title: string | null;
-    /**
-     * Names of the saved files readers can open, in the order in which a link lists them.
-     * @maxItems 256
-     */
+    /** Names of the saved files readers can open, in the order in which a link lists them. */
     readonly files: readonly string[];
 }
 

@@ -1069,6 +1069,11 @@ export const schema = {
                     type: 'string',
                     maxLength: 4000,
                 },
+                unchecked: {
+                    const: true,
+                    description: "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
+                },
                 usage: {
                     $ref: '#/definitions/AgileMaestroUsage',
                     description: "What the node's own agents spent; absent until the meter attributed usage to them.",
@@ -1842,7 +1847,6 @@ export const schema = {
             properties: {
                 byteLength: {
                     description: 'Exact number of bytes in the original attachment.',
-                    maximum: 1073741824,
                     minimum: 0,
                     type: 'integer',
                 },
@@ -1870,8 +1874,14 @@ export const schema = {
             additionalProperties: false,
         },
         ArtifactShareListResult: {
-            description: 'All active artifact links owned by the authenticated account.',
+            description: 'One page of the active artifact links owned by the authenticated account, newest first.',
             properties: {
+                next: {
+                    description: 'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
                 shares: {
                     items: {
                         $ref: '#/definitions/ArtifactOwnedShare',
@@ -8989,8 +8999,12 @@ export const schema = {
             type: 'object',
         },
         ConnectorFileTransferWrite: {
-            description: 'Signed create-only intent. The exact byte count remains decimal text in jobs and permits.',
+            description: 'Signed write intent. The exact byte count remains decimal text in jobs and permits.',
             properties: {
+                replaces: {
+                    description: 'Lowercase SHA-256 of the present contents this write replaces. Absent for a new file.',
+                    type: 'string',
+                },
                 sha256: {
                     description: 'Lowercase SHA-256 of the complete staged contents.',
                     type: 'string',
@@ -10864,11 +10878,23 @@ export const schema = {
         ConversationOwnedShare: {
             description: 'An active conversation link and its private target, returned only to its authenticated owner.',
             properties: {
-                descriptor: {
-                    $ref: '#/definitions/ConversationShareDescriptor',
+                files: {
+                    description: 'How many saved files the visitor can open through the link.',
+                    minimum: 0,
+                    type: 'integer',
+                },
+                sharedAt: {
+                    description: 'When the published transcript was captured, in Unix milliseconds.',
+                    minimum: 0,
+                    type: 'integer',
                 },
                 target: {
                     $ref: '#/definitions/ConversationShareTarget',
+                },
+                title: {
+                    description: 'Conversation title when the transcript was captured.',
+                    maxLength: 512,
+                    type: ['null', 'string'],
                 },
                 token: {
                     description: 'Opaque 256-bit bearer token encoded as unpadded base64url.',
@@ -10878,7 +10904,7 @@ export const schema = {
                     type: 'string',
                 },
             },
-            required: ['descriptor', 'target', 'token'],
+            required: ['files', 'sharedAt', 'target', 'title', 'token'],
             type: 'object',
             additionalProperties: false,
         },
@@ -11050,12 +11076,9 @@ export const schema = {
                     type: 'integer',
                 },
                 files: {
-                    description: 'Saved conversation files the visitor can open through the link.',
-                    items: {
-                        $ref: '#/definitions/DeliveredAttachment',
-                    },
-                    maxItems: 256,
-                    type: 'array',
+                    description: 'How many saved files the visitor can open through the link; {@link ConversationShareFilePage}\nlists them.',
+                    minimum: 0,
+                    type: 'integer',
                 },
                 sharedAt: {
                     description: 'When the transcript was captured, in Unix milliseconds.',
@@ -11072,9 +11095,36 @@ export const schema = {
             type: 'object',
             additionalProperties: false,
         },
-        ConversationShareListResult: {
-            description: 'All active conversation links owned by the authenticated account.',
+        ConversationShareFilePage: {
+            description: 'One page of the saved files a visitor can open through a conversation link, by identifier.',
             properties: {
+                files: {
+                    items: {
+                        $ref: '#/definitions/DeliveredAttachment',
+                    },
+                    maxItems: 1000,
+                    type: 'array',
+                },
+                next: {
+                    description: 'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 36,
+                    type: 'string',
+                    pattern: '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
+                },
+            },
+            required: ['files'],
+            type: 'object',
+            additionalProperties: false,
+        },
+        ConversationShareListResult: {
+            description: 'One page of the active conversation links owned by the authenticated account, newest first.',
+            properties: {
+                next: {
+                    description: 'Pass it as `after` to read the following page. Absent on the last page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
                 shares: {
                     items: {
                         $ref: '#/definitions/ConversationOwnedShare',
@@ -11095,7 +11145,6 @@ export const schema = {
                     items: {
                         type: 'string',
                     },
-                    maxItems: 256,
                     type: 'array',
                 },
                 title: {
@@ -19651,13 +19700,7 @@ export const schema = {
                             $ref: '#/definitions/SteerParams',
                         },
                         result: {
-                            properties: {
-                                accepted: {
-                                    type: 'boolean',
-                                },
-                            },
-                            required: ['accepted'],
-                            type: 'object',
+                            $ref: '#/definitions/SteerResult',
                         },
                     },
                     required: ['params', 'result'],
@@ -19743,10 +19786,10 @@ export const schema = {
                     type: 'object',
                 },
                 'artifacts.share.list': {
-                    description: 'Lists the active artifact links of the authenticated owner.',
+                    description: 'Lists one page of the active artifact links of the authenticated owner, newest first.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/ShareListParams',
                         },
                         result: {
                             $ref: '#/definitions/ArtifactShareListResult',
@@ -22699,10 +22742,10 @@ export const schema = {
                     type: 'object',
                 },
                 'sessions.share.list': {
-                    description: 'Lists the active conversation links of the authenticated owner.',
+                    description: 'Lists one page of the active conversation links of the authenticated owner, newest first.',
                     properties: {
                         params: {
-                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                            $ref: '#/definitions/ShareListParams',
                         },
                         result: {
                             $ref: '#/definitions/ConversationShareListResult',
@@ -26267,6 +26310,11 @@ export const schema = {
                     minLength: 1,
                     maxLength: 1024,
                 },
+                unchecked: {
+                    const: true,
+                    description: "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
+                },
             },
             required: ['activity', 'goal', 'kind', 'parentId', 'state', 'switches', 'title'],
             type: 'object',
@@ -27758,6 +27806,11 @@ export const schema = {
                 title: {
                     type: 'string',
                     maxLength: 300,
+                },
+                unchecked: {
+                    const: true,
+                    description: "Set when it finished but no check stands for the result: nothing was run on it, or its checks\ncould not run, so only its maker's own report says that it holds. Clients never count or show\nit as passed. Absent on every other state and once it runs again.",
+                    type: 'boolean',
                 },
             },
             required: ['dependsOn', 'id', 'title'],
@@ -35091,6 +35144,11 @@ export const schema = {
                     },
                     type: 'array',
                 },
+                inputId: {
+                    description: "The gateway's input UUID, preserved when replaying this message from history.",
+                    format: 'uuid',
+                    type: 'string',
+                },
                 principalId: {
                     description: 'Who sent it, so a shared-agent transcript can attribute the turn to a person.',
                     type: 'string',
@@ -35330,6 +35388,19 @@ export const schema = {
             },
             required: ['name'],
             type: 'object',
+        },
+        ShareListParams: {
+            description: "Where a page of the owner's links begins.",
+            properties: {
+                after: {
+                    description: '`next` of the page before. Absent for the first page.',
+                    maxLength: 80,
+                    pattern: '^[0-9]{1,15}\\.[0-9a-f]{64}$',
+                    type: 'string',
+                },
+            },
+            type: 'object',
+            additionalProperties: false,
         },
         ShareMemberParams: {
             description: 'Adds, re-modes or removes one subject. A `mode` of null removes.',
@@ -35652,6 +35723,21 @@ export const schema = {
                 },
             },
             required: ['message', 'runId'],
+            type: 'object',
+        },
+        SteerResult: {
+            description: 'The gateway can accept a correction before the agent reads it.',
+            properties: {
+                accepted: {
+                    type: 'boolean',
+                },
+                inputId: {
+                    description: 'The gateway assigns this UUID to the correction and its input and consumption events.',
+                    format: 'uuid',
+                    type: 'string',
+                },
+            },
+            required: ['accepted'],
             type: 'object',
         },
         SteeringImage: {
@@ -36313,6 +36399,31 @@ export const schema = {
             required: ['id', 'input', 'name'],
             type: 'object',
         },
+        ToolElapsedPhases: {
+            description: 'Registry measurements in whole milliseconds. Each phase and the total are rounded down separately.',
+            properties: {
+                executionMs: {
+                    description: 'Time from dispatch to final result, including connector waits and result processing.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+                preparationMs: {
+                    description: 'Checking the request and obtaining permission before scheduling it.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+                queueMs: {
+                    description: 'Waiting for dispatch, including earlier operations that must finish first.',
+                    maximum: 9007199254740991,
+                    minimum: 0,
+                    type: 'integer',
+                },
+            },
+            required: ['executionMs', 'preparationMs', 'queueMs'],
+            type: 'object',
+        },
         ToolOutcome: {
             description: "One tool call's outcome, paired back to its call.",
             properties: {
@@ -36328,6 +36439,10 @@ export const schema = {
                 },
                 result: {
                     $ref: '#/definitions/ToolResult',
+                },
+                timing: {
+                    $ref: '#/definitions/ToolElapsedPhases',
+                    description: 'Optional registry breakdown of durationMs. Older and unmeasured calls carry only the total.',
                 },
             },
             required: ['call', 'durationMs', 'result'],
@@ -36719,6 +36834,11 @@ export const schema = {
                     description: 'A structured live playtest update on status playing.',
                 },
                 status: {
+                    type: 'string',
+                },
+                steeringInputId: {
+                    description: 'On `steering-consumed`, the UUID of the correction the agent read, as reported by the host.',
+                    format: 'uuid',
                     type: 'string',
                 },
                 type: {
@@ -45415,6 +45535,9 @@ export const schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
+        conversationShareFilePage: {
+            $ref: '#/definitions/ConversationShareFilePage',
+        },
         dataUploadPartReceipt: {
             $ref: '#/definitions/DataUploadPartReceipt',
         },
@@ -45523,6 +45646,7 @@ export const schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
+        'conversationShareFilePage',
         'dataUploadPartReceipt',
         'environmentRequest',
         'error',

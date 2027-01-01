@@ -31,6 +31,10 @@ export function changed(value) {
 export function conversationShareDescriptor(value) {
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
 }
+/** Validates a conversationShareFilePage payload and narrows it to its declared type. */
+export function conversationShareFilePage(value) {
+    return validator.validate('#/definitions/ConversationShareFilePage', value);
+}
 /** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
 export function dataUploadPartReceipt(value) {
     return validator.validate('#/definitions/DataUploadPartReceipt', value);

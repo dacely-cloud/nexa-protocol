@@ -191,6 +191,12 @@ export interface AgileMaestroNode {
     /** Sibling nodes that must finish before it starts. */
     readonly dependsOn: readonly string[];
     readonly state: MaestroSubtaskState;
+    /**
+     * Set when it finished but no check stands for the result: nothing was run on it, or its checks
+     * could not run, so only its maker's own report says that it holds. Clients never count or show
+     * it as passed. Absent on every other state and once it runs again.
+     */
+    readonly unchecked?: true;
     readonly status: PlanStepStatus;
     /** Absent until an agent picks the node up. */
     readonly assignee?: AgileMaestroAssignee;

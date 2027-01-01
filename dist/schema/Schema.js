@@ -166,7 +166,8 @@ export class SchemaValidator {
         }
         if (typeof value === 'string' &&
             ((schema.maxLength !== undefined && value.length > schema.maxLength) ||
-                (schema.minLength !== undefined && value.length < schema.minLength))) {
+                (schema.minLength !== undefined && value.length < schema.minLength) ||
+                (schema.format === 'uuid' && !isUuid(value)))) {
             return false;
         }
         if (typeof value === 'string' &&
@@ -234,6 +235,26 @@ export class SchemaValidator {
                 return false;
         }
     }
+}
+/** A UUID in the standard hexadecimal representation with four separators. */
+function isUuid(value) {
+    if (value.length !== 36) {
+        return false;
+    }
+    for (let index = 0; index < value.length; index++) {
+        const digit = value.charAt(index);
+        if (index === 8 || index === 13 || index === 18 || index === 23) {
+            if (digit !== '-') {
+                return false;
+            }
+        }
+        else if (!(digit >= '0' && digit <= '9') &&
+            !(digit >= 'a' && digit <= 'f') &&
+            !(digit >= 'A' && digit <= 'F')) {
+            return false;
+        }
+    }
+    return true;
 }
 /** Narrows objects only at the schema trust boundary. */
 function isRecord(value) {

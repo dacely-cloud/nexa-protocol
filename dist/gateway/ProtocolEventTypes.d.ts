@@ -76,6 +76,11 @@ export interface VoiceNote {
 }
 /** The payload of a {@link GATEWAY_EVENTS.SessionMessage} event. */
 export interface SessionMessageData {
+    /**
+     * The gateway's input UUID, preserved when replaying this message from history.
+     * @format uuid
+     */
+    readonly inputId?: string;
     /** Available on voice-note user messages, including replay from history. */
     readonly voiceNote?: VoiceNote;
     readonly target?: SteeringTarget;
