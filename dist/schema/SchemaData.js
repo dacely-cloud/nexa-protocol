@@ -46,6 +46,11 @@ export const schema = {
                     description: 'Uploads are turned off for this account.',
                     type: 'boolean',
                 },
+                boards: {
+                    description: "Bytes of the pictures on the account's design boards, which are no files of a conversation.\nAbsent when there are none.",
+                    minimum: 0,
+                    type: 'number',
+                },
                 dayLimit: {
                     type: ['null', 'number'],
                 },

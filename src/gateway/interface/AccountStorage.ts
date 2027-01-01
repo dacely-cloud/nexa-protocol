@@ -32,6 +32,13 @@ export interface AccountStorage {
     readonly paid: boolean;
     /** Uploads are turned off for this account. */
     readonly blocked: boolean;
+    /**
+     * Bytes of the pictures on the account's design boards, which are no files of a conversation.
+     * Absent when there are none.
+     *
+     * @minimum 0
+     */
+    readonly boards?: number;
     /** The largest files, the largest first. */
     readonly largest: readonly StoredFileEntry[];
 }
