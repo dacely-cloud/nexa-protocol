@@ -1,5 +1,6 @@
 import type { AgileChanged } from '../agile/interface/AgileView.js';
 import type { DataUploadPartReceipt } from '../analytics/ConversationUploadTypes.js';
+import type { DataUploadPartAddress } from '../analytics/DataUploadTypes.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type { WorkspacePreferenceGetParams, WorkspacePreferenceSetParams, WorkspacePreferenceView } from '../dataplane/WorkspacePreferenceTypes.js';
@@ -41,6 +42,8 @@ export declare function changed(value: unknown): value is ChangedData;
 export declare function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor;
 /** Validates a conversationShareFilePage payload and narrows it to its declared type. */
 export declare function conversationShareFilePage(value: unknown): value is ConversationShareFilePage;
+/** Validates a dataUploadPartAddress payload and narrows it to its declared type. */
+export declare function dataUploadPartAddress(value: unknown): value is DataUploadPartAddress;
 /** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
 export declare function dataUploadPartReceipt(value: unknown): value is DataUploadPartReceipt;
 /** Validates a environmentRequest payload and narrows it to its declared type. */
@@ -107,6 +110,10 @@ export declare function workspacePreferenceGet(value: unknown): value is Workspa
 export declare function workspacePreferenceSet(value: unknown): value is WorkspacePreferenceSetParams;
 /** Validates a workspacePreferenceView payload and narrows it to its declared type. */
 export declare function workspacePreferenceView(value: unknown): value is WorkspacePreferenceView;
+/** Validates the params of `account.storage`. */
+export declare function accountStorageParams(value: unknown): boolean;
+/** Validates the result of `account.storage`. */
+export declare function accountStorageResult(value: unknown): boolean;
 /** Validates the params of `accounts.create`. */
 export declare function accountsCreateParams(value: unknown): boolean;
 /** Validates the result of `accounts.create`. */
@@ -1039,6 +1046,10 @@ export declare function sessionsDeleteResult(value: unknown): boolean;
 export declare function sessionsDownloadParams(value: unknown): boolean;
 /** Validates the result of `sessions.download`. */
 export declare function sessionsDownloadResult(value: unknown): boolean;
+/** Validates the params of `sessions.file.delete`. */
+export declare function sessionsFileDeleteParams(value: unknown): boolean;
+/** Validates the result of `sessions.file.delete`. */
+export declare function sessionsFileDeleteResult(value: unknown): boolean;
 /** Validates the params of `sessions.file.link`. */
 export declare function sessionsFileLinkParams(value: unknown): boolean;
 /** Validates the result of `sessions.file.link`. */

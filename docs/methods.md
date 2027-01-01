@@ -1,7 +1,8 @@
 # RPC reference
 
-All 359 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 358 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
+All 361 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-transport; the remaining 360 use `client.call(Method.Name, params)`. The method catalog is `nexa-protocol/gateway/Method.js` and the parameter and result types come from `nexa-protocol/gateway/ProtocolTypes.js`. Examples are independent templates; replace identifiers and values before calling. Administrative and destructive methods change server state. Availability depends on the authenticated identity, scopes, and server policy.
 
+- [account.storage](#accountstorage)
 - [accounts.create](#accountscreate)
 - [accounts.list](#accountslist)
 - [accounts.remove](#accountsremove)
@@ -235,6 +236,7 @@ All 359 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [sessions.board](#sessionsboard)
 - [sessions.delete](#sessionsdelete)
 - [sessions.download](#sessionsdownload)
+- [sessions.file.delete](#sessionsfiledelete)
 - [sessions.file.link](#sessionsfilelink)
 - [sessions.files](#sessionsfiles)
 - [sessions.get](#sessionsget)
@@ -361,6 +363,25 @@ All 359 gateway methods. `connect` is managed by `NexaClient.connect` in nexa-tr
 - [workspaces.list](#workspaceslist)
 - [workspaces.page](#workspacespage)
 - [workspaces.visit](#workspacesvisit)
+
+## account.storage
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.AccountStorage> = {};
+const result: ResultOf<typeof Method.AccountStorage> = await client.call(
+    Method.AccountStorage,
+    params,
+);
+```
+
+Parameters: [Recordstringnever](protocol.md#recordstringnever).
+
+Type: Dictionary.
+
+Result: [AccountStorageResult](protocol.md#accountstorageresult).
 
 ## accounts.create
 
@@ -2424,12 +2445,13 @@ const result: ResultOf<typeof Method.DataUploadStart> = await client.call(
 
 Parameters: [DataUploadStartParams](protocol.md#datauploadstartparams).
 
-| Field        | Required | Type                                               | Description |
-| ------------ | -------- | -------------------------------------------------- | ----------- |
-| `byteLength` | Yes      | `string`                                           |             |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
-| `filename`   | Yes      | `string`                                           |             |
-| `requestId`  | Yes      | `string`                                           |             |
+| Field        | Required | Type                                               | Description                                                                        |
+| ------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                           |                                                                                    |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |                                                                                    |
+| `direct`     | No       | `boolean`                                          | The client can send parts straight to the file store when the gateway offers that. |
+| `filename`   | Yes      | `string`                                           |                                                                                    |
+| `requestId`  | Yes      | `string`                                           |                                                                                    |
 
 Result: [ConversationDataUpload](protocol.md#conversationdataupload).
 
@@ -6371,6 +6393,31 @@ Parameters: [SessionFileParams](protocol.md#sessionfileparams).
 | `id`           | Yes      | `string` |             |
 
 Result: [OkResult](protocol.md#okresult).
+
+## sessions.file.delete
+
+```ts
+import { Method } from 'nexa-protocol/gateway/Method.js';
+import type { ParamsOf, ResultOf } from 'nexa-protocol/gateway/ProtocolTypes.js';
+
+const params: ParamsOf<typeof Method.SessionsFileDelete> = {
+    attachmentId: 'YOUR_ATTACHMENTID',
+    id: 'YOUR_ID',
+};
+const result: ResultOf<typeof Method.SessionsFileDelete> = await client.call(
+    Method.SessionsFileDelete,
+    params,
+);
+```
+
+Parameters: [SessionFileParams](protocol.md#sessionfileparams).
+
+| Field          | Required | Type     | Description |
+| -------------- | -------- | -------- | ----------- |
+| `attachmentId` | Yes      | `string` |             |
+| `id`           | Yes      | `string` |             |
+
+Result: [AccountStorageResult](protocol.md#accountstorageresult).
 
 ## sessions.file.link
 

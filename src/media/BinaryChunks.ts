@@ -9,7 +9,7 @@ export class BinaryChunks {
     /** The most bytes of one file that travel whole over the socket. */
     public static readonly MAX_FILE_BYTES: number = 512 * 1024 * 1024;
     /** The most bytes of one file that a receiver fetches in pages by its description. */
-    public static readonly MAX_LINKED_BYTES: number = 1024 * 1024 * 1024;
+    public static readonly MAX_LINKED_BYTES: number = 5 * 1024 * 1024 * 1024;
     public static readonly MAX_TRANSFER_BYTES: number = BinaryChunks.MAX_FILE_BYTES + 1024 * 1024;
     public static readonly CHUNK_BYTES: number = 256 * 1024;
     static #retained: number = 0;

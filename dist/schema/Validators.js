@@ -35,6 +35,10 @@ export function conversationShareDescriptor(value) {
 export function conversationShareFilePage(value) {
     return validator.validate('#/definitions/ConversationShareFilePage', value);
 }
+/** Validates a dataUploadPartAddress payload and narrows it to its declared type. */
+export function dataUploadPartAddress(value) {
+    return validator.validate('#/definitions/DataUploadPartAddress', value);
+}
 /** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
 export function dataUploadPartReceipt(value) {
     return validator.validate('#/definitions/DataUploadPartReceipt', value);
@@ -166,6 +170,14 @@ export function workspacePreferenceSet(value) {
 /** Validates a workspacePreferenceView payload and narrows it to its declared type. */
 export function workspacePreferenceView(value) {
     return validator.validate('#/definitions/WorkspacePreferenceView', value);
+}
+/** Validates the params of `account.storage`. */
+export function accountStorageParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/account.storage/properties/params', value);
+}
+/** Validates the result of `account.storage`. */
+export function accountStorageResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/account.storage/properties/result', value);
 }
 /** Validates the params of `accounts.create`. */
 export function accountsCreateParams(value) {
@@ -2036,6 +2048,14 @@ export function sessionsDownloadParams(value) {
 /** Validates the result of `sessions.download`. */
 export function sessionsDownloadResult(value) {
     return validator.validate('#/definitions/GatewayMethods/properties/sessions.download/properties/result', value);
+}
+/** Validates the params of `sessions.file.delete`. */
+export function sessionsFileDeleteParams(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.file.delete/properties/params', value);
+}
+/** Validates the result of `sessions.file.delete`. */
+export function sessionsFileDeleteResult(value) {
+    return validator.validate('#/definitions/GatewayMethods/properties/sessions.file.delete/properties/result', value);
 }
 /** Validates the params of `sessions.file.link`. */
 export function sessionsFileLinkParams(value) {

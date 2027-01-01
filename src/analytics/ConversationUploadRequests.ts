@@ -9,6 +9,8 @@ export interface DataUploadStartParams {
     readonly requestId: string;
     readonly filename: string;
     readonly byteLength: string;
+    /** The client can send parts straight to the file store when the gateway offers that. */
+    readonly direct?: boolean;
 }
 
 /** Addresses an upload owned by the authenticated principal. */

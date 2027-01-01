@@ -45,6 +45,7 @@ import type {
     ConversationShareDescriptor,
     ConversationShareFilePage,
 } from '../src/session/ConversationShareTypes.js';
+import type { DataUploadPartAddress } from '../src/analytics/DataUploadTypes.js';
 import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadTypes.js';
 
 /**
@@ -56,6 +57,7 @@ export interface Contract {
     readonly conversationShareDescriptor: ConversationShareDescriptor;
     readonly conversationShareFilePage: ConversationShareFilePage;
     readonly dataUploadPartReceipt: DataUploadPartReceipt;
+    readonly dataUploadPartAddress: DataUploadPartAddress;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
     readonly workspacePreferenceSet: WorkspacePreferenceSetParams;

@@ -1490,6 +1490,11 @@
                 "pattern": "^[1-9][0-9]{0,15}$"
             }
         },
+        "DataUploadPartAddress": {
+            "": {
+                "additionalProperties": false
+            }
+        },
         "DataUploadStartParams": {
             "": {
                 "additionalProperties": false

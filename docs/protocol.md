@@ -26,6 +26,33 @@ How the UI removes one.
 | `principalId`     | Yes      | `string`  |                                                              |
 | `removeWorkspace` | No       | `boolean` | Whether the workspace directory goes too. Defaults to FALSE. |
 
+## AccountStorage
+
+Module: `nexa-protocol/gateway/interface/AccountStorage.js`.
+
+What the account's saved files use of its storage.
+
+| Field        | Required | Type                                                    | Description                                              |
+| ------------ | -------- | ------------------------------------------------------- | -------------------------------------------------------- |
+| `blocked`    | Yes      | `boolean`                                               | Uploads are turned off for this account.                 |
+| `dayLimit`   | Yes      | `null,number`                                           |                                                          |
+| `fileLimit`  | Yes      | `null,number`                                           |                                                          |
+| `largest`    | Yes      | Array of [StoredFileEntry](protocol.md#storedfileentry) | The largest files, the largest first.                    |
+| `paid`       | Yes      | `boolean`                                               | Whether the account has a current plan.                  |
+| `today`      | Yes      | `number`                                                | Bytes uploaded today.                                    |
+| `totalLimit` | Yes      | `null,number`                                           |                                                          |
+| `used`       | Yes      | `number`                                                | Bytes of all files, with the uploads that are under way. |
+
+## AccountStorageResult
+
+Module: `nexa-protocol/gateway/interface/AccountStorage.js`.
+
+Null where this gateway does not count what accounts store.
+
+| Field     | Required | Type                                                  | Description |
+| --------- | -------- | ----------------------------------------------------- | ----------- |
+| `storage` | Yes      | [AccountStorage](protocol.md#accountstorage) / `null` |             |
+
 ## AccountSummary
 
 Module: `nexa-protocol/gateway/ProtocolTypes.js`.
@@ -4963,13 +4990,12 @@ Current signed local grants are separate from recent device authentication.
 
 ## ConnectorFileTransferWrite
 
-Signed write intent. The exact byte count remains decimal text in jobs and permits.
+Signed create-only intent. The exact byte count remains decimal text in jobs and permits.
 
-| Field      | Required | Type     | Description                                                                           |
-| ---------- | -------- | -------- | ------------------------------------------------------------------------------------- |
-| `replaces` | No       | `string` | Lowercase SHA-256 of the present contents this write replaces. Absent for a new file. |
-| `sha256`   | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                                    |
-| `size`     | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file.           |
+| Field    | Required | Type     | Description                                                                 |
+| -------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `sha256` | Yes      | `string` | Lowercase SHA-256 of the complete staged contents.                          |
+| `size`   | Yes      | `string` | Canonical nonnegative decimal byte count, including zero for an empty file. |
 
 ## ConnectorFileWrite
 
@@ -6306,6 +6332,18 @@ Addresses an upload owned by the authenticated principal.
 | ----- | -------- | -------- | ----------- |
 | `id`  | Yes      | `string` |             |
 
+## DataUploadPartAddress
+
+Module: `nexa-protocol/analytics/DataUploadTypes.js`.
+
+Where a client sends one part of an upload without the gateway.
+
+| Field       | Required | Type                                                 | Description                                                          |
+| ----------- | -------- | ---------------------------------------------------- | -------------------------------------------------------------------- |
+| `expiresAt` | Yes      | `number`                                             | When the address stops working, in milliseconds since 1970.          |
+| `headers`   | Yes      | [Recordstringstring](protocol.md#recordstringstring) | Sent exactly like this; the signature covers them.                   |
+| `url`       | Yes      | `string`                                             | The signed address. It is the whole authorization for this one part. |
+
 ## DataUploadPartReceipt
 
 Module: `nexa-protocol/analytics/ConversationUploadTypes.js`.
@@ -6370,12 +6408,13 @@ Module: `nexa-protocol/analytics/ConversationUploadRequests.js`.
 
 Starts an upload without embedding source bytes in an agent request.
 
-| Field        | Required | Type                                               | Description |
-| ------------ | -------- | -------------------------------------------------- | ----------- |
-| `byteLength` | Yes      | `string`                                           |             |
-| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |             |
-| `filename`   | Yes      | `string`                                           |             |
-| `requestId`  | Yes      | `string`                                           |             |
+| Field        | Required | Type                                               | Description                                                                        |
+| ------------ | -------- | -------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `byteLength` | Yes      | `string`                                           |                                                                                    |
+| `context`    | Yes      | [DataUploadContext](protocol.md#datauploadcontext) |                                                                                    |
+| `direct`     | No       | `boolean`                                          | The client can send parts straight to the file store when the gateway offers that. |
+| `filename`   | Yes      | `string`                                           |                                                                                    |
+| `requestId`  | Yes      | `string`                                           |                                                                                    |
 
 ## DataUploadTarget
 
@@ -6502,6 +6541,7 @@ Direct HTTP transfer of one upload's bytes, authorized by a short-lived capabili
 | Field           | Required | Type      | Description                                                                             |
 | --------------- | -------- | --------- | --------------------------------------------------------------------------------------- |
 | `capability`    | Yes      | `string`  | Opaque credential bound to this upload, its account and its byte count.                 |
+| `direct`        | No       | `boolean` | Present when parts may go straight to the file store.                                   |
 | `expiresAtMs`   | Yes      | `string`  | When the capability stops being accepted, in decimal milliseconds since the Unix epoch. |
 | `parallelParts` | Yes      | `integer` | Parts a client may send at the same time.                                               |
 | `partBytes`     | Yes      | `string`  | Largest part body the gateway accepts, as a decimal byte count.                         |
@@ -11218,6 +11258,7 @@ Every gateway method with its params and result; the method name is the key.
 
 | Field                                 | Required | Type                  | Description                                                                                            |
 | ------------------------------------- | -------- | --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `account.storage`                     | Yes      | Object (fields below) | What the account's files use of its storage.                                                           |
 | `accounts.create`                     | Yes      | Object (fields below) |                                                                                                        |
 | `accounts.list`                       | Yes      | Object (fields below) |                                                                                                        |
 | `accounts.remove`                     | Yes      | Object (fields below) |                                                                                                        |
@@ -11451,6 +11492,7 @@ Every gateway method with its params and result; the method name is the key.
 | `sessions.board`                      | Yes      | Object (fields below) | Reads a delivered KiCad board as a 3D model with its parts, made on the first request.                 |
 | `sessions.delete`                     | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.download`                   | Yes      | Object (fields below) |                                                                                                        |
+| `sessions.file.delete`                | Yes      | Object (fields below) | Deletes one saved file for good; its room is free again. Where the file is shared, its public          |
 | `sessions.file.link`                  | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.files`                      | Yes      | Object (fields below) |                                                                                                        |
 | `sessions.get`                        | Yes      | Object (fields below) |                                                                                                        |
@@ -11577,6 +11619,13 @@ Every gateway method with its params and result; the method name is the key.
 | `workspaces.list`                     | Yes      | Object (fields below) |                                                                                                        |
 | `workspaces.page`                     | Yes      | Object (fields below) |                                                                                                        |
 | `workspaces.visit`                    | Yes      | Object (fields below) |                                                                                                        |
+
+**account.storage**
+
+| Field    | Required | Type                                                     | Description |
+| -------- | -------- | -------------------------------------------------------- | ----------- |
+| `params` | Yes      | [Recordstringnever](protocol.md#recordstringnever)       |             |
+| `result` | Yes      | [AccountStorageResult](protocol.md#accountstorageresult) |             |
 
 **accounts.create**
 
@@ -13252,6 +13301,13 @@ Every gateway method with its params and result; the method name is the key.
 | -------- | -------- | -------------------------------------------------- | ----------- |
 | `params` | Yes      | [SessionFileParams](protocol.md#sessionfileparams) |             |
 | `result` | Yes      | [OkResult](protocol.md#okresult)                   |             |
+
+**sessions.file.delete**
+
+| Field    | Required | Type                                                     | Description |
+| -------- | -------- | -------------------------------------------------------- | ----------- |
+| `params` | Yes      | [SessionFileParams](protocol.md#sessionfileparams)       |             |
+| `result` | Yes      | [AccountStorageResult](protocol.md#accountstorageresult) |             |
 
 **sessions.file.link**
 
@@ -20430,6 +20486,20 @@ Addresses input within the authenticated run. An omitted agent identifies its le
 | ------------ | -------- | -------- | -------------------------------------------------------------------------------- |
 | `agentId`    | No       | `string` | Public worker roster ID issued by this run.                                      |
 | `questionId` | No       | `string` | Identifies one outstanding question. Replays and expired questions are rejected. |
+
+## StoredFileEntry
+
+Module: `nexa-protocol/gateway/interface/AccountStorage.js`.
+
+One saved file of the account, as its storage page lists it.
+
+| Field          | Required | Type          | Description                                                                           |
+| -------------- | -------- | ------------- | ------------------------------------------------------------------------------------- |
+| `attachmentId` | Yes      | `string`      |                                                                                       |
+| `byteLength`   | Yes      | `number`      |                                                                                       |
+| `expiresAt`    | Yes      | `null,number` | When it is deleted by itself, in milliseconds since 1970; null while that is not set. |
+| `filename`     | Yes      | `string`      |                                                                                       |
+| `id`           | Yes      | `string`      | The conversation it belongs to.                                                       |
 
 ## StreamAccepted
 

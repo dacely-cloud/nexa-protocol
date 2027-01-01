@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Dacely <business@dacely.com>
 // SPDX-License-Identifier: LicenseRef-Proprietary
 
+import type { AccountStorageResult } from './interface/AccountStorage.js';
 import type { WebPictureParams, WebPictureResult } from '../browser/WebPictureTypes.js';
 import type { SteeringTarget } from '../agent/SteeringTarget.js';
 import type { AgentDefinition } from '../agent/AgentDefinition.js';
@@ -1723,6 +1724,19 @@ export interface GatewayMethods {
     readonly 'sessions.file.link': {
         readonly params: SessionFileParams;
         readonly result: SessionFileLinkResult;
+    };
+    /**
+     * Deletes one saved file for good; its room is free again. Where the file is shared, its public
+     * address ends too.
+     */
+    readonly 'sessions.file.delete': {
+        readonly params: SessionFileParams;
+        readonly result: AccountStorageResult;
+    };
+    /** What the account's files use of its storage. */
+    readonly 'account.storage': {
+        readonly params: Record<string, never>;
+        readonly result: AccountStorageResult;
     };
     readonly 'sessions.files': {
         readonly params: SessionFileListParams;
