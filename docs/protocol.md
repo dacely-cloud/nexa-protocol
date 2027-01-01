@@ -32,16 +32,17 @@ Module: `nexa-protocol/gateway/interface/AccountStorage.js`.
 
 What the account's saved files use of its storage.
 
-| Field        | Required | Type                                                    | Description                                              |
-| ------------ | -------- | ------------------------------------------------------- | -------------------------------------------------------- |
-| `blocked`    | Yes      | `boolean`                                               | Uploads are turned off for this account.                 |
-| `dayLimit`   | Yes      | `null,number`                                           |                                                          |
-| `fileLimit`  | Yes      | `null,number`                                           |                                                          |
-| `largest`    | Yes      | Array of [StoredFileEntry](protocol.md#storedfileentry) | The largest files, the largest first.                    |
-| `paid`       | Yes      | `boolean`                                               | Whether the account has a current plan.                  |
-| `today`      | Yes      | `number`                                                | Bytes uploaded today.                                    |
-| `totalLimit` | Yes      | `null,number`                                           |                                                          |
-| `used`       | Yes      | `number`                                                | Bytes of all files, with the uploads that are under way. |
+| Field        | Required | Type                                                    | Description                                                                                 |
+| ------------ | -------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `blocked`    | Yes      | `boolean`                                               | Uploads are turned off for this account.                                                    |
+| `boards`     | No       | `number`                                                | Bytes of the pictures on the account's design boards, which are no files of a conversation. |
+| `dayLimit`   | Yes      | `null,number`                                           |                                                                                             |
+| `fileLimit`  | Yes      | `null,number`                                           |                                                                                             |
+| `largest`    | Yes      | Array of [StoredFileEntry](protocol.md#storedfileentry) | The largest files, the largest first.                                                       |
+| `paid`       | Yes      | `boolean`                                               | Whether the account has a current plan.                                                     |
+| `today`      | Yes      | `number`                                                | Bytes uploaded today.                                                                       |
+| `totalLimit` | Yes      | `null,number`                                           |                                                                                             |
+| `used`       | Yes      | `number`                                                | Bytes of all files, with the uploads that are under way.                                    |
 
 ## AccountStorageResult
 
