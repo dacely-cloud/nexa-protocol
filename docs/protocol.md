@@ -499,6 +499,7 @@ One node of a Maestro run's task tree as an agile item.
 | `state`        | Yes      | [MaestroSubtaskState](protocol.md#maestrosubtaskstate)                    |                                                                                                     |
 | `status`       | Yes      | [PlanStepStatus](protocol.md#planstepstatus)                              |                                                                                                     |
 | `title`        | Yes      | `string`                                                                  | The subtask's title, or the run's title for the epic; never cut.                                    |
+| `unchecked`    | No       | `true`                                                                    | Set when it finished but no check stands for the result: nothing was run on it, or its checks       |
 | `usage`        | No       | [AgileMaestroUsage](protocol.md#agilemaestrousage)                        | What the node's own agents spent; absent until the meter attributed usage to them.                  |
 | `waits`        | No       | Array of [AgileMaestroWait](protocol.md#agilemaestrowait)                 | What the node waits for from other nodes right now, oldest first; absent when it waits for nothing. |
 
@@ -15147,20 +15148,21 @@ Module: `nexa-protocol/maestro/MaestroTypes.js`.
 
 A sub-agent changed state. Each sub-agent is a full Maestro.
 
-| Field                 | Required | Type                                                       | Description                                                                                 |
-| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
-| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
-| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
-| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
-| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
-| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
-| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
-| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
-| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
-| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
-| `title`               | Yes      | `string`                                                   |                                                                                             |
-| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
+| Field                 | Required | Type                                                       | Description                                                                                   |
+| --------------------- | -------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                    |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                               |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.        |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                               |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                               |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                    |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and    |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                               |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                        |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                               |
+| `title`               | Yes      | `string`                                                   |                                                                                               |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's   |
+| `unchecked`           | No       | `true`                                                     | Set when it finished but no check stands for the result: nothing was run on it, or its checks |
 
 ## MaestroBenchmark
 
@@ -15967,6 +15969,7 @@ One node of a plan's task tree.
 | `parentId`      | No       | `string`                                               | The subtask this one refines, by its id in the same plan update; absent when top-level.                |
 | `state`         | No       | [MaestroSubtaskState](protocol.md#maestrosubtaskstate) | Where this subtask is in its lifecycle; absent on plans recorded before subtasks had a state.          |
 | `title`         | Yes      | `string`                                               |                                                                                                        |
+| `unchecked`     | No       | `true`                                                 | Set when it finished but no check stands for the result: nothing was run on it, or its checks          |
 
 ## MaestroSubtaskState
 
@@ -16056,20 +16059,21 @@ Variant 4: [MaestroPlanUpdate](protocol.md#maestroplanupdate)
 
 Variant 5: [MaestroAgentUpdate](protocol.md#maestroagentupdate)
 
-| Field                 | Required | Type                                                       | Description                                                                                 |
-| --------------------- | -------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                  |
-| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                             |
-| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.      |
-| `kind`                | Yes      | `"agent"`                                                  |                                                                                             |
-| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                             |
-| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                  |
-| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and  |
-| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                             |
-| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                      |
-| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                             |
-| `title`               | Yes      | `string`                                                   |                                                                                             |
-| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's |
+| Field                 | Required | Type                                                       | Description                                                                                   |
+| --------------------- | -------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `activity`            | Yes      | `string`                                                   | What it is doing now or how it ended, in plain words; complete, never cut.                    |
+| `environment`         | No       | [MaestroEnvironmentRef](protocol.md#maestroenvironmentref) |                                                                                               |
+| `goal`                | Yes      | `string`                                                   | What the agent works toward; complete, never cut. Clients fold long goals for display.        |
+| `kind`                | Yes      | `"agent"`                                                  |                                                                                               |
+| `model`               | No       | [MaestroModelUse](protocol.md#maestromodeluse)             |                                                                                               |
+| `parentId`            | Yes      | `string`                                                   | The agent that started it.                                                                    |
+| `stage`               | No       | [MaestroStage](protocol.md#maestrostage)                   | The linked step this sub-agent performs beside its parent's build; absent for builders and    |
+| `state`               | Yes      | [MaestroAgentState](protocol.md#maestroagentstate)         |                                                                                               |
+| `switches`            | Yes      | `integer`                                                  | Model switches so far.                                                                        |
+| `tests`               | No       | [MaestroTestTally](protocol.md#maestrotesttally)           |                                                                                               |
+| `title`               | Yes      | `string`                                                   |                                                                                               |
+| `transcriptSessionId` | No       | `string`                                                   | The hidden conversation that holds this sub-agent's whole transcript, readable by the run's   |
+| `unchecked`           | No       | `true`                                                     | Set when it finished but no check stands for the result: nothing was run on it, or its checks |
 
 Variant 6: [MaestroCheckUpdate](protocol.md#maestrocheckupdate)
 
