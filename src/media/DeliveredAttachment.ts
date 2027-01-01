@@ -14,7 +14,7 @@ export interface DeliveredAttachment {
     /**
      * Size of the file, whether its bytes come as a binary WebSocket payload or from `download`.
      * @minimum 0
-     * @maximum 1073741824
+     * @maximum 5368709120
      */
     readonly byteLength: number;
     /** @maxLength 65536 */

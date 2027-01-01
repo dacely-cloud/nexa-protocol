@@ -41,7 +41,15 @@ import type { ReverseNetworkDetailPage } from '../src/reverse/NetworkDetailTypes
 import type { ReverseNetworkDirectoryPage } from '../src/reverse/NetworkDirectoryTypes.js';
 import type { ReverseRunSnapshot } from '../src/reverse/ProgressTypes.js';
 import type { ArtifactShareDescriptor } from '../src/artifacts/ArtifactShareTypes.js';
+<<<<<<< HEAD
 import type { ConversationShareDescriptor } from '../src/session/ConversationShareTypes.js';
+=======
+import type {
+    ConversationShareDescriptor,
+    ConversationShareFilePage,
+} from '../src/session/ConversationShareTypes.js';
+import type { DataUploadPartAddress } from '../src/analytics/DataUploadTypes.js';
+>>>>>>> b3d9bdd (Take uploads of 5 GB, let parts go straight to the file store, and say what an account's files use of its storage)
 import type { DataUploadPartReceipt } from '../src/analytics/ConversationUploadTypes.js';
 
 /**
@@ -52,6 +60,7 @@ export interface Contract {
     readonly artifactShareDescriptor: ArtifactShareDescriptor;
     readonly conversationShareDescriptor: ConversationShareDescriptor;
     readonly dataUploadPartReceipt: DataUploadPartReceipt;
+    readonly dataUploadPartAddress: DataUploadPartAddress;
     readonly sessionPlanning: AgileChanged;
     readonly workspacePreferenceGet: WorkspacePreferenceGetParams;
     readonly workspacePreferenceSet: WorkspacePreferenceSetParams;
