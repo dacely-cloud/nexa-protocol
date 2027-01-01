@@ -8,6 +8,7 @@ import { SchemaValidator } from './Schema.js';
 import { schema } from './SchemaData.js';
 import type { AgileChanged } from '../agile/interface/AgileView.js';
 import type { DataUploadPartReceipt } from '../analytics/ConversationUploadTypes.js';
+import type { DataUploadPartAddress } from '../analytics/DataUploadTypes.js';
 import type { ArtifactShareDescriptor } from '../artifacts/ArtifactShareTypes.js';
 import type { ConnectorExecutionStatus } from '../dataplane/ConnectorExecutionTypes.js';
 import type {
@@ -84,6 +85,11 @@ export function changed(value: unknown): value is ChangedData {
 /** Validates a conversationShareDescriptor payload and narrows it to its declared type. */
 export function conversationShareDescriptor(value: unknown): value is ConversationShareDescriptor {
     return validator.validate('#/definitions/ConversationShareDescriptor', value);
+}
+
+/** Validates a dataUploadPartAddress payload and narrows it to its declared type. */
+export function dataUploadPartAddress(value: unknown): value is DataUploadPartAddress {
+    return validator.validate('#/definitions/DataUploadPartAddress', value);
 }
 
 /** Validates a dataUploadPartReceipt payload and narrows it to its declared type. */
@@ -251,6 +257,22 @@ export function workspacePreferenceSet(value: unknown): value is WorkspacePrefer
 /** Validates a workspacePreferenceView payload and narrows it to its declared type. */
 export function workspacePreferenceView(value: unknown): value is WorkspacePreferenceView {
     return validator.validate('#/definitions/WorkspacePreferenceView', value);
+}
+
+/** Validates the params of `account.storage`. */
+export function accountStorageParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/account.storage/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `account.storage`. */
+export function accountStorageResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/account.storage/properties/result',
+        value,
+    );
 }
 
 /** Validates the params of `accounts.create`. */
@@ -4005,6 +4027,22 @@ export function sessionsDownloadParams(value: unknown): boolean {
 export function sessionsDownloadResult(value: unknown): boolean {
     return validator.validate(
         '#/definitions/GatewayMethods/properties/sessions.download/properties/result',
+        value,
+    );
+}
+
+/** Validates the params of `sessions.file.delete`. */
+export function sessionsFileDeleteParams(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.file.delete/properties/params',
+        value,
+    );
+}
+
+/** Validates the result of `sessions.file.delete`. */
+export function sessionsFileDeleteResult(value: unknown): boolean {
+    return validator.validate(
+        '#/definitions/GatewayMethods/properties/sessions.file.delete/properties/result',
         value,
     );
 }

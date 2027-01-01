@@ -5,6 +5,8 @@
  */
 export var Method;
 (function (Method) {
+    /** Calls `account.storage`. */
+    Method["AccountStorage"] = "account.storage";
     /** Calls `accounts.create`. */
     Method["AccountsCreate"] = "accounts.create";
     /** Calls `accounts.list`. */
@@ -471,6 +473,8 @@ export var Method;
     Method["SessionsDelete"] = "sessions.delete";
     /** Calls `sessions.download`. */
     Method["SessionsDownload"] = "sessions.download";
+    /** Calls `sessions.file.delete`. */
+    Method["SessionsFileDelete"] = "sessions.file.delete";
     /** Calls `sessions.file.link`. */
     Method["SessionsFileLink"] = "sessions.file.link";
     /** Calls `sessions.files`. */

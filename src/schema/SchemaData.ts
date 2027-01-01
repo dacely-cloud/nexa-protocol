@@ -43,6 +43,71 @@ export const schema: Schema = {
             required: ['principalId'],
             type: 'object',
         },
+        AccountStorage: {
+            description: "What the account's saved files use of its storage.",
+            properties: {
+                blocked: {
+                    description: 'Uploads are turned off for this account.',
+                    type: 'boolean',
+                },
+                dayLimit: {
+                    type: ['null', 'number'],
+                },
+                fileLimit: {
+                    type: ['null', 'number'],
+                },
+                largest: {
+                    description: 'The largest files, the largest first.',
+                    items: {
+                        $ref: '#/definitions/StoredFileEntry',
+                    },
+                    type: 'array',
+                },
+                paid: {
+                    description: 'Whether the account has a current plan.',
+                    type: 'boolean',
+                },
+                today: {
+                    description: 'Bytes uploaded today.',
+                    type: 'number',
+                },
+                totalLimit: {
+                    type: ['null', 'number'],
+                },
+                used: {
+                    description: 'Bytes of all files, with the uploads that are under way.',
+                    type: 'number',
+                },
+            },
+            required: [
+                'blocked',
+                'dayLimit',
+                'fileLimit',
+                'largest',
+                'paid',
+                'today',
+                'totalLimit',
+                'used',
+            ],
+            type: 'object',
+        },
+        AccountStorageResult: {
+            description: 'Null where this gateway does not count what accounts store.',
+            properties: {
+                storage: {
+                    anyOf: [
+                        {
+                            $ref: '#/definitions/AccountStorage',
+                        },
+                        {
+                            type: 'null',
+                        },
+                    ],
+                },
+            },
+            required: ['storage'],
+            type: 'object',
+        },
         AccountSummary: {
             description:
                 'One account, as the control UI lists it.\n\nThe principal and its profile flattened into one row on purpose. Every consumer needs both, they\nare stored apart only because identity and accounts are separate layers, and making the page do\nthe join means the page owns a rule about what happens when one half is missing.',
@@ -11774,6 +11839,28 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        DataUploadPartAddress: {
+            description: 'Where a client sends one part of an upload without the gateway.',
+            properties: {
+                expiresAt: {
+                    description: 'When the address stops working, in milliseconds since 1970.',
+                    type: 'number',
+                },
+                headers: {
+                    $ref: '#/definitions/Record%3Cstring%2Cstring%3E',
+                    description: 'Sent exactly like this; the signature covers them.',
+                },
+                url: {
+                    description:
+                        'The signed address. It is the whole authorization for this one part.',
+                    maxLength: 4096,
+                    type: 'string',
+                },
+            },
+            required: ['expiresAt', 'headers', 'url'],
+            type: 'object',
+            additionalProperties: false,
+        },
         DataUploadPartReceipt: {
             description:
                 'Answer to one direct HTTP part: the durable offset, and the published file once that part\ncompleted the upload.',
@@ -11873,6 +11960,11 @@ export const schema: Schema = {
                 },
                 context: {
                     $ref: '#/definitions/DataUploadContext',
+                },
+                direct: {
+                    description:
+                        'The client can send parts straight to the file store when the gateway offers that.',
+                    type: 'boolean',
                 },
                 filename: {
                     type: 'string',
@@ -12029,6 +12121,10 @@ export const schema: Schema = {
                         'Opaque credential bound to this upload, its account and its byte count.',
                     type: 'string',
                     pattern: '^[A-Za-z0-9_-]{32,1024}$',
+                },
+                direct: {
+                    description: 'Present when parts may go straight to the file store.',
+                    type: 'boolean',
                 },
                 expiresAtMs: {
                     description:
@@ -12283,7 +12379,7 @@ export const schema: Schema = {
                 byteLength: {
                     description:
                         'Size of the file, whether its bytes come as a binary WebSocket payload or from `download`.',
-                    maximum: 1073741824,
+                    maximum: 5368709120,
                     minimum: 0,
                     type: 'number',
                 },
@@ -20294,6 +20390,19 @@ export const schema: Schema = {
             description:
                 'Every gateway method with its params and result; the method name is the key.',
             properties: {
+                'account.storage': {
+                    description: "What the account's files use of its storage.",
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/Record%3Cstring%2Cnever%3E',
+                        },
+                        result: {
+                            $ref: '#/definitions/AccountStorageResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'accounts.create': {
                     properties: {
                         params: {
@@ -23360,6 +23469,20 @@ export const schema: Schema = {
                     required: ['params', 'result'],
                     type: 'object',
                 },
+                'sessions.file.delete': {
+                    description:
+                        'Deletes one saved file for good; its room is free again. Where the file is shared, its public\naddress ends too.',
+                    properties: {
+                        params: {
+                            $ref: '#/definitions/SessionFileParams',
+                        },
+                        result: {
+                            $ref: '#/definitions/AccountStorageResult',
+                        },
+                    },
+                    required: ['params', 'result'],
+                    type: 'object',
+                },
                 'sessions.file.link': {
                     properties: {
                         params: {
@@ -24981,6 +25104,7 @@ export const schema: Schema = {
                 },
             },
             required: [
+                'account.storage',
                 'accounts.create',
                 'accounts.list',
                 'accounts.remove',
@@ -25214,6 +25338,7 @@ export const schema: Schema = {
                 'sessions.board',
                 'sessions.delete',
                 'sessions.download',
+                'sessions.file.delete',
                 'sessions.file.link',
                 'sessions.files',
                 'sessions.get',
@@ -37035,6 +37160,33 @@ export const schema: Schema = {
             type: 'object',
             additionalProperties: false,
         },
+        StoredFileEntry: {
+            description: 'One saved file of the account, as its storage page lists it.',
+            properties: {
+                attachmentId: {
+                    type: 'string',
+                },
+                byteLength: {
+                    minimum: 0,
+                    type: 'number',
+                },
+                expiresAt: {
+                    description:
+                        'When it is deleted by itself, in milliseconds since 1970; null while that is not set.',
+                    type: ['null', 'number'],
+                },
+                filename: {
+                    maxLength: 8192,
+                    type: 'string',
+                },
+                id: {
+                    description: 'The conversation it belongs to.',
+                    type: 'string',
+                },
+            },
+            required: ['attachmentId', 'byteLength', 'expiresAt', 'filename', 'id'],
+            type: 'object',
+        },
         StreamAccepted: {
             description: 'The acknowledgement of a streaming run.',
             properties: {
@@ -47147,6 +47299,9 @@ export const schema: Schema = {
         conversationShareDescriptor: {
             $ref: '#/definitions/ConversationShareDescriptor',
         },
+        dataUploadPartAddress: {
+            $ref: '#/definitions/DataUploadPartAddress',
+        },
         dataUploadPartReceipt: {
             $ref: '#/definitions/DataUploadPartReceipt',
         },
@@ -47255,6 +47410,7 @@ export const schema: Schema = {
         'challenge',
         'changed',
         'conversationShareDescriptor',
+        'dataUploadPartAddress',
         'dataUploadPartReceipt',
         'environmentRequest',
         'error',
